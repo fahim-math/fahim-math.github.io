@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة النشر | بوابة الرياضيات</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon.png">
+<style>
+:root{--navy:#0b1730;--gold:#e6b33d;--line:#e3e6f1;--mute:#5a6181}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6fb;color:#121833;font:500 16.5px/1.7 Tajawal,Tahoma,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#cdd3ea;font-size:14.5px}
+.w{max-width:760px;margin:0 auto;padding:0 14px}
+section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+h2{margin:0 0 6px;font-size:18.5px}
+.hint{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+.msg{white-space:pre-wrap;background:#f7f8fc;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:0 0 10px;max-height:9.5em;overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.b{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:12px;border:0;cursor:pointer;font:800 15px Tajawal,Tahoma,sans-serif;text-decoration:none;color:#fff}
+.wa{background:#25d366}.x{background:#111}.tg{background:#229ed9}.fb{background:#1877f2}.sh{background:var(--gold);color:#1b1300}.cp{background:#eef0fd;color:#2f43d9}.dl{background:var(--navy)}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.imgs img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111a3a;color:#fff;padding:9px 16px;border-radius:10px;font-weight:700;opacity:0;transition:.2s;pointer-events:none}.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>لوحة النشر – بوابة الرياضيات</h1><p>اضغط الزر فيفتح التطبيق والرسالة جاهزة، ثم اختر المجموعة أو الحساب واضغط إرسال. (هذه الصفحة لك فقط ولا تظهر في البحث)</p></div></header>
+<main class="w" id="app"></main>
+<div class="toast" id="t"></div>
+<script>
+const U='https://fahim-math.github.io';
+const M=[
+ {h:'رسالة الطلاب',hint:'لمجموعات الصفوف. أرسل معها صورة الستوري من القسم الأخير.',t:`📘 بوابة الرياضيات – أ. فهيم اليوسفي
+راجع رياضيات صفك خطوة بخطوة قبل الاختبار:
+✅ حلقات شرح لكل وحدة
+✅ مراجعة محلولة تمرينًا تمرينًا
+✅ اختبارات تجريبية على جدول المواصفات بتصحيح آلي من 60
+مجانًا وبدون تسجيل 👇
+${U}`},
+ {h:'رسالة أولياء الأمور',hint:'لمجموعات أولياء الأمور أو رسائل المدرسة.',t:`السلام عليكم ورحمة الله
+يسعدني أن أقدّم لأبنائنا طلاب المرحلة الثانوية «بوابة الرياضيات»، وهي مراجعة مجانية كاملة للفصل الدراسي الأول: شرح، وتمارين محلولة، واختبارات تجريبية يعرف منها الطالب درجته من 60 قبل الاختبار الرسمي.
+تفتح من الجوال مباشرة بلا تطبيق ولا تسجيل:
+${U}
+أ. فهيم اليوسفي – معلم الرياضيات`},
+ {h:'رسالة الزملاء المعلمين',hint:'لمعلمي الرياضيات ورؤساء الأقسام.',t:`السلام عليكم أستاذي الفاضل
+أعددت بوابة مجانية لمراجعة رياضيات المرحلة الثانوية (العاشر، والحادي عشر والثاني عشر علمي وأدبي): حلقات للوحدات، ومراجعات محلولة، واختبارات تجريبية على جدول المواصفات ف1 2026/2027 مع نماذج الإجابة.
+يسعدني أن تشاركها مع طلابكم إن رأيتها مفيدة:
+${U}
+أ. فهيم اليوسفي`},
+ {h:'منشور X / فيسبوك / تيليجرام',hint:'منشور تعريفي قصير بالوسوم.',t:`بوابة الرياضيات للمرحلة الثانوية 📘
+حلقات شرح، ومراجعة محلولة، و30 اختبارًا تجريبيًا على جدول المواصفات بتصحيح آلي من 60 – مجانًا وبدون تسجيل.
+العاشر · الحادي عشر · الثاني عشر (علمي وأدبي)
+${U}
+#رياضيات #الكويت #ثانوية_الكويت #اختبارات_الكويت`}
+];
+const GR=[['الصف العاشر','grade-10','الجبر والهندسة وحساب المثلثات والمنطق والإحصاء + 6 اختبارات تجريبية'],['الحادي عشر علمي','grade-11-science','6 حلقات للوحدات + مراجعة شاملة + 8 اختبارات تجريبية'],['الحادي عشر أدبي','grade-11-arts','3 حلقات + مراجعة بالتصحيح الفوري + 4 اختبارات تجريبية'],['الثاني عشر علمي','grade-12-science','النهايات والاشتقاق وتطبيقاته والإحصاء + 8 اختبارات تجريبية'],['الثاني عشر أدبي','grade-12-arts','التقدير والفروض والارتباط والسلاسل الزمنية + 4 اختبارات تجريبية']];
+const enc=encodeURIComponent;
+const btns=(t,url)=>`<div class="row">
+<a class="b wa" target="_blank" rel="noopener" href="https://wa.me/?text=${enc(t)}">واتساب</a>
+<a class="b tg" target="_blank" rel="noopener" href="https://t.me/share/url?url=${enc(url)}&text=${enc(t.replace(url,'').trim())}">تيليجرام</a>
+<a class="b x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${enc(t)}">X</a>
+<a class="b fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${enc(url)}">فيسبوك</a>
+<button class="b cp" type="button" data-c="${enc(t)}">نسخ النص</button></div>`;
+let h='';
+M.forEach(m=>{h+=`<section><h2>${m.h}</h2><p class="hint">${m.hint}</p><p class="msg">${m.t.replace(/</g,'&lt;')}</p>${btns(m.t,U)}</section>`});
+h+=`<section><h2>رابط خاص لكل صف</h2><p class="hint">أرسل كل رابط لمجموعة صفه، فيظهر بصورة معاينة باسم الصف.</p>`;
+GR.forEach(g=>{const url=`${U}/${g[1]}/`,t=`📘 رياضيات ${g[0]} – أ. فهيم اليوسفي\n${g[2]}، مجانًا:\n${url}`;h+=`<p class="msg">${t}</p>${btns(t,url)}<div style="height:12px"></div>`});
+h+=`</section><section><h2>صور الستوري والمنشورات (إنستغرام · سناب · حالة واتساب · تيك توك)</h2><p class="hint">زر «شارك الصورة» يفتح قائمة المشاركة في جوالك، فتختار إنستغرام أو سناب أو حالة واتساب. النص ينسخ تلقائيًا لتلصقه.</p>
+<div class="imgs"><img src="story.jpg" alt="ستوري البوابة"><img src="post.jpg" alt="منشور البوابة"></div>
+<div class="row"><button class="b sh" type="button" data-img="story.jpg">شارك الستوري</button><button class="b sh" type="button" data-img="post.jpg">شارك المنشور</button></div>
+<div class="row" style="margin-top:8px"><a class="b dl" href="story.jpg" download="ستوري-البوابة.jpg">تنزيل الستوري</a><a class="b dl" href="post.jpg" download="منشور-البوابة.jpg">تنزيل المنشور</a><a class="b dl" href="poster-a4.pdf" download="إعلان-A4-البوابة.pdf">إعلان A4 للطباعة</a></div></section>`;
+document.getElementById('app').innerHTML=h;
+const toast=s=>{const t=document.getElementById('t');t.textContent=s;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2000)};
+async function copy(s){try{await navigator.clipboard.writeText(s);return true}catch(e){const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove();return true}}
+document.addEventListener('click',async e=>{
+ const c=e.target.closest('[data-c]');if(c){await copy(decodeURIComponent(c.dataset.c));toast('تم نسخ النص ✓');return}
+ const i=e.target.closest('[data-img]');if(i){const cap=M[0].t;await copy(cap);
+  try{const r=await fetch(i.dataset.img);const b=await r.blob();const f=new File([b],i.dataset.img,{type:'image/jpeg'});
+   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:cap});return}}catch(err){if(err&&err.name==='AbortError')return}
+  toast('جوالك لا يدعم المشاركة المباشرة – نزّل الصورة وانشرها، والنص منسوخ ✓')}
+});
+</script>
+</body>
+</html>
