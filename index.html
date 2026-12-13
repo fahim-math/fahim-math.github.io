@@ -3,17 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بوابة الرياضيات – أ. فهيم اليوسفي</title>
+<title>بوابة الرياضيات | أ. فهيم اليوسفي</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="بوابة الرياضيات للمرحلة الثانوية – أ. فهيم اليوسفي">
-<meta property="og:description" content="حلقات ومراجعات واختبارات تجريبية لجميع صفوف المرحلة الثانوية">
-<meta property="og:image" content="og.png">
+<meta property="og:site_name" content="بوابة الرياضيات">
+<meta property="og:url" content="https://fahim-math.github.io/">
+<meta property="og:title" content="بوابة الرياضيات | أ. فهيم اليوسفي">
+<meta property="og:description" content="شرح ومراجعات واختبارات محلولة – العاشر والحادي عشر والثاني عشر (علمي وأدبي)">
+<meta property="og:image" content="https://fahim-math.github.io/og.jpg">
+<meta property="og:image:secure_url" content="https://fahim-math.github.io/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="بوابة الرياضيات للمرحلة الثانوية – إعداد الأستاذ فهيم اليوسفي">
+<meta property="og:locale" content="ar_KW">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fahim-math.github.io/og.jpg">
 <meta name="theme-color" content="#0b1730">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="description" content="بوابة رياضيات عربية للمرحلة الثانوية تضم الصف العاشر والحادي عشر والثاني عشر بقسميهما العلمي والأدبي. يختار الطالب بطاقة صفه فتفتح صفحة الصف بأقسامها: الحلقات التعليمية والمراجعات والاختبارات ونماذج الإجابة، وكل مادة تُفتح داخل البوابة. تصميم فاتح بألوان زاهية ورسوم رياضية من منحنيات وأشكال هندسية.">
+<meta name="description" content="بوابة الرياضيات للمرحلة الثانوية – إعداد الأستاذ فهيم اليوسفي: شرح ومراجعات واختبارات محلولة لجميع الصفوف.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -393,8 +402,8 @@ function route(){
  document.querySelectorAll('#pills a').forEach(a=>a.toggleAttribute('aria-current',false));
  if(VK[h]){const v=VK[h];renderGrade(v.g);show('grade');mark(v.g.id);openV(h);return}
  closeV();
- if(g){renderGrade(g);show('grade');mark(g.id);scrollTo(0,0);document.title=g.name+' – بوابة الرياضيات – أ. فهيم اليوسفي';return}
- show('home');document.title='بوابة الرياضيات – أ. فهيم اليوسفي';
+ if(g){renderGrade(g);show('grade');mark(g.id);scrollTo(0,0);document.title=g.name+' | بوابة الرياضيات';return}
+ show('home');document.title='بوابة الرياضيات | أ. فهيم اليوسفي';
 }
 function mark(id){const a=document.querySelector(`#pills a[data-g="${id}"]`);if(a){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}}
 let last='';
