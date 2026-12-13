@@ -363,7 +363,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.sc[data-href]')
 /* grade page */
 const VK={};
 G.forEach(g=>g.s.forEach(s=>s.a.forEach(a=>VK[g.id+'-'+a[0]]={g,s,a})));
-function renderGrade(g){
+function renderGrade(g){try{window.__hitGrade&&__hitGrade(g.id)}catch(e){}
  $('crG').textContent=g.name;
  const gh=$('gh');gh.style.setProperty('--c',g.hex);
  gh.innerHTML=`<span class="gi" aria-hidden="true">${IC[g.id]}</span><div><h1>${g.name}</h1><p>${g.d}</p><ul class="units">${g.units.map(u=>`<li><a href="#${g.id}-eps" title="حلقة ${u}">${u}</a></li>`).join('')}</ul></div><div class="gside"><span class="glogo"><img src="logo.png" alt="شعار أ. فهيم اليوسفي" width="362" height="333"></span><a class="home-b" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>الرئيسية</a></div>`;
@@ -412,6 +412,11 @@ $('go').addEventListener('click',e=>{e.preventDefault();$('cards').scrollIntoVie
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();if(location.hash)location.hash='';setTimeout(()=>$('cards').scrollIntoView(),30)});
 addEventListener('hashchange',route);route();
 }
+</script>
+<script id="hitc">
+(function(){var B='https://hits.sh/fahim-math.github.io',seen={};
+function hit(k){if(seen[k])return;seen[k]=1;try{var i=new Image();i.referrerPolicy='no-referrer';i.src=B+(k?'/'+k:'')+'.svg?t='+Date.now();}catch(e){}}
+hit('');window.__hitGrade=function(id){hit(id)};})();
 </script>
 </body>
 </html>
