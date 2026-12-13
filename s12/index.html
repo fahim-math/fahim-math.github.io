@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ليلة الاختبار – رياضيات 12 علمي ف1</title>
+<meta name="description" content="بوابة واحدة لمراجعة رياضيات الثاني عشر علمي ف1: أربع حلقات تلفزيونية متصلة تشرح كل وحدة بفصول لكل درس وأهم الأفكار ومسائل محلولة بخط اليد، ومراجعة تفاعلية لكل تمرين، وقاعة اختبارات بثمانية نماذج تُصحَّح آليًّا. تصميم سينمائي داكن بملصقات الحلقات.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Kalam:wght@400;700&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="tv.css">
+<style>
+/* VOICE: a premiere night – confident, cinematic, calm enough to study by
+   IDEA: a streaming-channel home for the night before the exam: four unit "episodes" as film posters, two more doors to practise
+   PICTURE: four glowing episode posters with each unit's curve drawn in light, under a marquee of three doors
+   COLOUR and TYPE: deep night #070a1c, unit hues indigo / teal / amber / magenta, gold #f2b233; Cairo 800 titles, Samt signature
+   LAYOUT: hero with title and three doors → episodes grid (2×2, stacks on phones) → footer */
+@font-face{font-family:Hand;src:url(review/hand.ttf)}
+@font-face{font-family:Samt;src:url(review/samt.ttf)}
+:root{color-scheme:dark;--bg:#070a1c;--ink:#eef1ff;--mut:#a7b0dc;--gold:#f2b233}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:clamp(26px,4vw,56px) 0 clamp(26px,4vw,44px);background:radial-gradient(80% 70% at 85% -10%,#2a3699 0,transparent 60%),radial-gradient(60% 60% at -5% 100%,#6b1a45 0,transparent 60%),linear-gradient(170deg,#0c1236,#070a1c 70%)}
+.hero::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent 0 20deg,#ffffff07 26deg 31deg,transparent 36deg 140deg,#ffffff06 146deg 152deg,transparent 158deg);animation:spin 40s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;position:relative}
+.ch{display:flex;align-items:center;gap:10px}
+.ch .lg{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#f2b233,#e5484d);display:grid;place-items:center;font:800 23px Cairo;color:#1b0f00}
+.ch b{display:block;font-size:18px;line-height:1.1}.ch small{color:var(--mut);font-size:13px}
+.sig{display:flex;align-items:center;gap:8px;color:#cfd4f5;font-size:13px}.sig b{font-family:Samt,serif;font-weight:400;font-size:25px;color:#ffe2a0}.sig i{width:1.5px;height:22px;background:var(--gold)}
+h1{position:relative;margin:clamp(18px,3vw,30px) 0 6px;font-size:clamp(34px,6vw,64px);line-height:1.05;font-weight:800;text-wrap:balance}
+h1 span{color:var(--gold)}
+.lead{position:relative;color:#c3cbf0;max-width:62ch;margin:0;font-size:17px}
+.doors{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,18px);margin-top:clamp(20px,3vw,32px)}
+@media(max-width:760px){.doors{grid-template-columns:1fr}}
+.door{position:relative;display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;border-radius:20px;padding:16px;background:linear-gradient(160deg,#ffffff12,#ffffff06);border:1px solid #ffffff22;box-shadow:0 20px 40px -26px #000;overflow:hidden;transition:transform .3s,border-color .3s;min-height:120px}
+.door:hover,.door:focus-visible{transform:translateY(-4px);border-color:#f2b23377}
+.door svg{width:88px;height:88px}
+.door b{display:block;font-size:21px;line-height:1.2}
+.door span{display:block;color:var(--mut);font-size:14px;margin-top:4px;line-height:1.5}
+.door em{position:absolute;top:12px;left:14px;font-style:normal;font-size:12px;font-weight:800;color:#1b0f00;background:var(--gold);border-radius:999px;padding:1px 10px}
+.door.d1{background:linear-gradient(160deg,#e5484d33,#ffffff06);border-color:#e5484d55}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div class="top"><div class="ch"><span class="lg">12</span><span><b>قناة الرياضيات</b><small>الثاني عشر علمي – الفصل الدراسي الأول 2026 / 2027</small></span></div><div class="sig"><span>إعداد</span><i></i><b>أ. فهيم اليوسفي</b></div></div>
+  <h1>ليلة الاختبار <span>في مكان واحد</span></h1>
+  <p class="lead">شاهد الوحدات حلقاتٍ تلفزيونية متصلة، ثم تدرّب على كل تمرين وحده، ثم ادخل قاعة الاختبار وأدِّ نموذجًا كاملًا واعرف درجتك.</p>
+  <nav class="doors" aria-label="الأقسام">
+   <a class="door d1" href="#episodes"><svg viewBox="0 0 88 88" aria-hidden="true"><rect x="8" y="18" width="72" height="48" rx="10" fill="#e5484d22" stroke="#ff8a8f" stroke-width="3"/><path d="M38 32v20l17-10z" fill="#fff"/><path d="M30 76h28M44 66v10" stroke="#ff8a8f" stroke-width="3" stroke-linecap="round"/><path d="M30 8l14 10 14-10" fill="none" stroke="#ff8a8f" stroke-width="3" stroke-linecap="round"/></svg><div><b>حلقات الوحدات</b><span>أربع حلقات، لكل وحدة حلقة بفصول الدروس وأهم الأفكار والمسائل المحلولة</span></div><em>ابدأ هنا</em></a>
+   <a class="door" href="review/index.html"><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="36" fill="#2b3a8f55" stroke="#9fb0ff" stroke-width="2"/><path d="M44 18Q48 40 70 44Q48 48 44 70Q40 48 18 44Q40 40 44 18Z" fill="#ffd77a"/><circle cx="22" cy="24" r="2" fill="#fff"/><circle cx="66" cy="66" r="1.6" fill="#fff"/></svg><div><b>مراجعة الاختبار</b><span>كل تمرين وحده: 57 مسألة مقالية و72 بندًا موضوعيًّا، وزر «شاهد الحل» لكل واحد</span></div></a>
+   <a class="door" href="hall/index.html"><svg viewBox="0 0 88 88" aria-hidden="true"><rect x="8" y="22" width="72" height="50" rx="6" fill="#c99a5b"/><path d="M8 26L44 54 80 26" fill="#e3bb7f" stroke="#a8773f" stroke-width="1.5"/><circle cx="44" cy="54" r="11" fill="#a8231c"/><text x="44" y="59" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="13" fill="#ffe3d8">أ</text></svg><div><b>قاعة الاختبارات</b><span>ثمانية نماذج تجريبية بمؤقت رسمي، تصحيح آلي وكشف درجات من 60</span></div></a>
+  </nav>
+ </div>
+</header>
+
+<style>
+.eps{padding:clamp(28px,4vw,54px) 0 20px}
+.eps h2{font-size:clamp(24px,3.2vw,34px);margin:0 0 4px}
+.eps .sub{color:var(--mut);margin:0 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.post{position:relative;border-radius:22px;overflow:hidden;background:var(--g);box-shadow:0 30px 50px -30px #000,inset 0 0 0 1px #ffffff1f;isolation:isolate}
+.post .art{position:relative;aspect-ratio:16/8.4;overflow:hidden}
+.post .art svg{position:absolute;inset:0;width:100%;height:100%}
+.post .art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#050818 0,#05081866 40%,transparent 75%)}
+.post .no{position:absolute;top:14px;right:16px;z-index:2;font-weight:800;font-size:14px;background:#00000055;border:1px solid #ffffff33;backdrop-filter:blur(6px);border-radius:999px;padding:3px 12px}
+.post .dur{position:absolute;top:14px;left:16px;z-index:2;font-weight:800;font-size:13px;background:#00000055;border-radius:999px;padding:3px 10px;direction:rtl}
+.post .big{position:absolute;bottom:-18px;left:10px;z-index:1;font-size:150px;font-weight:800;line-height:1;color:#ffffff12;direction:ltr}
+.post .cap{position:relative;z-index:2;padding:0 18px 16px;margin-top:-58px}
+.post .u{color:#ffe2a0;font-weight:800;font-size:14px}
+.post h3{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.15}
+.post .meta{color:#c3cbf0;font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{border:1px solid #ffffff26;background:#ffffff10;color:#e8ecff;border-radius:999px;padding:3px 10px 3px 4px;font-size:12.5px;font-weight:700;min-height:32px;display:inline-flex;gap:6px;align-items:center}
+.chips button:hover{border-color:var(--gold)}
+.chips i{font-style:normal;direction:ltr;font-size:11.5px;background:var(--gold);color:#1b0f00;border-radius:999px;padding:0 7px;font-weight:800}
+.chips button.seen i{background:#5cf0b6}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.play{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:9px 20px 9px 12px;min-height:48px;font-weight:800;font-size:16px;color:#1b0f00;background:var(--gold);box-shadow:0 10px 20px -10px #f2b233}
+.play i{width:28px;height:28px;border-radius:50%;background:#1b0f00;display:grid;place-items:center}
+.play i::before{content:"";border-left:10px solid var(--gold);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.ghost{border:1px solid #ffffff40;background:transparent;color:#fff;border-radius:999px;padding:9px 16px;min-height:48px;font-weight:700}
+.pb{height:5px;border-radius:9px;background:#ffffff1c;overflow:hidden;margin-top:12px}.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffd77a)}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 14px 46px}
+.loading{color:var(--mut);padding:20px 0}
+</style>
+<main class="eps" id="episodes"><div class="wrap">
+ <h2>حلقات الوحدات</h2>
+ <p class="sub">كل حلقة تبدأ بافتتاحية الوحدة، ثم فصل لكل درس يبدأ بأهم الأفكار، فالمسائل محلولة خطوة بخطوة بخط اليد، ثم «اختبر نفسك»، وتنتهي بخلاصة الوحدة. اضغط اسم أي درس لتبدأ منه، وزر القائمة داخل الحلقة يعرض كل الفصول.</p>
+ <div class="grid" id="grid"><div class="loading">جارٍ تجهيز الحلقات…</div></div>
+</div></main>
+<footer>قناة الرياضيات – الثاني عشر علمي • إعداد أ. فهيم اليوسفي • لا تسجيل ولا تحميل، وتقدّمك محفوظ في متصفحك فقط</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="tv.js"></script>
+<script src="ideas.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const UN=['','النهايات والاتصال','الاشتقاق','تطبيقات على الاشتقاق','الإحصاء'];
+const UO=['','الأولى','الثانية','الثالثة','الرابعة'];
+const EN=['','Limits & Continuity','Differentiation','Applications of Derivatives','Statistics'];
+const HUE=['',['#3b4fd8','#10164a'],['#0fa3a3','#062a2f'],['#e0873a','#2e1606'],['#c2589a','#2a0a1f']];
+const ART={1:'M40 300 C140 300 220 90 330 70 S470 60 560 60 M330 70 m-14 0 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0',2:'M60 320 Q300 -40 540 320 M110 120 L520 260',3:'M40 290 Q150 60 230 190 T560 90',4:'M30 320 C150 320 200 70 300 70 C400 70 450 320 570 320 M300 70 V320'};
+let D=null,P={};try{P=JSON.parse(localStorage.getItem('hub12-ep')||'{}')}catch(e){}
+const saveP=()=>{try{localStorage.setItem('hub12-ep',JSON.stringify(P))}catch(e){}};
+const md=s=>s.replace(/\$([^$]+)\$/g,(m,t)=>`<span class="mi" data-t="\\displaystyle ${t.replace(/"/g,'&quot;')}"></span>`);
+const KM=el=>{if(!window.katex)return;el.querySelectorAll('.mi:not([data-r])').forEach(e=>{e.dataset.r=1;try{katex.render(e.dataset.t,e,{throwOnError:false,strict:false})}catch(x){e.textContent=e.dataset.t}})};
+const LES=u=>Object.keys(D.lessons).filter(l=>l[0]===String(u));
+function build(u){
+ const L=LES(u),items=[],chap={};
+ const es=D.essay.map((x,i)=>({x,i})).filter(o=>o.x.l[0]===String(u)),N=es.length;
+ const objOf=l=>{const m=D.mc.map((x,i)=>({x,i,k:'m'})).filter(o=>o.x.l===l),t=D.tf.map((x,i)=>({x,i,k:'t'})).filter(o=>o.x.l===l);const n=es.some(o=>o.x.l===l)?2:3;return [...m.slice(0,n),...t].slice(0,n)};
+ let nq=0;L.forEach(l=>nq+=objOf(l).length);
+ items.push({card:'open',no:u,unit:'الوحدة '+UO[u],title:UN[u],en:EN[u],stats:[[L.length,'دروس'],[N,'مسألة محلولة'],[nq,'سؤال اختبر نفسك']],lessons:L.map(l=>[l,D.lessons[l]])});
+ let k=0;
+ L.forEach((l,ci)=>{const E=es.filter(o=>o.x.l===l),O=objOf(l);
+  chap[l]=items.length;
+  items.push({card:'chap',l,n:ci+1,of:L.length,title:D.lessons[l],ideas:(window.IDEAS[l]||[]).map(md),cnt:[E.length?E.length+' مسائل محلولة':'',O.length?O.length+' أسئلة اختبر نفسك':''].filter(Boolean).join(' • ')});
+  E.forEach(o=>{k++;items.push({kicker:`الدرس ${l} • مسألة ${k} من ${N}`,title:D.lessons[l],sub:`الحلقة ${u} • ${UN[u]}`,q:o.x.q,steps:o.x.s})});
+  if(O.length){items.push({card:'quiz',sub:'سؤال سريع من الدرس '+l});
+   O.forEach(o=>{const x=o.x;items.push({kicker:`اختبر نفسك • الدرس ${l}`,title:D.lessons[l],sub:o.k==='t'?'صواب أم خطأ؟':'اختيار من متعدد',q:x.q,obj:{tf:o.k==='t',opts:o.k==='t'?['<span class="tx">صحيحة</span>','<span class="tx">خاطئة</span>']:x.o,per:x.per,img:x.img,ans:x.a,why:x.w}})})}});
+ items.push({card:'close',no:u,title:'الوحدة '+UO[u],lessons:L.map(l=>[l,D.lessons[l]]),next:u<4?`الحلقة ${u+1}: ${UN[u+1]}`:''});
+ let sec=0;items.forEach(it=>{if(it.card==='open')sec+=7;else if(it.card==='chap')sec+=5+it.ideas.length*3.4;else if(it.card==='quiz')sec+=3;else if(it.card==='close')sec+=9;else if(it.obj)sec+=17;else sec+=9+it.steps.join('').split('class="sl').length*4.6});
+ return {items,chap,min:Math.round(sec/60),N,nq,L};
+}
+function play(u,start){const B=build(u);
+ TV.open(B.items,start||0,{program:{title:`الحلقة ${u} • ${UN[u]}`},onItem:i=>{const p=P[u]||(P[u]={last:0,max:0,seen:[]});p.last=i;p.max=Math.max(p.max,i);const c=B.items[i];if(c.card==='chap'&&!p.seen.includes(c.l))p.seen.push(c.l);saveP();},onNext:()=>{TV.close();render();play(u+1,0)}});
+ const x=document.getElementById('tv');if(x)new MutationObserver((m,o)=>{if(!document.getElementById('tv')){o.disconnect();render()}}).observe(document.body,{childList:true});
+}
+function poster(u){const B=build(u),p=P[u]||{},pc=p.max?Math.min(1,(p.max+1)/B.items.length):0,[c1,c2]=HUE[u];
+ return `<article class="post" style="--g:linear-gradient(165deg,${c1}55,${c2} 55%,#070a1c)">
+ <div class="art"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="gl${u}" cx=".7" cy=".2" r=".9"><stop offset="0" stop-color="${c1}" stop-opacity=".9"/><stop offset="1" stop-color="${c2}" stop-opacity="0"/></radialGradient><filter id="bl${u}"><feGaussianBlur stdDeviation="9"/></filter></defs>
+ <rect width="600" height="340" fill="url(#gl${u})"/>${Array.from({length:26},(_,i)=>`<circle cx="${(i*97)%600}" cy="${(i*53)%300}" r="${i%3?1:1.8}" fill="#fff" opacity=".5"/>`).join('')}
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${ART[u]}" stroke="${c1}" stroke-width="22" opacity=".55" filter="url(#bl${u})"/><path d="${ART[u]}" stroke="#fff" stroke-width="5"/></g>
+ <path d="M0 300 H600" stroke="#ffffff22"/><path d="M60 0 V340" stroke="#ffffff14"/></svg>
+ <span class="no">الحلقة ${u}</span><span class="dur">حوالي ${B.min} دقيقة</span><span class="big">0${u}</span></div>
+ <div class="cap"><div class="u">الوحدة ${UO[u]} • ${B.L.length} دروس • ${B.N} مسألة • ${B.nq} اختبر نفسك</div><h3>${UN[u]}</h3>
+ <div class="chips">${B.L.map(l=>`<button data-u="${u}" data-c="${B.chap[l]}" class="${(p.seen||[]).includes(l)?'seen':''}"><i>${l}</i>${D.lessons[l]}</button>`).join('')}</div>
+ <div class="acts"><button class="play" data-u="${u}" data-c="0"><i></i>شاهد الحلقة</button>${p.last?`<button class="ghost" data-u="${u}" data-c="${p.last}">تابع من حيث توقفت</button>`:''}</div>
+ <div class="pb" title="ما شاهدته من الحلقة"><i style="width:${Math.round(pc*100)}%"></i></div></div></article>`}
+function render(){$('#grid').innerHTML=[1,2,3,4].map(poster).join('');KM($('#grid'))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b||!D)return;play(+b.dataset.u,+b.dataset.c)});
+fetch('review/data.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{$('#grid').innerHTML='<div class="loading">تعذّر تحميل الحلقات، أعد تحميل الصفحة.</div>'});
+}
+</script>
+</body>
+</html>
