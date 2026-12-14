@@ -33,6 +33,13 @@ const css=`
 .tvb .tb-ctl button{min-height:44px;min-width:110px;border-radius:999px;border:1.5px solid #ffffff30;background:#ffffff10;color:#fff;font:800 15px inherit;font-family:inherit;cursor:pointer}
 .tvb .tb-ctl button.pr{background:linear-gradient(135deg,#ffe29a,#f2b54a);color:#2a1a00;border:0}
 .tvb .tb-hint{font-size:12.5px;color:#aab6e8;text-align:center;margin-top:6px}
+.tvb .tb-cap{position:sticky;left:0;right:0;margin:0 auto 10px;max-width:560px;background:#0b1233;border:1.5px solid #f2b54a66;border-radius:12px;padding:8px 12px;text-align:center}
+.tvb .tb-rule{font-size:15px;color:#ffe29a;line-height:1.7}.tvb .tb-rule b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f2b54a;color:#2a1a00;font-size:12px;margin-inline-end:6px}
+.tvb .tb-eq{direction:ltr;unicode-bidi:isolate;font:700 22px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;color:#fff;min-height:34px;margin-top:4px}
+.tvb .tb-eq b{color:#ffe29a;font-size:1.1em}.tvb .tb-eq b.vT{color:#5ee08a}.tvb .tb-eq b.vF{color:#ff7b7b}.tvb .tb-eq i{font-style:normal;color:#8fa2ff}
+.tvb .pop{animation:tbPop .45s cubic-bezier(.2,.9,.3,1.3)}@keyframes tbPop{from{opacity:0;transform:translateY(6px) scale(.96)}}
+.tvb table.tb-t td.src,.tvb table.tb-t th.src{outline:3px solid #6ea8ff;outline-offset:-3px;background:#6ea8ff33!important}
+.tvb table.tb-t .tbc>span{transition:all .5s cubic-bezier(.2,.9,.3,1.5)}
 @media (max-width:520px){.tvb table.tb-t{font-size:17px}.tvb table.tb-t th,.tvb table.tb-t td{display:table-cell;min-width:44px;height:42px;padding:3px 8px}.tvb .tb-st.mth{font-size:17.5px}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -48,28 +55,94 @@ play(box,it,title){
  const wait=ms=>new Promise(r=>{let t=0;const id=run;const step=()=>{if(!live()||id!==run)return r(false);if(!paused)t+=50*rate;if(t>=ms)return r(true);setTimeout(step,50);};step();});
  const show=(el)=>{try{el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});}catch(e){}};
  const penTo=el=>{const a=el.getBoundingClientRect(),b=root.getBoundingClientRect();pen.style.opacity=1;pen.style.left=(a.left-b.left+a.width-14)+'px';pen.style.top=(a.top-b.top+a.height-22)+'px';};
+ const U=s=>s.replace(/\\left|\\right/g,'').replace(/\\,|\;|\\!/g,'').replace(/\\leftrightarrow/g,'↔').replace(/\\wedge/g,' ∧ ').replace(/\\vee/g,' ∨ ').replace(/\\to/g,' → ').replace(/\\sim\s*/g,'∼').replace(/\\bar\{x\}/g,'x̄').replace(/\\cdot/g,' × ').replace(/\\sum/g,'∑').replace(/\^2/g,'²').replace(/[{}]/g,'').replace(/-/g,' − ').replace(/\s+/g,' ').trim();
+ const RAW=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.trim();};
+ const NZ=s=>s.replace(/\\left|\\right|\\,|\;|\s/g,'');
+ const strip=s=>{s=NZ(s);while(s[0]==='('&&s[s.length-1]===')'){let d=0,ok=true;for(let i=0;i<s.length;i++){if(s[i]==='(')d++;else if(s[i]===')'){d--;if(d===0&&i<s.length-1){ok=false;break}}}if(!ok)break;s=s.slice(1,-1);}return s;};
+ const OPS=[['\\leftrightarrow','↔',(a,b)=>a===b],['\\to','→',(a,b)=>!a||b],['\\vee','∨',(a,b)=>a||b],['\\wedge','∧',(a,b)=>a&&b]];
+ const RULE={'∧':'عبارة الوصل <bdi>∧</bdi> صائبة فقط إذا كانت العبارتان صائبتين','∨':'عبارة الفصل <bdi>∨</bdi> خاطئة فقط إذا كانت العبارتان خاطئتين','→':'الشرطية <bdi>→</bdi> خاطئة فقط إذا كانت المقدمة صائبة والتالية خاطئة','↔':'الشرطية الثنائية <bdi>↔</bdi> صائبة إذا تساوت قيمتا العبارتين','∼':'النفي <bdi>∼</bdi> يعكس قيمة الصواب: T تصبح F و F تصبح T'};
+ function split(s){let d=0;for(let i=0;i<s.length;i++){const c=s[i];if(c==='('||c==='{')d++;else if(c===')'||c==='}')d--;else if(d===0&&c==='\\'){for(const o of OPS){if(s.startsWith(o[0],i))return [s.slice(0,i),o,s.slice(i+o[0].length)];}}}return null;}
+ const fmt=v=>{const r=Math.round(v*100)/100;return (r<0?'−':'')+String(Math.abs(r));};
+ const par=v=>v<0?'('+fmt(v)+')':fmt(v);
+ function plan(rows){
+  const H=rows[0].map(c=>c.th?RAW(c.h):''),nh=H.map(strip),data=rows.slice(1);
+  const isTot=r=>{const a=RAW(r[0].h);return a===''||/\\sum|∑/.test(a);};
+  const body=data.filter(r=>!isTot(r)),tot=data.find(isTot);
+  const val=(r,j)=>RAW(r[j]?r[j].h:'');
+  const isTF=body.length&&body.every(r=>r.every(c=>/^[TF]$/.test(RAW(c.h))));
+  const P={tf:isTF,cols:[],H,body,tot};
+  const find=s=>nh.indexOf(strip(s));
+  if(isTF){
+   nh.forEach((h,j)=>{
+    if(/^[pqr]$/.test(h)){P.cols.push({rule:'العبارة البسيطة <bdi dir="ltr">'+h+'</bdi> : نكتب جميع احتمالات الصواب والخطأ'});return;}
+    const sp=split(h);
+    if(sp){const a=find(sp[0]),b=find(sp[2]);if(a>=0&&b>=0){P.cols.push({rule:RULE[sp[1][1]],src:[a,b],cap:(r)=>`${val(r,a)} ${sp[1][1]} ${val(r,b)}`});return;}}
+    if(h.startsWith('\\sim')){const a=find(h.slice(4));if(a>=0){P.cols.push({rule:RULE['∼'],src:[a],cap:r=>`∼ ${val(r,a)}`});return;}}
+    P.cols.push({rule:'عمود <bdi dir="ltr">'+U(H[j])+'</bdi>'});
+   });
+   return P;
+  }
+  // statistics tables
+  const ix=nh.findIndex(h=>h==='x'),jf=nh.findIndex(h=>h==='f'),num=s=>parseFloat(String(s).replace(/−/g,'-').replace(/[^0-9.\-]/g,''));
+  if(ix<0){H.forEach(h=>P.cols.push({rule:'عمود '+U(h)}));return P;}
+  const X=body.map(r=>num(val(r,ix))),F=body.map(r=>jf>=0?num(val(r,jf)):1);
+  if(X.some(v=>isNaN(v))){H.forEach((h,j)=>P.cols.push({rule:j===0?'الصف الأول قيم x والصف الثاني قيم الدالة':`نعوّض x = ${U(h)} في الدالة`}));return P;}
+  const sf=F.reduce((a,b)=>a+b,0),sfx=X.reduce((a,x,i)=>a+x*F[i],0),m=sfx/sf;P.mean=m;
+  nh.forEach((h,j)=>{
+   const k=h.replace(/\\cdot|\*/g,'');
+   if(j===ix){P.cols.push({rule:'نكتب القيم <bdi dir="ltr">x</bdi> كما في المعطيات',sum:true});return;}
+   if(j===jf){P.cols.push({rule:'نكتب التكرارات <bdi dir="ltr">f</bdi> كما في المعطيات',sum:true});return;}
+   if(k==='fx'||k==='xf'){P.cols.push({rule:'نضرب كل قيمة في تكرارها <bdi dir="ltr">( f × x )</bdi>',src:[ix,jf],cap:(r,i)=>`${fmt(F[i])} × ${fmt(X[i])}`,sum:true});return;}
+   if(k==='x-\\bar{x}'){P.cols.push({rule:`نطرح الوسط الحسابي <bdi dir="ltr">x̄ = ${fmt(m)}</bdi> من كل قيمة`,src:[ix],cap:(r,i)=>`${fmt(X[i])} − ${fmt(m)}`,sum:true});return;}
+   if(k==='(x-\\bar{x})^2'){const jd=nh.findIndex(z=>z==='x-\\bar{x}');P.cols.push({rule:jd>=0?'نربّع كل انحراف <bdi dir="ltr">(x − x̄)</bdi>':`نطرح <bdi dir="ltr">x̄ = ${fmt(m)}</bdi> من القيمة ثم نربّع الناتج`,src:[jd>=0?jd:ix],cap:(r,i)=>jd>=0?`${par(X[i]-m)}²`:`(${fmt(X[i])} − ${fmt(m)})²`,sum:true});return;}
+   if(/^f\(x-\\bar\{x\}\)\^2$|^\(x-\\bar\{x\}\)\^2f$/.test(k)){const jq=nh.findIndex(z=>z==='(x-\\bar{x})^2');P.cols.push({rule:'نضرب كل مربع انحراف في التكرار <bdi dir="ltr">f</bdi>',src:[jf,jq],cap:(r,i)=>`${fmt(F[i])} × ${fmt((X[i]-m)**2)}`,sum:true});return;}
+   P.cols.push({rule:'عمود '+U(H[j])});
+  });
+  return P;
+ }
  async function table(html,id){
   const tmp=document.createElement('div');tmp.innerHTML=html;const t=tmp.querySelector('table');
   const rows=[...t.rows].map(r=>[...r.cells].map(c=>({h:c.innerHTML,th:c.tagName==='TH'})));
   const nc=Math.max(...rows.map(r=>r.length));
+  let P=null;try{P=plan(rows);}catch(e){P=null;}
   const wrap=document.createElement('div');wrap.className='tb-st tb-tw in';
-  wrap.innerHTML=`<table class="tb-t">${rows.map(r=>`<tr>${r.map(c=>{const v=c.h.trim();const cls=v==='T'?' vT':v==='F'?' vF':'';return c.th?`<th class="tbh"><span>${c.h}</span></th>`:`<td class="tbc${cls}"><span>${c.h}</span></td>`}).join('')}</tr>`).join('')}</table><div class="tb-hint">يُملأ الجدول عمودًا عمودًا من اليسار إلى اليمين</div>`;
-  sc.appendChild(wrap);K(wrap);const T=wrap.querySelector('table');show(wrap);
-  if(!await wait(500))return false;
+  wrap.innerHTML=`<div class="tb-cap"><div class="tb-rule">نكوّن الجدول عمودًا عمودًا من اليسار إلى اليمين</div><div class="tb-eq">&nbsp;</div></div><table class="tb-t">${rows.map(r=>`<tr>${r.map(c=>{const v=c.h.trim();const cls=v==='T'?' vT':v==='F'?' vF':'';return c.th?`<th class="tbh"><span>${c.h}</span></th>`:`<td class="tbc${cls}"><span>${c.h}</span></td>`}).join('')}</tr>`).join('')}</table>`;
+  sc.appendChild(wrap);K(wrap);const T=wrap.querySelector('table'),rule=wrap.querySelector('.tb-rule'),eq=wrap.querySelector('.tb-eq');show(wrap);
+  const setEq=h=>{eq.classList.remove('pop');void eq.offsetWidth;eq.innerHTML=h;eq.classList.add('pop');};
+  if(!await wait(900))return false;
+  const R=[...T.rows];
   for(let j=0;j<nc;j++){
-   const col=[...T.rows].map(r=>r.cells[j]).filter(Boolean);
+   const C=P&&P.cols[j]||{};
+   const col=R.map(r=>r.cells[j]).filter(Boolean);
    col.forEach(c=>c.classList.add('col'));
-   for(const c of col){
+   rule.innerHTML=`<b>${j+1}</b> ${C.rule||'العمود التالي'}`;rule.classList.remove('pop');void rule.offsetWidth;rule.classList.add('pop');setEq('&nbsp;');
+   const hd=col[0];hd.classList.add('sh');show(hd);
+   if(!await wait(1500))return false;
+   let bi=0;
+   for(let r=1;r<R.length;r++){
+    const c=R[r].cells[j];if(!c)continue;
     if(id!==run||!live())return false;
-    c.classList.add('sh');if(c.tagName==='TD'){c.classList.add('now');penTo(c);}
-    show(c);
-    if(!await wait(c.tagName==='TH'?650:430)){return false;}
-    c.classList.remove('now');
+    const rawRow=rows[r];const isTot=P&&P.tot===rawRow;
+    const vv=RAW(rawRow[j]?rawRow[j].h:'');if(isTot&&vv===''){continue;}
+    let srcs=[];
+    if(isTot&&C.sum){srcs=R.slice(1,r).map(x=>x.cells[j]).filter(Boolean);
+      const vals=P.body.map(br=>RAW(br[j].h));setEq(`∑ = ${vals.join(' + ')}`);}
+    else if(C.src&&!isTot){srcs=C.src.filter(k=>k>=0).map(k=>R[r].cells[k]).filter(Boolean);setEq(C.cap(rawRow,bi)+' = <i>؟</i>');}
+    else setEq('&nbsp;');
+    srcs.forEach(s=>s.classList.add('src'));
+    if(srcs.length&&!await wait(850))return false;
+    c.classList.add('sh','now');penTo(c);show(c);
+    const v=RAW(rawRow[j]?rawRow[j].h:'');
+    if(isTot&&C.sum)setEq(`∑ = ${P.body.map(br=>RAW(br[j].h)).join(' + ')} = <b>${v}</b>`);
+    else if(C.src&&!isTot)setEq(C.cap(rawRow,bi)+` = <b class="${v==='T'?'vT':v==='F'?'vF':''}">${v}</b>`);
+    if(!await wait(srcs.length?950:520))return false;
+    srcs.forEach(s=>s.classList.remove('src'));c.classList.remove('now');
+    if(!isTot)bi++;
    }
-   if(!await wait(320))return false;
+   if(!await wait(450))return false;
    col.forEach(c=>c.classList.remove('col'));
   }
-  pen.style.opacity=0;return true;
+  rule.innerHTML='✓ اكتمل الجدول';setEq('&nbsp;');pen.style.opacity=0;return true;
  }
  async function go(){
   const id=++run;sc.innerHTML='';pen.style.opacity=0;
