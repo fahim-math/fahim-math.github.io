@@ -214,7 +214,7 @@ function qcard(q,k,opt){opt=opt||{};const t=TY[q.t],chosen=opt.pick;
  <div class="paper"><img data-m="${q.m}" data-n="${q.n}" width="${q.w}" height="${q.h}" alt="السؤال ${q.n} من النموذج ${q.m}"></div>
  <div class="ans">${['a','b','c','d'].map(l=>`<button class="ab ${st(l)}" data-v="${l}" ${dis(l)}>${l}</button>`).join('')}</div>${fb}</article>`}
 
-const SOLM=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];const SL={};
+const SOLM=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];const SL={};
 const solPack=m=>SL[m]||(SL[m]=fetch(`s/m${String(m).padStart(2,'0')}.json`).then(r=>r.json()));
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function solBox(q,open){if(!SOLM.includes(q.m))return '';return `<details class="sol" data-sm="${q.m}" data-sn="${q.n}"${open?' open':''}><summary>عرض الحل خطوة بخطوة</summary><div class="sb"><span class="sub" style="margin:0">جارٍ التحميل…</span></div></details>`}
