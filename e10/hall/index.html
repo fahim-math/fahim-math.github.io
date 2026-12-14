@@ -372,7 +372,7 @@ function startClock(){$('clock').hidden=false;clearInterval(tick);const f=()=>{c
  if(!left){toast('انتهى الزمن – سُلّمت الورقة');submit();}};f();tick=setInterval(f,1000);}
 function stopClock(){clearInterval(tick);$('clock').hidden=true;}
 function submit(){S().sub=true;save();stopClock();render();scrollTo({top:0,behavior:'smooth'});toast('سُلّمت الورقة. الآن صحّح بالقلم الأحمر ✍');}
-function closeV(){const vd=$('vmB').querySelector('video');if(vd)vd.pause();$('vmB').innerHTML='';$('vm').hidden=true;}
+function closeV(){if(window.TVC){TVC.stop();window.TVC=null;}const vd=$('vmB').querySelector('video');if(vd)vd.pause();$('vmB').innerHTML='';$('vm').hidden=true;}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('vm').hidden)closeV();});
 document.addEventListener('click',e=>{if(e.target.id==='vm')closeV();});
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
@@ -390,12 +390,13 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  if(b.dataset.go2==='sub'){closeDlg();submit();return;}
  if(b.id==='again'){dialog('محاولة جديدة',`<p>ستُمسح درجتك الحالية لهذا النموذج.</p><div class="acts"><button class="btn red" data-go="new" data-c="${cur}">نعم، ابدأ من جديد</button><button class="btn ghost" data-go="close">إلغاء</button></div>`);return;}
  if(b.dataset.v){const id=b.dataset.v;const p=id.split('_')[1];$('vmT').textContent='النموذج ( '+X.M[cur].n+' ) · '+(p[0]==='o'?'البند ( '+(+p.slice(1)+1)+' )':'السؤال '+ORD[+p[0]]+' ( '+X.M[cur].Q[+p[0]][+p[1]].l+' )');
+  {const _it=(p[0]==='o'?null:X.M[cur].Q[+p[0]][+p[1]]);if(window.TVB&&TVB.has(_it)){window.TVC=TVB.play($('vmB'),_it,$('vmT').textContent);$('vm').hidden=false;$('vmX').focus();return;}}
   $('vmB').innerHTML=`<video controls autoplay playsinline preload="auto" src="v/${id}.mp4"></video><button class="vbig" id="vmF">⛶ ملء الشاشة بالعرض – خط أكبر</button>`;const vd=$('vmB').querySelector('video');if(matchMedia('(max-width:820px)').matches)bigV(vd);
   vd.onerror=()=>{$('vmB').innerHTML='<div class="err">الفيديو متاح في نسخة «قاعة الاختبار» على الرابط فقط.</div>';};
   $('vm').hidden=false;$('vmX').focus();return;}
  if(b.id==='vmF'){const vd=$('vmB').querySelector('video');if(vd){bigV(vd);vd.play().catch(()=>{});}return;}
  if(b.id==='vmX'){try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}closeV();return;}
- if(b.dataset.sp){const vd=$('vmB').querySelector('video');if(vd)vd.playbackRate=+b.dataset.sp;return;}
+ if(b.dataset.sp){if(window.TVC)TVC.rate(b.dataset.sp);const vd=$('vmB').querySelector('video');if(vd)vd.playbackRate=+b.dataset.sp;return;}
  if(b.id==='share'){const c=calc(cur);const t=`نتيجتي في الاختبار التجريبي – رياضيات الصف العاشر – النموذج (${X.M[cur].n}): ${c.p} من 60${c.graded<c.parts?' (التصحيح المقالي غير مكتمل)':''}`;
   if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard.writeText(t).then(()=>toast('نُسخت النتيجة – الصقها في الواتساب')).catch(()=>toast(t));return;}
  if(b.dataset.b){setObj(b.dataset.b,+b.dataset.k);return;}
@@ -450,6 +451,7 @@ hall();
  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var n=ms[i].target;if(n.id==='fitjs'||(n.style&&ms[i].attributeName==='style'))continue;later();return;}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
 })();
 </script>
+<script src="../tvb.js"></script>
 <script>function bigV(el){try{const p=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):(el.webkitRequestFullscreen?el.webkitRequestFullscreen():null);
 if(p&&p.then){p.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{if(el.webkitEnterFullscreen)try{el.webkitEnterFullscreen()}catch(e){}});}
 else if(el.webkitEnterFullscreen){if(el.readyState>0){try{el.webkitEnterFullscreen()}catch(e){}}else el.addEventListener('loadedmetadata',()=>{try{el.webkitEnterFullscreen()}catch(e){}},{once:true});}}catch(e){}}

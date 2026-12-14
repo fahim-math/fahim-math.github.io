@@ -315,7 +315,7 @@ function report(){const {p,ans,mx,pc,full}=score();
 function render(){['E','O','R'].forEach(t=>$('t'+t).setAttribute('aria-selected',tab===t));$('mP').setAttribute('aria-pressed',S.mode==='p');$('mX').setAttribute('aria-pressed',S.mode==='x');
  chips();const m=$('main');m.innerHTML=tab==='R'?report():list();figs(m);math(m);head();}
 document.addEventListener('click',e=>{if(e.target.id==='vm')closeV();});
-function closeV(){const vd=$('vmB').querySelector('video');if(vd)vd.pause();$('vmB').innerHTML='';$('vm').hidden=true;}
+function closeV(){if(window.TVC){TVC.stop();window.TVC=null;}const vd=$('vmB').querySelector('video');if(vd)vd.pause();$('vmB').innerHTML='';$('vm').hidden=true;}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('vm').hidden)closeV();});
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
 function confetti(){const c=document.createElement('div');c.className='confetti';const cl=['#c3261f','#12306b','#18794e','#f2b54a','#1537a6'];
@@ -336,12 +336,13 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   if(S.mode==='p'){D.O.forEach((o,i)=>{if(oState(i)===0)delete S.o[i];});}save();render();return;}
  if(b.id==='reset'){S={e:{},o:{},mode:S.mode,sub:false,t0:null,streak:0};rev={};save();if(S.mode==='x')startClock();tab='E';render();return;}
  if(b.dataset.v){const id=b.dataset.v,isE=id[0]==='E',k=+id.slice(1),it=isE?D.E[k]:D.O[k];$('vmT').textContent=(isE?'المسائل الكبرى':'تحدّي السرعة')+' · البند '+it.l;
+  {const _it=it;if(window.TVB&&TVB.has(_it)){window.TVC=TVB.play($('vmB'),_it,$('vmT').textContent);$('vm').hidden=false;$('vmX').focus();return;}}
   $('vmB').innerHTML=`<video controls autoplay playsinline preload="auto" src="v/${id}.mp4"></video><button class="vbig" id="vmF">⛶ ملء الشاشة بالعرض – خط أكبر</button>`;const vd=$('vmB').querySelector('video');if(matchMedia('(max-width:820px)').matches)bigV(vd);
   vd.onerror=()=>{$('vmB').innerHTML='<div class="err">الفيديو متاح في نسخة المراجعة على الرابط فقط.<br>افتح رابط «مراجعة ليلة الاختبار» لمشاهدة الحل.</div>';};
   $('vm').hidden=false;$('vmX').focus();return;}
  if(b.id==='vmF'){const vd=$('vmB').querySelector('video');if(vd){bigV(vd);vd.play().catch(()=>{});}return;}
  if(b.id==='vmX'){try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}closeV();return;}
- if(b.dataset.sp){const vd=$('vmB').querySelector('video');if(vd)vd.playbackRate=+b.dataset.sp;return;}
+ if(b.dataset.sp){if(window.TVC)TVC.rate(b.dataset.sp);const vd=$('vmB').querySelector('video');if(vd)vd.playbackRate=+b.dataset.sp;return;}
  if(b.id==='copy'){const {p,ans,mx,pc,full}=score();const t=`نتيجتي في مراجعة ليلة الاختبار (رياضيات العاشر): ${pc}% – ${p} من ${full?116:mx} نقطة، أجبت عن ${ans} من 79 سؤالًا.`;
   navigator.clipboard.writeText(t).then(()=>toast('تم النسخ')).catch(()=>toast(t));return;}
  const oc=b.closest('[data-o]');if(oc&&b.dataset.k!=null){const i=+oc.dataset.o;if(!exam()&&S.o[i]!=null)return;S.o[i]=+b.dataset.k;
@@ -395,6 +396,7 @@ render();
  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var n=ms[i].target;if(n.id==='fitjs'||(n.style&&ms[i].attributeName==='style'))continue;later();return;}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
 })();
 </script>
+<script src="../tvb.js"></script>
 <script>function bigV(el){try{const p=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):(el.webkitRequestFullscreen?el.webkitRequestFullscreen():null);
 if(p&&p.then){p.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{if(el.webkitEnterFullscreen)try{el.webkitEnterFullscreen()}catch(e){}});}
 else if(el.webkitEnterFullscreen){if(el.readyState>0){try{el.webkitEnterFullscreen()}catch(e){}}else el.addEventListener('loadedmetadata',()=>{try{el.webkitEnterFullscreen()}catch(e){}},{once:true});}}catch(e){}}
