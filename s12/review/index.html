@@ -466,5 +466,6 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;refresh();go(location.hash.sli
 {const chk=()=>{document.querySelectorAll('.es').forEach(c=>{const p=c.querySelector('.paper'),g=c.querySelector('.prog');if(!p||!g)return;const m=(g.textContent||'').match(/(\d+)\s*من\s*(\d+)/);const done=!p.hidden&&m&&m[1]===m[2];p.classList.toggle('done',!!done);let d=c.querySelector('.donemsg');if(done&&!d){d=document.createElement('div');d.className='donemsg';d.textContent='🎉 أحسنت! اكتملت خطوات الحل';const r=c.querySelector('.rate');r?c.insertBefore(d,r):p.after(d)}else if(!done&&d)d.remove()})};
 let t=0;new MutationObserver(()=>{if(t)return;t=setTimeout(()=>{t=0;chk()},120)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});}
 </script>
+<script src="/anim/tbl.js" defer></script>
 </body>
 </html>

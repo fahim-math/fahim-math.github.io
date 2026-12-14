@@ -153,5 +153,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b
 fetch('review/data.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{$('#grid').innerHTML='<div class="loading">تعذّر تحميل الحلقات، أعد تحميل الصفحة.</div>'});
 }
 </script>
+<script src="/anim/tbl.js" defer></script>
 </body>
 </html>
