@@ -557,6 +557,6 @@ let tx=null;$('stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 fetch('episodes.json').then(r=>r.json()).then(d=>{EPS=d;route()}).catch(()=>{$('row-unit').innerHTML='<p>تعذّر تحميل الحلقات، أعد فتح الصفحة.</p>'});
 }
 </script>
-<script src="/anim/tbl.js" defer></script>
+<script src="/anim/tbl.js" defer></script><script src="/anim/calc.js" defer></script>
 </body>
 </html>

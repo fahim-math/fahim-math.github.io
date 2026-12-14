@@ -477,6 +477,6 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;renderAll();const h=location.h
  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].type==='attributes'&&ms[i].attributeName==='style')continue;later();return;}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
 })();
 </script>
-<script src="/anim/tbl.js" defer></script>
+<script src="/anim/tbl.js" defer></script><script src="/anim/calc.js" defer></script>
 </body>
 </html>
