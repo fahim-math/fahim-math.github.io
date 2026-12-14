@@ -292,7 +292,7 @@ footer .w{padding-block:26px 16px;display:grid;grid-template-columns:minmax(0,1.
  <a class="more" href="#g10">صفحة الصف كاملة ←</a>
 </article><article class="gc" style="--c:#2563eb">
  <div class="hd"><span class="gi" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 40h36M10 44V6"/><path d="M10 36c8 0 10-26 18-26s8 14 14 14"/></svg></span><div><span class="trk">علمي</span><h3><a href="#s11">الحادي عشر علمي</a></h3></div></div>
- <p>ست حلقات للوحدات، ومراجعة شاملة، وثمانية نماذج تجريبية.</p>
+ <p>ست حلقات للوحدات، ومراجعة شاملة، وثمانية نماذج تجريبية، وحل البنود الموضوعية بالسبب.</p>
  <ul class="uch"><li>الأعداد الحقيقية</li><li>الدوال الحقيقية</li><li>كثيرات الحدود</li><li>الأسية واللوغاريتمية</li><li>المتجهات</li><li>الإحصاء</li></ul>
  <div class="qa"><a href="#s11-eps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10 9v5l4.5-2.5z" fill="currentColor"/><path d="M8 21h8"/></svg>الحلقات</a><a href="#s11-rev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg>المراجعة</a><a href="#s11-exam"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>الاختبار</a></div>
  <a class="more" href="#s11">صفحة الصف كاملة ←</a>
@@ -388,13 +388,14 @@ const IC={
 };
 
 const SI={
+ mcq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="6" height="6" rx="1.5"/><path d="M4.5 6.5l1.2 1.2 2.3-2.6"/><rect x="3" y="14.5" width="6" height="6" rx="1.5"/><path d="M12 6h9M12 9h6M12 17h9M12 20h6"/></svg>',
  eps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10 9v5l4.5-2.5z" fill="currentColor"/><path d="M8 21h8"/></svg>',
  rev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg>',
  exam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
  ans:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>'
 };
 
-const SEC={eps:'الحلقات التعليمية',rev:'المراجعات',exam:'الاختبارات',ans:'نماذج الإجابة'};
+const SEC={eps:'الحلقات التعليمية',rev:'المراجعات',exam:'الاختبارات',ans:'نماذج الإجابة',mcq:'البنود الموضوعية'};
 const G=[
  {id:'g10',n:'10',name:'الصف العاشر',trk:'مشترك',c:'var(--g10)',hex:'#f59e0b',d:'أربع حلقات للوحدات (حلقات ليلة الاختبار)، ومراجعة تفاعلية، وستة نماذج تجريبية.',
   units:['الجبر وحل المعادلات','الهندسة المستوية','حساب المثلثات','المنطق والإحصاء'],
@@ -402,12 +403,13 @@ const G=[
      {k:'rev',t:'مراجعة الاختبار',d:'كل تمرين وحده: 37 مسألة مقالية و42 بندًا موضوعيًا، وزر «شاهد الحل» لكل واحد.',a:[['rev','افتح المراجعة','e10/review/index.html']]},
      {k:'exam',t:'قاعة الاختبارات',d:'ستة نماذج تجريبية بمؤقت رسمي، وتصحيح آلي وكشف درجات من 60.',a:[['exam','ابدأ الاختبار','e10/hall/index.html']]},
      {k:'ans',t:'نماذج الإجابة',d:'لكل سؤال في قاعة الاختبارات حل تلفزيوني خطوة بخطوة.',a:[['ans','عرض نموذج الإجابة','e10/hall/index.html']],note:'الحلول تُعرض داخل قاعة الاختبارات.'}]},
- {id:'s11',n:'11',name:'الحادي عشر علمي',trk:'علمي',c:'var(--s11)',hex:'#2563eb',d:'ست حلقات للوحدات، ومراجعة شاملة، وثمانية نماذج تجريبية.',
+ {id:'s11',n:'11',name:'الحادي عشر علمي',trk:'علمي',c:'var(--s11)',hex:'#2563eb',d:'ست حلقات للوحدات، ومراجعة شاملة، وثمانية نماذج تجريبية، وحل البنود الموضوعية بالسبب.',
   units:['الأعداد الحقيقية','الدوال الحقيقية','كثيرات الحدود','الأسية واللوغاريتمية','المتجهات','الإحصاء'],
   s:[{k:'eps',t:'حلقات الوحدات',d:'ست حلقات، لكل وحدة حلقة تُحل فيها تمارينها خطوة بخطوة بخط اليد والصوت.',a:[['eps','ابدأ المشاهدة','s11/index.html#units']]},
      {k:'rev',t:'مراجعة الاختبار',d:'كل تمرين وحده: 45 مسألة مقالية و71 بندًا موضوعيًا، وزر «شاهد الحل» لكل واحد.',a:[['rev','افتح المراجعة','s11/index.html#review']]},
      {k:'exam',t:'قاعة الاختبارات',d:'ثمانية نماذج تجريبية بمؤقت رسمي، وتصحيح آلي وكشف درجات من 60.',a:[['exam','ابدأ الاختبار','s11/index.html#exams']]},
-     {k:'ans',t:'نماذج الإجابة',d:'حل كل جزء مقالي في النماذج الثمانية خطوة بخطوة، مع زر «شاهد الحل» تلفزيونيًا وتفسير البنود الموضوعية.',a:[['ans','عرض نموذج الإجابة','s11/hall.html']],note:'افتح أي نموذج واضغط «اكشف الخطوة التالية» أو «الحل كاملًا»، وتظهر إجابات البنود الموضوعية بعد التسليم.'}]},
+     {k:'ans',t:'نماذج الإجابة',d:'حل كل جزء مقالي في النماذج الثمانية خطوة بخطوة، مع زر «شاهد الحل» تلفزيونيًا وتفسير البنود الموضوعية.',a:[['ans','عرض نموذج الإجابة','s11/hall.html']],note:'افتح أي نموذج واضغط «اكشف الخطوة التالية» أو «الحل كاملًا»، وتظهر إجابات البنود الموضوعية بعد التسليم.'},
+     {k:'mcq',t:'حل البنود الموضوعية',d:'242 بندًا من كتاب التمارين (المجموعة B‏)، منها 118 صواب وخطأ و124 اختيار من متعدد، والإجابة مظللة وتحتها السبب خطوة بخطوة.',a:[['mcq','افتح البنود المحلولة','s11/bnood/']],note:'مرتبة حسب دروس الكتاب، واختر الدرس من القائمة أعلى الصفحة.'}]},
  {id:'l11',n:'11',name:'الحادي عشر أدبي',trk:'أدبي',c:'var(--l11)',hex:'#f43f5e',d:'ثلاث حلقات للوحدات، ومراجعة شاملة، وأربعة نماذج تجريبية مع حلولها.',
   units:['الأعداد الحقيقية','أنواع العينات','أساليب عرض البيانات'],
   s:[{k:'eps',t:'حلقات الوحدات',d:'ثلاث حلقات، لكل وحدة حلقة مرتبة حسب بنود الكتاب بالأفكار والقواعد والمسائل المحلولة.',a:[['eps','ابدأ المشاهدة','l11/index.html#studio:eps']]},
@@ -487,7 +489,7 @@ function openV(key){
  const v=VK[key];if(!v)return;const {g,s,a}=v;
  const vw=$('vw');vw.style.setProperty('--vc',g.hex);
  $('vS').textContent=g.name+' ‹ '+SEC[s.k];
- $('vT').textContent=/^(ابدأ المشاهدة|افتح المراجعة|ابدأ الاختبار|عرض نموذج الإجابة)$/.test(a[1])?s.t:s.t+' – '+a[1];
+ $('vT').textContent=/^(ابدأ المشاهدة|افتح المراجعة|ابدأ الاختبار|عرض نموذج الإجابة|افتح البنود المحلولة)$/.test(a[1])?s.t:s.t+' – '+a[1];
  $('vBackT').textContent=g.name;
  $('vTabs').innerHTML=g.s.map(x=>`<a href="#${g.id}-${x.a[0][0]}"${x===s?' aria-current="page"':''}>${SEC[x.k]}</a>`).join('');
  LS.set({k:key,t:Date.now()});
