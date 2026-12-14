@@ -22,15 +22,16 @@ figure img{display:block;width:100%;height:auto;pointer-events:none}@media print
 const L=[["المعادلات والمتباينات", "#f59e0b", [["1-1", "دالة القيمة المطلقة وتمثيلها", 3, 0.08], ["1-2", "معادلات القيمة المطلقة", 4, 0.55], ["1-3", "القانون العام", 6, 0.08], ["1-4", "مجموع الجذرين وضربهما", 8, 0.33], ["1-5", "متباينة الدرجة الثانية", 9, 0.33]]], ["التناسب والتشابه", "#7c3aed", [["2-1", "التناسب", 14, 0.37], ["2-2", "تشابه المضلعات", 16, 0.08], ["2-3", "تشابه المثلثات", 17, 0.51], ["2-4", "التشابه في المثلثات القائمة", 19, 0.5], ["2-5", "التناسبات والمثلثات المتشابهة", 20, 0.63]]], ["حساب المثلثات", "#0891b2", [["3-1", "النسب المثلثية ومقلوباتها", 26, 0.58], ["3-2", "حل المثلث القائم", 29, 0.08], ["3-3", "الارتفاع والانخفاض", 30, 0.08], ["3-4", "الدوال الدائرية", 30, 0.73], ["3-5", "العلاقات بين الدوال", 35, 0.08], ["3-6", "المعادلات المثلثية", 36, 0.37]]], ["المنطق والإحصاء", "#e11d48", [["4-1", "المنطق والتقارير", 51, 0.1], ["4-2", "أدوات الربط", 53, 0.49], ["4-3", "رمز المجموع ∑", 56, 0.7], ["4-4", "الانحراف المعياري", 58, 0.23]]]];
 const U=document.getElementById('units'),LS=document.getElementById('lessons'),pg=document.getElementById('pg');
 let cu=-1,cl='',lock=0;
+function hs(el){const r=el.parentElement;if(!r)return;const a=el.getBoundingClientRect(),b=r.getBoundingClientRect();r.scrollBy({left:(a.left+a.width/2)-(b.left+b.width/2),behavior:'smooth'})}
 function setUnit(i){if(i===cu)return;cu=i;U.querySelectorAll('.u').forEach((b,j)=>b.classList.toggle('on',j===i));
  const [n,c,ls]=L[i];LS.style.setProperty('--c',c);LS.innerHTML=ls.map(x=>`<button type="button" class="l" style="--c:${c}" data-p="${x[2]+x[3]}" data-k="${x[0]}"><b>${x[0]}</b>${x[1]}</button>`).join('');
- U.children[i].scrollIntoView({block:'nearest',inline:'nearest'});cl='';}
-function setLesson(k){if(k===cl)return;cl=k;LS.querySelectorAll('.l').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);if(on)b.scrollIntoView({block:'nearest',inline:'nearest'})})}
+ hs(U.children[i]);cl='';}
+function setLesson(k){if(k===cl)return;cl=k;LS.querySelectorAll('.l').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);if(on)hs(b)})}
 function locate(v){let ui=0,lk='';L.forEach((u,i)=>u[2].forEach(x=>{if(v>=x[2]+x[3]-0.02){ui=i;lk=x[0]}}));if(v<3){ui=0;lk=''}return [ui,lk]}
-function go(v){lock=Date.now();const p=Math.floor(v),f=v-p,el=document.getElementById('p'+p),top=document.querySelector('.top').offsetHeight;window.scrollTo({top:el.getBoundingClientRect().top+scrollY+f*el.offsetHeight-top-8,behavior:'smooth'});const [u,k]=locate(v);setUnit(u);setLesson(k)}
+function go(v){lock=Date.now();const p=Math.floor(v),f=v-p,el=document.getElementById('p'+p),top=document.querySelector('.top').offsetHeight;window.scrollTo({top:el.getBoundingClientRect().top+scrollY+f*el.offsetHeight-top-8,behavior:'instant'});el.animate&&el.animate([{boxShadow:'0 0 0 4px #f5cf6b'},{boxShadow:'0 6px 18px -10px rgba(0,0,0,.35)'}],{duration:900});const [u,k]=locate(v);setUnit(u);setLesson(k)}
 U.addEventListener('click',e=>{const b=e.target.closest('.u');if(b){const x=L[+b.dataset.u][2][0];go(x[2]+x[3])}});
 LS.addEventListener('click',e=>{const b=e.target.closest('.l');if(b)go(+b.dataset.p)});
 setUnit(0);
-let tk=0;function track(){const mid=innerHeight*0.45;let v=1;document.querySelectorAll('figure').forEach(f=>{const r=f.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)v=+f.id.slice(1)+(mid-r.top)/r.height});pg.textContent=Math.floor(v)+' / 66';if(Date.now()-lock<1000)return;const [u,k]=locate(v);setUnit(u);setLesson(k)}
+let tk=0;function track(){const mid=innerHeight*0.45;let v=1;document.querySelectorAll('figure').forEach(f=>{const r=f.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)v=+f.id.slice(1)+(mid-r.top)/r.height});pg.textContent=Math.floor(v)+' / 66';if(Date.now()-lock<700)return;const [u,k]=locate(v);setUnit(u);setLesson(k)}
 addEventListener('scroll',()=>{clearTimeout(tk);tk=setTimeout(track,80)},{passive:true});track();
 </script></body></html>

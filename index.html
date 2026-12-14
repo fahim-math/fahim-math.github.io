@@ -265,6 +265,46 @@ footer .w{padding-block:26px 16px;display:grid;grid-template-columns:minmax(0,1.
 .ldl{display:block;width:130px;margin:0 auto 16px;background:#fff;border-radius:20px;padding:10px;box-shadow:var(--sh)}.ldl img{display:block;width:100%;height:auto}
 .ld.off{opacity:0;pointer-events:none}
 @keyframes sp{to{transform:rotate(360deg)}}
+
+body.ishome header.nav,body.ishome footer{display:none!important}
+.hx{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 85% -10%,#1f3a8a 0%,#0b1730 46%,#060d1f 100%);color:#fff;display:flex;align-items:center;justify-content:center;padding:28px 16px calc(24px + env(safe-area-inset-bottom))}
+.hx-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(circle at 50% 40%,#000 0%,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 40%,#000 0%,transparent 75%)}
+.hx-bg .g1,.hx-bg .g2{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.hx-bg .g1{width:340px;height:340px;background:#e6b33d55;top:-120px;left:-90px;animation:hxF 14s ease-in-out infinite alternate}
+.hx-bg .g2{width:380px;height:380px;background:#2f43d966;bottom:-160px;right:-120px;animation:hxF 17s ease-in-out infinite alternate-reverse}
+@keyframes hxF{to{transform:translate(40px,30px) scale(1.12)}}
+.hx-bg .f{position:absolute;font:italic 700 28px Georgia,serif;color:#ffffff12;animation:hxU 9s ease-in-out infinite alternate}
+.f1{top:12%;right:8%}.f2{top:22%;left:9%;animation-delay:-2s!important}.f3{bottom:20%;left:6%;animation-delay:-4s!important}.f4{bottom:12%;right:12%;animation-delay:-1s!important}.f5{top:48%;right:3%;font-size:20px!important;animation-delay:-3s!important}.f6{top:6%;left:40%;font-size:22px!important;animation-delay:-5s!important}
+@keyframes hxU{to{transform:translateY(-14px) rotate(-6deg)}}
+.hx-in{position:relative;width:min(980px,100%);text-align:center}
+.brand{display:flex;flex-direction:column;align-items:center;gap:10px;animation:hxIn .7s ease both}
+.brand .bm{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#e8ecf7);box-shadow:0 18px 40px -16px #000,0 0 0 1px #ffffff30}
+.brand .bm img{width:66px;height:auto}
+.brand h1{margin:0;font-size:clamp(28px,6vw,44px);font-weight:800;letter-spacing:-.5px;line-height:1.25;background:linear-gradient(180deg,#fff 30%,#f5cf6b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand h1 small{display:block;font-size:14px;font-weight:600;color:#c9d2ea;-webkit-text-fill-color:#c9d2ea;margin-top:4px;letter-spacing:0}
+.lead{margin:18px 0 18px;color:#e9edf8;font-size:17px;font-weight:700;animation:hxIn .7s .1s ease both}
+.lead::after{content:"";display:block;width:54px;height:3px;border-radius:3px;margin:10px auto 0;background:linear-gradient(90deg,transparent,#e6b33d,transparent)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-height:178px;padding:18px 10px 16px;border-radius:24px;text-decoration:none;color:#fff;overflow:hidden;isolation:isolate;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,#111a36) 0%,#0e1733 70%);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 16px 34px -18px #000,inset 0 1px 0 #ffffff1f;
+ animation:hxIn .6s calc(.15s + var(--d)) cubic-bezier(.2,.9,.3,1.2) both;transition:transform .25s ease,box-shadow .25s ease,border-color .25s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tile::before{content:"";position:absolute;inset:auto -30% -55% -30%;height:120%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 55%,transparent),transparent);z-index:-1;opacity:.55;transition:opacity .3s}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);border-color:var(--c);box-shadow:0 24px 40px -18px #000,0 0 0 1px var(--c)}
+.tile:hover::before{opacity:.9}
+.tile:active{transform:scale(.97)}
+.tile .em{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;color:var(--c);background:#ffffff0e;border:1px solid #ffffff1f;box-shadow:inset 0 1px 0 #ffffff26;margin-bottom:auto}
+.tile .em svg{width:52px;height:52px}
+.tile .num{position:absolute;top:6px;left:12px;font:800 46px/1 Georgia,"Times New Roman",serif;color:var(--c);opacity:.22;letter-spacing:-2px}
+.tile .nm b{display:block;font-size:17px;font-weight:800;line-height:1.3}
+.tile .nm small{display:inline-block;margin-top:5px;font-size:12.5px;font-weight:700;color:#0b1730;background:var(--c);border-radius:999px;padding:2px 12px}
+.tile .go{position:absolute;bottom:12px;left:14px;font-size:16px;color:var(--c);opacity:0;transform:translateX(6px);transition:.25s}
+.tile:hover .go{opacity:1;transform:none}
+@keyframes hxIn{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.mini{margin:26px 0 0;display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:13px;color:#9aa6c8}
+.mini a{color:#f5cf6b;text-decoration:none;font-weight:700}.mini img{display:block;border-radius:4px}
+@media(max-width:380px){.tile{min-height:160px}.tile .em{width:62px;height:62px}.tile .em svg{width:44px;height:44px}.tile .nm b{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){.hx *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -277,114 +317,16 @@ footer .w{padding-block:26px 16px;display:grid;grid-template-columns:minmax(0,1.
 </div></header>
 
 <main id="home">
-<section class="hero"><div class="w">
- <div>
-  <div class="tags"><span>مجانًا</span><span>بدون تسجيل</span><span>يعمل على الجوال</span><span>الفصل الأول 2026 / 2027</span></div>
-  <h1>راجِع رياضيات صفك <em style="white-space:nowrap">خطوة بخطوة</em></h1>
-  <p class="by">بوابة الرياضيات للمرحلة الثانوية في الكويت – إعداد <b>الأستاذ فهيم اليوسفي</b></p>
-  <div class="pick" id="pick"><p>اختر صفك وابدأ فورًا:</p><div class="gbtns"><a class="gb" href="#g10" data-n="10" style="--c:#f59e0b"><small>الصف</small><b>العاشر</b></a><a class="gb" href="#s11" data-n="11" style="--c:#2563eb"><small>الحادي عشر</small><b>علمي</b></a><a class="gb" href="#l11" data-n="11" style="--c:#f43f5e"><small>الحادي عشر</small><b>أدبي</b></a><a class="gb" href="#s12" data-n="12" style="--c:#0891b2"><small>الثاني عشر</small><b>علمي</b></a><a class="gb" href="#l12" data-n="12" style="--c:#c026d3"><small>الثاني عشر</small><b>أدبي</b></a></div></div>
-  <a class="qdbtn" href="qudrat/"><span class="ic">قدرات</span><span><b>قاعة القدرات – الرياضيات</b><small>للمقبلين على الجامعة: 360 سؤالًا و18 نموذجًا بمؤقت</small></span><em>←</em></a>
-  <a class="cont" id="cont" href="#"><span class="pl"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span>تابع من حيث توقفت<b id="contT"></b></span></a>
+<section class="hx">
+ <div class="hx-bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><span class="f f1">∫</span><span class="f f2">π</span><span class="f f3">√x</span><span class="f f4">Σ</span><span class="f f5">sin θ</span><span class="f f6">lim</span></div>
+ <div class="hx-in">
+  <div class="brand"><span class="bm"><img src="mark-s.webp" alt="" width="110" height="73"></span><h1>بوابة الرياضيات<small>إعداد الأستاذ فهيم اليوسفي</small></h1></div>
+  <p class="lead">اختر صفّك وابدأ</p>
+  <nav class="tiles" aria-label="الصفوف"><a class="tile" href="#g10" style="--c:#f59e0b;--d:0ms" aria-label="الصف العاشر مشترك"><span class="em"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 52h44" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M14 52L50 16v36z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M44 52v-6h6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 52a10 10 0 0 0-3-7" fill="none" stroke="#fff" stroke-width="2.4"/><text x="27" y="48" font-size="9" font-weight="800" fill="#fff" font-family="serif" font-style="italic">θ</text></svg></span><span class="num">10</span><span class="nm"><b>الصف العاشر</b><small>مشترك</small></span><span class="go" aria-hidden="true">←</span></a><a class="tile" href="#s11" style="--c:#3b82f6;--d:70ms" aria-label="الحادي عشر علمي"><span class="em"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34h48M32 8v48" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><path d="M8 52C16 20 22 16 30 30s14 20 26-20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="30" r="3.4" fill="#fff"/></svg></span><span class="num">11</span><span class="nm"><b>الحادي عشر</b><small>علمي</small></span><span class="go" aria-hidden="true">←</span></a><a class="tile" href="#l11" style="--c:#f43f5e;--d:140ms" aria-label="الحادي عشر أدبي"><span class="em"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54h48" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/><rect x="12" y="34" width="8" height="20" rx="2" fill="currentColor" fill-opacity=".55"/><rect x="24" y="22" width="8" height="32" rx="2" fill="currentColor"/><rect x="36" y="28" width="8" height="26" rx="2" fill="currentColor" fill-opacity=".75"/><rect x="48" y="14" width="8" height="40" rx="2" fill="currentColor"/><path d="M14 28l12-12 12 8 14-14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="num">11</span><span class="nm"><b>الحادي عشر</b><small>أدبي</small></span><span class="go" aria-hidden="true">←</span></a><a class="tile" href="#s12" style="--c:#06b6d4;--d:210ms" aria-label="الثاني عشر علمي"><span class="em"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54h48M10 56V8" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><path d="M12 50C24 48 34 40 52 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M14 52L54 22" stroke="#fff" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/><circle cx="35" cy="36.6" r="3.6" fill="#fff"/><text x="12" y="20" font-size="10" font-weight="800" fill="currentColor" font-family="serif" font-style="italic">f′</text></svg></span><span class="num">12</span><span class="nm"><b>الثاني عشر</b><small>علمي</small></span><span class="go" aria-hidden="true">←</span></a><a class="tile" href="#l12" style="--c:#d946ef;--d:280ms" aria-label="الثاني عشر أدبي"><span class="em"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 52h52" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/><path d="M42 52V31c4 8 9 15 16 18v3z" fill="currentColor" fill-opacity=".45"/><path d="M6 50c10 0 14-36 26-36s16 36 26 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M32 14v38" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><text x="27" y="11" font-size="9" font-weight="800" fill="#fff" font-family="serif" font-style="italic">μ</text></svg></span><span class="num">12</span><span class="nm"><b>الثاني عشر</b><small>أدبي</small></span><span class="go" aria-hidden="true">←</span></a><a class="tile" href="qudrat/" style="--c:#f2c65c;--d:350ms" aria-label="القدرات اختبار الجامعة"><span class="em"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="32" cy="32" r="13" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/><circle cx="32" cy="32" r="4.5" fill="#fff"/><path d="M50 8l-14 20 6 2-8 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="num">?</span><span class="nm"><b>القدرات</b><small>اختبار الجامعة</small></span><span class="go" aria-hidden="true">←</span></a></nav>
+  <p class="mini"><span class="visits"><img src="https://hits.sh/fahim-math.github.io.svg?style=flat-square&amp;label=%20&amp;color=e6b33d&amp;labelColor=0b1730" alt="عدد الزيارات" height="18" loading="lazy"></span><a href="https://wa.me/96567013060" target="_blank" rel="noopener">واتساب 67013060</a></p>
  </div>
- <div class="art" aria-hidden="true"><div class="lc"><img src="logo-s.webp" alt="" width="260" height="239"></div></div>
-</div></section>
-
-<section class="stats" aria-label="محتوى البوابة"><div class="w"><ul>
- <li><b>20</b><span>حلقة شرح للوحدات</span></li>
- <li><b>30</b><span>اختبارًا تجريبيًا</span></li>
- <li><b>450+</b><span>تمرينًا محلولًا</span></li>
- <li><b>5</b><span>صفوف علمي وأدبي</span></li>
-</ul></div></section>
-
-<section class="sec" aria-labelledby="fh"><div class="w">
- <h2 id="fh">كيف تراجع في البوابة؟</h2>
- <p class="sub">أربع خطوات مرتبة لكل صف، من فهم الدرس حتى تصحيح الاختبار.</p>
- <ol class="feat">
-  <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10 9v5l4.5-2.5z" fill="currentColor"/><path d="M8 21h8"/></svg></span><span class="st">الخطوة 1</span><h3>شاهد الحلقات</h3><p>حلقة لكل وحدة تشرح الأفكار والقواعد، ومسائل تُحل أمامك بخط اليد.</p></li>
-  <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span><span class="st">الخطوة 2</span><h3>تدرّب في المراجعة</h3><p>كل تمرين وحده، حاول أولًا ثم اضغط «شاهد الحل» لترى الخطوات.</p></li>
-  <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="st">الخطوة 3</span><h3>ادخل الاختبار</h3><p>نماذج تجريبية على جدول المواصفات، بمؤقت رسمي وتصحيح آلي من 60.</p></li>
-  <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="st">الخطوة 4</span><h3>راجع نموذج الإجابة</h3><p>حلّ كل سؤال خطوة بخطوة، لتعرف أين أخطأت وكيف تصحّح.</p></li>
- </ol>
-</div></section>
-
-<section class="sec" id="cards" aria-labelledby="ch"><div class="w">
- <h2 id="ch">الصفوف</h2>
- <p class="sub">ادخل مباشرة إلى الحلقات أو المراجعة أو الاختبار، أو افتح صفحة الصف كاملة.</p>
- <div class="cards"><article class="gc" style="--c:#f59e0b">
- <div class="hd"><span class="gi" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40L24 8l16 32z"/><path d="M15 40a9 9 0 0 1 3.5-7.5"/><circle cx="24" cy="8" r="2" fill="currentColor"/></svg></span><div><span class="trk">مشترك</span><h3><a href="#g10">الصف العاشر</a></h3></div></div>
- <p>أربع حلقات للوحدات (حلقات ليلة الاختبار)، ومراجعة تفاعلية، وستة نماذج تجريبية.</p>
- <ul class="uch"><li>الجبر وحل المعادلات</li><li>الهندسة المستوية</li><li>حساب المثلثات</li><li>المنطق والإحصاء</li></ul>
- <div class="qa"><a href="#g10-eps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10 9v5l4.5-2.5z" fill="currentColor"/><path d="M8 21h8"/></svg>الحلقات</a><a href="#g10-rev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg>المراجعة</a><a href="#g10-exam"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>الاختبار</a></div>
- <a class="more" href="#g10">صفحة الصف كاملة ←</a>
-</article><article class="gc" style="--c:#2563eb">
- <div class="hd"><span class="gi" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 40h36M10 44V6"/><path d="M10 36c8 0 10-26 18-26s8 14 14 14"/></svg></span><div><span class="trk">علمي</span><h3><a href="#s11">الحادي عشر علمي</a></h3></div></div>
- <p>ست حلقات للوحدات، ومراجعة شاملة، وثمانية نماذج تجريبية، وحل البنود الموضوعية بالسبب.</p>
- <ul class="uch"><li>الأعداد الحقيقية</li><li>الدوال الحقيقية</li><li>كثيرات الحدود</li><li>الأسية واللوغاريتمية</li><li>المتجهات</li><li>الإحصاء</li></ul>
- <div class="qa"><a href="#s11-eps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10 9v5l4.5-2.5z" fill="currentColor"/><path d="M8 21h8"/></svg>الحلقات</a><a href="#s11-rev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg>المراجعة</a><a href="#s11-exam"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>الاختبار</a></div>
- <a class="more" href="#s11">صفحة الصف كاملة ←</a>
-</article><article class="gc" style="--c:#f43f5e">
- <div class="hd"><span class="gi" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor"><rect x="9" y="26" width="7" height="14" rx="2"/><rect x="20.5" y="14" width="7" height="26" rx="2"/><rect x="32" y="20" width="7" height="20" rx="2"/><path d="M6 43h36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><div><span class="trk">أدبي</span><h3><a href="#l11">الحادي عشر أدبي</a></h3></div></div>
- <p>ثلاث حلقات للوحدات، ومراجعة شاملة، وأربعة نماذج تجريبية مع حلولها.</p>
- <ul class="uch"><li>الأعداد الحقيقية</li><li>أنواع العينات</li><li>أساليب عرض البيانات</li></ul>
- <div class="qa"><a href="#l11-eps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10 9v5l4.5-2.5z" fill="currentColor"/><path d="M8 21h8"/></svg>الحلقات</a><a href="#l11-rev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg>المراجعة</a><a href="#l11-exam"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>الاختبار</a></div>
- <a class="more" href="#l11">صفحة الصف كاملة ←</a>
-</article><article class="gc" style="--c:#0891b2">
- <div class="hd"><span class="gi" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 38c10 0 14-28 36-28"/><path d="M8 30L40 14" stroke-dasharray="3 5"/><circle cx="22" cy="22" r="3.4" fill="currentColor"/></svg></span><div><span class="trk">علمي</span><h3><a href="#s12">الثاني عشر علمي</a></h3></div></div>
- <p>أربع حلقات للوحدات، ومراجعة شاملة، وثمانية نماذج تجريبية.</p>
- <ul class="uch"><li>النهايات والاتصال</li><li>الاشتقاق</li><li>تطبيقات الاشتقاق</li><li>الإحصاء</li></ul>
- <div class="qa"><a href="#s12-eps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10 9v5l4.5-2.5z" fill="currentColor"/><path d="M8 21h8"/></svg>الحلقات</a><a href="#s12-rev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg>المراجعة</a><a href="#s12-exam"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>الاختبار</a></div>
- <a class="more" href="#s12">صفحة الصف كاملة ←</a>
-</article><article class="gc" style="--c:#c026d3">
- <div class="hd"><span class="gi" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M4 40c10 0 10-30 20-30s10 30 20 30"/><path d="M24 10v30M4 43h40"/></svg></span><div><span class="trk">أدبي</span><h3><a href="#l12">الثاني عشر أدبي</a></h3></div></div>
- <p>ثلاث حلقات للوحدات، ومراجعة شاملة، وأربعة نماذج تجريبية مع نماذج إجاباتها.</p>
- <ul class="uch"><li>التقدير واختبارات الفروض</li><li>الارتباط والانحدار</li><li>السلاسل الزمنية</li></ul>
- <div class="qa"><a href="#l12-eps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10 9v5l4.5-2.5z" fill="currentColor"/><path d="M8 21h8"/></svg>الحلقات</a><a href="#l12-rev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg>المراجعة</a><a href="#l12-exam"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>الاختبار</a></div>
- <a class="more" href="#l12">صفحة الصف كاملة ←</a>
-</article></div>
-</div></section>
-
-<section class="sec qd-sec" id="qudrat" aria-labelledby="qh2"><div class="w"><div class="qd">
- <span class="tag">جديد · اختبار القدرات الأكاديمية</span>
- <h2 id="qh2">قاعة <span>القدرات</span> – الرياضيات</h2>
- <p class="l">للمقبلين على اختبار القدرات الأكاديمية في الجامعة: أسئلة مرتبة حسب نوعها، وتدريب بتصحيح فوري، ونماذج كاملة بمؤقت وكشف درجات.</p>
- <ul class="nums"><li><b>360</b>سؤالًا</li><li><b>18</b>نموذجًا كاملًا</li><li><b>20</b>سؤالًا في كل نموذج</li></ul>
- <div class="md">
-  <a href="qudrat/#train"><svg viewBox="0 0 44 44"><rect x="4" y="6" width="36" height="32" rx="8" fill="#14b8a622" stroke="#14b8a6" stroke-width="2"/><path d="M12 22l6 6 14-14" fill="none" stroke="#5eead4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>تدريب</b><span>حسب نوع السؤال، بتصحيح فوري</span></div></a>
-  <a href="qudrat/#quiz"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f5b83d22" stroke="#f5b83d" stroke-width="2"/><text x="22" y="30" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="22" fill="#ffd27a">؟</text></svg><div><b>اختبر نفسك</b><span>أسئلة عشوائية تختار نوعها وعددها</span></div></a>
-  <a href="qudrat/#models"><svg viewBox="0 0 44 44"><rect x="8" y="4" width="28" height="36" rx="4" fill="#ffffff10" stroke="#c8d4ee" stroke-width="2"/><path d="M14 14h16M14 21h16M14 28h10" stroke="#c8d4ee" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="33" r="7" fill="#f0566a"/><path d="M32 29.5v3.5l2.5 1.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><div><b>نماذج اختبارات</b><span>18 نموذجًا بمؤقت وكشف درجات</span></div></a>
- </div>
- <a class="go" href="qudrat/">ادخل قاعة القدرات ←</a>
-</div></div></section>
-
-<section class="sec" aria-labelledby="th"><div class="w">
- <h2 id="th">لماذا بوابة الرياضيات؟</h2>
- <p class="sub">محتوى أعدّه معلم رياضيات كويتي، ومطابق لما ستراه في الاختبار.</p>
- <div class="trust">
-  <div class="tcard"><div class="tch"><span class="lg"><img src="logo-s.webp" alt="شعار الأستاذ فهيم اليوسفي" width="260" height="239" loading="lazy"></span><div><h3>الأستاذ فهيم اليوسفي</h3><p>معلم رياضيات – المرحلة الثانوية، دولة الكويت</p></div></div>
-   <p style="margin:0;color:var(--mute);font-size:15.5px">أعددتُ هذه البوابة لتكون مرجعًا واحدًا يراجع منه الطالب قبل الاختبار: شرح الأفكار، ثم التدريب، ثم اختبار يحاكي الاختبار الرسمي بزمنه ودرجاته.</p></div>
-  <div class="tcard"><ul class="chk">
-   <li>الاختبارات التجريبية مبنية على جدول المواصفات الرسمي للفصل الأول 2026 / 2027.</li>
-   <li>خطوات الحل مكتوبة كما يطلبها نموذج الإجابة الرسمي، خطوة بخطوة.</li>
-   <li>تصحيح فوري ودرجتك من 60، مع معرفة الأسئلة التي تحتاج مراجعتها.</li>
-   <li>مجانية بالكامل، بلا تسجيل ولا تطبيق، وتعمل على أي جوال أو حاسوب.</li>
-  </ul></div>
- </div>
-</div></section>
-
-<section class="sec" aria-labelledby="qh"><div class="w">
- <h2 id="qh">أسئلة شائعة</h2>
- <p class="sub">إجابات سريعة لأكثر ما يسأل عنه الطلاب وأولياء الأمور.</p>
- <div class="faq"><details><summary>هل البوابة مجانية؟</summary><p>نعم، البوابة مجانية بالكامل لكل طلاب المرحلة الثانوية، ولا تحتاج إنشاء حساب أو تسجيل دخول.</p></details><details><summary>هل أحتاج تحميل تطبيق؟</summary><p>لا. البوابة تفتح من أي متصفح على الجوال أو الحاسوب. ويمكنك تثبيتها على الشاشة الرئيسية لجوالك لتفتحها بلمسة مثل التطبيق، من زر «ثبّت على الجوال».</p></details><details><summary>هل الاختبارات التجريبية مطابقة لجدول المواصفات؟</summary><p>نعم، النماذج التجريبية مبنية على جدول المواصفات الرسمي للفصل الدراسي الأول 2026 / 2027 لكل صف: نفس توزيع الأسئلة والدرجات، والدرجة الكلية من 60.</p></details><details><summary>كيف أعرف درجتي؟</summary><p>في قاعة الاختبارات تحل النموذج بمؤقت رسمي، ثم يُصحَّح آليًا وتظهر درجتك من 60، ويمكنك بعدها مشاهدة نموذج الإجابة لكل سؤال خطوة بخطوة.</p></details><details><summary>بماذا أبدأ إذا كان الاختبار قريبًا؟</summary><p>ابدأ بحلقة الوحدة لتتذكر الأفكار، ثم حل تمارين المراجعة، ثم ادخل اختبارًا تجريبيًا كاملًا، وأخيرًا راجع نموذج الإجابة للأسئلة التي أخطأت فيها.</p></details><details><summary>كيف أتواصل مع الأستاذ؟</summary><p>راسل الأستاذ فهيم اليوسفي على واتساب على الرقم 67013060.</p></details></div>
-
- <div class="share" id="share">
-  <div><h2>شارك البوابة مع زملائك</h2><p>أرسلها لمجموعة الصف، أو ثبّتها على شاشة جوالك لتفتحها بلمسة مثل التطبيق.</p></div>
-  <div class="sbtns">
-   <a class="sb wa" id="shWa" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>أرسل في واتساب</a>
-   <button class="sb cp" type="button" data-copy>نسخ الرابط</button>
-   <button class="sb in" type="button" id="inst">ثبّت على الجوال</button>
-  </div>
- </div>
-</div></section>
+ <div hidden><div id="cards"></div><a id="cont" href="#"><b id="contT"></b></a><a id="shWa" href="#"></a><button id="inst" type="button"></button></div>
+</section>
 </main>
 
 <main id="grade"><div class="w">
@@ -547,11 +489,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('vw').classList.contains('
 
 /* router */
 let last='';
-function show(v){$('home').style.display=v==='home'?'':'none';$('grade').style.display=v==='grade'?'block':'none';if(v!==last&&location.hash!=='#cards')scrollTo(0,0);last=v}
+function show(v){document.body.classList.toggle('ishome',v==='home');$('home').style.display=v==='home'?'':'none';$('grade').style.display=v==='grade'?'block':'none';if(v!==last&&location.hash!=='#cards')scrollTo(0,0);last=v}
 function mark(id){document.querySelectorAll('#pills a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.g===id));const a=document.querySelector(`#pills a[data-g="${id}"]`);if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})}
 function route(){
  const h=decodeURIComponent(location.hash.slice(1));
- if(h==='cards'){closeV();show('home');mark('');setTimeout(()=>$('cards').scrollIntoView(),20);return}
+ if(h==='cards'){closeV();show('home');mark('');return}
  if(VK[h]){const v=VK[h];renderGrade(v.g);show('grade');mark(v.g.id);openV(h);document.title=v.s.t+' – '+v.g.name+' | بوابة الرياضيات';return}
  closeV();
  const g=byId[h];
