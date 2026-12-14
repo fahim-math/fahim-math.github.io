@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قاعة القدرات – الرياضيات | أ. فهيم اليوسفي</title>
+<meta name="description" content="قاعة القدرات – الرياضيات: 360 سؤالًا من 18 نموذجًا لاختبار القدرات الأكاديمية، تدريب حسب نوع السؤال بتصحيح فوري، واختبارات بمؤقت وكشف درجات – إعداد أ. فهيم اليوسفي.">
+<link rel="canonical" href="https://fahim-math.github.io/qudrat/">
+<meta property="og:type" content="website"><meta property="og:title" content="قاعة القدرات – الرياضيات | أ. فهيم اليوسفي"><meta property="og:description" content="360 سؤالًا من 18 نموذجًا: تدريب بتصحيح فوري واختبارات بمؤقت – مجانًا"><meta property="og:url" content="https://fahim-math.github.io/qudrat/"><meta property="og:image" content="https://fahim-math.github.io/qudrat/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Caveat:wght@700&display=swap">
+<style>
+/* VOICE: focused, exam-day calm with a coach's energy
+   IDEA: a gate to university – a departures board of question types and sealed exam papers
+   PICTURE: six glowing topic tiles with their own math sign, a stat ring, and an exam-board of 18 models
+   COLOUR and TYPE: night slate #0b1220, turquoise #14b8a6, gold #f5b83d, coral #f0566a for wrong; Cairo
+   LAYOUT: hero with three modes → topic grid → models board; working views open in place */
+@font-face{font-family:Samt;src:url(samt.ttf)}
+:root{color-scheme:dark;--bg:#0b1220;--card:#121b2e;--line:#22304d;--ink:#eaf1ff;--mut:#9aa9c7;--tq:#14b8a6;--gold:#f5b83d;--bad:#f0566a;--ok:#22c55e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.home{order:-1;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff30;color:#eaf1ff;text-decoration:none;font-weight:700;font-size:14px}.home:hover{border-color:var(--tq)}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;overflow:hidden;padding:clamp(24px,4vw,50px) 0 clamp(22px,3vw,36px);background:radial-gradient(70% 80% at 90% -10%,#0f766e 0,transparent 60%),radial-gradient(50% 60% at 0% 110%,#7c2d12aa 0,transparent 60%),linear-gradient(170deg,#0e1830,#0b1220 70%)}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 70% 30%,#000,transparent 70%);pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px}.brand .lg{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--tq),#0e7490);display:grid;place-items:center;font:800 15px Cairo;color:#fff}
+.brand b{display:block;font-size:18px;line-height:1.1}.brand small{color:var(--mut);font-size:13px}
+.sig{display:flex;align-items:center;gap:8px;color:#c8d4ee;font-size:13px}.sig b{font-family:Samt,serif;font-weight:400;font-size:25px;color:#ffe0a0}.sig i{width:1.5px;height:22px;background:var(--gold)}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:center;margin-top:clamp(16px,3vw,28px)}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}}
+h1{margin:0;font-size:clamp(34px,6vw,60px);line-height:1.05;font-weight:800}
+h1 span{color:var(--tq)}
+.lead{color:#c5d1ec;margin:8px 0 0;max-width:60ch;font-size:17px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+@media(max-width:600px){.modes{grid-template-columns:1fr}}
+.mode{border:1px solid #ffffff24;background:linear-gradient(160deg,#ffffff12,#ffffff05);border-radius:18px;padding:14px;text-align:start;display:flex;gap:12px;align-items:center;min-height:76px;transition:transform .25s,border-color .25s}
+.mode:hover{transform:translateY(-3px);border-color:var(--tq)}
+.mode svg{width:44px;height:44px;flex:none}
+.mode b{display:block;font-size:18px}.mode span{display:block;color:var(--mut);font-size:13.5px;line-height:1.45}
+.ring{text-align:center}.ring svg{width:180px;height:180px}
+.ring .big{font:800 38px Cairo;fill:#fff}.ring .sm{font:600 13px Cairo;fill:var(--mut)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.mini div{background:#ffffff0d;border-radius:10px;padding:5px 2px;font-size:12px;color:var(--mut)}.mini b{display:block;font-size:18px;color:#fff}
+</style>
+<header class="hero"><div class="wrap">
+ <div class="top"><a class="home" href="../" target="_top" aria-label="بوابة الرياضيات">‹ البوابة</a><div class="brand"><span class="lg">قدرات</span><span><b>قاعة القدرات</b><small>اختبار القدرات الأكاديمية – الرياضيات</small></span></div><div class="sig"><span>إعداد</span><i></i><b>أ. فهيم اليوسفي</b></div></div>
+ <div class="hgrid"><div>
+  <h1>جهّز نفسك <span>لاختبار القدرات</span></h1>
+  <p class="lead">360 سؤالًا من 18 نموذجًا، مرتبة حسب نوع السؤال. تدرّب على كل نوع، أو اختبر نفسك بأسئلة عشوائية، أو أدِّ نموذجًا كاملًا من 20 سؤالًا بمؤقت.</p>
+  <nav class="modes">
+   <button class="mode" data-go="train"><svg viewBox="0 0 44 44"><rect x="4" y="6" width="36" height="32" rx="8" fill="#14b8a622" stroke="#14b8a6" stroke-width="2"/><path d="M12 22l6 6 14-14" fill="none" stroke="#5eead4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>تدريب</b><span>حسب نوع السؤال، بتصحيح فوري</span></div></button>
+   <button class="mode" data-go="quiz"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f5b83d22" stroke="#f5b83d" stroke-width="2"/><text x="22" y="30" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="22" fill="#ffd27a">؟</text></svg><div><b>اختبر نفسك</b><span>أسئلة عشوائية تختار نوعها وعددها</span></div></button>
+   <button class="mode" data-go="models"><svg viewBox="0 0 44 44"><rect x="8" y="4" width="28" height="36" rx="4" fill="#ffffff10" stroke="#c8d4ee" stroke-width="2"/><path d="M14 14h16M14 21h16M14 28h10" stroke="#c8d4ee" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="33" r="7" fill="#f0566a"/><path d="M32 29.5v3.5l2.5 1.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><div><b>نماذج اختبارات</b><span>18 نموذجًا، كل نموذج 20 سؤالًا بمؤقت</span></div></button>
+  </nav></div>
+  <div class="ring"><svg viewBox="0 0 200 200" id="ring"></svg><div class="mini"><div><b id="s1">0</b>أجبت</div><div><b id="s2">0%</b>دقة</div><div><b id="s3">0</b>نماذج</div></div></div>
+ </div>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:#0b1220f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px;align-items:center;padding-top:8px;padding-bottom:8px;overflow-x:auto}
+.tab{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 16px;min-height:42px;font-weight:700}
+.tab[aria-current=true]{background:var(--tq);border-color:var(--tq);color:#04231f}
+.clock{margin-inline-start:auto;font-weight:800;font-size:22px;color:var(--gold);direction:ltr;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--bad)}
+main{padding:22px 0 60px}
+.h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 16px;max-width:72ch}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ty{position:relative;border:0;border-radius:18px;padding:16px;text-align:start;background:var(--g);box-shadow:inset 0 0 0 1px #ffffff1c,0 16px 28px -20px #000;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .25s}
+.ty:hover{transform:translateY(-3px)}
+.ty .sym{position:absolute;top:8px;left:12px;font:800 46px Cairo;color:#ffffff2e;direction:ltr;line-height:1}
+.ty b{font-size:19px}.ty span{font-size:13px;color:#dbe6ff}
+.ty .pb{height:5px;border-radius:9px;background:#ffffff26;margin-top:8px;overflow:hidden}.ty .pb i{display:block;height:100%;background:#fff}
+.btn{border:0;border-radius:12px;padding:10px 18px;min-height:46px;font-weight:800;background:var(--tq);color:#04231f}
+.btn.g{background:var(--gold);color:#2a1a00}.btn.o{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn.r{background:var(--bad);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:42px;font-weight:700}
+.chip[aria-pressed=true]{border-color:var(--tq);background:#14b8a622;color:#5eead4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+</style>
+<style>
+/* question card */
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:14px}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:var(--mut)}
+.qh .no{font-weight:800;color:#fff;background:#ffffff12;border-radius:999px;padding:2px 12px}
+.qh .tg{border-radius:999px;padding:2px 10px;font-weight:700;color:#04231f}
+.paper{background:#fff;border-radius:12px;padding:8px;overflow:hidden}
+.paper img{display:block;width:100%;height:auto;max-width:860px;margin:0 auto}
+.ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;direction:ltr}
+.ab{border:1.5px solid var(--line);background:#0e1628;border-radius:14px;min-height:52px;font:800 22px Caveat,Cairo;display:grid;place-items:center;transition:all .2s}
+.ab:hover:not([disabled]){border-color:var(--tq)}
+.ab.on{border-color:var(--gold);background:#f5b83d22;color:#ffd27a}
+.ab.ok{border-color:var(--ok);background:#22c55e26;color:#86efac}
+.ab.bad{border-color:var(--bad);background:#f0566a26;color:#fda4af;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ab[disabled]{cursor:default}
+.fb{margin-top:8px;font-weight:700;font-size:15px}.fb.ok{color:#86efac}.fb.bad{color:#fda4af}
+.pager{display:flex;gap:8px;justify-content:center;align-items:center;margin:10px 0 0}
+/* exam */
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:900px){.ex{grid-template-columns:1fr}}
+.nav{position:sticky;top:70px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+@media(max-width:900px){.nav{position:static}}
+.navg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;direction:ltr}
+.nb{border:1px solid var(--line);background:#0e1628;border-radius:10px;min-height:40px;font-weight:800;position:relative}
+.nb.done{background:#14b8a633;border-color:var(--tq)}
+.nb.cur{outline:2px solid var(--gold)}
+.nb.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.nb.ok{background:#22c55e33;border-color:var(--ok)}.nb.bad{background:#f0566a33;border-color:var(--bad)}
+.legend{font-size:12px;color:var(--mut);margin-top:8px}
+.res{background:linear-gradient(160deg,#0f766e,#0b1220 70%);border:1px solid #ffffff24;border-radius:22px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-bottom:16px}
+@media(max-width:560px){.res{grid-template-columns:1fr;text-align:center}}
+.res .sc{font:800 clamp(52px,9vw,80px) Cairo;line-height:1;color:var(--gold);direction:ltr}
+.res b{font-size:20px}.res p{margin:4px 0;color:#d4e2ff}
+.brk{display:grid;gap:8px;margin-top:10px}
+.brr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 60px;gap:10px;align-items:center;font-size:14px}
+.brr .pb{height:10px;border-radius:9px;background:#ffffff1f;overflow:hidden}.brr .pb i{display:block;height:100%}
+.brr .p{direction:ltr;text-align:left;font-weight:800}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.md{border:1px solid var(--line);background:linear-gradient(160deg,#16213a,#0e1628);border-radius:16px;padding:14px;text-align:start;display:flex;flex-direction:column;gap:4px;min-height:120px;position:relative;transition:transform .25s,border-color .25s}
+.md:hover{transform:translateY(-3px);border-color:var(--gold)}
+.md .k{font-size:13px;color:var(--mut)}.md b{font-size:20px}
+.md .best{position:absolute;top:10px;left:10px;font-weight:800;font-size:13px;border-radius:999px;padding:1px 10px;background:#f5b83d;color:#2a1a00;direction:ltr}
+.md .st{margin-top:auto;font-size:12.5px;color:#5eead4;font-weight:700}
+#lb{position:fixed;inset:0;z-index:99;background:#05080fee;display:grid;place-items:center;padding:10px}
+#lb img{background:#fff;border-radius:10px;max-width:96vw;max-height:92vh}
+#lb.rot img{max-width:none;max-height:none;width:92vh;transform:rotate(90deg)}
+#lb .x{position:fixed;top:12px;left:12px;width:46px;height:46px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font:800 22px Cairo}
+#lb .hint{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#c8d4ee;font-size:14px}
+.paper{cursor:zoom-in;position:relative}.paper::after{content:"⤢ تكبير";position:absolute;bottom:6px;left:8px;font:700 11px Cairo;color:#64748b;background:#f1f5f9;border-radius:6px;padding:0 6px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 14px 40px}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--mut)}
+</style>
+<div class="bar"><div class="wrap" id="bar">
+ <button class="tab" data-go="home">الرئيسية</button><button class="tab" data-go="train">تدريب</button><button class="tab" data-go="quiz">اختبر نفسك</button><button class="tab" data-go="models">نماذج الاختبارات</button><span class="clock" id="clk" hidden></span>
+</div></div>
+<main><div class="wrap" id="view"><div class="empty">جارٍ تحميل الأسئلة…</div></div></main>
+<footer>قاعة القدرات – الرياضيات • 360 سؤالًا من 18 نموذجًا بمفاتيح إجاباتها • إعداد أ. فهيم اليوسفي • تقدّمك محفوظ في متصفحك فقط</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),V=$('#view');
+const TY={real:['الأعداد الحقيقية','الحساب والأسس والجذور','√','linear-gradient(160deg,#0e7490,#0b1220 85%)','#22d3ee'],
+ eq:['المعادلات والحدوديات','حل المعادلات والتحليل والعمليات على الحدوديات','x²','linear-gradient(160deg,#4338ca,#0b1220 85%)','#a5b4fc'],
+ ineq:['المتباينات','مجموعة حل المتباينات','<','linear-gradient(160deg,#9333ea,#0b1220 85%)','#d8b4fe'],
+ abs:['القيمة المطلقة','معادلات وتعابير القيمة المطلقة','|x|','linear-gradient(160deg,#be185d,#0b1220 85%)','#f9a8d4'],
+ func:['الدوال','المجال والتعويض في الدالة','f(x)','linear-gradient(160deg,#047857,#0b1220 85%)','#6ee7b7'],
+ life:['الأسئلة الحياتية','نسب وسرعات وعمل وأعمار وهندسة','%','linear-gradient(160deg,#b45309,#0b1220 85%)','#fcd34d']};
+const ORDER=['real','eq','ineq','abs','func','life'];
+let B=[],S={a:{},m:{},cur:null},timer=null;const KEY='qudrat-v1';
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const id=q=>q.m+'-'+q.n;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function stats(){const v=Object.values(S.a);const ok=v.filter(x=>x.c).length;return {n:v.length,p:v.length?ok/v.length:0,ok}}
+function ring(){const s=stats(),p=s.n/B.length,C=2*Math.PI*78;
+ $('#ring').innerHTML=`<circle cx="100" cy="100" r="78" fill="none" stroke="#ffffff1a" stroke-width="13"/><circle cx="100" cy="100" r="78" fill="none" stroke="#14b8a6" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" opacity="${p?1:0}" transform="rotate(-90 100 100)"/><text x="100" y="106" text-anchor="middle" class="big" direction="ltr">${Math.round(p*100)}%</text><text x="100" y="132" text-anchor="middle" class="sm">من بنك الأسئلة</text>`;
+ $('#s1').textContent=s.n;$('#s2').textContent=Math.round(s.p*100)+'%';$('#s3').textContent=Object.values(S.m).filter(x=>x.done).length}
+function qcard(q,k,opt){opt=opt||{};const t=TY[q.t],prev=opt.live?S.a[id(q)]:null,chosen=opt.pick;
+ const st=l=>{if(opt.review){if(l===q.a)return 'ok';if(l===chosen)return 'bad';return ''}if(prev){if(l===q.a)return 'ok';if(l===prev.v)return 'bad';return ''}return l===chosen?'on':''};
+ const dis=(opt.review||prev)?'disabled':'';
+ return `<article class="q" data-q="${id(q)}"><div class="qh"><span class="no">${k}</span><span>النموذج ${q.m} • السؤال ${q.n}</span><span class="tg" style="background:${t[4]}">${t[0]}</span></div>
+ <div class="paper"><img data-m="${q.m}" data-n="${q.n}" width="${q.w}" height="${q.h}" alt="السؤال ${q.n} من النموذج ${q.m}"></div>
+ <div class="ans">${['a','b','c','d'].map(l=>`<button class="ab ${st(l)}" data-v="${l}" ${dis}>${l}</button>`).join('')}</div>
+ ${opt.review||prev?`<div class="fb ${(opt.review?chosen:prev.v)===q.a?'ok':'bad'}">${(opt.review?chosen:prev.v)===q.a?'إجابة صحيحة':((opt.review&&!chosen)?'لم تُجب':'إجابة خاطئة')} – الإجابة الصحيحة ( ${q.a} )</div>`:''}</article>`}
+/* ---------- home ---------- */
+function home(){const cnt=t=>B.filter(q=>q.t===t).length,done=t=>B.filter(q=>q.t===t&&S.a[id(q)]).length;
+ V.innerHTML=`<h2 class="h2">أنواع الأسئلة</h2><p class="sub">اختر نوعًا لتتدرّب على كل أسئلته من النماذج الثمانية عشر. يُصحَّح كل سؤال لحظة اختيارك.</p>
+ <div class="types">${ORDER.map(t=>`<button class="ty" data-type="${t}" style="--g:${TY[t][3]}"><span class="sym">${TY[t][2]}</span><b>${TY[t][0]}</b><span>${TY[t][1]} • ${cnt(t)} سؤالًا</span><span class="pb"><i style="width:${Math.round(done(t)/cnt(t)*100)}%"></i></span></button>`).join('')}</div>
+ <h2 class="h2" style="margin-top:28px">نماذج الاختبارات</h2><p class="sub">كل نموذج 20 سؤالًا كما في الاختبار، بمؤقت وورقة إجابة وكشف درجات.</p>${board()}`}
+function board(){return `<div class="board">${Array.from({length:18},(_,i)=>{const m=i+1,r=S.m[m];return `<button class="md" data-model="${m}"><span class="k">نموذج</span><b>النموذج ${m}</b><span class="k">20 سؤالًا</span>${r&&r.best!=null?`<span class="best">${r.best} / 20</span>`:''}<span class="st">${r&&r.done?'أدّيته – أعد المحاولة':r&&r.run?'قيد الحل – تابع':'ابدأ الاختبار'}</span></button>`}).join('')}</div>`}
+/* ---------- training ---------- */
+function train(t,page){t=t||S.lastT||'real';S.lastT=t;save();page=page||0;const L=B.filter(q=>q.t===t),P=10,pages=Math.ceil(L.length/P),slice=L.slice(page*P,page*P+P);
+ const ok=L.filter(q=>S.a[id(q)]&&S.a[id(q)].c).length,ans=L.filter(q=>S.a[id(q)]).length;
+ V.innerHTML=`<h2 class="h2">تدريب: ${TY[t][0]}</h2><p class="sub">${L.length} سؤالًا • أجبت ${ans} • الصحيح ${ok}. أول إجابة لك هي التي تُحسب.</p>
+ <div class="chips">${ORDER.map(x=>`<button class="chip" data-type="${x}" aria-pressed="${x===t}">${TY[x][0]}</button>`).join('')}</div>
+ <div id="list">${slice.map((q,k)=>qcard(q,page*P+k+1,{live:true})).join('')}</div>
+ <div class="pager">${page>0?`<button class="btn o" data-page="${page-1}">→ السابق</button>`:''}<span class="sub" style="margin:0">صفحة ${page+1} من ${pages}</span>${page+1<pages?`<button class="btn" data-page="${page+1}">التالي ←</button>`:''}</div>`;
+ V.dataset.mode='train';V.dataset.t=t;
+}
+/* ---------- quiz ---------- */
+let QZ=null;
+function quizSetup(){const sel=new Set(S.qsel||ORDER);let n=S.qn||10;
+ V.innerHTML=`<h2 class="h2">اختبر نفسك</h2><p class="sub">اختر الأنواع وعدد الأسئلة، وتُسحب لك أسئلة عشوائية من البنك. لا تصحيح قبل الإنهاء، ثم ترى درجتك وتحليلها حسب النوع.</p>
+ <div class="panel"><b>الأنواع</b><div class="chips" id="qt">${ORDER.map(t=>`<button class="chip" data-qt="${t}" aria-pressed="${sel.has(t)}">${TY[t][0]}</button>`).join('')}</div>
+ <b>عدد الأسئلة</b><div class="chips" id="qn">${[10,20,30].map(k=>`<button class="chip" data-qn="${k}" aria-pressed="${k===n}">${k} سؤالًا</button>`).join('')}</div>
+ <div class="row"><button class="btn g" id="qs">ابدأ</button><span class="sub" style="margin:0">دقيقة ونصف لكل سؤال</span></div></div>`;
+ V.dataset.mode='qsetup';
+ $('#qt').onclick=e=>{const b=e.target.closest('[data-qt]');if(!b)return;const t=b.dataset.qt;sel.has(t)?sel.delete(t):sel.add(t);if(!sel.size)sel.add(t);b.setAttribute('aria-pressed',sel.has(t));S.qsel=[...sel];save()};
+ $('#qn').onclick=e=>{const b=e.target.closest('[data-qn]');if(!b)return;n=+b.dataset.qn;S.qn=n;save();$('#qn').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))};
+ $('#qs').onclick=()=>{const pool=shuffle(B.filter(q=>sel.has(q.t))).slice(0,n);startExam({kind:'quiz',title:'اختبر نفسك',qs:pool.map(id),secs:Math.round(n*90)})};
+}
+/* ---------- exam (models + quiz) ---------- */
+function startExam(o){S.cur={...o,pick:{},flag:{},i:0,start:Date.now(),sub:false};save();exam()}
+function model(m){const r=S.m[m];if(r&&r.run&&S.cur&&S.cur.model===m&&!S.cur.sub){exam();return}
+ const qs=B.filter(q=>q.m===m).sort((a,b)=>a.n-b.n).map(id);S.m[m]=Object.assign(S.m[m]||{},{run:true});startExam({kind:'model',model:m,title:'النموذج '+m,qs,secs:(S.mins||30)*60})}
+const byId=k=>B.find(q=>id(q)===k);
+const PK={};const pack=m=>PK[m]||(PK[m]=fetch(`p/m${String(m).padStart(2,'0')}.json`).then(r=>r.json()));
+function hyd(){document.querySelectorAll('img[data-m]:not([src])').forEach(im=>pack(+im.dataset.m).then(d=>{im.src=d[im.dataset.n]}))}
+new MutationObserver(hyd).observe(document.getElementById('view'),{childList:true,subtree:true});
+function exam(){const C=S.cur;if(!C){home();return}const qs=C.qs.map(byId),i=C.i,q=qs[i];
+ if(C.sub){result();return}
+ V.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 class="h2" style="margin:0">${C.title}</h2><span class="sub" style="margin:0">السؤال ${i+1} من ${qs.length}</span></div>
+ <div class="ex"><div>${qcard(q,i+1,{pick:C.pick[id(q)]})}
+ <div class="row" style="justify-content:space-between"><button class="btn o" data-mv="-1" ${i?'':'disabled'}>→ السابق</button><button class="btn o" data-flag>${C.flag[id(q)]?'إلغاء العلامة':'ضع علامة للمراجعة'}</button><button class="btn" data-mv="1" ${i+1<qs.length?'':'disabled'}>التالي ←</button></div></div>
+ <aside class="nav"><b>ورقة الإجابة</b><div class="navg" style="margin-top:8px">${qs.map((x,k)=>`<button class="nb ${C.pick[id(x)]?'done':''} ${k===i?'cur':''} ${C.flag[id(x)]?'flag':''}" data-j="${k}">${k+1}</button>`).join('')}</div>
+ <div class="legend">أجبت ${Object.keys(C.pick).length} من ${qs.length} • النقطة الذهبية: علامة مراجعة</div>
+ ${C.kind==='model'?`<div class="legend">مدة النموذج: ${Math.round(C.secs/60)} دقيقة</div>`:''}
+ <button class="btn g" data-submit style="width:100%;margin-top:10px">سلّم الإجابات</button></aside></div>`;
+ V.dataset.mode='exam';tick();
+}
+function tick(){clearInterval(timer);const C=S.cur,k=$('#clk');if(!C||C.sub){k.hidden=true;return}k.hidden=false;
+ const f=()=>{const left=C.secs-(Date.now()-C.start)/1000;if(left<=0){submit(true);return}const m=left/60|0,s=left%60|0;k.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;k.classList.toggle('low',left<180)};f();timer=setInterval(f,1000)}
+let ask=0;
+function submit(force){const C=S.cur;if(!C||C.sub)return;const un=C.qs.length-Object.keys(C.pick).length;
+ if(!force&&un>0&&Date.now()-ask>5000){ask=Date.now();const b=$('[data-submit]');if(b)b.textContent=`بقي ${un} دون إجابة – اضغط مرة أخرى للتسليم`;return}
+ C.sub=true;C.end=Date.now();clearInterval(timer);$('#clk').hidden=true;
+ const sc=C.qs.filter(k=>C.pick[k]===byId(k).a).length;C.score=sc;
+ C.qs.forEach(k=>{if(!S.a[k]&&C.pick[k])S.a[k]={v:C.pick[k],c:C.pick[k]===byId(k).a}});
+ if(C.kind==='model'){const r=S.m[C.model]||{};r.run=false;r.done=true;r.best=Math.max(r.best||0,sc);S.m[C.model]=r}
+ save();ring();result();scrollTo({top:0,behavior:'smooth'})}
+function result(){const C=S.cur,qs=C.qs.map(byId),n=qs.length,sc=C.score,p=sc/n;
+ const per={};qs.forEach(q=>{per[q.t]=per[q.t]||[0,0];per[q.t][1]++;if(C.pick[id(q)]===q.a)per[q.t][0]++});
+ const mins=Math.round(((C.end||Date.now())-C.start)/60000);
+ const msg=p>=.9?'ممتاز! أنت جاهز.':p>=.75?'جيد جدًّا، راجع أخطاءك فقط.':p>=.5?'تحتاج تدريبًا مركّزًا على الأنواع الضعيفة.':'ابدأ بالتدريب حسب النوع، ثم أعد المحاولة.';
+ V.innerHTML=`<section class="res"><div class="sc">${sc} / ${n}</div><div><b>${msg}</b><p>${C.title} • المدة ${mins} دقيقة</p>
+ <div class="brk">${ORDER.filter(t=>per[t]).map(t=>{const [a,b]=per[t],r=a/b;return `<div class="brr"><span>${TY[t][0]}</span><span class="pb"><i style="width:${r*100}%;background:${r>=.75?'#22c55e':r>=.5?'#f5b83d':'#f0566a'}"></i></span><span class="p">${a} / ${b}</span></div>`}).join('')}</div>
+ <div class="row" style="margin-top:12px">${C.kind==='model'?`<button class="btn g" data-model="${C.model}" data-retry>أعد النموذج</button><button class="btn o" data-go="models">نماذج أخرى</button>`:`<button class="btn g" data-go="quiz">اختبار جديد</button>`}</div></div></section>
+ <h2 class="h2">مراجعة الإجابات</h2><p class="sub">الأخضر الإجابة الصحيحة، والأحمر اختيارك إن كان خاطئًا.</p>
+ ${qs.map((q,k)=>qcard(q,k+1,{review:true,pick:C.pick[id(q)]})).join('')}`;V.dataset.mode='result'}
+function models(){V.innerHTML=`<h2 class="h2">نماذج الاختبارات</h2><p class="sub">18 نموذجًا، كل نموذج 20 سؤالًا. اختر مدة الاختبار ثم افتح النموذج.</p>
+ <div class="chips" id="mins">${[30,45,60].map(k=>`<button class="chip" data-min="${k}" aria-pressed="${(S.mins||30)===k}">${k} دقيقة</button>`).join('')}</div>${board()}`;V.dataset.mode='models';
+ $('#mins').onclick=e=>{const b=e.target.closest('[data-min]');if(!b)return;S.mins=+b.dataset.min;save();models()}}
+/* ---------- events & routing ---------- */
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){if(S.cur&&!S.cur.sub&&V.dataset.mode==='exam'&&g.dataset.go!=='exam'){/* keep exam running, allow leaving */}location.hash=g.dataset.go;return}
+ const ty=e.target.closest('[data-type]');if(ty){location.hash='train-'+ty.dataset.type;return}
+ const md=e.target.closest('[data-model]');if(md){const m=+md.dataset.model;if(md.hasAttribute('data-retry')){S.cur=null}model(m);location.hash='exam';return}
+ const pg=e.target.closest('[data-page]');if(pg){train(V.dataset.t,+pg.dataset.page);scrollTo({top:document.querySelector('main').offsetTop-60});return}
+ const ab=e.target.closest('.ab');if(ab&&!ab.disabled){const card=ab.closest('.q'),k=card.dataset.q,q=byId(k);
+  if(V.dataset.mode==='train'){S.a[k]={v:ab.dataset.v,c:ab.dataset.v===q.a};save();ring();const t=document.createElement('div');t.innerHTML=qcard(q,card.querySelector('.no').textContent,{live:true});card.replaceWith(t.firstChild);return}
+  if(V.dataset.mode==='exam'){S.cur.pick[k]=ab.dataset.v;save();exam();return}}
+ const pp=e.target.closest('.paper');if(pp){const im=pp.querySelector('img');if(im&&im.src){const lb=document.createElement('div');lb.id='lb';const port=innerHeight>innerWidth&&im.naturalWidth/im.naturalHeight>1.6;if(port)lb.classList.add('rot');lb.innerHTML=`<img src="${im.src}" alt=""><button class="x" aria-label="إغلاق">✕</button><div class="hint">${port?'اقلب الجوال أفقيًّا للقراءة':'اضغط في أي مكان للإغلاق'}</div>`;lb.onclick=()=>lb.remove();document.body.appendChild(lb)}return}
+ const mv=e.target.closest('[data-mv]');if(mv&&!mv.disabled){S.cur.i+=+mv.dataset.mv;save();exam();return}
+ const nb=e.target.closest('.nb');if(nb&&V.dataset.mode==='exam'){S.cur.i=+nb.dataset.j;save();exam();return}
+ if(e.target.closest('[data-flag]')){const k=S.cur.qs[S.cur.i];S.cur.flag[k]=!S.cur.flag[k];save();exam();return}
+ if(e.target.closest('[data-submit]')){submit();return}
+});
+document.addEventListener('keydown',e=>{if(V.dataset.mode!=='exam')return;if(e.key==='ArrowLeft'&&S.cur.i+1<S.cur.qs.length){S.cur.i++;exam()}else if(e.key==='ArrowRight'&&S.cur.i>0){S.cur.i--;exam()}else if('abcd'.includes(e.key)&&e.key.length===1){S.cur.pick[S.cur.qs[S.cur.i]]=e.key;save();exam()}});
+function route(){clearInterval(timer);$('#clk').hidden=true;const h=location.hash.slice(1)||'home';
+ if(h==='train')train();else if(h.startsWith('train-'))train(h.slice(6));else if(h==='quiz')quizSetup();else if(h==='models')models();else if(h==='exam')exam();else home();
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',String(h.startsWith(t.dataset.go)||(h==='exam'&&t.dataset.go==='models'&&S.cur&&S.cur.kind==='model')||(h==='exam'&&t.dataset.go==='quiz'&&S.cur&&S.cur.kind==='quiz'))));
+ if(h!=='home')document.querySelector('.bar').scrollIntoView({behavior:'smooth'})}
+addEventListener('hashchange',route);
+fetch('bank.json').then(r=>r.json()).then(d=>{B=d;ring();route()}).catch(()=>{V.innerHTML='<div class="empty">تعذّر تحميل الأسئلة، أعد تحميل الصفحة.</div>'});
+}
+</script>
+<script>try{var i=new Image();i.referrerPolicy="no-referrer";i.src="https://hits.sh/fahim-math.github.io/qudrat.svg"}catch(e){}</script>
+</body>
+</html>
