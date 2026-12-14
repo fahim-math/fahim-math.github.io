@@ -277,7 +277,7 @@ sub,sup{font-size:.65em}.nw{white-space:nowrap}.tok{margin:0 2px}.sm{padding-inl
 .gtw .stamp{top:-46px;left:0;font-size:23px;padding:0 10px}
 #stampBox .stamp{top:auto;bottom:60px;left:10%}
 .fd input{direction:ltr;unicode-bidi:plaintext}
-table.dt{border-collapse:collapse;margin:10px auto;font-size:17px}
+table.dt{border-collapse:collapse;margin:10px auto;font-size:17px;display:block;max-width:100%;overflow-x:auto;width:max-content;direction:rtl}
 .dt th,.dt td{border:1.4px solid #111;padding:2px 10px;text-align:center;white-space:nowrap}
 .dt th{background:#f2ecdc;font-weight:700}
 .dt td .n{direction:rtl}
@@ -364,7 +364,7 @@ $('teachBtn').onclick=()=>view('teach');
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act==='home')home();if(a.dataset.act==='submit')submit(false);if(a.dataset.act==='full')fullAns()});
 
 /* ---------- tables: vertical copy of wide data tables for phones ---------- */
-function fitTables(root){root.querySelectorAll('table.dt').forEach(t=>{const rows=[...t.rows];if(!rows.length||rows[0].cells.length<6)return;t.classList.add('wide');
+function fitTables(root){return;root.querySelectorAll('table.dt').forEach(t=>{const rows=[...t.rows];if(!rows.length||rows[0].cells.length<6)return;t.classList.add('wide');
  const v=document.createElement('table');v.className='dt dtv';const n=rows[0].cells.length;
  for(let c=0;c<n;c++){const tr=v.insertRow();rows.forEach(r=>{const src=r.cells[c];const cell=document.createElement(c===0?'th':'td');cell.innerHTML=src?src.innerHTML:'';tr.appendChild(cell)})}
  t.after(v)})}
