@@ -228,6 +228,13 @@ h1 em{font-style:normal;color:var(--brass)}
 @media(max-width:560px){.fd,.fd input,.fd select{width:100%}.fields{display:grid;grid-template-columns:1fr 1fr}.fd.ch{grid-column:1/-1}}
 .rub{margin:10px 0 4px;padding:8px 12px;border:1.5px dashed var(--pen);border-radius:10px;font:14px 'Noto Kufi Arabic',sans-serif;color:#5a1010;background:#fff6f6;clear:both}
 .rub label{display:flex;gap:8px;align-items:center;min-height:38px}.rub input{width:20px;height:20px;accent-color:var(--pen);flex:none}
+.firstBtn{font:700 13.5px 'Noto Kufi Arabic',sans-serif;background:#fff7df;color:#7a4d00;border:1.5px solid #e0a52a;border-radius:999px;padding:6px 16px;min-height:40px;margin-top:8px}
+.steps.one>*:not(.sh):not(:nth-child(2)):not(.moreBtn){display:none}.steps .moreBtn{display:none}.steps.one .moreBtn{display:inline-block;font:700 13px 'Noto Kufi Arabic',sans-serif;background:var(--pen);color:#fff;border:0;border-radius:999px;padding:5px 14px;min-height:36px;margin-top:8px}
+.steps.one>:nth-child(2){animation:fstep .5s ease}@keyframes fstep{from{opacity:0;transform:translateY(-6px)}}
+.steps.reveal>*:not(.sh){animation:fstep .45s ease both}.steps.reveal>:nth-child(3){animation-delay:.15s}.steps.reveal>:nth-child(4){animation-delay:.3s}.steps.reveal>:nth-child(5){animation-delay:.45s}.steps.reveal>:nth-child(6){animation-delay:.6s}.steps.reveal>:nth-child(n+7){animation-delay:.75s}
+.selfg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:10px 12px;border:1.4px dashed #d5def0;border-radius:12px;background:#fbfcff;font:600 14px 'Noto Kufi Arabic',sans-serif;color:var(--blue)}
+.selfg span{flex-basis:100%}.selfg button{font:700 13px 'Noto Kufi Arabic',sans-serif;border:1.4px solid #c9d3ea;background:#fff;color:#334;border-radius:999px;padding:5px 12px;min-height:38px}
+.selfg button.on{background:var(--pen);border-color:var(--pen);color:#fff}
 .solrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
 .tvBtn{font:700 13.5px 'Noto Kufi Arabic',sans-serif;background:#0e1a2b;color:#f5c84c;border:0;border-radius:999px;padding:6px 16px;min-height:40px;margin-top:8px}
 .ansBtn{font:700 12.5px 'Noto Kufi Arabic',sans-serif;background:#fff;color:var(--pen);border:1.3px solid var(--pen);border-radius:999px;padding:3px 14px;min-height:36px;margin-top:8px}
@@ -394,9 +401,7 @@ function open(i){
    const f=p.checks.map((c,k)=>{const v=a[k]??'';const ctl=c.opts?`<select data-p="${id}" data-k="${k}" aria-label="${c.l}"><option value="">اختر</option>${c.opts.map((o,j)=>`<option value="${j}"${String(v)===String(j)?' selected':''}>${o}</option>`).join('')}</select>`:`<input data-p="${id}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${esc(v)}" placeholder="الناتج" aria-label="${c.l}">`;
     return `<label class="fd${c.opts?' ch':''}" id="fd${id}-${k}">${LBL[c.l]||c.l}${ctl}<span class="mk" id="mk${id}-${k}"></span><span class="cor" id="cr${id}-${k}"></span></label>`}).join('');
    h+=`<div class="part" id="pt${id}"><span class="gr" id="gr${id}">( ${AR(p.g)} درجات )</span><div class="pq"><span class="pl">( ${p.l} )</span>${p.q}</div>
-   <div class="box"><span class="bt">مربع النواتج النهائية</span><div class="fields">${f}</div>${hasCoef?`<div class="eqh">اكتب أ ، ب في المعادلة : ص̂ = أ + ب س &nbsp;(قرّب لأقرب جزء من مئة)</div>`:''}</div>
-   ${p.rub.length?`<div class="rub" id="rb${id}" hidden><strong>قيّم رسمك أو تفسيرك بعد مقارنته بنموذج الإجابة:</strong>${p.rub.map((r,k)=>`<label><input type="checkbox" data-rb="${id}" data-k="${k}"${(R.rub[id]||[])[k]?' checked':''}>${r.t} ( ${AR(r.w)} )</label>`).join('')}</div>`:''}
-   <div class="solrow"><button class="modelBtn" data-show="${id}">شاهد الحل</button>${HUB?`<button class="tvBtn" data-tv="${tvIdx(qi,pi)}">▶ شاهد الحل تلفزيونيًّا</button>`:''}</div><div id="ft${id}"></div><div class="steps" id="st${id}" hidden><div class="sh">نموذج الإجابة</div>${p.steps.join('')}</div></div>`});
+   <div class="solrow"><button class="firstBtn" data-first="${id}">💡 اظهر الخطوة الأولى</button><button class="modelBtn" data-show="${id}">📘 اظهر الحل</button>${HUB?`<button class="tvBtn" data-tv="${tvIdx(qi,pi)}">▶ شاهد الحل</button>`:''}</div><div id="ft${id}"></div><div class="steps" id="st${id}" hidden><div class="sh">نموذج الإجابة</div>${p.steps.join('')}<button class="moreBtn" data-show="${id}">أكمل الحل ⬇</button></div><div class="selfg" id="sg${id}" hidden><span>قارن حلّك بنموذج الإجابة ، كيف كان حلّك ؟</span>${[[1,'✓ صحيح كامل'],[.5,'½ صحيح جزئيًا'],[0,'✗ يحتاج مراجعة']].map(([v,t])=>`<button data-sg="${id}" data-v="${v}" class="${(R.self||{})[id]===v?'on':''}">${t}</button>`).join('')}</div></div>`});
   h+=foot(pg++)+`</article>`});
  // objective
  const half=6;
@@ -418,7 +423,7 @@ function open(i){
 const HUB=(()=>{try{return window.parent!==window&&!!window.parent.document.getElementById('player')}catch(e){return false}})();
 function tvIdx(qi,pi){const m=X[mi];let k=2;for(let j=0;j<qi;j++)k+=1+2*m.essay[j].parts.length;return k+1+2*pi}
 let FULL=false;
-function fullAns(){FULL=!FULL;document.querySelectorAll('.steps[id^="st"]').forEach(x=>x.hidden=!FULL);document.querySelectorAll('[data-show]').forEach(x=>x.textContent=FULL?'أخفِ الحل':'شاهد الحل');
+function fullAns(){FULL=!FULL;document.querySelectorAll('.steps[id^="st"]').forEach(x=>x.hidden=!FULL);document.querySelectorAll('.steps[id^="st"]').forEach(x=>x.classList.remove('one'));document.querySelectorAll('.selfg').forEach(x=>{if(FULL)x.hidden=false});document.querySelectorAll('.solrow [data-show]').forEach(x=>x.textContent=FULL?'📘 أخفِ الحل':'📘 اظهر الحل');
  document.querySelectorAll('[data-ans]').forEach(b=>{const k=+b.dataset.ans;b.classList.toggle('on',FULL);b.textContent=FULL?'أخفِ الإجابة':'اعرض الإجابة';document.querySelectorAll(`#it${k} .bub`).forEach((x,j)=>x.classList.toggle('peek',FULL&&j===X[mi]._items[k].a))});
  ['fullBtn','mFull'].forEach(i=>{const b=$(i);if(b)b.textContent=FULL?(i==='mFull'?'إخفاء':'أخفِ الإجابة الكاملة'):(i==='mFull'?'الإجابة':'اعرض الإجابة كاملة')});if(FULL)$('sh0').scrollIntoView({behavior:'smooth'})}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -429,7 +434,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!
 $('mapBtn').onclick=()=>{$('drawer').hidden=!$('drawer').hidden};$('mapClose').onclick=()=>{$('drawer').hidden=true};
 function chip(id,cls){[$('ch'+id),$('mch'+id)].forEach(e=>{if(e){e.classList.remove('f','g','r','h');if(cls)e.classList.add(cls)}})}
 function prog(){const m=X[mi],R=S['m'+mi];let tot=0,dn=0;
- m.essay.forEach((q,qi)=>q.parts.forEach((p,pi)=>{const id=`${qi}-${pi}`;let full=true;p.checks.forEach((c,k)=>{tot++;const v=(R.ans[id]||[])[k];if(v!==undefined&&v!=='')dn++;else full=false});if(!R.done)chip(id,full?'f':'')}));
+ m.essay.forEach((q,qi)=>q.parts.forEach((p,pi)=>{const id=`${qi}-${pi}`;tot++;const full=(R.self||{})[id]!==undefined;if(full)dn++;if(!R.done)chip(id,full?'f':'')}));
  m._items.forEach((o,k)=>{tot++;if(R.obj[k]!==undefined){dn++;if(!R.done)chip('o'+k,'f')}});
  const pct=tot?dn/tot:0;$('rP').style.strokeDashoffset=276.5*(1-pct);
  if(!R.done){set('pv',AR(Math.round(pct*100))+'٪');set('pl','أُنجز');set('mProg',AR(dn)+'/'+AR(tot))}
@@ -443,12 +448,15 @@ $('sheets').addEventListener('input',e=>{const t=e.target;const R=S['m'+mi];
  if(t.dataset.rb!==undefined){(R.rub[t.dataset.rb]=R.rub[t.dataset.rb]||[])[+t.dataset.k]=t.checked;save();mark(false,true)}});
 $('sheets').addEventListener('click',e=>{const R=S['m'+mi];const b=e.target.closest('[data-o]');
  if(b&&!R.done){const k=+b.dataset.o,j=+b.dataset.j;R.obj[k]=j;save();document.querySelectorAll(`[data-o="${k}"]`).forEach(x=>x.classList.toggle('sel',+x.dataset.j===j));prog();return}
- const s=e.target.closest('[data-show]');if(s){const st=$('st'+s.dataset.show);st.hidden=!st.hidden;document.querySelectorAll(`[data-show="${s.dataset.show}"]`).forEach(x=>x.textContent=st.hidden?'شاهد الحل':'أخفِ الحل')}
+ const fs=e.target.closest('[data-first]');if(fs){const id=fs.dataset.first,st=$('st'+id);st.hidden=false;st.classList.remove('reveal');st.classList.add('one');$('sg'+id).hidden=false;st.scrollIntoView({behavior:'smooth',block:'nearest'});setShow(id);return}
+  const s=e.target.closest('[data-show]');if(s){const id=s.dataset.show,st=$('st'+id);if(st.hidden||st.classList.contains('one')){st.hidden=false;st.classList.remove('one');st.classList.remove('reveal');void st.offsetWidth;st.classList.add('reveal');$('sg'+id).hidden=false}else{st.hidden=true}setShow(id);return}
+  const g=e.target.closest('[data-sg]');if(g){const R=S['m'+mi];R.self=R.self||{};R.self[g.dataset.sg]=+g.dataset.v;save();document.querySelectorAll(`[data-sg="${g.dataset.sg}"]`).forEach(x=>x.classList.toggle('on',x===g));prog();if(R.done)mark(false,true);return}
  const tv=e.target.closest('[data-tv]');if(tv){try{window.parent.location.hash='ep-exam-'+mi+'-s'+tv.dataset.tv}catch(err){}}
  const an=e.target.closest('[data-ans]');if(an){const k=+an.dataset.ans;const on=an.classList.toggle('on');document.querySelectorAll(`#it${k} .bub`).forEach((x,j)=>x.classList.toggle('peek',on&&j===X[mi]._items[k].a));an.textContent=on?'أخفِ الإجابة':'اعرض الإجابة'}});
+function setShow(id){const st=$('st'+id);const b=document.querySelector(`.solrow [data-show="${id}"]`);if(b)b.textContent=st.hidden?'📘 اظهر الحل':(st.classList.contains('one')?'📘 اظهر الحل كاملًا':'📘 أخفِ الحل')}
 function submit(force){const m=X[mi],R=S['m'+mi];if(R.done)return;let empty=0;
- m.essay.forEach((q,qi)=>q.parts.forEach((p,pi)=>p.checks.forEach((c,k)=>{const v=(R.ans[`${qi}-${pi}`]||[])[k];if(v===undefined||v==='')empty++})));empty+=12-Object.keys(R.obj).length;
- if(!force&&empty>0){$('dlgT').textContent=`بقيت ${AR(empty)} خانة أو بند بلا إجابة. هل تريد تسليم الورقة للتصحيح الآن؟`;$('dlg').hidden=false;$('dlgN').focus();return}doSubmit()}
+ m.essay.forEach((q,qi)=>q.parts.forEach((p,pi)=>{if((R.self||{})[`${qi}-${pi}`]===undefined)empty++}));empty+=12-Object.keys(R.obj).length;
+ if(!force&&empty>0){$('dlgT').textContent=`بقيت ${AR(empty)} من البنود أو الأجزاء التي لم تقيّم حلّك فيها. هل تريد تسليم الورقة للتصحيح الآن؟`;$('dlg').hidden=false;$('dlgN').focus();return}doSubmit()}
 $('dlgY').onclick=()=>{$('dlg').hidden=true;doSubmit()};$('dlgN').onclick=()=>{$('dlg').hidden=true};
 function doSubmit(){const R=S['m'+mi];if(R.done)return;R.done=true;R.at=Date.now();clearInterval(tick);save();prog();mark(true)}
 
@@ -458,9 +466,7 @@ function noteFor(s,g){return s>=g?'أحسنت':s>=g/2?'جيد ، راجع ما �
 function mark(anim,quiet){
  const m=X[mi],R=S['m'+mi];let essay=0,obj=0;const per=[],les={},q=[];LES.forEach(l=>les[l]=[0,0]);
  m.essay.forEach((Q,qi)=>{let qs=0;Q.parts.forEach((p,pi)=>{const id=`${qi}-${pi}`;const a=R.ans[id]||[];let s=0;
-   p.checks.forEach((c,k)=>{const ok=c.opts?(a[k]!==undefined&&a[k]!==''&&+a[k]===c.a):okNum(a[k]??'',c.v);if(ok)s+=c.w;
-    q.push(()=>{const el=$(`mk${id}-${k}`);el.textContent=ok?'✓':'✗';el.classList.add('pop');$(`fd${id}-${k}`).classList.add(ok?'ok':'no');if(!ok)$(`cr${id}-${k}`).innerHTML=c.opts?c.opts[c.a]:AR(c.v)})});
-   p.rub.forEach((r,k)=>{if((R.rub[id]||[])[k])s+=r.w});
+   s=p.g*((R.self||{})[id]||0);
    qs+=s;les[p.les||'التقدير'][0]+=s;les[p.les||'التقدير'][1]+=p.g;
    q.push(()=>{const gr=$('gr'+id);if(gr){const mg=document.createElement('div');mg.className='margin'+(quiet?'':' pop');mg.id='mg'+id;mg.innerHTML=`${fmt(s)}<small>من ${AR(p.g)}</small>`;gr.replaceWith(mg)}else{$('mg'+id).innerHTML=`${fmt(s)}<small>من ${AR(p.g)}</small>`}
     const ft=$('ft'+id);const open=!$('st'+id).hidden;ft.innerHTML=`<span class="note">${noteFor(s,p.g)}</span>`;const rb=$('rb'+id);if(rb)rb.hidden=false;chip(id,s>=p.g?'g':s>0?'h':'r')})});
