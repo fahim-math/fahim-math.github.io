@@ -437,7 +437,7 @@ $('bSnd').onclick=()=>{snd=!snd;$('bSnd').innerHTML=snd?SON:SOFF;if(snd&&!AC){tr
 const VIEWS=['home','frame','player'];
 function showV(v){VIEWS.forEach(k=>$(k).hidden=k!==v)}
 function route(){const h=location.hash.slice(1);stop();
- if(h==='night'||h==='hall'){showV('frame');const src=h==='night'?'review.html':'hall.html';if(!$('ifr').src.endsWith(src))$('ifr').src=src;$('fTitle').textContent=h==='night'?'ليلة الاختبار':'قاعة الامتحان';$('fAlt').textContent=h==='night'?'شاهد الحلول ←':'شاهد نماذج الإجابة ←';$('fAlt').dataset.href=h==='night'?'studio-review':'studio-exam';return}
+ if(h==='night'||h==='hall'){showV('frame');const src=h==='night'?'review.html?v=1214b':'hall.html?v=1214b';if(!$('ifr').src.endsWith(src))$('ifr').src=src;$('fTitle').textContent=h==='night'?'ليلة الاختبار':'قاعة الامتحان';$('fAlt').textContent=h==='night'?'شاهد الحلول ←':'شاهد نماذج الإجابة ←';$('fAlt').dataset.href=h==='night'?'studio-review':'studio-exam';return}
  if(h.startsWith('ep-')){const mm=h.match(/^ep-(.+?)(?:-s(\d+))?$/);const e=mm&&EPS.find(x=>x.id===mm[1]);if(e){if(mm[2]&&!$('frame').hidden)lastStudio='hall';showV('player');openEp(e,mm[2]?+mm[2]:0);return}}
  showV('home');
  if(h.startsWith('studio-')){lastStudio=h;const t=$('sh-'+h.slice(7));if(t)requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}))}else window.scrollTo(0,0);
