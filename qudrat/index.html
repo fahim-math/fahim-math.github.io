@@ -121,6 +121,21 @@ main{padding:22px 0 60px}
 .streak.on{opacity:1;transform:translate(-50%,0)}
 .tstat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tstat span{background:#ffffff0d;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;color:var(--mut)}.tstat b{color:#fff}
 @media (prefers-reduced-motion:reduce){.conf{display:none}}
+.sol{margin-top:10px;border:1px solid #14b8a655;border-radius:14px;background:linear-gradient(160deg,#0f766e1f,#0e1628);overflow:hidden}
+.sol>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:800;color:#5eead4}
+.sol>summary::-webkit-details-marker{display:none}
+.sol>summary::before{content:"💡";font-size:16px}.sol>summary::after{content:"▾";margin-inline-start:auto;transition:transform .2s}.sol[open]>summary::after{transform:rotate(180deg)}
+.sb{padding:4px 16px 14px;display:grid;gap:6px;font-size:15.5px;line-height:1.75;color:#dbe6ff}
+.sb .m{direction:ltr;text-align:center;font:500 18px "Cambria Math","STIX Two Math","Times New Roman",serif;background:#ffffff0a;border-radius:10px;padding:6px 10px;color:#fff;overflow-x:auto;white-space:normal;word-spacing:2px}
+.sb .fin{margin-top:4px;font-weight:800;color:#86efac}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kb{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:linear-gradient(160deg,#0f766e33,#0e1628);border-radius:14px;padding:12px;text-decoration:none;color:var(--ink);font-weight:800;transition:transform .2s,border-color .2s}
+.kb:hover{transform:translateY(-2px);border-color:var(--tq)}.kb i{font-style:normal;font-size:20px}.kb small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+.kb.soon{opacity:.5;pointer-events:none}
+.keyhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.keystrip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;direction:ltr;margin:6px 0 16px}
+.keystrip span{border:1px solid var(--line);border-radius:10px;padding:4px 0;text-align:center;font-weight:800;background:#22c55e1f;color:#86efac;font-size:14px}.keystrip span small{display:block;color:var(--mut);font-size:11px}
+@media(max-width:560px){.keystrip{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .fb{margin-top:8px;font-weight:700;font-size:15px}.fb.ok{color:#86efac}.fb.bad{color:#fda4af}
 .pager{display:flex;gap:8px;justify-content:center;align-items:center;margin:10px 0 0}
 /* exam */
@@ -159,7 +174,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 14px 40px}
 .empty{border:1.5px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--mut)}
 </style>
 <div class="bar"><div class="wrap" id="bar">
- <button class="tab" data-go="home">الرئيسية</button><button class="tab" data-go="train">تدريب</button><button class="tab" data-go="quiz">اختبر نفسك</button><button class="tab" data-go="models">نماذج الاختبارات</button><span class="clock" id="clk" hidden></span>
+ <button class="tab" data-go="home">الرئيسية</button><button class="tab" data-go="train">تدريب</button><button class="tab" data-go="quiz">اختبر نفسك</button><button class="tab" data-go="models">نماذج الاختبارات</button><button class="tab" data-go="keys">نماذج الإجابة</button><span class="clock" id="clk" hidden></span>
 </div></div>
 <main><div class="wrap" id="view"><div class="empty">جارٍ تحميل الأسئلة…</div></div></main>
 <footer>قاعة القدرات – الرياضيات • 360 سؤالًا من 18 نموذجًا بمفاتيح إجاباتها • إعداد أ. فهيم اليوسفي • تقدّمك محفوظ في متصفحك فقط</footer>
@@ -185,22 +200,41 @@ function ring(){const s=stats(),p=s.n/B.length,C=2*Math.PI*78;
  $('#s1').textContent=s.n;$('#s2').textContent=Math.round(s.p*100)+'%';$('#s3').textContent=Object.values(S.m).filter(x=>x.done).length}
 function qcard(q,k,opt){opt=opt||{};const t=TY[q.t],chosen=opt.pick;
  let P=opt.live?S.a[id(q)]:null;if(P&&P.done===undefined&&!P.w)P={...P,done:true,w:P.c?[]:[P.v],legacy:true};
- const st=l=>{if(opt.review){if(l===q.a)return 'ok';if(l===chosen)return 'bad';return ''}
+ const st=l=>{if(opt.key)return l===q.a?'ok':'';if(opt.review){if(l===q.a)return 'ok';if(l===chosen)return 'bad';return ''}
   if(P){if(P.done&&l===q.a)return 'win';if((P.w||[]).includes(l))return 'x';return ''}return l===chosen?'on':''};
- const dis=l=>(opt.review||(P&&(P.done||(P.w||[]).includes(l))))?'disabled':'';
+ const dis=l=>(opt.key||opt.review||(P&&(P.done||(P.w||[]).includes(l))))?'disabled':'';
  let fb='',badge='',cls='';
- if(opt.review){fb=`<div class="fb ${chosen===q.a?'ok':'bad'}">${chosen===q.a?'إجابة صحيحة':(!chosen?'لم تُجب':'إجابة خاطئة')} – الإجابة الصحيحة ( ${q.a} )</div>`}
+ if(opt.key){fb=`<div class="fb ok">الإجابة الصحيحة ( ${q.a} )</div>`+solBox(q,true)}
+ else if(opt.review){fb=`<div class="fb ${chosen===q.a?'ok':'bad'}">${chosen===q.a?'إجابة صحيحة':(!chosen?'لم تُجب':'إجابة خاطئة')} – الإجابة الصحيحة ( ${q.a} )</div>`+solBox(q,false)}
  else if(P&&P.done){const n=(P.w||[]).length+1,first=n===1&&!P.shown;cls=' solved'+(first?' first':'');
   badge=P.shown?'':`<span class="badge ${first?'gold':''}">${first?'★ ممتاز! صحيح من أول محاولة':'✓ صحيح'}</span>`;
-  fb=`<div class="fb ok">${P.shown?'الإجابة الصحيحة هي':'أحسنت، الإجابة الصحيحة'} ( ${q.a} )<span class="tries">${P.shown?'تم إظهارها':first?'من المحاولة الأولى':'من المحاولة '+n}</span> <button class="redo" data-redo>أعد حل السؤال</button></div>`}
+  fb=`<div class="fb ok">${P.shown?'الإجابة الصحيحة هي':'أحسنت، الإجابة الصحيحة'} ( ${q.a} )<span class="tries">${P.shown?'تم إظهارها':first?'من المحاولة الأولى':'من المحاولة '+n}</span> <button class="redo" data-redo>أعد حل السؤال</button></div>`+solBox(q,false)}
  else if(P&&(P.w||[]).length){const n=P.w.length;fb=`<div class="fb try">✗ ليست هذه، حاول مرة أخرى<span class="tries">المحاولة ${n+1}</span>${n>=2?' <button class="reveal" data-reveal>أظهر الإجابة</button>':''}</div>`}
  return `<article class="q${cls}" data-q="${id(q)}">${badge}<div class="qh"><span class="no">${k}</span><span>النموذج ${q.m} • السؤال ${q.n}</span><span class="tg" style="background:${t[4]}">${t[0]}</span></div>
  <div class="paper"><img data-m="${q.m}" data-n="${q.n}" width="${q.w}" height="${q.h}" alt="السؤال ${q.n} من النموذج ${q.m}"></div>
  <div class="ans">${['a','b','c','d'].map(l=>`<button class="ab ${st(l)}" data-v="${l}" ${dis(l)}>${l}</button>`).join('')}</div>${fb}</article>`}
+
+const SOLM=[1];const SL={};
+const solPack=m=>SL[m]||(SL[m]=fetch(`s/m${String(m).padStart(2,'0')}.json`).then(r=>r.json()));
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function solBox(q,open){if(!SOLM.includes(q.m))return '';return `<details class="sol" data-sm="${q.m}" data-sn="${q.n}"${open?' open':''}><summary>عرض الحل خطوة بخطوة</summary><div class="sb"><span class="sub" style="margin:0">جارٍ التحميل…</span></div></details>`}
+function fillSol(d){if(d.dataset.f)return;d.dataset.f=1;solPack(+d.dataset.sm).then(S=>{const L=S[d.dataset.sn]||[],q=B.find(x=>x.m==d.dataset.sm&&x.n==d.dataset.sn);
+ d.querySelector('.sb').innerHTML=L.map(l=>l.startsWith('$')?`<div class="m">${esc(l.slice(1).trim())}</div>`:`<div>${esc(l)}</div>`).join('')+`<div class="fin">الإجابة الصحيحة: ( ${q.a} )</div>`})}
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('sol')&&d.open)fillSol(d)},true);
+new MutationObserver(()=>document.querySelectorAll('details.sol[open]:not([data-f])').forEach(fillSol)).observe(document.getElementById('view'),{childList:true,subtree:true});
+function keys(){V.innerHTML=`<h2 class="h2">نماذج الإجابة</h2><p class="sub">حل مفصّل خطوة بخطوة لكل سؤال في النماذج الثمانية عشر، إعداد أ. فهيم اليوسفي.</p>
+ <div class="keys">${Array.from({length:18},(_,i)=>{const m=i+1,ok=SOLM.includes(m);return `<a class="kb${ok?'':' soon'}" href="#key-${m}"><i>${ok?'📘':'⏳'}</i><span>النموذج ${m}<small>${ok?'الحل المفصّل جاهز':'قريبًا'}</small></span></a>`}).join('')}</div>`;V.dataset.mode='keys'}
+function keyModel(m){const qs=B.filter(q=>q.m===m).sort((a,b)=>a.n-b.n);
+ V.innerHTML=`<div class="keyhead"><h2 class="h2" style="margin:0">نموذج إجابة النموذج ${m}</h2><a class="btn o" href="#keys">كل نماذج الإجابة</a></div>
+ <p class="sub">مفتاح الإجابة، ثم حل كل سؤال خطوة بخطوة.</p>
+ <div class="keystrip">${qs.map(q=>`<span><small>${q.n}</small>${q.a}</span>`).join('')}</div>
+ ${qs.map(q=>qcard(q,q.n,{key:true})).join('')}
+ <div class="row" style="justify-content:center;margin-top:10px">${m>1?`<a class="btn o" href="#key-${m-1}">→ النموذج ${m-1}</a>`:''}<button class="btn g" data-model="${m}">اختبر نفسك في هذا النموذج</button>${m<18?`<a class="btn" href="#key-${m+1}">النموذج ${m+1} ←</a>`:''}</div>`;V.dataset.mode='key'}
 /* ---------- home ---------- */
 function home(){const cnt=t=>B.filter(q=>q.t===t).length,done=t=>B.filter(q=>q.t===t&&S.a[id(q)]).length;
  V.innerHTML=`<h2 class="h2">أنواع الأسئلة</h2><p class="sub">اختر نوعًا لتتدرّب على كل أسئلته من النماذج الثمانية عشر. يُصحَّح كل سؤال لحظة اختيارك.</p>
  <div class="types">${ORDER.map(t=>`<button class="ty" data-type="${t}" style="--g:${TY[t][3]}"><span class="sym">${TY[t][2]}</span><b>${TY[t][0]}</b><span>${TY[t][1]} • ${cnt(t)} سؤالًا</span><span class="pb"><i style="width:${Math.round(done(t)/cnt(t)*100)}%"></i></span></button>`).join('')}</div>
+ <a class="kb" href="#keys" style="margin:18px 0 0;max-width:420px"><i>📘</i><span>نماذج الإجابة – حل مفصّل خطوة بخطوة<small>لكل سؤال في النماذج الثمانية عشر</small></span></a>
  <h2 class="h2" style="margin-top:28px">نماذج الاختبارات</h2><p class="sub">كل نموذج 20 سؤالًا كما في الاختبار، بمؤقت وورقة إجابة وكشف درجات.</p>${board()}`}
 function board(){return `<div class="board">${Array.from({length:18},(_,i)=>{const m=i+1,r=S.m[m];return `<button class="md" data-model="${m}"><span class="k">نموذج</span><b>النموذج ${m}</b><span class="k">20 سؤالًا</span>${r&&r.best!=null?`<span class="best">${r.best} / 20</span>`:''}<span class="st">${r&&r.done?'أدّيته – أعد المحاولة':r&&r.run?'قيد الحل – تابع':'ابدأ الاختبار'}</span></button>`}).join('')}</div>`}
 /* ---------- training ---------- */
@@ -263,7 +297,7 @@ function result(){const C=S.cur,qs=C.qs.map(byId),n=qs.length,sc=C.score,p=sc/n;
  <h2 class="h2">مراجعة الإجابات</h2><p class="sub">الأخضر الإجابة الصحيحة، والأحمر اختيارك إن كان خاطئًا.</p>
  ${qs.map((q,k)=>qcard(q,k+1,{review:true,pick:C.pick[id(q)]})).join('')}`;V.dataset.mode='result'}
 function models(){V.innerHTML=`<h2 class="h2">نماذج الاختبارات</h2><p class="sub">18 نموذجًا، كل نموذج 20 سؤالًا. اختر مدة الاختبار ثم افتح النموذج.</p>
- <div class="chips" id="mins">${[30,45,60].map(k=>`<button class="chip" data-min="${k}" aria-pressed="${(S.mins||30)===k}">${k} دقيقة</button>`).join('')}</div>${board()}`;V.dataset.mode='models';
+ <div class="chips" id="mins">${[30,45,60].map(k=>`<button class="chip" data-min="${k}" aria-pressed="${(S.mins||30)===k}">${k} دقيقة</button>`).join('')}</div>${board()}<h2 class="h2" style="margin-top:26px">نماذج الإجابة</h2><p class="sub">الحل المفصّل لكل نموذج.</p><a class="btn g" href="#keys">افتح نماذج الإجابة</a>`;V.dataset.mode='models';
  $('#mins').onclick=e=>{const b=e.target.closest('[data-min]');if(!b)return;S.mins=+b.dataset.min;save();models()}}
 
 let STREAK=0;
@@ -292,8 +326,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(V.dataset.mode!=='exam')return;if(e.key==='ArrowLeft'&&S.cur.i+1<S.cur.qs.length){S.cur.i++;exam()}else if(e.key==='ArrowRight'&&S.cur.i>0){S.cur.i--;exam()}else if('abcd'.includes(e.key)&&e.key.length===1){S.cur.pick[S.cur.qs[S.cur.i]]=e.key;save();exam()}});
 function route(){clearInterval(timer);$('#clk').hidden=true;const h=location.hash.slice(1)||'home';
- if(h==='train')train();else if(h.startsWith('train-'))train(h.slice(6));else if(h==='quiz')quizSetup();else if(h==='models')models();else if(h==='exam')exam();else home();
- document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',String(h.startsWith(t.dataset.go)||(h==='exam'&&t.dataset.go==='models'&&S.cur&&S.cur.kind==='model')||(h==='exam'&&t.dataset.go==='quiz'&&S.cur&&S.cur.kind==='quiz'))));
+ if(h==='train')train();else if(h.startsWith('train-'))train(h.slice(6));else if(h==='quiz')quizSetup();else if(h==='models')models();else if(h==='exam')exam();else if(h==='keys')keys();else if(h.startsWith('key-'))keyModel(+h.slice(4));else home();
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',String((h.startsWith('key-')&&t.dataset.go==='keys')||h.startsWith(t.dataset.go)&&!(t.dataset.go==='key')||(h==='exam'&&t.dataset.go==='models'&&S.cur&&S.cur.kind==='model')||(h==='exam'&&t.dataset.go==='quiz'&&S.cur&&S.cur.kind==='quiz'))));
  if(h!=='home')document.querySelector('.bar').scrollIntoView({behavior:'smooth'})}
 addEventListener('hashchange',route);
 fetch('bank.json').then(r=>r.json()).then(d=>{B=d;ring();route()}).catch(()=>{V.innerHTML='<div class="empty">تعذّر تحميل الأسئلة، أعد تحميل الصفحة.</div>'});
