@@ -122,6 +122,7 @@ main{padding:22px 0 60px}
 .tstat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tstat span{background:#ffffff0d;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;color:var(--mut)}.tstat b{color:#fff}
 @media (prefers-reduced-motion:reduce){.conf{display:none}}
 .sol .sb{font-family:Kufi,Cairo,sans-serif;font-weight:500}.sol .sb .m{font-family:MathB,Kufi,sans-serif;font-weight:700;color:#fff}.sol.qk{border-color:#f5b94266;background:linear-gradient(160deg,#f5b9421a,#0e1628)}.sol.qk>summary{color:#fcd34d}.sol.qk>summary::before{content:""}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em;line-height:1.25;direction:ltr;unicode-bidi:isolate}.fr>span{padding:0 3px;white-space:nowrap}.fr>span:first-child{border-bottom:1.6px solid currentColor;padding-bottom:1px}.fr>span:last-child{padding-top:1px}.fr .fr{font-size:.9em}sup{font-size:.68em;line-height:0}
 .tips{display:grid;gap:14px;font-family:Kufi,Cairo,system-ui,sans-serif}.tip{border:1px solid #f5b94240;border-radius:16px;padding:16px 18px;background:#0e1628}.tip h3{margin:0 0 8px;color:#fcd34d;font-size:19px;font-weight:800;line-height:1.6}.tip p{margin:4px 0;font-size:17px;font-weight:500;line-height:2;color:#f1f5ff}.tip .m{direction:ltr;text-align:left;font-family:MathB,Kufi,sans-serif;font-size:16.5px;font-weight:700;color:#ffffff;letter-spacing:.2px;line-height:1.8;background:#0b1220;border:1px solid #2a3a5c;border-radius:10px;padding:8px 12px;margin:8px 0 2px;white-space:normal}
 .sol{margin-top:10px;border:1px solid #14b8a655;border-radius:14px;background:linear-gradient(160deg,#0f766e1f,#0e1628);overflow:hidden}
 .sol>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:800;color:#5eead4}
@@ -219,9 +220,30 @@ function qcard(q,k,opt){opt=opt||{};const t=TY[q.t],chosen=opt.pick;
 const SOLM=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];const SL={};
 const solPack=m=>SL[m]||(SL[m]=fetch(`s/m${String(m).padStart(2,'0')}.json`).then(r=>r.json()));
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const FR=(()=>{const E=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TK=/[A-Za-z0-9.²³⁴⁵⁶⁷⁸⁹⁰¹⁻ⁿˣʸ√∛∜π∞₀-₉\u0001-\u0003\uE000-\uF8FF′″]/,UN=new Set(['km','h','m','s','min','kg','g','cm','ml','L']);
+const OP={'(':')','[':']'},CL={')':'(',']':'['};
+function back(s,i){let j=i;while(j>=0){const c=s[j];if(CL[c]){let d=0;for(;j>=0;j--){if(s[j]===c)d++;else if(s[j]===CL[c]){d--;if(!d)break}}if(j<0)return -1;j--;continue}if(TK.test(c)){j--;continue}break}return j+1}
+function fwd(s,i){let j=i;while(j<s.length){const c=s[j];if(OP[c]){let d=0;for(;j<s.length;j++){if(s[j]===c)d++;else if(s[j]===OP[c]){d--;if(!d)break}}if(j>=s.length)return -1;j++;continue}if(c==='.'&&!/[0-9]/.test(s[j+1]||''))break;if(TK.test(c)){j++;continue}break}return j}
+function strip(t){if(t.length>1&&OP[t[0]]&&t[t.length-1]===OP[t[0]]){let d=0;for(let k=0;k<t.length;k++){if(t[k]===t[0])d++;else if(t[k]===OP[t[0]])d--;if(!d&&k<t.length-1)return t}return t.slice(1,-1)}return t}
+function conv(s){for(let guard=0;guard<40;guard++){let found=false;for(let i=0;i<s.length;i++){if(s[i]!=='/')continue;let a=i-1;if(s[a]===' ')a--;let b=i+1;if(s[b]===' ')b++;if(a<0||b>=s.length)continue;const L0=back(s,a),R1=fwd(s,b);if(L0<0||R1<0||L0>a||R1<=b)continue;
+ const l=s.slice(L0,a+1),r=s.slice(b,R1);if(UN.has(l)||UN.has(r)&&/^[0-9a-z]*[a-z]$/.test(l)===false&&/^[a-z]+$/.test(r))continue;if(UN.has(r)&&/^[a-z]+$/.test(r)&&/[A-Za-z]$/.test(l)&&UN.has(l.replace(/[^a-z]/g,'')))continue;
+ const id=FR.store.push([strip(l),strip(r)])-1;s=s.slice(0,L0)+'\u0003'+String.fromCharCode(0xE000+id)+s.slice(R1);found=true;break}if(!found)break}return s}
+function render(s){return E(s).replace(/\u0003([-])/g,(m,c)=>{const[n,d]=FR.store[c.charCodeAt(0)-0xE000];return `<span class="fr"><span>${render(n)}</span><span>${render(d)}</span></span>`}).replace(/\u0001([-])/g,(m,c)=>`<sup>${E(FR.sup[c.charCodeAt(0)-0xE000])}</sup>`)}
+function pre(s){FR.store=[];FR.sup=[];
+ // exponents ^( ... ) -> placeholder
+ let out='';for(let i=0;i<s.length;i++){if(s[i]==='^'&&s[i+1]==='('){let d=0,j=i+1;for(;j<s.length;j++){if(s[j]==='(')d++;else if(s[j]===')'){d--;if(!d)break}}const inner=s.slice(i+2,j);out+='\u0001'+String.fromCharCode(0xE000+FR.sup.push(inner)-1);i=j;continue}out+=s[i]}
+ return out}
+function fmt(s){return render(conv(pre(s)))}
+function fmtT(s){const c=conv(pre(s));let o='',re=/[^\u0600-\u06FF]+/g,last=0,m;
+ while((m=re.exec(c))){o+=E(c.slice(last,m.index));const run=m[0],a=run.match(/^[\s،؛:.!؟()«»]*/)[0],z=run.slice(a.length).match(/[\s،؛:.!؟«»]*$/)[0],core=run.slice(a.length,run.length-z.length);
+  o+=E(a)+(/[A-Za-z0-9\u0001\u0003∅ℜ]/.test(core)?`<bdi dir="ltr">${render(core)}</bdi>`:render(core))+E(z);last=m.index+run.length}
+ return o+E(c.slice(last))}
+return {fmt,fmtT,store:[],sup:[]}})();
+
 function solBox(q,open){if(!SOLM.includes(q.m))return '';const a=`data-sm="${q.m}" data-sn="${q.n}"`;return `<details class="sol qk" ${a}${open?' open':''}><summary>⚡ الحل الذكي السريع</summary><div class="sb"><span class="sub" style="margin:0">جارٍ التحميل…</span></div></details><details class="sol" ${a}><summary>عرض الحل خطوة بخطوة</summary><div class="sb"><span class="sub" style="margin:0">جارٍ التحميل…</span></div></details>`}
 function fillSol(d){if(d.dataset.f)return;d.dataset.f=1;solPack(+d.dataset.sm).then(S=>{const qk=d.classList.contains('qk'),L=S[(qk?'q':'')+d.dataset.sn]||[],q=B.find(x=>x.m==d.dataset.sm&&x.n==d.dataset.sn);
- d.querySelector('.sb').innerHTML=L.map(l=>l.startsWith('$')?`<div class="m">${esc(l.slice(1).trim())}</div>`:`<div>${esc(l)}</div>`).join('')+`<div class="fin">${qk?'⚡ ':''}الإجابة الصحيحة: ( ${q.a} )</div>`})}
+ d.querySelector('.sb').innerHTML=L.map(l=>l.startsWith('$')?`<div class="m">${FR.fmt(l.slice(1).trim())}</div>`:`<div>${FR.fmtT(l)}</div>`).join('')+`<div class="fin">${qk?'⚡ ':''}الإجابة الصحيحة: ( ${q.a} )</div>`})}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('sol')&&d.open)fillSol(d)},true);
 new MutationObserver(()=>document.querySelectorAll('details.sol[open]:not([data-f])').forEach(fillSol)).observe(document.getElementById('view'),{childList:true,subtree:true});
 function keys(){V.innerHTML=`<h2 class="h2">نماذج الإجابة</h2><p class="sub">حل مفصّل خطوة بخطوة لكل سؤال في النماذج الثمانية عشر، إعداد أ. فهيم اليوسفي.</p>
@@ -349,7 +371,7 @@ const TIPS=[
 ['١٩. الأعمار والأعداد المتتالية','اجعل المجهول هو الأصغر واكتب الباقين بدلالته؛ أو قسّم المجموع على العدد لتحصل على الأوسط مباشرة.','45 ÷ 3 = 15 ⇒ 14 × 15 × 16 = 3360'],
 ['٢٠. الوقت أهم من الطريقة','إن لم يظهر الحل خلال 30 ثانية: استبعد الخيارات المستحيلة (إشارة، حجم، وحدة) ثم عوّض فيما بقي.','']];
 function tips(){V.innerHTML=`<section class="card"><h2 style="margin:0 0 6px">⚡ حيل الحل السريع في القدرات</h2><p class="sub">عشرون فكرة تختصر معظم أسئلة الرياضيات في اختبار القدرات. طبّقها، ثم افتح «⚡ الحل الذكي» تحت أي سؤال لترى الحيلة مستخدمة.</p>
-<div class="tips">${TIPS.map(([t,p,m])=>`<div class="tip"><h3>${t}</h3><p>${p}</p>${m?`<div class="m">${m}</div>`:''}</div>`).join('')}</div>
+<div class="tips">${TIPS.map(([t,p,m])=>`<div class="tip"><h3>${FR.fmtT(t)}</h3><p>${FR.fmtT(p)}</p>${m?`<div class="m">${FR.fmt(m)}</div>`:''}</div>`).join('')}</div>
 <div class="row" style="justify-content:center;margin-top:14px"><a class="btn g" href="#train">طبّق الآن في التدريب</a><a class="btn o" href="#keys">نماذج الإجابة</a></div></section>`;V.dataset.mode='tips';scrollTo(0,0)}
 
 function route(){clearInterval(timer);$('#clk').hidden=true;const h=location.hash.slice(1)||'home';
