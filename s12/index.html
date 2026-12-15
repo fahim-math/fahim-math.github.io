@@ -100,13 +100,15 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 14px 46px}
  <h2 style="font:800 clamp(24px,5vw,32px) Cairo,sans-serif;margin:0 0 6px;color:#fff">🎬 حلقات الفيديو – ليلة الاختبار</h2>
  <p style="color:var(--mut);margin:0 0 14px;line-height:1.8">حلقات مصوّرة بصوت الأستاذ فهيم اليوسفي: القواعد الذهبية، ثم تحدّي السرعة، ثم المسائل الكبرى خطوة بخطوة.</p>
  <div style="display:grid;gap:14px">
-  <div style="border-radius:18px;overflow:hidden;border:1px solid #ffffff22;background:#000"><video id="v12" controls playsinline preload="metadata" controlslist="nodownload" poster="video/ep1.jpg?v=1" style="width:100%;display:block;aspect-ratio:16/9"><source src="video/ep1.mp4?v=1" type="video/mp4"></video></div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px">
-   <span style="padding:6px 14px;border-radius:999px;background:var(--gold);color:#1b1300;font-weight:800">الحلقة 1 · النهايات والاتصال</span>
-   <span style="padding:6px 14px;border-radius:999px;background:#ffffff14;color:var(--mut)">الحلقة 2 · الاشتقاق – قريبًا</span>
-   <span style="padding:6px 14px;border-radius:999px;background:#ffffff14;color:var(--mut)">الحلقة 3 · تطبيقات الاشتقاق – قريبًا</span>
-   <span style="padding:6px 14px;border-radius:999px;background:#ffffff14;color:var(--mut)">الحلقة 4 · الإحصاء – قريبًا</span>
+  <div style="border-radius:18px;overflow:hidden;border:1px solid #ffffff22;background:#000"><video id="v12" controls playsinline preload="metadata" controlslist="nodownload" poster="video/ep1.jpg?v=1" style="width:100%;display:block;aspect-ratio:16/9"><source src="video/ep1.mp4?v=2" type="video/mp4"></video></div>
+  <div id="epbs" style="display:flex;flex-wrap:wrap;gap:8px">
+   <button class="epb" data-e="1">الحلقة 1 · النهايات والاتصال</button>
+   <button class="epb" data-e="2">الحلقة 2 · الاشتقاق</button>
+   <button class="epb" data-e="3">الحلقة 3 · تطبيقات الاشتقاق</button>
+   <button class="epb" data-e="4">الحلقة 4 · الإحصاء</button>
   </div>
+  <style>.epb{padding:6px 14px;border-radius:999px;border:0;background:#ffffff14;color:var(--mut);font:700 15px Cairo,sans-serif;cursor:pointer}.epb.on{background:var(--gold);color:#1b1300;font-weight:800}</style>
+  <script>(function(){var v=document.getElementById('v12'),bs=document.querySelectorAll('.epb');function go(n,play){bs.forEach(function(b){b.classList.toggle('on',+b.dataset.e===n)});v.poster='video/ep'+n+'.jpg?v=1';v.src='video/ep'+n+'.mp4?v=2';v.load();if(play)v.play().catch(function(){})}bs.forEach(function(b){b.onclick=function(){go(+b.dataset.e,true)}});go(1,false)})();</script>
  </div>
 </section>
 <div class="grid" id="grid"><div class="loading">جارٍ تجهيز الحلقات…</div></div>
