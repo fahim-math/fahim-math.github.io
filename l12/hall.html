@@ -515,7 +515,7 @@ $('decode').onclick=()=>{const r=decode($('codeIn').value);const o=$('decOut');i
  const ds=new Date(day*86400000).toLocaleDateString('ar-KW',{year:'numeric',month:'long',day:'numeric'});
  o.innerHTML=`<div class="res" style="margin:0"><div style="font-size:48px;font-weight:800;color:var(--brass);line-height:1.1">${fmt(r.score)} <span style="font-size:20px;color:var(--mut)">/ ٦٠</span></div><p style="margin:6px 0 0">النموذج ( ${ML[r.i]} ) • تاريخ التسليم: ${ds}</p></div>`};
 
-fetch('exams.json').then(r=>r.json()).then(d=>{X=d;home()}).catch(()=>{$('fan').innerHTML='<p>تعذّر تحميل النماذج، أعد فتح الصفحة.</p>'});
+fetch('exams.json?v=1215').then(r=>r.json()).then(d=>{X=d;home()}).catch(()=>{$('fan').innerHTML='<p>تعذّر تحميل النماذج، أعد فتح الصفحة.</p>'});
 }
 </script>
 <style id="fitfx">.fr .nu,.fr .de,.sq .rad{white-space:nowrap}.fitL{white-space:nowrap}</style>

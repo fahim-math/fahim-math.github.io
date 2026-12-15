@@ -437,7 +437,7 @@ $('bSnd').onclick=()=>{snd=!snd;$('bSnd').innerHTML=snd?SON:SOFF;if(snd&&!AC){tr
 const VIEWS=['home','frame','player'];
 function showV(v){VIEWS.forEach(k=>$(k).hidden=k!==v)}
 function route(){const h=location.hash.slice(1);stop();
- if(h==='night'||h==='hall'){showV('frame');const src=h==='night'?'review.html?v=1214b':'hall.html?v=1214b';if(!$('ifr').src.endsWith(src))$('ifr').src=src;$('fTitle').textContent=h==='night'?'ليلة الاختبار':'قاعة الامتحان';$('fAlt').textContent=h==='night'?'شاهد الحلول ←':'شاهد نماذج الإجابة ←';$('fAlt').dataset.href=h==='night'?'studio-review':'studio-exam';return}
+ if(h==='night'||h==='hall'){showV('frame');const src=h==='night'?'review.html?v=1215':'hall.html?v=1215';if(!$('ifr').src.endsWith(src))$('ifr').src=src;$('fTitle').textContent=h==='night'?'ليلة الاختبار':'قاعة الامتحان';$('fAlt').textContent=h==='night'?'شاهد الحلول ←':'شاهد نماذج الإجابة ←';$('fAlt').dataset.href=h==='night'?'studio-review':'studio-exam';return}
  if(h.startsWith('ep-')){const mm=h.match(/^ep-(.+?)(?:-s(\d+))?$/);const e=mm&&EPS.find(x=>x.id===mm[1]);if(e){if(mm[2]&&!$('frame').hidden)lastStudio='hall';showV('player');openEp(e,mm[2]?+mm[2]:0);return}}
  showV('home');
  if(h.startsWith('studio-')){lastStudio=h;const t=$('sh-'+h.slice(7));if(t)requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}))}else window.scrollTo(0,0);
@@ -554,7 +554,7 @@ $('stage').addEventListener('click',e=>{if(e.target.closest('button'))return;pla
 document.addEventListener('keydown',e=>{if($('player').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();playing?pause():play()}else if(e.key==='ArrowLeft'){e.preventDefault();next()}else if(e.key==='ArrowRight'){e.preventDefault();prev()}});
 let tx=null;$('stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('stage').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60){dx>0?next():prev()}tx=null});
 
-fetch('episodes.json').then(r=>r.json()).then(d=>{EPS=d;route()}).catch(()=>{$('row-unit').innerHTML='<p>تعذّر تحميل الحلقات، أعد فتح الصفحة.</p>'});
+fetch('episodes.json?v=1215').then(r=>r.json()).then(d=>{EPS=d;route()}).catch(()=>{$('row-unit').innerHTML='<p>تعذّر تحميل الحلقات، أعد فتح الصفحة.</p>'});
 }
 </script>
 <script src="/anim/tbl.js" defer></script><script src="/anim/calc.js" defer></script>

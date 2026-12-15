@@ -438,7 +438,7 @@ function renderHome(){
 $('stations').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;show(b.dataset.go);document.querySelector('.tabs').scrollIntoView({behavior:'smooth'})});
 
 function renderAll(){renderObj();renderEss();renderSum();mockBest();drawSky()}
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;renderAll();const h=location.hash.slice(1);show(tabs.some(t=>t.dataset.p===h)?h:'mock')}).catch(()=>{document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="box">تعذّر تحميل الأسئلة، أعد فتح الصفحة.</div>')});
+fetch('data.json?v=1215').then(r=>r.json()).then(d=>{D=d;renderAll();const h=location.hash.slice(1);show(tabs.some(t=>t.dataset.p===h)?h:'mock')}).catch(()=>{document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="box">تعذّر تحميل الأسئلة، أعد فتح الصفحة.</div>')});
 }
 </script>
 <style id="stfix">table.st{height:auto!important;overflow:visible;border-radius:0!important;color:inherit!important;font-family:inherit!important;box-shadow:none!important;background:none!important;padding:0!important;transform:none!important}table.st::before,table.st::after{content:none!important;display:none!important}table.st:last-child{grid-column:auto;justify-self:auto;width:max-content}.sol table.st{display:block;max-width:100%;overflow-x:auto;width:max-content;margin-inline:auto}</style><style id="fitfx">.fr .nu,.fr .de,.sq .rad{white-space:nowrap}.fitL{white-space:nowrap}</style>
