@@ -150,7 +150,7 @@ function poster(u){const B=build(u),p=P[u]||{},pc=p.max?Math.min(1,(p.max+1)/B.i
  <div class="pb" title="ما شاهدته من الحلقة"><i style="width:${Math.round(pc*100)}%"></i></div></div></article>`}
 function render(){$('#grid').innerHTML=[1,2,3,4].map(poster).join('');KM($('#grid'))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b||!D)return;play(+b.dataset.u,+b.dataset.c)});
-fetch('review/data.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{$('#grid').innerHTML='<div class="loading">تعذّر تحميل الحلقات، أعد تحميل الصفحة.</div>'});
+fetch('review/data.json').then(r=>r.json()).then(d=>{D=d;render();const m=/^#ep-(\d)$/.exec(location.hash);if(m)play(+m[1],0)}).catch(()=>{$('#grid').innerHTML='<div class="loading">تعذّر تحميل الحلقات، أعد تحميل الصفحة.</div>'});
 }
 </script>
 <script src="/anim/tbl.js" defer></script><script src="/anim/calc.js" defer></script>
