@@ -145,7 +145,7 @@ const v=document.getElementById('v');let cur=0,sp=1;
 function grid(){document.getElementById('grid').innerHTML=EP.map((e,i)=>{const st=S[e.n]||{};const pc=st.d?Math.min(100,Math.round(st.t/st.d*100)):0;
  return `<button class="ep ${i===cur?'on':''}" data-i="${i}" aria-label="الحلقة ${e.n}: ${e.t}"><div class="thumb"><img src="${e.p}" alt=""><div class="pl"><i>▶</i></div><span class="num">${e.n}</span><span class="dur">${e.d}</span>${st.done?'<span class="seen">✓ شوهدت</span>':''}${pc&&!st.done?`<span class="bar"><i style="width:${pc}%"></i></span>`:''}</div>
  <div class="b"><span class="n">الحلقة ${e.n}</span><h3>${e.t}</h3><ul>${e.les.map(l=>`<li>${l}</li>`).join('')}</ul><div class="m"><span>${e.c[0]} قواعد ذهبية</span><span>${e.c[1]} بندًا موضوعيًا</span><span>${e.c[2]} مسائل مقالية</span></div></div></button>`;}).join('');}
-function load(i,play){cur=i;const e=EP[i];v.src='ep'+e.n+'.mp4?v='+'full3';v.poster=e.p;v.playbackRate=sp;
+function load(i,play){cur=i;const e=EP[i];v.src='ep'+e.n+'.mp4?v='+'full4';v.poster=e.p;v.playbackRate=sp;
  document.getElementById('tt').textContent='الحلقة '+e.n+' · '+e.t;document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===EP.length-1;
  const st=S[e.n];v.onloadedmetadata=()=>{if(st&&st.t&&!st.done&&st.t<v.duration-5)v.currentTime=st.t;v.playbackRate=sp;};
  grid();if(play){v.play().catch(()=>{});}}
