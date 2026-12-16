@@ -431,7 +431,7 @@ $('bSnd').innerHTML=SOFF;
 /* ---------- teacher voice ---------- */
 let VO={},vo=true,au=new Audio(),aKey=null,aDone=true,tDone=true,vt=null,gapT=null;au.preload='auto';
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',MICX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" opacity=".45"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/></svg>';
-fetch('vo.json?v=1216').then(r=>r.json()).then(d=>{VO=d}).catch(()=>{});
+fetch('vo.json?v=1216b').then(r=>r.json()).then(d=>{VO=d}).catch(()=>{});
 function vkey(){const v=ep&&VO[ep.id];return v&&v[si]?v[si][bi]||null:null}
 function adv(){if(playing&&tDone&&aDone)next()}
 function vStop(){clearTimeout(vt);clearTimeout(gapT);try{au.pause()}catch(e){}}
