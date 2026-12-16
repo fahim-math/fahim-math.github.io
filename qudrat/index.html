@@ -10,187 +10,264 @@
 <link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Caveat:wght@700&display=swap">
 <style>
-/* VOICE: focused, exam-day calm with a coach's energy
-   IDEA: a gate to university – a departures board of question types and sealed exam papers
-   PICTURE: six glowing topic tiles with their own math sign, a stat ring, and an exam-board of 18 models
-   COLOUR and TYPE: night slate #0b1220, turquoise #14b8a6, gold #f5b83d, coral #f0566a for wrong; Cairo
-   LAYOUT: hero with three modes → topic grid → models board; working views open in place */
-@font-face{font-family:Samt;src:url(samt.ttf)}@font-face{font-family:Kufi;src:url(kufi.woff) format('woff');font-weight:100 900;font-display:swap}@font-face{font-family:MathB;src:url(mathb.woff) format('woff');font-display:swap}
-:root{color-scheme:dark;--bg:#0b1220;--card:#121b2e;--line:#22304d;--ink:#eaf1ff;--mut:#9aa9c7;--tq:#14b8a6;--gold:#f5b83d;--bad:#f0566a;--ok:#22c55e}
+/* IDEA: the answer sheet (OMR) of the aptitude test — cool exam paper, form-red print, graphite-filled bubbles.
+   TYPE: Alexandria (display, numbers) + IBM Plex Sans Arabic (text). One bold moment: the live answer sheet in the hero. */
+@font-face{font-family:Samt;src:url(samt.ttf)}
+@font-face{font-family:Kufi;src:url(kufi.woff) format('woff');font-weight:100 900;font-display:swap}
+@font-face{font-family:MathB;src:url(mathb.woff) format('woff');font-display:swap}
+@font-face{font-family:Alexandria;src:url(f/alexandria-arabic-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Alexandria;src:url(f/alexandria-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Plex;src:url(f/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Plex;src:url(f/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Plex;src:url(f/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2');font-weight:700 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Plex;src:url(f/ibm-plex-sans-arabic-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Plex;src:url(f/ibm-plex-sans-arabic-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Plex;src:url(f/ibm-plex-sans-arabic-latin-700-normal.woff2) format('woff2');font-weight:700 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+:root{color-scheme:light;
+ --paper:#EDF0F6;--sheet:#FFFFFF;--ink:#151B45;--mut:#5B6384;--line:#D8DDE9;--line2:#C3CADB;
+ --red:#D7263D;--red-t:#FCE6E9;--lead:#2B3045;--ok:#0E9468;--ok-t:#DDF4EA;--bad:#D7263D;--hi:#FFD54A;
+ --disp:Alexandria,Plex,system-ui,sans-serif;--text:Plex,system-ui,sans-serif;
+ --tq:var(--ink);--gold:var(--hi)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.7 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer;color:inherit}[hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.home{order:-1;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff30;color:#eaf1ff;text-decoration:none;font-weight:700;font-size:14px}.home:hover{border-color:var(--tq)}
-</style>
-</head>
-<body>
-<style>
-.hero{position:relative;overflow:hidden;padding:clamp(24px,4vw,50px) 0 clamp(22px,3vw,36px);background:radial-gradient(70% 80% at 90% -10%,#0f766e 0,transparent 60%),radial-gradient(50% 60% at 0% 110%,#7c2d12aa 0,transparent 60%),linear-gradient(170deg,#0e1830,#0b1220 70%)}
-.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 70% 30%,#000,transparent 70%);pointer-events:none}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
-.brand{display:flex;align-items:center;gap:10px}.brand .lg{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--tq),#0e7490);display:grid;place-items:center;font:800 15px Cairo;color:#fff}
-.brand b{display:block;font-size:18px;line-height:1.1}.brand small{color:var(--mut);font-size:13px}
-.sig{display:flex;align-items:center;gap:8px;color:#c8d4ee;font-size:13px}.sig b{font-family:Samt,serif;font-weight:400;font-size:25px;color:#ffe0a0}.sig i{width:1.5px;height:22px;background:var(--gold)}
-.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:center;margin-top:clamp(16px,3vw,28px)}
-@media(max-width:760px){.hgrid{grid-template-columns:1fr}}
-h1{margin:0;font-size:clamp(34px,6vw,60px);line-height:1.05;font-weight:800}
-h1 span{color:var(--tq)}
-.lead{color:#c5d1ec;margin:8px 0 0;max-width:60ch;font-size:17px}
-.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
-@media(max-width:600px){.modes{grid-template-columns:1fr}}
-.mode{border:1px solid #ffffff24;background:linear-gradient(160deg,#ffffff12,#ffffff05);border-radius:18px;padding:14px;text-align:start;display:flex;gap:12px;align-items:center;min-height:76px;transition:transform .25s,border-color .25s}
-.mode:hover{transform:translateY(-3px);border-color:var(--tq)}
-.mode svg{width:44px;height:44px;flex:none}
-.mode b{display:block;font-size:18px}.mode span{display:block;color:var(--mut);font-size:13.5px;line-height:1.45}
-.ring{text-align:center}.ring svg{width:180px;height:180px}
-.ring .big{font:800 38px Cairo;fill:#fff}.ring .sm{font:600 13px Cairo;fill:var(--mut)}
-.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.mini div{background:#ffffff0d;border-radius:10px;padding:5px 2px;font-size:12px;color:var(--mut)}.mini b{display:block;font-size:18px;color:#fff}
-</style>
-<header class="hero"><div class="wrap">
- <div class="top"><a class="home" href="../" target="_top" aria-label="بوابة الرياضيات">‹ البوابة</a><div class="brand"><span class="lg">قدرات</span><span><b>قاعة القدرات</b><small>اختبار القدرات الأكاديمية – الرياضيات</small></span></div><div class="sig"><span>إعداد</span><i></i><b>أ. فهيم اليوسفي</b></div></div>
- <div class="hgrid"><div>
-  <h1>جهّز نفسك <span>لاختبار القدرات</span></h1>
-  <p class="lead">360 سؤالًا من 18 نموذجًا، مرتبة حسب نوع السؤال. تدرّب على كل نوع، أو اختبر نفسك بأسئلة عشوائية، أو أدِّ نموذجًا كاملًا من 20 سؤالًا بمؤقت.</p>
-  <nav class="modes">
-   <button class="mode" data-go="train"><svg viewBox="0 0 44 44"><rect x="4" y="6" width="36" height="32" rx="8" fill="#14b8a622" stroke="#14b8a6" stroke-width="2"/><path d="M12 22l6 6 14-14" fill="none" stroke="#5eead4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>تدريب</b><span>حسب نوع السؤال، بتصحيح فوري</span></div></button>
-   <button class="mode" data-go="quiz"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#f5b83d22" stroke="#f5b83d" stroke-width="2"/><text x="22" y="30" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="22" fill="#ffd27a">؟</text></svg><div><b>اختبر نفسك</b><span>أسئلة عشوائية تختار نوعها وعددها</span></div></button>
-   <button class="mode" data-go="models"><svg viewBox="0 0 44 44"><rect x="8" y="4" width="28" height="36" rx="4" fill="#ffffff10" stroke="#c8d4ee" stroke-width="2"/><path d="M14 14h16M14 21h16M14 28h10" stroke="#c8d4ee" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="33" r="7" fill="#f0566a"/><path d="M32 29.5v3.5l2.5 1.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><div><b>نماذج اختبارات</b><span>18 نموذجًا، كل نموذج 20 سؤالًا بمؤقت</span></div></button>
-  </nav></div>
-  <div class="ring"><svg viewBox="0 0 200 200" id="ring"></svg><div class="mini"><div><b id="s1">0</b>أجبت</div><div><b id="s2">0%</b>دقة</div><div><b id="s3">0</b>نماذج</div></div></div>
- </div>
-</div></header>
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-<style>
-.bar{position:sticky;top:0;z-index:20;background:#0b1220f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;gap:8px;align-items:center;padding-top:8px;padding-bottom:8px;overflow-x:auto}
-.tab{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 16px;min-height:42px;font-weight:700}
-.tab[aria-current=true]{background:var(--tq);border-color:var(--tq);color:#04231f}
-.clock{margin-inline-start:auto;font-weight:800;font-size:22px;color:var(--gold);direction:ltr;font-variant-numeric:tabular-nums}
-.clock.low{color:var(--bad)}
-main{padding:22px 0 60px}
-.h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin:0 0 4px}
-.sub{color:var(--mut);margin:0 0 16px;max-width:72ch}
-.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ty{position:relative;border:0;border-radius:18px;padding:16px;text-align:start;background:var(--g);box-shadow:inset 0 0 0 1px #ffffff1c,0 16px 28px -20px #000;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .25s}
-.ty:hover{transform:translateY(-3px)}
-.ty .sym{position:absolute;top:8px;left:12px;font:800 46px Cairo;color:#ffffff2e;direction:ltr;line-height:1}
-.ty b{font-size:19px}.ty span{font-size:13px;color:#dbe6ff}
-.ty .pb{height:5px;border-radius:9px;background:#ffffff26;margin-top:8px;overflow:hidden}.ty .pb i{display:block;height:100%;background:#fff}
-.btn{border:0;border-radius:12px;padding:10px 18px;min-height:46px;font-weight:800;background:var(--tq);color:#04231f}
-.btn.g{background:var(--gold);color:#2a1a00}.btn.o{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn.r{background:var(--bad);color:#fff}
+/* ---------- hero ---------- */
+.hero{background:var(--sheet);border-bottom:1px solid var(--line);padding:18px 0 clamp(28px,4vw,48px);position:relative}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--red)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.home{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 12px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font:600 14px var(--text)}
+.home:hover{border-color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .lg{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--red);display:grid;place-items:center;color:var(--red);position:relative}
+.brand .lg::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--lead)}
+.brand b{display:block;font:800 20px/1.2 var(--disp)}.brand small{color:var(--mut);font-size:13px}
+.sig{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}.sig b{font-family:Samt,serif;font-weight:400;font-size:26px;color:var(--ink);line-height:1}.sig i{width:1.5px;height:22px;background:var(--red)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(22px,4vw,44px)}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}}
+h1{margin:0;font:800 clamp(36px,6.2vw,70px)/1.12 var(--disp);letter-spacing:-.5px;color:var(--ink);text-wrap:balance}
+h1 span{color:inherit}
+.lead{color:var(--mut);margin:14px 0 0;max-width:52ch;font-size:18px;line-height:1.8}
+.modes{display:grid;gap:10px;margin-top:26px;max-width:620px}
+.mode{display:grid;grid-template-columns:52px minmax(0,1fr) 20px;gap:14px;align-items:center;text-align:start;border:1px solid var(--line);background:var(--sheet);border-radius:16px;padding:12px 14px 12px 16px;min-height:74px;transition:border-color .2s,background .2s}
+.mode:hover{border-color:var(--ink);background:#F7F8FC}
+.mode .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--red-t);color:var(--red)}
+.mode .ic svg{width:26px;height:26px}
+.mode b{display:block;font:700 19px/1.3 var(--disp)}.mode span{display:block;color:var(--mut);font-size:14px;line-height:1.5}
+.mode .go{width:20px;height:20px;color:var(--line2);transition:color .2s,transform .2s}
+.mode:hover .go{color:var(--ink);transform:translateX(-3px)}
+/* the answer sheet */
+.ring{background:var(--sheet);border:1.5px solid var(--red);border-radius:6px;padding:16px 18px 14px 18px;position:relative;box-shadow:0 1px 0 var(--line),0 24px 40px -30px #151b4555}
+.ring::before{content:"";position:absolute;inset:14px auto 14px -9px;width:6px;background:repeating-linear-gradient(to bottom,var(--ink) 0 6px,transparent 6px 17px)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--red);padding-bottom:8px;margin-bottom:10px;color:var(--red)}
+.sh b{font:700 16px var(--disp)}.sh small{font-size:12px;color:var(--mut)}
+#ring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:18px;row-gap:5px;direction:ltr}
+.br{display:grid;grid-template-columns:22px repeat(4,1fr);align-items:center;gap:4px;font:600 11px var(--disp);color:var(--red)}
+.br>span{text-align:center;font-variant-numeric:tabular-nums}
+.bb{width:19px;height:19px;border-radius:50%;border:1.4px solid var(--red);display:grid;place-items:center;font:600 9.5px/1 var(--disp);color:var(--red);justify-self:center}
+.bb.f{background:var(--lead);border-color:var(--lead);color:transparent;animation:fill .35s both;animation-delay:calc(var(--d)*45ms + .3s)}
+@keyframes fill{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.pct{display:flex;align-items:baseline;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2)}
+.pct b{font:800 40px/1 var(--disp);direction:ltr}.pct span{color:var(--mut);font-size:13.5px;line-height:1.4}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;border:1px solid var(--line);border-radius:10px}
+.mini div{padding:6px 4px;text-align:center;font-size:12.5px;color:var(--mut)}.mini div+div{border-inline-start:1px solid var(--line)}
+.mini b{display:block;font:800 20px/1.3 var(--disp);color:var(--ink)}
+
+/* ---------- tab bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:#ffffffee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.bar .wrap::-webkit-scrollbar{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:14px 12px 12px;min-height:52px;font:600 15px var(--text);color:var(--mut);border-bottom:3px solid transparent;border-radius:0}
+.tab svg.i{width:19px;height:19px}
+.tab:hover{color:var(--ink)}
+.tab[aria-current=true]{color:var(--ink);border-bottom-color:var(--red)}
+.tab[aria-current=true] svg.i{color:var(--red)}
+.clock{margin-inline-start:auto;font:800 22px var(--disp);color:var(--ink);direction:ltr;font-variant-numeric:tabular-nums;padding:4px 14px;border:1.5px solid var(--ink);border-radius:999px}
+.clock.low{color:var(--red);border-color:var(--red)}
+
+/* ---------- common ---------- */
+main{padding:30px 0 70px}
+.h2,h2{font:800 clamp(24px,3vw,32px)/1.3 var(--disp);margin:0 0 4px;color:var(--ink)}
+.sub{color:var(--mut);margin:0 0 18px;max-width:70ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 20px;min-height:46px;font:700 15.5px var(--text);background:var(--ink);color:#fff;text-decoration:none}
+.btn:hover{background:#252d66}
+.btn.g{background:var(--red);color:#fff}.btn.g:hover{background:#b81d31}
+.btn.o{background:var(--sheet);border:1px solid var(--line2);color:var(--ink)}.btn.o:hover{border-color:var(--ink)}
+.btn.r{background:var(--red);color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:42px;font-weight:700}
-.chip[aria-pressed=true]{border-color:var(--tq);background:#14b8a622;color:#5eead4}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
-</style>
-<style>
-/* question card */
-.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:14px}
-.qh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:var(--mut)}
-.qh .no{font-weight:800;color:#fff;background:#ffffff12;border-radius:999px;padding:2px 12px}
-.qh .tg{border-radius:999px;padding:2px 10px;font-weight:700;color:#04231f}
-.paper{background:#fff;border-radius:12px;padding:8px;overflow:hidden}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.chip{border:1px solid var(--line2);background:var(--sheet);border-radius:999px;padding:7px 16px;min-height:42px;font:600 14.5px var(--text);color:var(--mut)}
+.chip:hover{color:var(--ink);border-color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.panel,.card{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.empty{border:1.5px dashed var(--line2);border-radius:16px;padding:28px;text-align:center;color:var(--mut);background:var(--sheet)}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 44px;border-top:1px solid var(--line)}
+
+/* ---------- topic tiles ---------- */
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.types{grid-template-columns:1fr}}
+.ty{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 68px;grid-template-rows:auto auto 1fr;column-gap:14px;text-align:start;border:1px solid var(--line);background:var(--sheet);border-radius:18px;padding:18px 18px 16px;min-height:150px;transition:border-color .2s}
+.ty:hover{border-color:var(--g)}
+.ty .sym{grid-column:2;grid-row:1/3;width:68px;height:68px;border-radius:50%;border:2px solid var(--g);color:var(--g);display:grid;place-items:center;font:500 27px/1 "Cambria Math","STIX Two Math","Times New Roman",serif;direction:ltr;font-style:italic;transition:background .2s,color .2s}
+.ty:hover .sym{background:var(--g);color:#fff}
+.ty b{grid-column:1;grid-row:1;font:700 19px/1.35 var(--disp)}
+.ty>span:not(.sym):not(.pb){grid-column:1;grid-row:2;font-size:13.5px;color:var(--mut);line-height:1.6;margin-top:4px}
+.ty .pb{grid-column:1/3;grid-row:3;align-self:end;height:6px;border-radius:9px;background:var(--paper);margin-top:16px;overflow:hidden}
+.ty .pb i{display:block;height:100%;background:var(--g);border-radius:9px}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:640px){.links{grid-template-columns:1fr}}
+.links .kb{margin:0!important;max-width:none!important}
+
+/* ---------- question card ---------- */
+.q{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:14px 14px 16px;margin-bottom:16px;position:relative;transition:border-color .3s,box-shadow .3s}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:13.5px;color:var(--mut)}
+.qh .no{font:800 14px var(--disp);color:var(--ink);min-width:34px;height:34px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:50%;padding:0 6px}
+.qh .tg{border-radius:999px;padding:3px 12px;font:600 12.5px var(--text);color:#fff}
+.paper{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:hidden;cursor:zoom-in;position:relative;padding-bottom:30px!important}
 .paper img{display:block;width:100%;height:auto;max-width:860px;margin:0 auto}
-.ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;direction:ltr}
-.ab{border:1.5px solid var(--line);background:#0e1628;border-radius:14px;min-height:52px;font:800 22px Caveat,Cairo;display:grid;place-items:center;transition:all .2s}
-.ab:hover:not([disabled]){border-color:var(--tq)}
-.ab.on{border-color:var(--gold);background:#f5b83d22;color:#ffd27a}
-.ab.ok{border-color:var(--ok);background:#22c55e26;color:#86efac}
-.ab.bad{border-color:var(--bad);background:#f0566a26;color:#fda4af;animation:sh .35s}
+.paper::after{content:"اضغط للتكبير";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font:600 11.5px var(--text);color:var(--mut);background:var(--paper);border-radius:999px;padding:1px 12px;pointer-events:none;white-space:nowrap}
+.ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;direction:ltr}
+.ab{--rc:var(--red);--fc:transparent;--tc:var(--red);border:1px solid var(--line);background:var(--sheet) radial-gradient(circle at 50% 50%,var(--fc) 0 16px,var(--rc) 16.5px 18px,transparent 18.5px) no-repeat center;border-radius:14px;min-height:56px;font:700 19px/1 var(--disp);color:var(--tc);display:grid;place-items:center;transition:border-color .2s,background-color .2s}
+.ab:hover:not([disabled]){border-color:var(--red);--fc:var(--red-t)}
+.ab.on{--rc:var(--lead);--fc:var(--lead);--tc:#fff;border-color:var(--lead)}
+.ab.ok{--rc:var(--ok);--fc:var(--ok);--tc:#fff;border-color:var(--ok);background-color:var(--ok-t)}
+.ab.bad{--rc:var(--red);--fc:var(--red);--tc:#fff;border-color:var(--red);background-color:var(--red-t);animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .ab[disabled]{cursor:default}
-.ab.x{border-color:#f0566a88;background:#f0566a14;color:#f0566a99;text-decoration:line-through;text-decoration-thickness:3px;opacity:.75}
-.ab.win{border-color:var(--ok);background:linear-gradient(160deg,#22c55e55,#16a34a33);color:#dcfce7;box-shadow:0 0 0 4px #22c55e33,0 10px 26px -8px #22c55e;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
-@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
-.q{position:relative;transition:border-color .3s,box-shadow .3s}
-.q.solved{border-color:#22c55e88;box-shadow:0 0 0 1px #22c55e55,0 18px 40px -22px #22c55e}
-.q.solved.first{border-color:#f5b83d;box-shadow:0 0 0 1px #f5b83d88,0 18px 40px -20px #f5b83d}
-.badge{position:absolute;top:-14px;left:16px;display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;font:800 14px Cairo;color:#04210f;background:linear-gradient(135deg,#4ade80,#22c55e);box-shadow:0 8px 20px -6px #22c55e;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
-.badge.gold{background:linear-gradient(135deg,#ffe08a,#f5b83d);color:#3a2500;box-shadow:0 8px 22px -6px #f5b83d}
-.fb.try{color:#fda4af}.fb .tries{display:inline-block;margin-inline-start:8px;color:var(--mut);font-weight:600;font-size:13.5px}
-.reveal,.redo{border:0;background:none;color:#5eead4;font:700 14px Cairo;text-decoration:underline;padding:4px 6px;cursor:pointer}
+.ab.x{--rc:#e9a3ad;--tc:#e9a3ad;border-color:var(--line);background-color:#fbf3f4;text-decoration:line-through;text-decoration-thickness:2px}
+.ab.win{--rc:var(--ok);--fc:var(--ok);--tc:#fff;border-color:var(--ok);background-color:var(--ok-t);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.q.solved{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.q.solved.first{border-color:var(--hi);box-shadow:0 0 0 2px var(--hi)}
+.badge{position:absolute;top:-14px;left:18px;display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;font:700 13.5px var(--disp);color:#fff;background:var(--ok);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.badge.gold{background:var(--hi);color:var(--ink)}
+.fb{margin-top:10px;font-weight:700;font-size:15px}.fb.ok{color:var(--ok)}.fb.bad,.fb.try{color:var(--red)}.fb .tries{display:inline-block;margin-inline-start:8px;color:var(--mut);font-weight:600;font-size:13.5px}
+.reveal,.redo{border:0;background:none;color:var(--ink);font:600 14px var(--text);text-decoration:underline;text-underline-offset:4px;padding:4px 6px;cursor:pointer}
 .conf{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .conf i{position:absolute;left:50%;top:60%;width:8px;height:12px;border-radius:2px;opacity:0;animation:cf .9s ease-out forwards}
 @keyframes cf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(540deg)}}
-.streak{position:fixed;bottom:18px;left:50%;transform:translate(-50%,30px);opacity:0;z-index:50;background:linear-gradient(135deg,#f5b83d,#f97316);color:#2a1300;font:800 16px Cairo;padding:10px 20px;border-radius:999px;box-shadow:0 12px 28px -10px #f97316;transition:.3s;pointer-events:none}
-.streak.on{opacity:1;transform:translate(-50%,0)}
-.tstat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tstat span{background:#ffffff0d;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;color:var(--mut)}.tstat b{color:#fff}
 @media (prefers-reduced-motion:reduce){.conf{display:none}}
-.sol .sb{font-family:Kufi,Cairo,sans-serif;font-weight:500}.sol .sb .m{font-family:MathB,Kufi,sans-serif;font-weight:700;color:#fff}.sol.qk{border-color:#f5b94266;background:linear-gradient(160deg,#f5b9421a,#0e1628)}.sol.qk>summary{color:#fcd34d}.sol.qk>summary::before{content:""}
-.fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em;line-height:1.25;direction:ltr;unicode-bidi:isolate}.fr>span{padding:0 3px;white-space:nowrap}.fr>span:first-child{border-bottom:1.6px solid currentColor;padding-bottom:1px}.fr>span:last-child{padding-top:1px}.fr .fr{font-size:.9em}sup{font-size:.68em;line-height:0}
-.tips{display:grid;gap:14px;font-family:Kufi,Cairo,system-ui,sans-serif}.tip{border:1px solid #f5b94240;border-radius:16px;padding:16px 18px;background:#0e1628}.tip h3{margin:0 0 8px;color:#fcd34d;font-size:19px;font-weight:800;line-height:1.6}.tip p{margin:4px 0;font-size:17px;font-weight:500;line-height:2;color:#f1f5ff}.tip .m{direction:ltr;text-align:left;font-family:MathB,Kufi,sans-serif;font-size:16.5px;font-weight:700;color:#ffffff;letter-spacing:.2px;line-height:1.8;background:#0b1220;border:1px solid #2a3a5c;border-radius:10px;padding:8px 12px;margin:8px 0 2px;white-space:normal}
-.sol{margin-top:10px;border:1px solid #14b8a655;border-radius:14px;background:linear-gradient(160deg,#0f766e1f,#0e1628);overflow:hidden}
-.sol>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:800;color:#5eead4}
+.streak{position:fixed;bottom:20px;left:50%;transform:translate(-50%,30px);opacity:0;z-index:50;background:var(--ink);color:#fff;font:700 15px var(--disp);padding:10px 22px;border-radius:999px;box-shadow:0 14px 30px -12px #151b45;transition:.3s;pointer-events:none}
+.streak.on{opacity:1;transform:translate(-50%,0)}
+.tstat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.tstat span{background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13.5px;color:var(--mut)}.tstat b{color:var(--ink);font-family:var(--disp)}
+.pager{display:flex;gap:10px;justify-content:center;align-items:center;margin:14px 0 0}
+
+/* ---------- solutions ---------- */
+.sol{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#F7F8FC;overflow:hidden}
+.sol>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 14px;font:700 15px var(--disp);color:var(--ink)}
 .sol>summary::-webkit-details-marker{display:none}
-.sol>summary::before{content:"💡";font-size:16px}.sol>summary::after{content:"▾";margin-inline-start:auto;transition:transform .2s}.sol[open]>summary::after{transform:rotate(180deg)}
-.sb{padding:4px 16px 14px;display:grid;gap:6px;font-size:15.5px;line-height:1.75;color:#dbe6ff}
-.sb .m{direction:ltr;text-align:center;font:500 18px "Cambria Math","STIX Two Math","Times New Roman",serif;background:#ffffff0a;border-radius:10px;padding:6px 10px;color:#fff;overflow-x:auto;white-space:normal;word-spacing:2px}
-.sb .fin{margin-top:4px;font-weight:800;color:#86efac}
-.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.kb{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:linear-gradient(160deg,#0f766e33,#0e1628);border-radius:14px;padding:12px;text-decoration:none;color:var(--ink);font-weight:800;transition:transform .2s,border-color .2s}
-.kb:hover{transform:translateY(-2px);border-color:var(--tq)}.kb i{font-style:normal;font-size:20px}.kb small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+.sol>summary::before{content:"";width:22px;height:22px;flex:none;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;color:var(--ink);
+ --ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h10M4 12h16M4 18h12'/%3E%3Ccircle cx='19' cy='6' r='2'/%3E%3C/svg%3E")}
+.sol>summary::after{content:"";width:10px;height:10px;margin-inline-start:auto;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.sol[open]>summary::after{transform:rotate(-135deg)}
+.sol.qk{background:#FFFBEA;border-color:#F2DC8C}
+.sol.qk>summary::before{color:#B7791F;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M13 2 4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E")}
+.sb{padding:4px 16px 16px;display:grid;gap:8px;font:500 16px/1.85 Kufi,var(--text);color:var(--lead)}
+.sb .m{direction:ltr;text-align:center;font:700 17px/1.7 MathB,"Cambria Math","STIX Two Math","Times New Roman",serif;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:6px 12px;color:var(--ink);overflow-x:auto;white-space:normal;word-spacing:2px}
+.sb .fin{margin-top:4px;font:700 15.5px var(--disp);color:var(--ok)}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em;line-height:1.25;direction:ltr;unicode-bidi:isolate}.fr>span{padding:0 3px;white-space:nowrap}.fr>span:first-child{border-bottom:1.6px solid currentColor;padding-bottom:1px}.fr>span:last-child{padding-top:1px}.fr .fr{font-size:.9em}sup{font-size:.68em;line-height:0}
+
+/* ---------- tips ---------- */
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;font-family:Kufi,var(--text)}
+@media(max-width:760px){.tips{grid-template-columns:1fr}}
+.tip{border:1px solid var(--line);border-top:4px solid var(--hi);border-radius:14px;padding:16px 18px;background:var(--sheet)}
+.tip h3{margin:0 0 8px;color:var(--ink);font:700 18px/1.6 var(--disp)}
+.tip p{margin:4px 0;font-size:16.5px;font-weight:500;line-height:1.95;color:var(--lead)}
+.tip .m{direction:ltr;text-align:left;font:700 16px/1.8 MathB,Kufi,sans-serif;color:var(--ink);background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0 2px;white-space:normal}
+
+/* ---------- answer keys ---------- */
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.kb{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--sheet);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);font:700 16px var(--disp);transition:border-color .2s}
+.kb:hover{border-color:var(--ink)}
+.kb i{font-style:normal;width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink)}
+.kb i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kb small{display:block;color:var(--mut);font:500 12.5px var(--text);margin-top:2px}
 .kb.soon{opacity:.5;pointer-events:none}
-.keyhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.keystrip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;direction:ltr;margin:6px 0 16px}
-.keystrip span{border:1px solid var(--line);border-radius:10px;padding:4px 0;text-align:center;font-weight:800;background:#22c55e1f;color:#86efac;font-size:14px}.keystrip span small{display:block;color:var(--mut);font-size:11px}
+.keyhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.keystrip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;direction:ltr;margin:8px 0 18px}
+.keystrip span{border:1px solid var(--line);border-radius:10px;padding:5px 0;text-align:center;font:700 15px var(--disp);background:var(--sheet);color:var(--ok)}.keystrip span small{display:block;color:var(--mut);font:500 11px var(--text)}
 @media(max-width:560px){.keystrip{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.fb{margin-top:8px;font-weight:700;font-size:15px}.fb.ok{color:#86efac}.fb.bad{color:#fda4af}
-.pager{display:flex;gap:8px;justify-content:center;align-items:center;margin:10px 0 0}
-/* exam */
-.ex{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+
+/* ---------- exam ---------- */
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
 @media(max-width:900px){.ex{grid-template-columns:1fr}}
-.nav{position:sticky;top:70px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.nav{position:sticky;top:70px;background:var(--sheet);border:1.5px solid var(--red);border-radius:6px;padding:14px}
+.nav>b{display:block;color:var(--red);font:700 15px var(--disp);border-bottom:1.5px solid var(--red);padding-bottom:6px}
 @media(max-width:900px){.nav{position:static}}
-.navg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;direction:ltr}
-.nb{border:1px solid var(--line);background:#0e1628;border-radius:10px;min-height:40px;font-weight:800;position:relative}
-.nb.done{background:#14b8a633;border-color:var(--tq)}
-.nb.cur{outline:2px solid var(--gold)}
-.nb.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
-.nb.ok{background:#22c55e33;border-color:var(--ok)}.nb.bad{background:#f0566a33;border-color:var(--bad)}
-.legend{font-size:12px;color:var(--mut);margin-top:8px}
-.res{background:linear-gradient(160deg,#0f766e,#0b1220 70%);border:1px solid #ffffff24;border-radius:22px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-bottom:16px}
+.navg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px;direction:ltr}
+.nb{justify-self:center;width:38px;height:38px;border:1.5px solid var(--red);background:var(--sheet);border-radius:50%;font:700 13px var(--disp);color:var(--red);position:relative;padding:0}
+.nb.done{background:var(--lead);border-color:var(--lead);color:#fff}
+.nb.cur{outline:2.5px solid var(--hi);outline-offset:2px}
+.nb.flag::after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:var(--hi);border:2px solid var(--sheet)}
+.nb.ok{background:var(--ok);border-color:var(--ok);color:#fff}.nb.bad{background:var(--red);border-color:var(--red);color:#fff}
+.legend{font-size:12.5px;color:var(--mut);margin-top:10px}
+.res{background:var(--sheet);border:1px solid var(--line);border-top:6px solid var(--red);border-radius:18px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-bottom:16px}
 @media(max-width:560px){.res{grid-template-columns:1fr;text-align:center}}
-.res .sc{font:800 clamp(52px,9vw,80px) Cairo;line-height:1;color:var(--gold);direction:ltr}
-.res b{font-size:20px}.res p{margin:4px 0;color:#d4e2ff}
-.brk{display:grid;gap:8px;margin-top:10px}
+.res .sc{font:800 clamp(56px,9vw,88px)/1 var(--disp);color:var(--ink);direction:ltr}
+.res b{font:700 20px var(--disp)}.res p{margin:4px 0;color:var(--mut)}
+.brk{display:grid;gap:10px;margin-top:12px}
 .brr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 60px;gap:10px;align-items:center;font-size:14px}
-.brr .pb{height:10px;border-radius:9px;background:#ffffff1f;overflow:hidden}.brr .pb i{display:block;height:100%}
-.brr .p{direction:ltr;text-align:left;font-weight:800}
-.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.md{border:1px solid var(--line);background:linear-gradient(160deg,#16213a,#0e1628);border-radius:16px;padding:14px;text-align:start;display:flex;flex-direction:column;gap:4px;min-height:120px;position:relative;transition:transform .25s,border-color .25s}
-.md:hover{transform:translateY(-3px);border-color:var(--gold)}
-.md .k{font-size:13px;color:var(--mut)}.md b{font-size:20px}
-.md .best{position:absolute;top:10px;left:10px;font-weight:800;font-size:13px;border-radius:999px;padding:1px 10px;background:#f5b83d;color:#2a1a00;direction:ltr}
-.md .st{margin-top:auto;font-size:12.5px;color:#5eead4;font-weight:700}
-#lb{position:fixed;inset:0;z-index:99;background:#05080fee;display:grid;place-items:center;padding:10px}
+.brr .pb{height:10px;border-radius:9px;background:var(--paper);overflow:hidden}.brr .pb i{display:block;height:100%}
+.brr .p{direction:ltr;text-align:left;font:700 14px var(--disp)}
+
+/* ---------- models board: sealed exam booklets ---------- */
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px}
+.md{position:relative;border:1px solid var(--line);background:var(--sheet);border-radius:6px 16px 16px 6px;padding:14px 18px 14px 14px;text-align:start;display:flex;flex-direction:column;gap:2px;min-height:136px;transition:border-color .2s,transform .2s}
+.md::before{content:"";position:absolute;top:10px;bottom:10px;right:6px;width:2px;background:repeating-linear-gradient(to bottom,var(--red) 0 5px,transparent 5px 10px)}
+.md:hover{border-color:var(--ink);transform:translateY(-2px)}
+.md .k{font-size:12.5px;color:var(--mut)}
+.md .k:first-child{display:none}
+.md b{font:800 20px/1.3 var(--disp);color:var(--ink)}
+.md .best{position:absolute;top:12px;left:12px;font:700 13px var(--disp);border-radius:999px;padding:1px 10px;background:var(--hi);color:var(--ink);direction:ltr}
+.md .st{margin-top:auto;font:600 13px var(--text);color:var(--red);display:flex;align-items:center;gap:4px}
+
+/* ---------- lightbox ---------- */
+#lb{position:fixed;inset:0;z-index:99;background:#0d1030f0;display:grid;place-items:center;padding:10px}
 #lb img{background:#fff;border-radius:10px;max-width:96vw;max-height:92vh}
 #lb.rot img{max-width:none;max-height:none;width:92vh;transform:rotate(90deg)}
-#lb .x{position:fixed;top:12px;left:12px;width:46px;height:46px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font:800 22px Cairo}
-#lb .hint{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#c8d4ee;font-size:14px}
-.paper{cursor:zoom-in;position:relative;padding-bottom:26px!important}.paper::after{content:"⤢ اضغط للتكبير";position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font:700 11px Cairo,sans-serif;color:#64748b;background:#eef2f7;border-radius:999px;padding:1px 10px;pointer-events:none;white-space:nowrap}
-footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 14px 40px}
-.empty{border:1.5px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--mut)}
+#lb .x{position:fixed;top:12px;left:12px;width:46px;height:46px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font:700 22px var(--disp)}
+#lb .hint{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#d5d9ee;font-size:14px}
 </style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+ <div class="top"><div class="brand"><span class="lg" aria-hidden="true"></span><span><b>قاعة القدرات</b><small>اختبار القدرات الأكاديمية – الرياضيات</small></span></div><div class="sig"><span>إعداد</span><i></i><b>أ. فهيم اليوسفي</b></div><a class="home" href="../" target="_top" aria-label="بوابة الرياضيات"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>البوابة</a></div>
+ <div class="hgrid"><div>
+  <h1>جهّز نفسك لاختبار القدرات</h1>
+  <p class="lead">360 سؤالًا من 18 نموذجًا، مرتبة حسب نوع السؤال. تدرّب على كل نوع، أو اختبر نفسك بأسئلة عشوائية، أو أدِّ نموذجًا كاملًا من 20 سؤالًا بمؤقت.</p>
+  <nav class="modes" aria-label="طرق التدريب">
+   <button class="mode" data-go="train"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="5"/><path d="M14.5 3.5l6 6-7.5 7.5-3 .5.5-3z"/></svg></span><span><b>تدريب</b><span>حسب نوع السؤال، بتصحيح فوري</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+   <button class="mode" data-go="quiz"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><span><b>اختبر نفسك</b><span>أسئلة عشوائية تختار نوعها وعددها</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+   <button class="mode" data-go="models"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2"/><path d="M10 2.5h4M12 2.5V6M18.5 6.5l1.5-1.5"/></svg></span><span><b>نماذج اختبارات</b><span>18 نموذجًا، كل نموذج 20 سؤالًا بمؤقت</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  </nav></div>
+  <aside class="ring" aria-label="ورقة إجابتك"><div class="sh"><b>ورقة إجابتك</b><small>كل صف = 30 سؤالًا</small></div><div id="ring"></div>
+   <div class="pct"><b id="pc">0%</b><span>من بنك الأسئلة<br>تقدّمك محفوظ في هذا المتصفح</span></div>
+   <div class="mini"><div><b id="s1">0</b>أجبت</div><div><b id="s2">0%</b>دقة</div><div><b id="s3">0</b>نماذج</div></div></aside>
+ </div>
+</div></header>
+
 <div class="bar"><div class="wrap" id="bar">
- <button class="tab" data-go="home">الرئيسية</button><button class="tab" data-go="train">تدريب</button><button class="tab" data-go="quiz">اختبر نفسك</button><button class="tab" data-go="models">نماذج الاختبارات</button><button class="tab" data-go="keys">نماذج الإجابة</button><button class="tab" data-go="tips">⚡ حيل الحل السريع</button><span class="clock" id="clk" hidden></span>
+ <button class="tab" data-go="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg>الرئيسية</button><button class="tab" data-go="train"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="5"/><path d="M14.5 3.5l6 6-7.5 7.5-3 .5.5-3z"/></svg>تدريب</button><button class="tab" data-go="quiz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>اختبر نفسك</button><button class="tab" data-go="models"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2"/><path d="M10 2.5h4M12 2.5V6M18.5 6.5l1.5-1.5"/></svg>نماذج الاختبارات</button><button class="tab" data-go="keys"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></svg>نماذج الإجابة</button><button class="tab" data-go="tips"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>حيل الحل السريع</button><span class="clock" id="clk" hidden></span>
 </div></div>
 <main><div class="wrap" id="view"><div class="empty">جارٍ تحميل الأسئلة…</div></div></main>
-<footer>قاعة القدرات – الرياضيات • 360 سؤالًا من 18 نموذجًا بمفاتيح إجاباتها • إعداد أ. فهيم اليوسفي • تقدّمك محفوظ في متصفحك فقط</footer>
+<footer>قاعة القدرات – الرياضيات · 360 سؤالًا من 18 نموذجًا بمفاتيح إجاباتها · إعداد أ. فهيم اليوسفي</footer>
 
 <script>
 {
 const $=s=>document.querySelector(s),V=$('#view');
-const TY={real:['الأعداد الحقيقية','الحساب والأسس والجذور','√','linear-gradient(160deg,#0e7490,#0b1220 85%)','#22d3ee'],
- eq:['المعادلات والحدوديات','حل المعادلات والتحليل والعمليات على الحدوديات','x²','linear-gradient(160deg,#4338ca,#0b1220 85%)','#a5b4fc'],
- ineq:['المتباينات','مجموعة حل المتباينات','<','linear-gradient(160deg,#9333ea,#0b1220 85%)','#d8b4fe'],
- abs:['القيمة المطلقة','معادلات وتعابير القيمة المطلقة','|x|','linear-gradient(160deg,#be185d,#0b1220 85%)','#f9a8d4'],
- func:['الدوال','المجال والتعويض في الدالة','f(x)','linear-gradient(160deg,#047857,#0b1220 85%)','#6ee7b7'],
- life:['الأسئلة الحياتية','نسب وسرعات وعمل وأعمار وهندسة','%','linear-gradient(160deg,#b45309,#0b1220 85%)','#fcd34d']};
+const TY={real:['الأعداد الحقيقية','الحساب والأسس والجذور','√','#2459D6','#2459D6'],
+ eq:['المعادلات والحدوديات','حل المعادلات والتحليل والعمليات على الحدوديات','x²','#6D3FD1','#6D3FD1'],
+ ineq:['المتباينات','مجموعة حل المتباينات','<','#C42A7A','#C42A7A'],
+ abs:['القيمة المطلقة','معادلات وتعابير القيمة المطلقة','|x|','#D7263D','#D7263D'],
+ func:['الدوال','المجال والتعويض في الدالة','f(x)','#0E9468','#0E9468'],
+ life:['الأسئلة الحياتية','نسب وسرعات وعمل وأعمار وهندسة','%','#C76A0A','#C76A0A']};
 const ORDER=['real','eq','ineq','abs','func','life'];
 let B=[],S={a:{},m:{},cur:null},timer=null;const KEY='qudrat-v1';
 try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
@@ -198,8 +275,9 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const id=q=>q.m+'-'+q.n;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function stats(){const v=Object.values(S.a);const ok=v.filter(x=>x.c).length;return {n:v.length,p:v.length?ok/v.length:0,ok}}
-function ring(){const s=stats(),p=s.n/B.length,C=2*Math.PI*78;
- $('#ring').innerHTML=`<circle cx="100" cy="100" r="78" fill="none" stroke="#ffffff1a" stroke-width="13"/><circle cx="100" cy="100" r="78" fill="none" stroke="#14b8a6" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" opacity="${p?1:0}" transform="rotate(-90 100 100)"/><text x="100" y="106" text-anchor="middle" class="big" direction="ltr">${Math.round(p*100)}%</text><text x="100" y="132" text-anchor="middle" class="sm">من بنك الأسئلة</text>`;
+function ring(){const s=stats(),p=B.length?s.n/B.length:0,full=Math.round(p*12+ (s.n>0&&p*12<.5?.5:0)),L='abcd';let h='';
+ for(let r=0;r<12;r++){const f=r<full?((r*7+3)%4):-1;h+=`<div class="br"><span>${r+1}</span>${[0,1,2,3].map(c=>`<i class="bb${c===f?' f':''}" style="--d:${r}">${L[c]}</i>`).join('')}</div>`}
+ $('#ring').innerHTML=h;$('#pc').textContent=Math.round(p*100)+'%';
  $('#s1').textContent=s.n;$('#s2').textContent=Math.round(s.p*100)+'%';$('#s3').textContent=Object.values(S.m).filter(x=>x.done).length}
 function qcard(q,k,opt){opt=opt||{};const t=TY[q.t],chosen=opt.pick;
  let P=opt.live?S.a[id(q)]:null;if(P&&P.done===undefined&&!P.w)P={...P,done:true,w:P.c?[]:[P.v],legacy:true};
@@ -241,13 +319,13 @@ function fmtT(s){const c=conv(pre(s));let o='',re=/[^\u0600-\u06FF]+/g,last=0,m;
  return o+E(c.slice(last))}
 return {fmt,fmtT,store:[],sup:[]}})();
 
-function solBox(q,open){if(!SOLM.includes(q.m))return '';const a=`data-sm="${q.m}" data-sn="${q.n}"`;return `<details class="sol qk" ${a}${open?' open':''}><summary>⚡ الحل الذكي السريع</summary><div class="sb"><span class="sub" style="margin:0">جارٍ التحميل…</span></div></details><details class="sol" ${a}><summary>عرض الحل خطوة بخطوة</summary><div class="sb"><span class="sub" style="margin:0">جارٍ التحميل…</span></div></details>`}
+function solBox(q,open){if(!SOLM.includes(q.m))return '';const a=`data-sm="${q.m}" data-sn="${q.n}"`;return `<details class="sol qk" ${a}${open?' open':''}><summary>الحل الذكي السريع</summary><div class="sb"><span class="sub" style="margin:0">جارٍ التحميل…</span></div></details><details class="sol" ${a}><summary>عرض الحل خطوة بخطوة</summary><div class="sb"><span class="sub" style="margin:0">جارٍ التحميل…</span></div></details>`}
 function fillSol(d){if(d.dataset.f)return;d.dataset.f=1;solPack(+d.dataset.sm).then(S=>{const qk=d.classList.contains('qk'),L=S[(qk?'q':'')+d.dataset.sn]||[],q=B.find(x=>x.m==d.dataset.sm&&x.n==d.dataset.sn);
  d.querySelector('.sb').innerHTML=L.map(l=>l.startsWith('$')?`<div class="m">${FR.fmt(l.slice(1).trim())}</div>`:`<div>${FR.fmtT(l)}</div>`).join('')+`<div class="fin">${qk?'⚡ ':''}الإجابة الصحيحة: ( ${q.a} )</div>`})}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('sol')&&d.open)fillSol(d)},true);
 new MutationObserver(()=>document.querySelectorAll('details.sol[open]:not([data-f])').forEach(fillSol)).observe(document.getElementById('view'),{childList:true,subtree:true});
 function keys(){V.innerHTML=`<h2 class="h2">نماذج الإجابة</h2><p class="sub">حل مفصّل خطوة بخطوة لكل سؤال في النماذج الثمانية عشر، إعداد أ. فهيم اليوسفي.</p>
- <div class="keys">${Array.from({length:18},(_,i)=>{const m=i+1,ok=SOLM.includes(m);return `<a class="kb${ok?'':' soon'}" href="#key-${m}"><i>${ok?'📘':'⏳'}</i><span>النموذج ${m}<small>${ok?'حل ذكي + حل مفصّل':'قريبًا'}</small></span></a>`}).join('')}</div>`;V.dataset.mode='keys'}
+ <div class="keys">${Array.from({length:18},(_,i)=>{const m=i+1,ok=SOLM.includes(m);return `<a class="kb${ok?'':' soon'}" href="#key-${m}"><i>${ok?'<svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></svg>':'<svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'}</i><span>النموذج ${m}<small>${ok?'حل ذكي + حل مفصّل':'قريبًا'}</small></span></a>`}).join('')}</div>`;V.dataset.mode='keys'}
 function keyModel(m){const qs=B.filter(q=>q.m===m).sort((a,b)=>a.n-b.n);
  V.innerHTML=`<div class="keyhead"><h2 class="h2" style="margin:0">نموذج إجابة النموذج ${m}</h2><a class="btn o" href="#keys">كل نماذج الإجابة</a></div>
  <p class="sub">مفتاح الإجابة، ثم حل كل سؤال خطوة بخطوة.</p>
@@ -258,7 +336,7 @@ function keyModel(m){const qs=B.filter(q=>q.m===m).sort((a,b)=>a.n-b.n);
 function home(){const cnt=t=>B.filter(q=>q.t===t).length,done=t=>B.filter(q=>q.t===t&&S.a[id(q)]).length;
  V.innerHTML=`<h2 class="h2">أنواع الأسئلة</h2><p class="sub">اختر نوعًا لتتدرّب على كل أسئلته من النماذج الثمانية عشر. يُصحَّح كل سؤال لحظة اختيارك.</p>
  <div class="types">${ORDER.map(t=>`<button class="ty" data-type="${t}" style="--g:${TY[t][3]}"><span class="sym">${TY[t][2]}</span><b>${TY[t][0]}</b><span>${TY[t][1]} • ${cnt(t)} سؤالًا</span><span class="pb"><i style="width:${Math.round(done(t)/cnt(t)*100)}%"></i></span></button>`).join('')}</div>
- <a class="kb" href="#keys" style="margin:18px 0 0;max-width:420px"><i>📘</i><span>نماذج الإجابة – حل مفصّل خطوة بخطوة<small>مع ⚡ حل ذكي سريع لكل سؤال</small></span></a><a class="kb" href="#tips" style="margin:10px 0 0;max-width:420px"><i>⚡</i><span>حيل الحل السريع في القدرات<small>20 فكرة تختصر الوقت في الاختبار</small></span></a>
+ <div class="links"><a class="kb" href="#keys"><i><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></svg></i><span>نماذج الإجابة – حل مفصّل خطوة بخطوة<small>مع ⚡ حل ذكي سريع لكل سؤال</small></span></a><a class="kb" href="#tips"><i><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><span>حيل الحل السريع في القدرات<small>20 فكرة تختصر الوقت في الاختبار</small></span></a></div>
  <h2 class="h2" style="margin-top:28px">نماذج الاختبارات</h2><p class="sub">كل نموذج 20 سؤالًا كما في الاختبار، بمؤقت وورقة إجابة وكشف درجات.</p>${board()}`}
 function board(){return `<div class="board">${Array.from({length:18},(_,i)=>{const m=i+1,r=S.m[m];return `<button class="md" data-model="${m}"><span class="k">نموذج</span><b>النموذج ${m}</b><span class="k">20 سؤالًا</span>${r&&r.best!=null?`<span class="best">${r.best} / 20</span>`:''}<span class="st">${r&&r.done?'أدّيته – أعد المحاولة':r&&r.run?'قيد الحل – تابع':'ابدأ الاختبار'}</span></button>`}).join('')}</div>`}
 /* ---------- training ---------- */
@@ -370,7 +448,7 @@ const TIPS=[
 ['١٨. مقارنة الكسور بسرعة','حوّلها إلى أعداد عشرية تقريبية، أو قارن «البعد عن الواحد»: الأصغر بعدًا هو الأكبر.','1 − 9/11 = 2/11 < 1 − 9/13 = 4/13 ⇒ 9/11 > 9/13'],
 ['١٩. الأعمار والأعداد المتتالية','اجعل المجهول هو الأصغر واكتب الباقين بدلالته؛ أو قسّم المجموع على العدد لتحصل على الأوسط مباشرة.','45 ÷ 3 = 15 ⇒ 14 × 15 × 16 = 3360'],
 ['٢٠. الوقت أهم من الطريقة','إن لم يظهر الحل خلال 30 ثانية: استبعد الخيارات المستحيلة (إشارة، حجم، وحدة) ثم عوّض فيما بقي.','']];
-function tips(){V.innerHTML=`<section class="card"><h2 style="margin:0 0 6px">⚡ حيل الحل السريع في القدرات</h2><p class="sub">عشرون فكرة تختصر معظم أسئلة الرياضيات في اختبار القدرات. طبّقها، ثم افتح «⚡ الحل الذكي» تحت أي سؤال لترى الحيلة مستخدمة.</p>
+function tips(){V.innerHTML=`<section class="card"><h2 style="margin:0 0 6px">حيل الحل السريع في القدرات</h2><p class="sub">عشرون فكرة تختصر معظم أسئلة الرياضيات في اختبار القدرات. طبّقها، ثم افتح «⚡ الحل الذكي» تحت أي سؤال لترى الحيلة مستخدمة.</p>
 <div class="tips">${TIPS.map(([t,p,m])=>`<div class="tip"><h3>${FR.fmtT(t)}</h3><p>${FR.fmtT(p)}</p>${m?`<div class="m">${FR.fmt(m)}</div>`:''}</div>`).join('')}</div>
 <div class="row" style="justify-content:center;margin-top:14px"><a class="btn g" href="#train">طبّق الآن في التدريب</a><a class="btn o" href="#keys">نماذج الإجابة</a></div></section>`;V.dataset.mode='tips';scrollTo(0,0)}
 
