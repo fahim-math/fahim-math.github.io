@@ -336,8 +336,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   if(S.mode==='p'){D.O.forEach((o,i)=>{if(oState(i)===0)delete S.o[i];});}save();render();return;}
  if(b.id==='reset'){S={e:{},o:{},mode:S.mode,sub:false,t0:null,streak:0};rev={};save();if(S.mode==='x')startClock();tab='E';render();return;}
  if(b.dataset.v){const id=b.dataset.v,isE=id[0]==='E',k=+id.slice(1),it=isE?D.E[k]:D.O[k];$('vmT').textContent=(isE?'المسائل الكبرى':'تحدّي السرعة')+' · البند '+it.l;
-  {const _it=it;if(window.TVB&&TVB.has(_it)){window.TVC=TVB.play($('vmB'),_it,$('vmT').textContent);$('vm').hidden=false;$('vmX').focus();return;}}
-  $('vmB').innerHTML=`<video controls autoplay playsinline preload="auto" src="v/${id}.mp4"></video><button class="vbig" id="vmF">⛶ ملء الشاشة بالعرض – خط أكبر</button>`;const vd=$('vmB').querySelector('video');if(matchMedia('(max-width:820px)').matches)bigV(vd);
+  {const _it=it;if(false&&window.TVB&&TVB.has(_it)){window.TVC=TVB.play($('vmB'),_it,$('vmT').textContent);$('vm').hidden=false;$('vmX').focus();return;}}
+  $('vmB').innerHTML=`<video controls autoplay playsinline preload="auto" src="v/${id}.mp4?v=3"></video><button class="vbig" id="vmF">⛶ ملء الشاشة بالعرض – خط أكبر</button>`;const vd=$('vmB').querySelector('video');if(matchMedia('(max-width:820px)').matches)bigV(vd);
   vd.onerror=()=>{$('vmB').innerHTML='<div class="err">الفيديو متاح في نسخة المراجعة على الرابط فقط.<br>افتح رابط «مراجعة ليلة الاختبار» لمشاهدة الحل.</div>';};
   $('vm').hidden=false;$('vmX').focus();return;}
  if(b.id==='vmF'){const vd=$('vmB').querySelector('video');if(vd){bigV(vd);vd.play().catch(()=>{});}return;}

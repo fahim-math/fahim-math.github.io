@@ -1543,7 +1543,7 @@ function openTV(id){
   $('#bpp').onclick=()=>setPlay(!T.play);
   $('#bnx').onclick=()=>go(T.i+1,true);$('#bpr').onclick=()=>prevBeat();
   $('#bsp').onclick=()=>{const S=[1,1.25,1.5,2,.75];T.speed=S[(S.indexOf(T.speed)+1)%S.length];LS.set('speed',T.speed);ui();sched()};
-  $('#bvo').onclick=()=>{T.voice=!T.voice;LS.set('voice',T.voice);if(!T.voice&&window.speechSynthesis)speechSynthesis.cancel();if(T.voice&&!arVoice())toast('لا يوجد صوت عربي على هذا الجهاز ، ستظهر الترجمة فقط');ui();sched()};
+  $('#bvo').onclick=()=>{T.voice=!T.voice;LS.set('voice',T.voice);if(!T.voice&&window.speechSynthesis)speechSynthesis.cancel();if(T.voice&&!arVoice())toast('الشرح الصوتي بصوت الأستاذ غير متاح لهذا العرض بعد ، تظهر الترجمة فقط');ui();sched()};
   $('#bfs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():el.requestFullscreen().catch(()=>{})}catch(e){}};
   $('#bch').onclick=()=>$('#drw').classList.toggle('open');$('#dx').onclick=()=>$('#drw').classList.remove('open');
   $('#drw').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{$('#drw').classList.remove('open');jumpScene(+b.dataset.s)});
@@ -1583,7 +1583,7 @@ function dur(){const [si,b]=T.beats[T.i],s=T.p.scenes[si];const cap=($('#cap').t
    default:base=heavy?7500:2600+len*55}
   return Math.min(11000,Math.max(base,1800+cap*48))}
 /* ---- voice ---- */
-let VO=null;function arVoice(){try{if(!window.speechSynthesis)return null;if(VO)return VO;VO=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))||null;return VO}catch(e){return null}}
+let VO=null;function arVoice(){return null;try{if(!window.speechSynthesis)return null;if(VO)return VO;VO=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))||null;return VO}catch(e){return null}}
 try{speechSynthesis.onvoiceschanged=()=>{VO=null;arVoice()}}catch(e){}
 function speak(t,done){try{const u=new SpeechSynthesisUtterance(t.replace(/[«»]/g,''));u.voice=arVoice();u.lang=u.voice.lang;u.rate=.95*Math.min(1.6,T.speed);u.onend=done;speechSynthesis.speak(u)}catch(e){done()}}
 function toast(t){const c=$('#cap');c.textContent=t}
