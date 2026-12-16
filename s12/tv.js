@@ -325,10 +325,11 @@ function card(ep,g){
  const rw=st.querySelector('.rw');if(rw)rw.onclick=()=>load(0);const nu=st.querySelector('.nu');if(nu)nu.onclick=()=>{if(R.opts.onNext)R.opts.onNext()};
  fit();SFX.bedOn();pause(false,true);
  (async()=>{try{const d=beats[0].d*1000;prog(0,0);
-  if(ep.card==='open'){SFX.sting();st.querySelector('.cdw').classList.add('on');await sleep(d,g)}
-  else if(ep.card==='chap'){SFX.whoosh();st.querySelector('.cdw').classList.add('on');await sleep(1600,g);for(const li of st.querySelectorAll('.cd-chap li')){li.classList.remove('hid2');li.classList.add('in2');SFX.tick();await sleep(3400,g)}await sleep(1200,g)}
-  else if(ep.card==='quiz'){SFX.tick();st.querySelector('.cdw').classList.add('on');await sleep(d,g)}
-  else{st.querySelector('.cdw').classList.add('on');confetti();SFX.win();await sleep(d,g);prog(0,1);SFX.bedOff();return}
+  const CV=(VOI&&ep.vk&&VOI['card:'+ep.vk])||null;
+  if(ep.card==='open'){SFX.sting();st.querySelector('.cdw').classList.add('on');await Promise.all([sleep(d,g),CV?say(CV.a,g):0])}
+  else if(ep.card==='chap'){SFX.whoosh();st.querySelector('.cdw').classList.add('on');await Promise.all([sleep(1600,g),CV?say(CV.a,g):0]);let li_i=0;for(const li of st.querySelectorAll('.cd-chap li')){li.classList.remove('hid2');li.classList.add('in2');SFX.tick();const f=CV&&CV.i&&CV.i[li_i++];await Promise.all([sleep(f?600:3400,g),f?say(f,g):0])}await sleep(1200,g)}
+  else if(ep.card==='quiz'){SFX.tick();st.querySelector('.cdw').classList.add('on');await Promise.all([sleep(d,g),CV?say(CV.a,g):0])}
+  else{st.querySelector('.cdw').classList.add('on');confetti();SFX.win();await Promise.all([sleep(d,g),CV?say(CV.a,g):0]);prog(0,1);SFX.bedOff();return}
   prog(0,1);if(R.idx+1<R.list.length)load(R.idx+1)}catch(e){if(e!=='x')console.error(e)}})();
 }
 function chapters(){

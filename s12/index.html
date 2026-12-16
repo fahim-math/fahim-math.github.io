@@ -116,7 +116,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 14px 46px}
 <footer>قناة الرياضيات – الثاني عشر علمي • إعداد أ. فهيم اليوسفي • لا تسجيل ولا تحميل، وتقدّمك محفوظ في متصفحك فقط</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="tv.js?v=vo2"></script>
+<script src="tv.js?v=vo3"></script>
 <script src="ideas.js"></script>
 <script>
 {
@@ -136,15 +136,15 @@ function build(u){
  const es=D.essay.map((x,i)=>({x,i})).filter(o=>o.x.l[0]===String(u)),N=es.length;
  const objOf=l=>{const m=D.mc.map((x,i)=>({x,i,k:'m'})).filter(o=>o.x.l===l),t=D.tf.map((x,i)=>({x,i,k:'t'})).filter(o=>o.x.l===l);const n=es.some(o=>o.x.l===l)?2:3;return [...m.slice(0,n),...t].slice(0,n)};
  let nq=0;L.forEach(l=>nq+=objOf(l).length);
- items.push({card:'open',no:u,unit:'الوحدة '+UO[u],title:UN[u],en:EN[u],stats:[[L.length,'دروس'],[N,'مسألة محلولة'],[nq,'سؤال اختبر نفسك']],lessons:L.map(l=>[l,D.lessons[l]])});
+ items.push({card:'open',vk:'o'+u,no:u,unit:'الوحدة '+UO[u],title:UN[u],en:EN[u],stats:[[L.length,'دروس'],[N,'مسألة محلولة'],[nq,'سؤال اختبر نفسك']],lessons:L.map(l=>[l,D.lessons[l]])});
  let k=0;
  L.forEach((l,ci)=>{const E=es.filter(o=>o.x.l===l),O=objOf(l);
   chap[l]=items.length;
-  items.push({card:'chap',l,n:ci+1,of:L.length,title:D.lessons[l],ideas:(window.IDEAS[l]||[]).map(md),cnt:[E.length?E.length+' مسائل محلولة':'',O.length?O.length+' أسئلة اختبر نفسك':''].filter(Boolean).join(' • ')});
+  items.push({card:'chap',vk:'c'+l,l,n:ci+1,of:L.length,title:D.lessons[l],ideas:(window.IDEAS[l]||[]).map(md),cnt:[E.length?E.length+' مسائل محلولة':'',O.length?O.length+' أسئلة اختبر نفسك':''].filter(Boolean).join(' • ')});
   E.forEach(o=>{k++;items.push({kicker:`الدرس ${l} • مسألة ${k} من ${N}`,title:D.lessons[l],sub:`الحلقة ${u} • ${UN[u]}`,q:o.x.q,steps:o.x.s})});
-  if(O.length){items.push({card:'quiz',sub:'سؤال سريع من الدرس '+l});
+  if(O.length){items.push({card:'quiz',vk:'q'+l,sub:'سؤال سريع من الدرس '+l});
    O.forEach(o=>{const x=o.x;items.push({kicker:`اختبر نفسك • الدرس ${l}`,title:D.lessons[l],sub:o.k==='t'?'صواب أم خطأ؟':'اختيار من متعدد',q:x.q,obj:{tf:o.k==='t',opts:o.k==='t'?['<span class="tx">صحيحة</span>','<span class="tx">خاطئة</span>']:x.o,per:x.per,img:x.img,ans:x.a,why:x.w}})})}});
- items.push({card:'close',no:u,title:'الوحدة '+UO[u],lessons:L.map(l=>[l,D.lessons[l]]),next:u<4?`الحلقة ${u+1}: ${UN[u+1]}`:''});
+ items.push({card:'close',vk:'x'+u,no:u,title:'الوحدة '+UO[u],lessons:L.map(l=>[l,D.lessons[l]]),next:u<4?`الحلقة ${u+1}: ${UN[u+1]}`:''});
  let sec=0;items.forEach(it=>{if(it.card==='open')sec+=7;else if(it.card==='chap')sec+=5+it.ideas.length*3.4;else if(it.card==='quiz')sec+=3;else if(it.card==='close')sec+=9;else if(it.obj)sec+=17;else sec+=9+it.steps.join('').split('class="sl').length*4.6});
  return {items,chap,min:Math.round(sec/60),N,nq,L};
 }
