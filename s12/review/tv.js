@@ -77,7 +77,7 @@ const PEN='<svg viewBox="0 0 48 48"><path d="M6 42l4-12L34 6l8 8-24 24z" fill="#
 const STAMP='<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#ff5a5a" stroke-width="6" stroke-dasharray="300 30" /><circle cx="60" cy="60" r="42" fill="#ff3b3b22" stroke="#ff5a5a" stroke-width="2"/><path d="M38 62l15 15 30-34" fill="none" stroke="#ff5a5a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /* ---------- sound: synthesized, no files ---------- */
-let AC=null,bed=null,muted=false;try{muted=localStorage.getItem('tv-mute')==='1'}catch(e){}
+let AC=null,bed=null,muted=false;try{muted=localStorage.getItem('tv-mute2')==='1'}catch(e){}
 function ac(){if(!AC){try{AC=new (W.AudioContext||W.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume();return AC}
 function tone(f,t0,d,v,type){const a=ac();if(!a||muted)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+t0);g.gain.linearRampToValueAtTime(v,a.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t0+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}
 function noise(d,f0,f1,v){const a=ac();if(!a||muted)return;const n=a.sampleRate*d,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type='bandpass';fl.Q.value=1.2;fl.frequency.setValueAtTime(f0,a.currentTime);fl.frequency.exponentialRampToValueAtTime(f1,a.currentTime+d);const g=a.createGain();g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);s.connect(fl).connect(g).connect(a.destination);s.start()}
@@ -139,7 +139,7 @@ function build(){
  const q=s=>t.querySelector(s);
  q('.x').onclick=close;if(R.prog)q('.chb').onclick=chapters;q('.pp').onclick=()=>pause(!R.paused);q('.nx').onclick=()=>jump(R.cur+1);q('.pv').onclick=()=>jump(Math.max(0,R.cur-1));
  q('.sp').onclick=e=>{const S=[1,1.25,1.5,.75];R.speed=S[(S.indexOf(R.speed)+1)%S.length];e.currentTarget.textContent=R.speed+'×';R.anims.forEach(a=>a.playbackRate=R.speed);if(VA)try{VA.playbackRate=R.speed}catch(x){}};
- q('.so').onclick=e=>{muted=!muted;try{localStorage.setItem('tv-mute',muted?'1':'0')}catch(x){}e.currentTarget.innerHTML=muted?ICON.mute:ICON.snd;if(VA)VA.muted=muted;if(muted)SFX.bedOff();else SFX.bedOn()};
+ q('.so').onclick=e=>{muted=!muted;try{localStorage.setItem('tv-mute2',muted?'1':'0')}catch(x){}e.currentTarget.innerHTML=muted?ICON.mute:ICON.snd;if(VA)VA.muted=muted;if(muted)SFX.bedOff();else SFX.bedOn()};
  q('.ro').onclick=()=>{R.force=R.layout==='land'?'port':'land';load(R.idx,R.cur)};
  q('.fsb').onclick=()=>{try{doc.fullscreenElement?doc.exitFullscreen():t.requestFullscreen().catch(()=>{})}catch(e){}};
  q('.tl').onclick=e=>{const b=e.target.closest('b');if(b)jump(+b.dataset.k)};
