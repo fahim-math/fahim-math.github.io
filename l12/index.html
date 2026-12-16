@@ -403,6 +403,7 @@ table.dt,table.st,table.sumt{border-collapse:collapse;margin:.4em auto;font-size
     <button class="cb" id="bNS" title="المشهد التالي" aria-label="المشهد التالي"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM9 12l10 7V5z"/></svg></button>
     <span class="sp"></span>
     <select class="spd" id="spd" aria-label="سرعة العرض"><option value="0.75">سرعة هادئة</option><option value="1" selected>سرعة عادية</option><option value="1.4">سرعة سريعة</option></select>
+    <button class="cb" id="bVo" title="صوت الأستاذ" aria-label="صوت الأستاذ" aria-pressed="true"></button>
     <button class="cb" id="bSnd" title="المؤثرات الصوتية" aria-label="المؤثرات الصوتية"></button>
     <button class="cb" id="bFS" title="ملء الشاشة" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
    </div>
@@ -427,6 +428,19 @@ const SER={exam:'حلول الاختبارات',review:'حلول ليلة الا
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z" transform="matrix(-1 0 0 1 27 0)"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 const SON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>',SOFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 $('bSnd').innerHTML=SOFF;
+/* ---------- teacher voice ---------- */
+let VO={},vo=true,au=new Audio(),aKey=null,aDone=true,tDone=true,vt=null,gapT=null;au.preload='auto';
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',MICX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" opacity=".45"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/></svg>';
+fetch('vo.json?v=1216').then(r=>r.json()).then(d=>{VO=d}).catch(()=>{});
+function vkey(){const v=ep&&VO[ep.id];return v&&v[si]?v[si][bi]||null:null}
+function adv(){if(playing&&tDone&&aDone)next()}
+function vStop(){clearTimeout(vt);clearTimeout(gapT);try{au.pause()}catch(e){}}
+function voice(delay){vStop();aDone=true;const k=vo&&vkey();if(!k)return;aDone=false;
+ vt=setTimeout(()=>{if(!playing)return;if(aKey!==k){aKey=k;au.src='vo/'+k+'.mp3'}else{try{au.currentTime=0}catch(e){}}au.playbackRate=speed;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{aDone=true;adv()})},delay||0)}
+au.onended=()=>{clearTimeout(gapT);gapT=setTimeout(()=>{aDone=true;adv()},350/speed)};
+au.onerror=()=>{aDone=true;adv()};
+$('bVo').innerHTML=MIC;
+$('bVo').onclick=()=>{vo=!vo;$('bVo').innerHTML=vo?MIC:MICX;$('bVo').setAttribute('aria-pressed',vo);$('bVo').title=vo?'صوت الأستاذ':'صوت الأستاذ (مكتوم)';if(!vo){vStop();aDone=true;adv()}else if(playing)voice(0)};
 
 /* ---------- sound (WebAudio, from a click only) ---------- */
 function tone(f,d,type,v){if(!snd||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.value=v||.05;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
@@ -435,7 +449,7 @@ $('bSnd').onclick=()=>{snd=!snd;$('bSnd').innerHTML=snd?SON:SOFF;if(snd&&!AC){tr
 
 /* ---------- routing ---------- */
 const VIEWS=['home','frame','player'];
-function showV(v){VIEWS.forEach(k=>$(k).hidden=k!==v)}
+function showV(v){if(v!=='player'&&typeof pause==='function'&&playing)pause();VIEWS.forEach(k=>$(k).hidden=k!==v)}
 function route(){const h=location.hash.slice(1);stop();
  if(h==='night'||h==='hall'){showV('frame');const src=h==='night'?'review.html?v=1215':'hall.html?v=1215';if(!$('ifr').src.endsWith(src))$('ifr').src=src;$('fTitle').textContent=h==='night'?'ليلة الاختبار':'قاعة الامتحان';$('fAlt').textContent=h==='night'?'شاهد الحلول ←':'شاهد نماذج الإجابة ←';$('fAlt').dataset.href=h==='night'?'studio-review':'studio-exam';return}
  if(h.startsWith('ep-')){const mm=h.match(/^ep-(.+?)(?:-s(\d+))?$/);const e=mm&&EPS.find(x=>x.id===mm[1]);if(e){if(mm[2]&&!$('frame').hidden)lastStudio='hall';showV('player');openEp(e,mm[2]?+mm[2]:0);return}}
@@ -535,18 +549,18 @@ function go(s,b,anim){if(!ep)return;s=Math.max(0,Math.min(ep.scenes.length-1,s))
  $('cnt').textContent=cur.n>1?`${c.t==='steps'?'الخطوة':'الجزء'} ${AR(bi+1)} / ${AR(cur.n)}`:`المشهد ${AR(si+1)} / ${AR(ep.scenes.length)}`;
  const f=(si+(bi+1)/cur.n)/ep.scenes.length;$('fill').style.width=(f*100)+'%';
  if(f>(W[ep.id]||0)){W[ep.id]=Math.min(1,f);saveW()}
- if(playing)sched(delay)}
-function sched(extra){clearTimeout(timer);const c=ep.scenes[si];const d=beatDur(c,bi);if(d>999){pause();return}timer=setTimeout(next,(d/speed)*1000+(extra||0))}
+ if(playing){sched(delay);voice(delay)}else vStop()}
+function sched(extra){clearTimeout(timer);const c=ep.scenes[si];let d=beatDur(c,bi);if(d>999){if(vo&&vkey())d=0;else{pause();return}}tDone=false;timer=setTimeout(()=>{tDone=true;adv()},(d/speed)*1000+(extra||0))}
 function next(){if(bi<cur.n-1)go(si,bi+1);else if(si<ep.scenes.length-1)go(si+1,0);else pause()}
 function prev(){if(bi>0)go(si,bi-1);else if(si>0){const n=sceneBeats(ep.scenes[si-1]);go(si-1,n-1)}}
-function play(){if(!ep)return;playing=true;$('bPlay').innerHTML=PAUSE;const c=ep.scenes[si];if(c.t==='quiz'&&bi===0){const r=cur.L.querySelector('.ring');r.classList.remove('run');void r.offsetWidth;r.classList.add('run')}sched(0)}
-function pause(){playing=false;clearTimeout(timer);$('bPlay').innerHTML=PLAY;if(cur){const r=cur.L.querySelector('.ring.run');if(r)r.classList.remove('run')}}
+function play(){if(!ep)return;playing=true;$('bPlay').innerHTML=PAUSE;const c=ep.scenes[si];if(c.t==='quiz'&&bi===0){const r=cur.L.querySelector('.ring');r.classList.remove('run');void r.offsetWidth;r.classList.add('run')}sched(0);const k=vo&&vkey();if(k&&aKey===k&&!aDone&&au.currentTime>0&&!au.ended){au.playbackRate=speed;au.play().catch(()=>{aDone=true;adv()})}else voice(0)}
+function pause(){playing=false;clearTimeout(timer);clearTimeout(vt);clearTimeout(gapT);try{au.pause()}catch(e){}$('bPlay').innerHTML=PLAY;if(cur){const r=cur.L.querySelector('.ring.run');if(r)r.classList.remove('run')}}
 function stop(){pause()}
 $('bPlay').innerHTML=PLAY;
 $('bPlay').onclick=()=>playing?pause():play();
 $('bNB').onclick=()=>{next()};$('bPB').onclick=()=>{prev()};
 $('bNS').onclick=()=>go(si+1,0);$('bPS').onclick=()=>go(cur&&bi>0?si:si-1,0);
-$('spd').onchange=e=>{speed=+e.target.value;if(playing)sched(0)};
+$('spd').onchange=e=>{speed=+e.target.value;au.playbackRate=speed;if(playing)sched(0)};
 $('bFS').onclick=()=>{const s=$('stw');try{if(document.fullscreenElement)document.exitFullscreen();else if(s.requestFullscreen)s.requestFullscreen().catch(()=>{});else if(s.webkitRequestFullscreen)s.webkitRequestFullscreen()}catch(e){}};
 $('prog').addEventListener('click',e=>{const i=e.target.closest('[data-s]');if(i)go(+i.dataset.s,0)});
 $('side').addEventListener('click',e=>{const i=e.target.closest('[data-s]');if(i){go(+i.dataset.s,0);if(innerWidth<1050)$('stw').scrollIntoView({behavior:'smooth',block:'start'})}});
