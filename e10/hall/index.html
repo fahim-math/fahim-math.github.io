@@ -158,6 +158,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 :root .sbtn{color:light-dark(#12306b,#a9c0f5);border-color:light-dark(#12306b,#a9c0f5)}
 .sbtn.solid{background:var(--navy);color:#fff;border-color:var(--navy)}
 .sbtn:disabled{opacity:.4;cursor:not-allowed}
+.cktip{margin:10px 0 4px;padding:8px 12px;border-right:3px solid var(--red);background:color-mix(in srgb,var(--red) 7%,transparent);border-radius:8px 0 0 8px;font-size:14px;line-height:1.8}
+.ckr{display:flex;align-items:center;gap:10px;border-bottom:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}
+.ckr:last-child{border-bottom:0}.ckb{flex:1;min-width:0}.ckx{width:62px;flex:none}
+.ck{flex:none;width:62px;height:38px;border-radius:19px;border:1.5px dashed var(--red);background:transparent;color:var(--red);display:flex;align-items:center;justify-content:center;gap:5px;font:700 15px Kalam,sans-serif;cursor:pointer}
+.ck i{font-style:normal;width:16px;height:16px;border:1.5px solid var(--red);border-radius:4px;display:grid;place-content:center;font-size:12px;line-height:1}
+.ck.on{background:var(--red);border-style:solid;color:#fff}.ck.on i{border-color:#fff;color:#fff}
+.ck:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.selfg{display:flex;align-items:baseline;gap:8px;margin-top:12px;color:var(--red)}
+.selfg span{font-size:14px;color:var(--mute)}.selfg b{font:700 26px "Aref Ruqaa",serif}.selfg small{font-size:14px}
 .grade{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
 .grade button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font:700 17px Kalam,sans-serif}
 .grade button.on{background:var(--red);border-color:var(--red);color:#fff}
@@ -279,12 +288,16 @@ const figs=r=>r.querySelectorAll('img[data-f]').forEach(i=>{i.src=X.FIG[i.datase
 const done=r=>{figs(r);math(r);};
 const locked=()=>S().mode==='x'&&!S().sub;   // exam running: no feedback
 const showFb=()=>!locked();
+const WC={};function W(pt){const key=pt.q+'|'+pt.l;if(WC[key])return WC[key];const n=pt.s.length;let idx=[];pt.s.forEach((h,j)=>{if(!/^<div class="sl txt"/.test(h))idx.push(j);});if(!idx.length)idx=pt.s.map((h,j)=>j);
+ const U=2*pt.g,m=idx.length,u=new Array(n).fill(0);idx.forEach((j,t)=>{u[j]=Math.floor((t+1)*U/m)-Math.floor(t*U/m);});
+ return WC[key]=u;}
+const fm=x=>{const i=Math.floor(x),h=x-i>0.01;return h?(i?i+'½':'½'):String(i);};
 const objList=m=>[...m.TF.map((x,i)=>({...x,o:['العبارة صحيحة','العبارة خاطئة'],k:'tf',i,n:i+1})),...m.MC.map((x,i)=>({...x,k:'mc',i,n:i+5}))];
 function calc(ci){const m=X.M[ci],s=ST[ci];if(!s)return null;let p=0,graded=0,parts=0,ans=0;
  const cell={};const add=(key,u,got,max)=>{const k=key+'|'+u;cell[k]=cell[k]||[0,0];cell[k][0]+=got;cell[k][1]+=max;};
  m.Q.forEach((q,qi)=>q.forEach((pt,pi)=>{parts++;const id=qi+'-'+pi,g=s.e[id];if(g!=null){graded++;p+=g;}add('q'+qi+pt.l,pt.u,g||0,pt.g);}));
  objList(m).forEach(o=>{const v=s.o[o.k+o.i];if(v!=null)ans++;const ok=v===o.a;if(ok&&(s.mode!=='x'||s.sub))p++;add(o.k,o.u,ok?1:0,1);});
- return {p,graded,parts,ans,cell};}
+ p=Math.round(p*2)/2;return {p,graded,parts,ans,cell};}
 /* ---------- hall ---------- */
 const TH=[['#0f2a63','#2f63d0','الجبر والدوال'],['#0b4f55','#1aa3a6','حساب المثلثات'],['#5d1229','#c0405f','الهندسة المستوية'],['#11513a','#2fa36f','المنطق والإحصاء'],['#3d1a63','#8a57d6','نموذج شامل'],['#4f330c','#c48a2c','نموذج شامل']];
 const G='stroke="#f3d893" fill="none" stroke-linecap="round" stroke-linejoin="round"';
@@ -322,12 +335,13 @@ function enter(ci){closeDlg();cur=ci;rev={};$('vHall').hidden=true;$('vExam').hi
  if(locked())startClock();else stopClock();render();scrollTo(0,0);}
 /* ---------- paper ---------- */
 function part(pt,qi,pi){const id=qi+'-'+pi,s=S(),g=s.e[id],r=rev[id]||0,n=pt.s.length;
- const steps=pt.s.slice(0,r).map((h,k)=>k===r-1&&fresh===id?h.replace('class="sl','class="sl nw'):h).join('');
+ const ck=!locked()&&r>=n,W0=ck?W(pt):null,K=(s.k&&s.k[id])||[];
+ const steps=pt.s.slice(0,r).map((h,k)=>{h=k===r-1&&fresh===id?h.replace('class="sl','class="sl nw'):h;if(!ck)return h;const u=W0[k];return `<div class="ckr${u?'':' nz'}">${u?`<button class="ck${K.includes(k)?' on':''}" data-c="${k}" aria-pressed="${K.includes(k)}" aria-label="هذه الخطوة صحيحة في ورقتي، ${fm(u/2)} درجة"><i>${K.includes(k)?'✓':''}</i><b>${fm(u/2)}</b></button>`:'<span class="ckx"></span>'}<div class="ckb">${h}</div></div>`;}).join('');
  let acts;if(locked())acts=`<div class="work"><span class="pen">✍</span>حلّ هذا الجزء في ورقتك. ${pt.draw?'ارسم البيان على ورقة مربعات. ':''}يُفتح الحل بعد التسليم.</div>`;
  else acts=`<div class="acts"><button class="sbtn solid" data-a="step" ${r>=n?'disabled':''}>${r?'الخطوة التالية':'صحّح: اكشف أول خطوة'}</button><button class="sbtn" data-a="all" ${r>=n?'disabled':''}>الحل كاملًا</button><span class="gr">${r}/${n}</span><button class="tv" data-v="x${cur}_${qi}${pi}"><span class="tvi">▶</span>شاهد الحل تلفزيونيًا</button></div>`;
- const gb=!locked()&&(r>=n||g!=null)?`<div class="grade">ضع درجتك بالقلم الأحمر:${Array.from({length:pt.g+1},(_,k)=>`<button data-g="${k}" class="${g===k?'on':''}" aria-label="${k} درجات">${k}</button>`).join('')}<span>من ${pt.g}</span></div>`:'';
- return `<div class="part" data-p="${id}">${g!=null?`<span class="redmark">${g}<small>${pt.g}</small></span>`:''}<div class="q"><span class="lt">( ${pt.l} )</span>&nbsp; ${pt.q} <bdi class="gr">( ${pt.g} درجات )</bdi></div>${pt.fig?`<img class="qf" data-f="${pt.fig}" alt="">`:''}${pt.tbl?`<table class="dt">${pt.tbl.slice(7,-8)}</table>`:''}
- ${r?`<div class="sol">${steps}</div>`:''}${acts}${gb}</div>`;}
+ const gb=!locked()&&(r>=n||g!=null)?`<div class="selfg"><span>درجتك في هذا الجزء</span><b>${g!=null?fm(g):'—'}</b><small>من ${pt.g}</small></div><div class="grade">أو ضع درجتك يدويًا:${Array.from({length:pt.g+1},(_,k)=>`<button data-g="${k}" class="${g===k?'on':''}" aria-label="${k} درجات">${k}</button>`).join('')}<span>من ${pt.g}</span></div>`:'';
+ return `<div class="part" data-p="${id}">${g!=null?`<span class="redmark">${fm(g)}<small>${pt.g}</small></span>`:''}<div class="q"><span class="lt">( ${pt.l} )</span>&nbsp; ${pt.q} <bdi class="gr">( ${pt.g} درجات )</bdi></div>${pt.fig?`<img class="qf" data-f="${pt.fig}" alt="">`:''}${pt.tbl?`<table class="dt">${pt.tbl.slice(7,-8)}</table>`:''}
+ ${r?`${ck?'<div class="cktip">صحّح نفسك: قارن ورقتك بالحل، واضغط على درجة كل خطوة كتبتها صحيحة.</div>':''}<div class="sol${ck?' cks':''}">${steps}</div>`:''}${acts}${gb}</div>`;}
 function item(o){const s=S(),v=s.o[o.k+o.i],fb=v!=null&&showFb();
  const ops=o.o.map((t,k)=>{let c='opt';if(v===k)c+=' sel';if(fb){c=c.replace(' sel','');if(k===o.a)c+=' right';else if(k===v)c+=' wrong';}
   return `<button class="${c}" data-k="${k}" ${fb?'disabled':''}><span class="l">${'abcd'[k]}</span><span dir="auto">${t}</span></button>`;}).join('');
@@ -404,7 +418,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  const pp=b.closest('[data-p]');if(pp){const id=pp.dataset.p,[qi,pi]=id.split('-').map(Number),pt=X.M[cur].Q[qi][pi];
   if(b.dataset.a==='step'){fresh=id;rev[id]=Math.min(pt.s.length,(rev[id]||0)+1);}
   else if(b.dataset.a==='all'){fresh='';rev[id]=pt.s.length;}
-  else if(b.dataset.g!=null){fresh='';S().e[id]=+b.dataset.g;rev[id]=pt.s.length;save();const c=calc(cur);if(c.graded===c.parts&&c.p>=54)confetti();}
+  else if(b.dataset.c!=null&&b.classList.contains('ck')){fresh='';const s=S();s.k=s.k||{};const a=s.k[id]||[],j=+b.dataset.c,w=W(pt);const t=a.indexOf(j);if(t>=0)a.splice(t,1);else a.push(j);s.k[id]=a;s.e[id]=Math.min(pt.g,a.reduce((x,q)=>x+(w[q]||0),0)/2);save();const c=calc(cur);if(c.graded===c.parts&&c.p>=54&&t<0)confetti();}
+  else if(b.dataset.g!=null){fresh='';const s=S();if(s.k)delete s.k[id];s.e[id]=+b.dataset.g;rev[id]=pt.s.length;save();const c=calc(cur);if(c.graded===c.parts&&c.p>=54)confetti();}
   else return;redo(`[data-p="${id}"]`,part(pt,qi,pi));refresh();}
 });
 $('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg();});
