@@ -477,7 +477,7 @@ table.st td.lab{min-width:120px;white-space:nowrap}table.st td.iv{min-width:76px
 .tv .vmenu .vo.on{background:#F2CF73;color:#1b1300;border-color:#F2CF73}
 .tv .vmenu .vtip,.tv .vmenu .vnone{font-size:12px;color:#c9d6ea;line-height:1.7;margin-top:4px}
 </style>
-<style id="ovfix">html{overflow-x:clip}table.gt2{max-width:100%}.pq table.gt2,.q table.gt2,.part>table.gt2,.qtext table.gt2{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}</style></head>
+<style id="ovfix">html{overflow-x:clip}table.gt2{max-width:100%}.pq table.gt2,.q table.gt2,.part>table.gt2,.qtext table.gt2{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}</style><style id="motcss">.tv .nprow{display:flex;align-items:center;gap:10px;direction:rtl;margin:0 4px 8px}.tv .nprow .np{margin:0;flex:none}.tv .mot{flex:1;min-width:0;text-align:center;color:#F2CF73;font-weight:800;font-size:clamp(12.5px,1.9vw,17px);line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.6);transition:opacity .6s;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tv .mot.fade{opacity:0}@media (prefers-reduced-motion:reduce){.tv .mot{transition:none}}</style></head>
 <body>
 <div class="wrap">
 <main id="app"></main>
@@ -1069,7 +1069,7 @@ function tv(i,list){
     <div class="scroller"><div class="board"><div class="tq"><span class="qchip">السؤال</span>${e.q}</div><div class="tvboard">${e.s}</div></div></div>
     <div class="tvcap ${TVST.cc?'':'off'}"></div>
     <div class="ov ld"><div class="leader"><span class="xh"></span><b>3</b></div></div>
-    <div class="ctl"><div class="np"><span class="npg"></span><span class="npt"><small>إعداد وتقديم</small><b>أ. فهيم اليوسفي</b></span><span class="nps">✦</span></div><div class="pb"><i></i></div><div class="cb">
+    <div class="ctl"><div class="nprow"><div class="np"><span class="npg"></span><span class="npt"><small>إعداد وتقديم</small><b>أ. فهيم اليوسفي</b></span><span class="nps">✦</span></div><div class="mot">${window.MOTX?MOTX():""}</div></div><div class="pb"><i></i></div><div class="cb">
       <button class="cl" aria-label="إغلاق">✕</button>
       <button class="pv" aria-label="الخطوة السابقة">→</button><button class="pp" aria-label="تشغيل أو إيقاف">❚❚</button><button class="nx" aria-label="الخطوة التالية">←</button>
       <span class="cnt"></span>
@@ -1185,5 +1185,5 @@ home();
 <script src="/anim/tbl.js" defer></script><script src="/anim/calc.js" defer></script>
 <script src="/s11/ga.js?v=4" charset="utf-8"></script>
 <script src="/nw.js?v=3" defer></script>
-</body>
+<script id="motjs">(function(){var M=["من جدّ وجد، ومن زرع حصد", "أنت تقدر!", "شدّوا الهمّة يا شباب", "ثق بنفسك… فأنت أهلٌ للتفوّق", "كل مسألة تحلّها تقرّبك من الدرجة الكاملة", "اجتهد اليوم لتفخر غدًا", "تعب اليوم… فرحة النتيجة غدًا", "لا مستحيل مع الإصرار", "خطوة خطوة… وتصل إلى القمة", "ركّز… فالنجاح أقرب مما تتخيّل"],i=Math.floor(Math.random()*M.length);window.MOTX=function(){return M[i%M.length]};setInterval(function(){var els=document.querySelectorAll(".tv .mot");if(!els.length)return;els.forEach(function(e){e.classList.add("fade")});setTimeout(function(){i++;els.forEach(function(e){e.textContent=M[i%M.length];e.classList.remove("fade")})},600)},7000)})();</script></body>
 </html>
