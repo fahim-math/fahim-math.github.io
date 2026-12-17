@@ -90,6 +90,12 @@ h1 em{font-style:normal;color:var(--brass)}
 .lnk{background:var(--desk2);border:1px solid var(--line);border-radius:999px;padding:8px 18px;min-height:44px}
 .lnk:hover{border-color:var(--brass)}
 </style>
+<style>
+.akey .solrow,.akey .selfg,.akey .fd,.akey .ansBtn,.akey .moreBtn,.akey #gtw,.akey .seat,.akey .aside,.akey .mbar [data-act="submit"],.akey .mbar [data-act="full"],.akey #mClock,.akey #mProg,.akey .sub,.akey #home .lnk{display:none!important}
+.akey .steps .sh{color:#b3261e}
+.akey .bub.peek{outline:3px solid #1b8a4b}
+.akey .cb.kok{background:#1b8a4b!important;color:#fff!important;border-color:#1b8a4b!important}
+</style>
 <section id="home">
  <div class="wrap">
   <div class="hero">
@@ -344,7 +350,9 @@ const $=id=>document.getElementById(id);
 const norm=s=>String(s).replace(/[٠-٩]/g,d=>D.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[−–]/g,'-').replace(/\s/g,'');
 const KEY='hall12a-f1-v2';
 let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const AK=/(^|&)key(\b|=)/.test(location.search.slice(1));if(AK)document.documentElement.classList.add('akey');
+if(AK)addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('#home h1'),l=document.querySelector('#home .lead'),k=document.querySelector('#home .kick');if(h)h.innerHTML='نماذج <em>الإجابة</em>';if(l)l.textContent='اختر النموذج لتظهر إجابته كاملة: حلول الأسئلة المقالية خطوة خطوة، وإجابات البنود الموضوعية.';if(k)k.textContent='الثاني عشر الأدبي – الإحصاء';document.title='نماذج الإجابة – الثاني عشر أدبي | أ. فهيم اليوسفي';const fx=()=>document.querySelectorAll('#home .card').forEach(c=>c.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/ادخل اللجنة/.test(e.textContent))e.textContent='اعرض نموذج الإجابة ←';}));fx();setTimeout(fx,400);});
+const save=()=>{if(AK)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let X=null,mi=0,tick=null;
 const fmt=x=>AR(Math.round(x*2)/2);
 const LBL={'ب':'ب ( معامل س )','أ':'أ ( الحد الثابت )','هـ':'هـ ( هامش الخطأ )','ق':'قيمة ق المحسوبة','ت':'قيمة ت المحسوبة','ر':'ر ( معامل الارتباط )'};
@@ -383,7 +391,7 @@ const pageHd=(i,p)=>`<div class="run">اختبار ( تجريبي ) – الإح
 const foot=p=>`<div class="pno">- ${AR(p)} -</div><div class="sig">إعداد |<b>أ. فهيم اليوسفي</b></div>`;
 function open(i){
  mi=i;const m=X[i];
- const R=S['m'+i]||(S['m'+i]={ans:{},obj:{},rub:{}});
+ const R=AK?{ans:{},obj:{},rub:{},start:1}:(S['m'+i]||(S['m'+i]={ans:{},obj:{},rub:{}}));
  if(!R.start){R.start=Date.now();R.timer=$('useTimer').checked;R.name=$('sName').value.trim();R.cls=$('sClass').value.trim()}
  save();view('exam');$('result').innerHTML='';
  const its=items(m);m._items=its;
@@ -418,6 +426,7 @@ function open(i){
   <div style="text-align:center;font-size:15px">لكل بند درجة واحدة فقط</div><div class="fin-line">" انتهت الأسئلة "</div><div id="stampBox"></div>${foot(pg++)}</article>`;
  $('sheets').innerHTML=h;fitTables($('sheets'));
  buildChips();
+ if(AK){FULL=false;fullAns();document.querySelectorAll('.ag tr').forEach((tr,k)=>{if(!k)return;const o=its[k-1];const b=tr.querySelectorAll('.cb')[o.a];if(b)b.classList.add('kok');});window.scrollTo(0,0);return}
  if(R.done){mark(false)}else startClock();
  prog();
 }
