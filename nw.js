@@ -3,7 +3,7 @@
    moves whole to the next line (scrolls sideways only if wider than the box). */
 (function(){
   var st=document.createElement('style');
-  st.textContent='.nw-1{grid-template-columns:1fr!important}.nw-k{white-space:nowrap!important;display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:none}.nw-k::-webkit-scrollbar{display:none}';
+  st.textContent='.nw-1{grid-template-columns:1fr!important}.nw-k{white-space:nowrap!important}';
   document.head.appendChild(st);
   function wrapped(k){
     var b=k.querySelectorAll('.katex-html > .base');
@@ -17,6 +17,18 @@
     if(!g)return null;var d=getComputedStyle(g).display;
     return /grid/.test(d)?g:null;
   }
+  function avail(k){
+    var p=k.parentElement;
+    while(p&&/^inline/.test(getComputedStyle(p).display))p=p.parentElement;
+    if(!p)return 1e9;var cs=getComputedStyle(p);
+    return p.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
+  }
+  /* keep on one line only when the whole expression fits its box; otherwise let it wrap as before */
+  function keep(k){
+    k.classList.add('nw-k');
+    if(k.getBoundingClientRect().width>avail(k)+1){k.classList.remove('nw-k');k.classList.add('nw-x');return false}
+    return true;
+  }
   var busy=false;
   function fix(){
     if(busy)return;busy=true;
@@ -28,13 +40,15 @@
         var g=cellOf(k);
         if(g&&!g.classList.contains('nw-1')){
           // any option overflowing or wrapped -> single column
-          k.classList.add('nw-k');
+          if(k.classList.contains('nw-x'))continue;
+          keep(k);
           var cells=g.children,bad=false;
           for(var j=0;j<cells.length;j++){var c=cells[j];if(c.scrollWidth>c.clientWidth+2){bad=true;break}}
           if(bad||wrapped(k))g.classList.add('nw-1');
           continue;
         }
-        if(!k.classList.contains('nw-k')&&wrapped(k))k.classList.add('nw-k');
+        if(!k.classList.contains('nw-k')&&!k.classList.contains('nw-x')&&wrapped(k))keep(k);
+        else if(k.classList.contains('nw-k')&&k.getBoundingClientRect().width>avail(k)+1){k.classList.remove('nw-k');k.classList.add('nw-x');}
       }
       // text options that wrap onto several lines -> single column
       var gs=document.querySelectorAll('.ops,.opts,.chs,.choices');
@@ -54,7 +68,7 @@
   function start(){
     soon();
     try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){}
-    addEventListener('resize',function(){document.querySelectorAll('.nw-1').forEach(function(g){g.classList.remove('nw-1')});soon()});
+    addEventListener('resize',function(){document.querySelectorAll('.nw-x').forEach(function(k){k.classList.remove('nw-x')});document.querySelectorAll('.nw-1').forEach(function(g){g.classList.remove('nw-1')});soon()});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
