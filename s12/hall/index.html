@@ -216,7 +216,8 @@ const ORD=['الأول','الثاني','الثالث','الرابع'],UN=['','ا
 const TIME=9900,KEY='hall12f1-v1';
 let E=null,ST={name:'',mode:'exam',best:{},cur:{}},tick=null;
 try{const t=localStorage.getItem(KEY);if(t)ST=Object.assign(ST,JSON.parse(t))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const AK=/(^|&)key(\b|=)/.test(location.search.slice(1));if(AK)ST.cur={};
+const save=()=>{if(AK)return;try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST_=(()=>{let pc=null;return e=>{const t=e.dataset.t;if(!window.ANNOT||!e.closest('.sl')||e.closest('#tv,.cc')){return t}const r=ANNOT.annotate(t,'paper');if(r){pc=/cancel/.test(r)?e:null;return r}if(pc&&pc.closest('.sl')&&e.closest('.sl')&&pc.closest('.sl').nextElementSibling===e.closest('.sl')){pc=null;const q=ANNOT.simpRow(t,'paper');if(q)return q}pc=null;return t}})();
 const KM=el=>{if(!window.katex)return;el.querySelectorAll('.mi:not([data-r]),.md:not([data-r])').forEach(e=>{e.dataset.r=1;const d=e.classList.contains('md');try{katex.render((d?'\\displaystyle ':'')+ST_(e),e,{throwOnError:false,strict:false,displayMode:d})}catch(x){e.textContent=e.dataset.t}})};
@@ -267,12 +268,13 @@ function envSVG(m,i,c,b){
 function envs(){$('#envs').innerHTML=E.map((m,i)=>`<button class="env" data-go="model-${i+1}" aria-label="النموذج ${m.name}">${envSVG(m,i,ST.cur[i],ST.best[i])}</button>`).join('')}
 
 /* ---------- exam ---------- */
-function state(i){if(!ST.cur[i])ST.cur[i]={mode:ST.mode,start:Date.now(),ans:{},done:{},marks:{},rev:{},sub:false};return ST.cur[i]}
+function state(i){if(AK&&!ST.cur[i])ST.cur[i]={mode:'key',key:1,start:Date.now(),ans:{},done:{},marks:{},rev:{},sub:true};if(!ST.cur[i])ST.cur[i]={mode:ST.mode,start:Date.now(),ans:{},done:{},marks:{},rev:{},sub:false};return ST.cur[i]}
 function objScore(m,c){return objs(m).reduce((s,x,j)=>s+(c.ans[j]===x.a?1:0),0)}
 function esScore(c){return Object.values(c.marks).reduce((s,v)=>s+v,0)}
 function partHTML(m,i,c,p,pi){
  const show=c.sub||c.rev[pi];
  let h=`<div class="part" data-p="${pi}"><div class="pl"><div class="q">( ${p.l} ) ${p.q}</div><div class="g">( ${p.g} درجات )</div></div><div class="unit">${UN[p.u]||''}</div>`;
+ if(c.key)return h+`<div class="sol">${p.s.join('')}</div></div>`;
  if(!c.sub&&c.mode==='exam')h+=`<div class="ptools"><button class="chk" data-done="${pi}" aria-pressed="${!!c.done[pi]}">${c.done[pi]?'✓ أنهيت هذا الجزء':'حُلّ على ورقتك، ثم اضغط هنا عند الانتهاء'}</button></div>`;
  if(!c.sub&&c.mode==='train'&&!show)h+=`<div class="ptools"><button class="btn o" data-rev="${pi}">اكشف نموذج الإجابة</button><button class="tvbtn" data-tv="p${pi}"><i></i>شاهد الحل تلفزيونيًّا</button></div>`;
  if(show)h+=`<div class="ptools"><button class="tvbtn" data-tv="p${pi}"><i></i>شاهد الحل تلفزيونيًّا</button></div>`;
@@ -284,23 +286,23 @@ function objHTML(m,c,x,j){
  const cls=l=>fb?(l===x.a?'ok':l===a?'bad':''):(l===a?'on':'');
  const opts=x.k==='t'?`<div class="tfo">${['a','b'].map(l=>`<button class="op ${cls(l)}" data-ob="${j}" data-v="${l}"><span class="lt">(${l})</span><span class="tx">${l==='a'?'صحيحة':'خاطئة'}</span></button>`).join('')}</div>`
   :`${x.img?`<div class="oimg">${x.img}</div>`:''}<div class="opts c${x.per}">${x.o.map((o,k)=>{const l='abcd'[k];return `<button class="op ${cls(l)}" data-ob="${j}" data-v="${l}"><span class="lt">(${l})</span>${o}</button>`}).join('')}</div>`;
- const why=fb?`<div class="why"><span class="v">${a===x.a?'✓ صحيح':a?'✗ الإجابة الصحيحة':'لم تُجب – الإجابة الصحيحة'} ( ${x.a} )</span>${x.w?' – '+x.w:''} <button class="tvbtn sm" data-tv="o${j}" style="margin-inline-start:6px;vertical-align:middle"><i></i>شاهد الحل</button></div>`:'';
+ const why=c.key?`<div class="why"><span class="v">الإجابة الصحيحة ( ${x.a} )</span>${x.w?' – '+x.w:''}</div>`:fb?`<div class="why"><span class="v">${a===x.a?'✓ صحيح':a?'✗ الإجابة الصحيحة':'لم تُجب – الإجابة الصحيحة'} ( ${x.a} )</span>${x.w?' – '+x.w:''} <button class="tvbtn sm" data-tv="o${j}" style="margin-inline-start:6px;vertical-align:middle"><i></i>شاهد الحل</button></div>`:'';
  return `<div class="it" id="it${j}"><div class="s">( ${j+1} ) ${x.q}</div>${opts}${why}</div>`;
 }
 function sheetHTML(m,c){
  const O=objs(m),fb=c.sub||c.mode==='train';
  const rows=O.map((x,j)=>{const a=c.ans[j],L=x.k==='t'?['a','b']:['a','b','c','d'],sh=fb&&a!=null||c.sub;
-  const cells=L.map(l=>{let k=l===a?'on':'';if(sh){if(l===x.a&&a===x.a)k='ok';else if(l===x.a)k='ring';if(l===a&&a!==x.a)k='bad'}return `<td><button class="bub ${k}" data-ob="${j}" data-v="${l}" aria-label="البند ${j+1} الاختيار ${l}">${l}</button></td>`}).join('');
-  const mk=sh?(a===x.a?'✓':'✗'):'';
+  const cells=L.map(l=>{let k=l===a?'on':'';if(sh){if(l===x.a&&(a===x.a||c.key))k='ok';else if(l===x.a)k='ring';if(l===a&&a!==x.a)k='bad'}return `<td><button class="bub ${k}" data-ob="${j}" data-v="${l}" aria-label="البند ${j+1} الاختيار ${l}">${l}</button></td>`}).join('');
+  const mk=c.key?'':sh?(a===x.a?'✓':'✗'):'';
   return `<tr><td class="mrk">${mk}</td>${cells}${x.k==='t'?'<td colspan="2"></td>':''}<td class="n">${j+1}</td></tr>`}).join('');
  const nA=Object.keys(c.ans).length;
  return `<div class="sheet"><h3>ورقة إجابة البنود الموضوعية</h3><table class="ag"><tr><th style="border:0;background:none"></th><th colspan="4">الإجابة</th><th>البند</th></tr>${rows}</table>
- <div class="tot"><span>ظلّلت ${nA} من 12</span>${fb?`<span>الموضوعي: <b>${objScore(m,c)}</b> / 12</span>`:''}</div></div>`;
+ <div class="tot" ${c.key?'hidden':''}><span>ظلّلت ${nA} من 12</span>${fb?`<span>الموضوعي: <b>${objScore(m,c)}</b> / 12</span>`:''}</div></div>`;
 }
 function exam(i){
  const m=E[i];if(!m){home();return}const c=state(i);save();
  const P=parts(m);let pi=0,h=`<div class="lay"><div>`;
- if(c.sub)h+=resultHTML(m,i,c);
+ if(c.sub&&!c.key)h+=resultHTML(m,i,c);
  h+=`<article class="paper"><div class="off"><div>دولة الكويت<br>وزارة التربية<br>المجال الدراسي : الرياضيات</div><div class="c"></div><div class="l">الزمن : ساعتان و 45 دقيقة<br>العام الدراسي : 2026 / 2027 م<br>الدرجة الكلية : 60</div></div>
  <div class="ttl">${m.title} للصف الثاني عشر علمي – النموذج ( ${m.name} )</div><div class="dbl"></div><div class="sec1">القسم الأول – أسئلة المقال<br>أجب عن جميع أسئلة المقال موضحًا خطوات الحل في كل منها</div>`;
  m.q.forEach((q,qi)=>{h+=`<div class="qh"><span class="t">السؤال ${ORD[qi]} :</span><span class="box">( 12 درجة )</span></div>`;q.p.forEach(p=>{h+=partHTML(m,i,c,p,pi++)})});
@@ -309,16 +311,16 @@ function exam(i){
  h+=`<div class="end">" انتهت الأسئلة "</div></article></div><aside class="side" id="side">${sheetHTML(m,c)}<div class="scorebox" id="sb"></div></aside></div>`;
  V.innerHTML=h;KM(V);bar(i);sbox(i);
 }
-function sbox(i){const m=E[i],c=ST.cur[i],P=parts(m),nm=Object.keys(c.marks).length,nd=Object.keys(c.done).length;
+function sbox(i){if(AK){$('#sb').innerHTML='';return}const m=E[i],c=ST.cur[i],P=parts(m),nm=Object.keys(c.marks).length,nd=Object.keys(c.done).length;
  $('#sb').innerHTML=c.sub||c.mode==='train'?`<div class="row"><span>المقالي (صحّحته بنفسك)</span><b>${esScore(c)} / 48</b></div><div class="row"><span>أجزاء مصحّحة</span><span>${nm} من ${P.length}</span></div><div class="row"><span>الموضوعي</span><b>${objScore(m,c)} / 12</b></div>${c.mode==='train'&&!c.sub?'<button class="btn g" data-submit style="width:100%;margin-top:8px">أنهِ التدريب واعرض كشف الدرجات</button>':''}`
  :`<div class="row"><span>أجزاء مقالية أنهيتها</span><span>${nd} من ${P.length}</span></div><div class="row"><span>بنود مظلّلة</span><span>${Object.keys(c.ans).length} من 12</span></div><div class="note">بعد التسليم يظهر نموذج الإجابة لكل جزء مقالي لتمنح نفسك درجته، ويُصحَّح الموضوعي آليًّا.</div>`}
 function bar(i){
  clearInterval(tick);const m=E[i],c=ST.cur[i];BAR.hidden=false;
  const tl=()=>TIME-(Date.now()-c.start)/1000;
- BAR.innerHTML=`<button class="btn o" data-go="home" style="color:#fff;border-color:#ffffff50">→ القاعة</button><span class="t">النموذج ( ${m.name} )</span>`+
+ BAR.innerHTML=`<button class="btn o" data-go="home" style="color:#fff;border-color:#ffffff50">→ ${AK?'النماذج':'القاعة'}</button><span class="t">${AK?'نموذج إجابة ':''}النموذج ( ${m.name} )</span>`+(AK?'':
   (c.sub?`<span class="pill">سُلّمت الورقة • ${esScore(c)+objScore(m,c)} / 60</span><button class="btn r" data-retake>أعد الاختبار من جديد</button>`
   :c.mode==='exam'?`<span class="clock" id="clk">${fmt(tl())}</span><span class="pill">الوقت المتبقي</span><button class="btn g" data-submit>سلّم الورقة</button>`
-  :`<span class="pill">وضع التدريب</span><button class="btn g" data-submit>أنهِ واعرض الدرجة</button>`);
+  :`<span class="pill">وضع التدريب</span><button class="btn g" data-submit>أنهِ واعرض الدرجة</button>`));if(AK)return;
  if(!c.sub&&c.mode==='exam')tick=setInterval(()=>{const t=tl(),k=$('#clk');if(!k){clearInterval(tick);return}k.textContent=fmt(t);k.classList.toggle('low',t<900);if(t<=0){clearInterval(tick);submit(i,true)}},1000);
 }
 let askSub=null;
@@ -407,9 +409,10 @@ document.addEventListener('click',e=>{
  const cp=e.target.closest('[data-copy]');if(cp){const t=cp.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#cpd').textContent='نُسخت النتيجة، الصقها في رسالة لمعلمك.'}).catch(()=>{$('#cpd').textContent='تعذّر النسخ تلقائيًّا؛ حدّد الرمز أعلاه وانسخه يدويًّا.'});}
 });
 function rePart(i,pi){const m=E[i],c=ST.cur[i],p=parts(m)[pi],el=document.querySelector(`.part[data-p="${pi}"]`),t=document.createElement('div');t.innerHTML=partHTML(m,i,c,p,pi);el.replaceWith(t.firstChild);KM(document.querySelector(`.part[data-p="${pi}"]`))}
-function home(){BAR.hidden=true;clearInterval(tick);V.innerHTML=`<div class="pick"><div><b>اختر ظرفًا من الأعلى واكسر ختمه</b>كل ظرف نموذج اختبار كامل: 4 أسئلة مقالية (48 درجة) و12 بندًا موضوعيًّا (12 درجة)، وفق جدول المواصفات. يمكنك إرسال رابط نموذج بعينه لطلابك بعد فتحه.</div></div>`}
+function home(){BAR.hidden=true;clearInterval(tick);if(AK){V.innerHTML='<div class="pick"><div><b>اختر النموذج من الأعلى</b>تظهر إجابته كاملة مباشرة.</div></div>';return}V.innerHTML=`<div class="pick"><div><b>اختر ظرفًا من الأعلى واكسر ختمه</b>كل ظرف نموذج اختبار كامل: 4 أسئلة مقالية (48 درجة) و12 بندًا موضوعيًّا (12 درجة)، وفق جدول المواصفات. يمكنك إرسال رابط نموذج بعينه لطلابك بعد فتحه.</div></div>`}
 function route(){const h=location.hash.slice(1),i=cur();if(i>=0)exam(i);else if(h==='verify')verify();else home();if(h&&h!=='home')$('main').scrollIntoView({behavior:'smooth'})}
 addEventListener('hashchange',route);
+if(AK){const h1=document.querySelector('.hd h1'),p=document.querySelector('.hd p');if(h1)h1.textContent='نماذج الإجابة';if(p)p.textContent='اختر النموذج لتظهر إجابته كاملة: حلول الأسئلة المقالية خطوة خطوة، وإجابات البنود الموضوعية.';['.who','#mhint','.vrf'].forEach(q=>{const e=document.querySelector(q);if(e)e.hidden=true});document.title='نماذج الإجابة – الثاني عشر علمي | أ. فهيم اليوسفي';}
 fetch('exams.json').then(r=>r.json()).then(d=>{E=d;envs();route()}).catch(()=>{V.innerHTML='<div class="empty">تعذّر تحميل الاختبارات، أعد تحميل الصفحة.</div>'});
 }
 </script>
