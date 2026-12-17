@@ -68,7 +68,7 @@
   function start(){
     soon();
     try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(e){}
-    addEventListener('resize',function(){document.querySelectorAll('.nw-x').forEach(function(k){k.classList.remove('nw-x')});document.querySelectorAll('.nw-1').forEach(function(g){g.classList.remove('nw-1')});soon()});
+    var lastW=window.innerWidth;addEventListener('resize',function(){if(Math.abs(window.innerWidth-lastW)<2)return;lastW=window.innerWidth;document.querySelectorAll('.nw-x').forEach(function(k){k.classList.remove('nw-x')});document.querySelectorAll('.nw-1').forEach(function(g){g.classList.remove('nw-1')});soon()});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

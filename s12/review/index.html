@@ -468,6 +468,6 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;refresh();go(location.hash.sli
 let t=0;new MutationObserver(()=>{if(t)return;t=setTimeout(()=>{t=0;chk()},120)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});}
 </script>
 <script src="/anim/tbl.js" defer></script><script src="/anim/calc.js" defer></script>
-<script src="/nw.js?v=2" defer></script>
+<script src="/nw.js?v=3" defer></script>
 </body>
 </html>
