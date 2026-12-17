@@ -997,8 +997,8 @@ function hall(){
       <div class="lab"><small>${sv&&!sv.done?'📌 امتحان محفوظ لم يكتمل':'النموذج ( '+M.name+' ) · ٦٠ درجة'}</small></div>
       ${b!=null?`<div class="stamp">${fmt(b)} / ٦٠</div>`:''}</button>`}).join('');
   const avg=hist.length?hist.reduce((a,h)=>a+h.s,0)/hist.length:null;
-  $('#app').innerHTML=`${(()=>{try{return parent!==window&&parent.hubHome}catch(e){return 0}})()?'<button class="hubb" id="hubb">→ العودة إلى المنصة</button>':''}<div class="hall-h"><div class="lamp">${HERO_LAMP}</div><h1>قاعة الامتحان الذكية</h1><p>الإحصاء · الصف الحادي عشر الأدبي · الاختبارات التجريبية لنهاية الفصل الأول ٢٠٢٦ / ٢٠٢٧</p></div>
-  <div class="seat"><div class="ttl">بطاقة الجلوس</div><span class="l">اسم الطالب</span><input id="nm" maxlength="30" placeholder="اكتب اسمك هنا" value="${esc(LS.get('name',''))}"><span></span>
+  $('#app').innerHTML=`${(()=>{try{return parent!==window&&parent.hubHome}catch(e){return 0}})()?'<button class="hubb" id="hubb">→ العودة إلى المنصة</button>':''}<div class="hall-h"><div class="lamp">${HERO_LAMP}</div><h1>${window.AKEY?'نماذج الإجابة':'قاعة الامتحان الذكية'}</h1><p>${window.AKEY?'اختر النموذج لتظهر إجابته كاملة: حلول الأسئلة المقالية خطوة خطوة، وإجابات البنود الموضوعية.':'الإحصاء · الصف الحادي عشر الأدبي · الاختبارات التجريبية لنهاية الفصل الأول ٢٠٢٦ / ٢٠٢٧'}</p></div>
+  <div class="seat" ${window.AKEY?'style="display:none"':''}><div class="ttl">بطاقة الجلوس</div><span class="l">اسم الطالب</span><input id="nm" maxlength="30" placeholder="اكتب اسمك هنا" value="${esc(LS.get('name',''))}"><span></span>
    <span class="l">رقم الجلوس</span><span class="no">${ar(seatNo())}</span><span class="l">${IC('seal','#e0393f','#7d0b10',34)}</span></div>
   <div class="hint">اختر ظرف الأسئلة واكسر الختم لتبدأ 👇</div>
   <div class="envs">${env}</div>
@@ -1009,6 +1009,7 @@ function hall(){
   const hb=$('#hubb');hb&&(hb.onclick=()=>parent.hubHome());
 }
 function openEnv(i){
+  if(window.AKEY){const M=MOD[i];S={m:i,name:M.name,mode:'key',key:1,t0:Date.now(),end:null,obj:Array(12).fill(null),rev:{},mk:{},sub:true,done:false};M.Q.forEach((q,qi)=>q.forEach((p,pi)=>{S.rev[''+qi+pi]=p.s.length}));paper();return}
   const M=MOD[i],sv=LS.get('cur_'+M.name,null);
   modal(`<h3>النموذج ( ${M.name} )</h3><p>كيف تريد أن تختبر نفسك ؟</p>
    ${sv&&!sv.done?`<button class="choice" data-a="resume"><span class="i">${IC('bookmark','#fbbf24','#b45309',46)}</span><div><b>متابعة امتحاني المحفوظ</b><span>من حيث توقفت ${sv.end?'، والمؤقت مستمر':''}</span></div></button>`:''}
@@ -1028,7 +1029,7 @@ function begin(i,mode){
      obj:Array(12).fill(null),rev:{},mk:{},sub:mode==='train',done:false};
   save();
 }
-function save(){if(S)LS.set('cur_'+S.name,S)}
+function save(){if(S&&S.key)return;if(S)LS.set('cur_'+S.name,S)}
 function stop(){if(tick)clearInterval(tick);tick=null}
 function modal(h,cb){closeModal();const m=document.createElement('div');m.className='modal';m.id='mdl';m.innerHTML=`<div class="box">${h}</div>`;
   m.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){cb&&cb(b.dataset.a)}else if(e.target===m)closeModal()});document.body.appendChild(m)}
@@ -1040,7 +1041,7 @@ function paper(){
   const M=MOD[S.m];window.scrollTo(0,0);
   const obj=OBJ();
   let h=`<div class="bar"><button class="x" id="bx" aria-label="خروج">✕</button><span class="chip">النموذج ( ${M.name} )</span>
-    <span class="chip">${S.mode==='train'?'🖍️ تدريب':S.mode==='sprint'?'⚡ سريع':'🕰️ امتحان'}</span><span class="chip tm ${S.end?'':'hide'}" id="tm"></span>
+    <span class="chip">${S.key?'📘 نموذج الإجابة':S.mode==='train'?'🖍️ تدريب':S.mode==='sprint'?'⚡ سريع':'🕰️ امتحان'}</span><span class="chip tm ${S.end?'':'hide'}" id="tm"></span>
     <span class="chip" id="cnt"></span><span class="sp"></span><button class="btn" id="sb"></button></div><div id="resv"></div>
   <div class="sheet" id="sheet">
    <div class="hdr"><div class="c">دولة الكويت<br>وزارة التربية<br>المجال الدراسي : الرياضيات</div><div class="c">عدد الصفحات : ٩ صفحات<br>الزمن : ساعتان و ٤٥ دقيقة<br>العام الدراسي : ٢٠٢٦ / ٢٠٢٧ م</div></div>
@@ -1063,7 +1064,7 @@ function paper(){
   h+=`<div class="gtitle">ورقة إجابة البنود الموضوعية</div><table class="grid"><tr><th rowspan="2">السؤال</th><th colspan="4">الإجابة</th></tr><tr><th>أ</th><th>ب</th><th>ج</th><th>د</th></tr>`;
   for(let k=0;k<12;k++){h+=`<tr><th>${ar(k+1)}</th>`;const n=k<4?2:4;for(let j=0;j<n;j++)h+=`<td><button class="gb" data-o="${k},${j}" id="g${k}${j}">${LET[j]}</button></td>`;if(k<4)h+=`<td class="mg" colspan="2"></td>`;h+='</tr>'}
   h+=`</table><div class="one">لكل بند درجة واحدة فقط</div><div class="end">" انتهت الأسئلة "</div><div id="fin"></div></div>`;
-  $('#app').innerHTML=h;
+  $('#app').innerHTML=h;if(S.key)document.querySelectorAll('#sheet .draw').forEach(d=>{d.style.display='none'});
   // events
   $('#sheet').addEventListener('click',e=>{
     const o=e.target.closest('[data-o]');if(o){const [k,j]=o.dataset.o.split(',').map(Number);choose(k,j);return}
@@ -1098,7 +1099,7 @@ function paintObj(k){
   const it=OBJ()[k],a=S.obj[k],graded=S.sub&&(S.mode!=='train'||a!=null)||(S.mode==='train'&&a!=null),el=$('#it'+k);
   el.querySelectorAll('.op').forEach((b,j)=>{b.classList.toggle('sel',a===j);b.classList.toggle('right',graded&&j===it.k);b.classList.toggle('wrong',graded&&a===j&&j!==it.k)});
   const n=it.tf?2:4;for(let j=0;j<n;j++){const g=$('#g'+k+j);g.classList.toggle('sel',a===j);g.classList.toggle('right',graded&&j===it.k)}
-  el.querySelector('.rk').innerHTML=graded?(a===it.k?CHECK:CROSS):'';
+  el.querySelector('.rk').innerHTML=S.key?'':graded?(a===it.k?CHECK:CROSS):'';
 }
 /* ---- essay parts ---- */
 function partW(p){return p.w[0]!=null?p.w:p.s.map(()=>6/p.s.length)}
@@ -1106,6 +1107,7 @@ function partScore(qi,pi){const p=MOD[S.m].Q[qi][pi],id=''+qi+pi,mk=S.mk[id]||[]
   return Math.round(mk.reduce((t,v,j)=>t+(v===1?w[j]:0),0)*2)/2}
 function paintPart(qi,pi){
   const p=MOD[S.m].Q[qi][pi],id=''+qi+pi,r=S.rev[id]||0,mk=S.mk[id]||[],box=$('#ans'+id),w=partW(p);
+  if(S.key){let h='<div class="nb"><div class="nh">نموذج<br>الإجابة</div>';p.s.forEach(x=>{h+='<div class="st"><div class="sx">'+F[x]+'</div></div>'});box.innerHTML=h+'</div>';$('#pm'+id).innerHTML='( ٦ درجات )';return}
   if(!S.sub){box.innerHTML=`<div class="space">✍️ اكتب حلك في ورقتك الخاصة … يُكشف نموذج الإجابة بعد تسليم الورقة</div>`;$('#pm'+id).innerHTML='( ٦ درجات )';return}
   let h=`<div class="nb"><div class="nh">نموذج<br>الإجابة</div>`;
   if(!r)h+=`<div style="text-align:center;font-family:Kufi;font-size:13px;color:#999;padding:10px">🔒 قارن حلك بنموذج الإجابة بعد كشفه</div>`;
@@ -1146,6 +1148,7 @@ function totals(){
   return {o,q,u,parts,ready,total:o+q.reduce((a,b)=>a+b,0),answered:S.obj.filter(x=>x!=null).length};
 }
 function upd(){
+  if(S.key){$('#cnt').style.display='none';$('#sb').style.display='none';$('#dock').classList.add('hide');return}
   const T=totals();
   $('#cnt').textContent=S.sub?`المقال المصحَّح ${ar(T.ready)} / ${ar(T.parts)}`:`ظللت ${ar(T.answered)} / ١٢`;
   const sb=$('#sb');sb.textContent=S.done?'🏆 النتيجة':S.sub?'رصد الدرجة 🏁':'تسليم الورقة 📤';
@@ -1662,6 +1665,7 @@ function open(target,push){
   const [app,arg]=target.split(':');
   let html=tpl(app);
   if(app==='studio')html=html.replace("/*START*/'home'","/*START*/'"+(arg||'home')+"'");
+  if(app==='exams'&&arg==='key')html=html.replace('<head>','<head><scr'+'ipt>window.AKEY=1</scr'+'ipt>');
   const ld=document.createElement('div');ld.className='load';ld.textContent='… جارٍ الفتح';document.body.appendChild(ld);
   setTimeout(()=>{
     if(fr)fr.remove();fr=document.createElement('iframe');fr.id='frame';fr.title='ليلة الاختبار';fr.setAttribute('allow','fullscreen');
