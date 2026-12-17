@@ -559,9 +559,9 @@ fetch('exams.json?v=1215').then(r=>r.json()).then(d=>{X=d;home()}).catch(()=>{$(
  }
  function later(){clearTimeout(t);t=setTimeout(run,140);}
  window.addEventListener('load',function(){run();setTimeout(run,900);setTimeout(run,2200);});
- window.addEventListener('resize',later);
+ var fW=window.innerWidth;window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-fW)<2)return;fW=window.innerWidth;later();});
  try{document.fonts.ready.then(later);}catch(e){}
- new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].type==='attributes'&&ms[i].attributeName==='style')continue;later();return;}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
+ new MutationObserver(function(ms){if(busy)return;for(var i=0;i<ms.length;i++){if(ms[i].type==='attributes'&&ms[i].attributeName==='style')continue;later();return;}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
 })();
 </script>
 <script src="/anim/tbl.js" defer></script><script src="/anim/calc.js" defer></script>

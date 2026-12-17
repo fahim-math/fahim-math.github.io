@@ -392,9 +392,9 @@ render();
  }
  function later(){clearTimeout(t);t=setTimeout(run,120);}
  window.addEventListener('load',function(){run();setTimeout(run,800);setTimeout(run,2000);});
- window.addEventListener('resize',later);
+ var fW=window.innerWidth;window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-fW)<2)return;fW=window.innerWidth;later();});
  try{document.fonts.ready.then(later);}catch(e){}
- new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var n=ms[i].target;if(n.id==='fitjs'||(n.style&&ms[i].attributeName==='style'))continue;later();return;}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
+ new MutationObserver(function(ms){if(busy)return;for(var i=0;i<ms.length;i++){var n=ms[i].target;if(n.id==='fitjs'||(n.style&&ms[i].attributeName==='style'))continue;later();return;}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
 })();
 </script>
 <script src="../tvb.js"></script>

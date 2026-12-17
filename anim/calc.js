@@ -35,9 +35,9 @@
  function grp(s,i){if(s[i]!=='{'){return [s[i]||'',i+1]}let d=0,j=i;for(;j<s.length;j++){if(s[j]==='{')d++;else if(s[j]==='}'){d--;if(!d)break}}return [s.slice(i+1,j),j+1]}
  function tex(s){
   s=s.replace(/\\displaystyle|\\left|\\right|\\,|\\;|\\!|\\quad|~|\\text\{[^}]*\}|\\mathrm\{[^}]*\}/g,'').replace(/\^\{\\circ\}|\^\\circ|°/g,'').replace(/\\times|\\cdot/g,'*').replace(/\\div/g,'/').replace(/\\pi/g,'pi').replace(/−/g,'-');
-  let o='',i=0;
-  while(i<s.length){
-   if(s.startsWith('\\dfrac',i)||s.startsWith('\\frac',i)||s.startsWith('\\tfrac',i)){i=s.indexOf('{',i);const [a,j]=grp(s,i);const [b,k]=grp(s,j);o+='(('+tex(a)+')/('+tex(b)+'))';i=k;continue}
+  let o='',i=0,g=0;
+  while(i<s.length){if(++g>5000||i<0)break;
+   if(s.startsWith('\\dfrac',i)||s.startsWith('\\frac',i)||s.startsWith('\\tfrac',i)){i+=s.startsWith('\\frac',i)?5:6;while(s[i]===' ')i++;const [a,j]=grp(s,i);const [b,k]=grp(s,j);o+='(('+tex(a)+')/('+tex(b)+'))';i=k;continue}
    if(s.startsWith('\\sqrt',i)){i+=5;let n='';if(s[i]==='['){const e=s.indexOf(']',i);n=s.slice(i+1,e);i=e+1}const [a,j]=grp(s,i);o+=n==='3'?'cbrt('+tex(a)+')':n?'(('+tex(a)+')^(1/'+n+'))':'sqrt('+tex(a)+')';i=j;continue}
    const m=s.slice(i).match(/^\\(sin|cos|tan|log|ln)\b/);if(m){o+=m[1];i+=m[0].length;
      if(s.startsWith('^{-1}',i)){o=o.slice(0,-m[1].length)+'a'+m[1];i+=5}
@@ -182,7 +182,7 @@
    let ex='';
    if(el.classList.contains('katex')){const an=el.querySelector('annotation[encoding="application/x-tex"]');if(!an)return;ex=tex(an.textContent)}
    else ex=norm(html(el));
-   if(!/[0-9٠-٩]/.test(ex)||!/=|≈|approx/.test(ex))return;
+   if(ex.length>400||!/[0-9٠-٩]/.test(ex)||!/=|≈|approx/.test(ex))return;
    let ds;try{ds=demos(ex)}catch(e){return}
    if(!ds.length)return;
    const d=ds[ds.length-1];
