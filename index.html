@@ -311,7 +311,7 @@ body.ishome header.nav,body.ishome footer{display:none!important}
 @media(max-width:380px){.tile{min-height:160px}.tile .em{width:62px;height:62px}.tile .em svg{width:44px;height:44px}.tile .nm b{font-size:15.5px}}
 @media(prefers-reduced-motion:reduce){.hx *{animation:none!important}}
 </style>
-</head>
+<script id="tvrelay">(function(){addEventListener('message',function(e){var d=e.data;if(!d||typeof d!=='object'||!('tvfull' in d))return;if(e.origin!==location.origin&&e.origin!=='null')return;var on=!!d.tvfull;document.documentElement.classList.toggle('tvfull',on);[].forEach.call(document.querySelectorAll('iframe'),function(f){if(f.contentWindow===e.source)f.classList.toggle('tvframe',on)});if(!on)[].forEach.call(document.querySelectorAll('iframe.tvframe'),function(f){f.classList.remove('tvframe')});try{if(parent!==window)parent.postMessage({tvfull:on?1:0},'*')}catch(x){}})})();</script><style id="tvrelaycss">html.tvfull iframe.tvframe{position:fixed!important;inset:0!important;width:100vw!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;z-index:2147483000!important;background:#03060c!important}html.tvfull,html.tvfull body{overflow:hidden!important}</style></head>
 <body>
 <a class="skip" href="#cards">انتقل إلى الصفوف</a>
 
