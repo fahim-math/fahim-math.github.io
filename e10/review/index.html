@@ -397,7 +397,7 @@ render();
  new MutationObserver(function(ms){if(busy)return;for(var i=0;i<ms.length;i++){var n=ms[i].target;if(n.id==='fitjs'||(n.style&&ms[i].attributeName==='style'))continue;later();return;}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
 })();
 </script>
-<script src="../dialect.js?v=2"></script>
+<script src="../dialect.js?v=3"></script>
 <script src="../tvb.js"></script>
 <script>function bigV(el){try{const p=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):(el.webkitRequestFullscreen?el.webkitRequestFullscreen():null);
 if(p&&p.then){p.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{if(el.webkitEnterFullscreen)try{el.webkitEnterFullscreen()}catch(e){}});}
