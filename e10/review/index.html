@@ -338,7 +338,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  if(b.id==='reset'){S={e:{},o:{},mode:S.mode,sub:false,t0:null,streak:0};rev={};save();if(S.mode==='x')startClock();tab='E';render();return;}
  if(b.dataset.v){const id=b.dataset.v,isE=id[0]==='E',k=+id.slice(1),it=isE?D.E[k]:D.O[k];$('vmT').textContent=(isE?'المسائل الكبرى':'تحدّي السرعة')+' · البند '+it.l;
   {const _it=it;if(false&&window.TVB&&TVB.has(_it)){window.TVC=TVB.play($('vmB'),_it,$('vmT').textContent);$('vm').hidden=false;$('vmX').focus();return;}}
-  $('vmB').innerHTML=`<video controls autoplay playsinline preload="auto" src="${window.D10?D10.url('v/'+id+'.mp4?v=4'):'v/'+id+'.mp4?v=4'}"></video><button class="vbig" id="vmF">⛶ ملء الشاشة بالعرض – خط أكبر</button>`;const vd=$('vmB').querySelector('video');if(window.D10)D10.attach(vd,'v/'+id+'.mp4?v=4',vd);if(matchMedia('(max-width:820px)').matches)bigV(vd);
+  $('vmB').innerHTML=`<video controls autoplay playsinline preload="auto" src="${window.D10?D10.url('v/'+id+'.mp4?v=5'):'v/'+id+'.mp4?v=5'}"></video><button class="vbig" id="vmF">⛶ ملء الشاشة بالعرض – خط أكبر</button>`;const vd=$('vmB').querySelector('video');if(window.D10)D10.attach(vd,'v/'+id+'.mp4?v=5',vd);if(matchMedia('(max-width:820px)').matches)bigV(vd);
   vd.onerror=()=>{$('vmB').innerHTML='<div class="err">الفيديو متاح في نسخة المراجعة على الرابط فقط.<br>افتح رابط «مراجعة ليلة الاختبار» لمشاهدة الحل.</div>';};
   $('vm').hidden=false;$('vmX').focus();return;}
  if(b.id==='vmF'){const vd=$('vmB').querySelector('video');if(vd){bigV(vd);vd.play().catch(()=>{});}return;}
@@ -397,7 +397,7 @@ render();
  new MutationObserver(function(ms){if(busy)return;for(var i=0;i<ms.length;i++){var n=ms[i].target;if(n.id==='fitjs'||(n.style&&ms[i].attributeName==='style'))continue;later();return;}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
 })();
 </script>
-<script src="../dialect.js?v=1"></script>
+<script src="../dialect.js?v=2"></script>
 <script src="../tvb.js"></script>
 <script>function bigV(el){try{const p=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):(el.webkitRequestFullscreen?el.webkitRequestFullscreen():null);
 if(p&&p.then){p.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{if(el.webkitEnterFullscreen)try{el.webkitEnterFullscreen()}catch(e){}});}
