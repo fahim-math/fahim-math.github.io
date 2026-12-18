@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sgv{display:inline-block;width:.7em;height:.95em;vertical-align:-.14em;margin:0 .1em;overflow:visible}
 </style>
-</head>
+<script id="tvrelay">(function(){addEventListener('message',function(e){var d=e.data;if(!d||typeof d!=='object'||!('tvfull' in d))return;if(e.origin!==location.origin&&e.origin!=='null')return;var on=!!d.tvfull;document.documentElement.classList.toggle('tvfull',on);[].forEach.call(document.querySelectorAll('iframe'),function(f){if(f.contentWindow===e.source)f.classList.toggle('tvframe',on)});if(!on)[].forEach.call(document.querySelectorAll('iframe.tvframe'),function(f){f.classList.remove('tvframe')});try{if(parent!==window)parent.postMessage({tvfull:on?1:0},'*')}catch(x){}})})();</script><style id="tvrelaycss">html.tvfull iframe.tvframe{position:fixed!important;inset:0!important;width:100vw!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;z-index:2147483000!important;background:#03060c!important}html.tvfull,html.tvfull body{overflow:hidden!important}</style></head>
 <body>
 
 <style>
@@ -573,5 +573,6 @@ fetch('episodes.json?v=1215').then(r=>r.json()).then(d=>{EPS=d;route()}).catch((
 }
 </script>
 <script src="/anim/tbl.js" defer></script><script src="/anim/calc.js" defer></script>
+<script src="/tvrelay.js?v=2" data-sel="#player"></script>
 </body>
 </html>

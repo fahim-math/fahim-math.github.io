@@ -25,7 +25,7 @@ button{font-family:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .hide{display:none!important}
 </style>
-</head>
+<script id="tvrelay">(function(){addEventListener('message',function(e){var d=e.data;if(!d||typeof d!=='object'||!('tvfull' in d))return;if(e.origin!==location.origin&&e.origin!=='null')return;var on=!!d.tvfull;document.documentElement.classList.toggle('tvfull',on);[].forEach.call(document.querySelectorAll('iframe'),function(f){if(f.contentWindow===e.source)f.classList.toggle('tvframe',on)});if(!on)[].forEach.call(document.querySelectorAll('iframe.tvframe'),function(f){f.classList.remove('tvframe')});try{if(parent!==window)parent.postMessage({tvfull:on?1:0},'*')}catch(x){}})})();</script><style id="tvrelaycss">html.tvfull iframe.tvframe{position:fixed!important;inset:0!important;width:100vw!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;z-index:2147483000!important;background:#03060c!important}html.tvfull,html.tvfull body{overflow:hidden!important}</style></head>
 <body>
 <style>
 .sky{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 70% -5%,#26307a 0%,transparent 62%),radial-gradient(700px 520px at -10% 100%,rgba(190,45,110,.38),transparent 60%),linear-gradient(180deg,#141a4a,#0a0d22 70%)}
@@ -1646,7 +1646,7 @@ lobby();
 if(START!=='home'){if(P.find(p=>p.id===START))openTV(START);else{const s=document.getElementById(START);s&&setTimeout(()=>s.scrollIntoView({behavior:'smooth'}),200)}}
 }
 </scr​ipt>
-</body>
+<script src="/tvrelay.js?v=2" data-sel="#tv"></scr​ipt></body>
 </html>
 </script>
 
