@@ -15,7 +15,7 @@
 .l.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);box-shadow:inset 0 -3px 0 var(--c)}
 .pg{direction:ltr;position:fixed;bottom:14px;left:14px;z-index:6;background:#0b1730;color:#f5cf6b;font:700 13px Tahoma;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
 main{max-width:900px;margin:0 auto;padding:12px 8px 50px}figure{margin:0 0 12px;background:#fff;border-radius:8px;box-shadow:0 6px 18px -10px rgba(0,0,0,.35);overflow:hidden;scroll-margin-top:120px}
-figure img{display:block;width:100%;height:auto;pointer-events:none}@media print{body{display:none}}
+figure img{display:block;width:100%;height:auto;pointer-events:none}figure{background:#f4f5f9 repeating-linear-gradient(0deg,transparent 0 30px,#eceef5 30px 32px)}@media print{body{display:none}}
 .sw{display:flex;gap:6px;padding:8px 10px 0}.sw a{flex:1;text-align:center;padding:9px 8px;border-radius:12px 12px 0 0;color:#c9d1ea;text-decoration:none;font:700 14px Tahoma,sans-serif;background:rgba(255,255,255,.06)}.sw a.on{background:#f5cf6b;color:#0b1730}.sw a small{display:block;font-size:11px;opacity:.8;font-weight:600}
 </style></head><body oncontextmenu="return false">
 <div class="top"><div class="sw"><a href="./" class="on" aria-current="page">كتاب التمارين<small>242 بندًا محلولة بالسبب</small></a><a href="sabiq/">الامتحانات السابقة<small>2013 – 2026 · 88 بندًا</small></a></div><nav class="row" id="units" aria-label="الوحدات"><button type="button" class="u" data-u="0" style="--c:#2563eb"><i>1</i>الأعداد الحقيقية</button><button type="button" class="u" data-u="1" style="--c:#7c3aed"><i>2</i>الدوال الحقيقية</button><button type="button" class="u" data-u="2" style="--c:#0891b2"><i>3</i>كثيرات الحدود</button><button type="button" class="u" data-u="3" style="--c:#d97706"><i>4</i>الأسية واللوغاريتمية</button><button type="button" class="u" data-u="4" style="--c:#059669"><i>5</i>المتجهات</button><button type="button" class="u" data-u="5" style="--c:#e11d48"><i>6</i>الإحصاء</button></nav><nav class="row ls" id="lessons" aria-label="الدروس"></nav></div>
@@ -30,10 +30,11 @@ function setUnit(i){if(i===cu)return;cu=i;U.querySelectorAll('.u').forEach((b,j)
  hs(U.children[i]);cl='';}
 function setLesson(k){if(k===cl)return;cl=k;LS.querySelectorAll('.l').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);if(on)hs(b)})}
 function locate(v){let ui=0,lk='';L.forEach((u,i)=>u[2].forEach(x=>{if(v>=x[2]+x[3]-0.02){ui=i;lk=x[0]}}));if(v<3){ui=0;lk=''}return [ui,lk]}
-function go(v){lock=Date.now();const p=Math.floor(v),f=v-p,el=document.getElementById('p'+p),top=document.querySelector('.top').offsetHeight;window.scrollTo({top:el.getBoundingClientRect().top+scrollY+f*el.offsetHeight-top-8,behavior:'instant'});el.animate&&el.animate([{boxShadow:'0 0 0 4px #f5cf6b'},{boxShadow:'0 6px 18px -10px rgba(0,0,0,.35)'}],{duration:900});const [u,k]=locate(v);setUnit(u);setLesson(k)}
+function warm(p){for(let n=p-1;n<=p+2;n++){const im=document.querySelector('#p'+n+' img');if(im&&im.loading!=='eager'){im.loading='eager';}}}
+function go(v){lock=Date.now();warm(Math.floor(v));const p=Math.floor(v),f=v-p,el=document.getElementById('p'+p),top=document.querySelector('.top').offsetHeight;window.scrollTo({top:el.getBoundingClientRect().top+scrollY+f*el.offsetHeight-top-8,behavior:'instant'});el.animate&&el.animate([{boxShadow:'0 0 0 4px #f5cf6b'},{boxShadow:'0 6px 18px -10px rgba(0,0,0,.35)'}],{duration:900});const [u,k]=locate(v);setUnit(u);setLesson(k)}
 U.addEventListener('click',e=>{const b=e.target.closest('.u');if(b){const x=L[+b.dataset.u][2][0];go(x[2]+x[3])}});
 LS.addEventListener('click',e=>{const b=e.target.closest('.l');if(b)go(+b.dataset.p)});
 setUnit(0);
-let tk=0;function track(){const mid=innerHeight*0.45;let v=1;document.querySelectorAll('figure').forEach(f=>{const r=f.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)v=+f.id.slice(1)+(mid-r.top)/r.height});pg.textContent=Math.floor(v)+' / 48';if(Date.now()-lock<700)return;const [u,k]=locate(v);setUnit(u);setLesson(k)}
+let tk=0;function track(){const mid=innerHeight*0.45;let v=1;document.querySelectorAll('figure').forEach(f=>{const r=f.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)v=+f.id.slice(1)+(mid-r.top)/r.height});warm(Math.floor(v));pg.textContent=Math.floor(v)+' / 48';if(Date.now()-lock<700)return;const [u,k]=locate(v);setUnit(u);setLesson(k)}
 addEventListener('scroll',()=>{clearTimeout(tk);tk=setTimeout(track,80)},{passive:true});track();
 </script></body></html>

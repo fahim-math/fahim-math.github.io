@@ -477,7 +477,19 @@ table.st td.lab{min-width:120px;white-space:nowrap}table.st td.iv{min-width:76px
 .tv .vmenu .vo.on{background:#F2CF73;color:#1b1300;border-color:#F2CF73}
 .tv .vmenu .vtip,.tv .vmenu .vnone{font-size:12px;color:#c9d6ea;line-height:1.7;margin-top:4px}
 </style>
-<style id="ovfix">html{overflow-x:clip}table.gt2{max-width:100%}.pq table.gt2,.q table.gt2,.part>table.gt2,.qtext table.gt2{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}</style><style id="motcss">.tv .nprow{display:flex;align-items:center;gap:10px;direction:rtl;margin:0 4px 8px}.tv .nprow .np{margin:0;flex:none}.tv .mot{flex:1;min-width:0;text-align:center;color:#F2CF73;font-weight:800;font-size:clamp(12.5px,1.9vw,17px);line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.6);transition:opacity .6s;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tv .mot.fade{opacity:0}@media (prefers-reduced-motion:reduce){.tv .mot{transition:none}}</style><style id="tvbig">body:has(.tv) .fcal-fab{display:none!important}.tv .tq{font-size:clamp(19px,4.9vw,26px)!important;line-height:1.85}.tvboard{font-size:clamp(21px,5.4vw,29px)!important}.tv .tvboard table.cols,.tv .tvboard table.st,.tv .tvboard table.gt2,.tv .tvboard table{font-size:.8em!important}.tv .tvboard .katex{font-size:1.08em}.tv .tvcap{font-size:clamp(15.5px,3.9vw,20px)!important}@media (max-width:560px){.tv .scroller{padding:50px 8px 170px!important}.tv .tq{padding:6px 10px!important}}</style><script src="/s11/dialect.js?v=4"></script></head>
+<style id="ovfix">html{overflow-x:clip}table.gt2{max-width:100%}.pq table.gt2,.q table.gt2,.part>table.gt2,.qtext table.gt2{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}</style><style id="motcss">.tv .nprow{display:flex;align-items:center;gap:10px;direction:rtl;margin:0 4px 8px}.tv .nprow .np{margin:0;flex:none}.tv .mot{flex:1;min-width:0;text-align:center;color:#F2CF73;font-weight:800;font-size:clamp(12.5px,1.9vw,17px);line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.6);transition:opacity .6s;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tv .mot.fade{opacity:0}@media (prefers-reduced-motion:reduce){.tv .mot{transition:none}}</style><style id="tvbig">body:has(.tv) .fcal-fab{display:none!important}.tv .tq{font-size:clamp(19px,4.9vw,26px)!important;line-height:1.85}.tvboard{font-size:clamp(21px,5.4vw,29px)!important}.tv .tvboard table.cols,.tv .tvboard table.st,.tv .tvboard table.gt2,.tv .tvboard table{font-size:.8em!important}.tv .tvboard .katex{font-size:1.08em}.tv .tvcap{font-size:clamp(15.5px,3.9vw,20px)!important}@media (max-width:560px){.tv .scroller{padding:50px 8px 170px!important}.tv .tq{padding:6px 10px!important}}</style><script src="/s11/dialect.js?v=4"></script><style id="p1css">
+u{margin-inline:.2em;text-underline-offset:3px}
+.fcal-fab{display:none!important}
+.nocalc .fcal-chip{display:none!important}
+.hero .s{color:#f1f6fc!important;opacity:1!important}
+.hero .h1{color:#fff!important}
+.env .lbl{text-shadow:none}
+.env .lbl small{font-size:12px!important;color:#2a1a02!important;font-weight:800!important;opacity:1!important}
+.env.inprog .lbl small{background:#0B2E59;color:#fff!important;border-radius:999px;padding:2px 8px;display:inline-block;margin-top:2px}
+.lock{margin-top:10px;border:1.5px dashed #b9c6d8;border-radius:14px;padding:12px 14px;color:#3d5470;background:rgba(14,134,200,.05);font-size:14.5px;line-height:1.8}
+.calcb{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:inherit;border-radius:10px;min-height:36px;padding:0 10px;font-weight:700;cursor:pointer}
+.sheet{animation:none!important}
+</style><style>.tv .scroller{padding-bottom:280px!important}</style></head>
 <body>
 <div class="wrap">
 <main id="app"></main>
@@ -563,12 +575,12 @@ const obj=r=>M[r.m].ob[r.j];
 
 /* ---------- home ---------- */
 function home(){
-  stopTimer();
+  stopTimer();document.documentElement.classList.remove('nocalc');
   app.innerHTML='';
   app.append($(`<header class="hero"><div class="doors">${SV(IC.env,150)}</div>
     <div class="s">الرياضيات • الصف الحادي عشر علمي • الفصل الأول 2026 / 2027</div>
     <div class="h1">${AK?'نماذج <b>الإجابة</b>':'قاعة الاختبارات <b>الذكية</b>'}</div>
-    <div class="s">${AK?'اختر النموذج لتظهر إجابته كاملة: حلول الأسئلة المقالية خطوة خطوة، وإجابات البنود الموضوعية.':'8 نماذج تجريبية مطابقة لجدول المواصفات — افتح المظروف، اختبر نفسك، واحصل على كشف درجتك من 60 مع رمز تحقق لمعلمك.'}</div>
+    <div class="s">${AK?'اختر النموذج: حل كل جزء مقالي مخفي حتى تكشفه خطوة بخطوة أو تشاهده، وفي البنود الموضوعية تظهر الإجابة الصحيحة بعد أن تختار إجابتك.':'8 نماذج تجريبية مطابقة لجدول المواصفات — افتح المظروف، اختبر نفسك، واحصل على كشف درجتك من 60 مع رمز تحقق لمعلمك.'}</div>
     <div class="by">إعداد | أ. فهيم اليوسفي</div>
     <div class="feat" ${AK?'hidden':''}><span>${SV(IC.env,16)} مظاريف مختومة</span><span>${SV(IC.bub,16)} ورقة تظليل رسمية</span><span>${SV(IC.steps,16)} مصحّح الخطوات</span><span>${SV(IC.inf,16)} النموذج اللانهائي</span><span>${SV(IC.shield,16)} رمز تحقق للمعلم</span></div>
   </header>`));
@@ -587,18 +599,18 @@ function home(){
   window.scrollTo({top:0});
 }
 function envelope(i){
-  const mix=i==='mix';const r=S.res[i];
+  const mix=i==='mix';const r=S.res[i];const inprog=!AK&&S.cur&&!S.cur.sub&&String(S.cur.id)===String(i);
   const seal=mix?sealSVG('∞','#fbe39a','#C9A23F','#6e5210','#2a1d00',30):sealSVG(i,'#e05656','#9E1B1B','#4f0b0b','#ffe7c2',24);
-  const b=$(`<button class="env ${mix?'mix':''}" aria-label="${mix?'النموذج اللانهائي':'النموذج '+i}"><div class="body"><div class="rib"></div>
+  const b=$(`<button class="env ${mix?'mix':''}${inprog?' inprog':''}" aria-label="${mix?'النموذج اللانهائي':'النموذج '+i}"><div class="body"><div class="rib"></div>
     <div class="wmk">${SV(IC[mix?'inf':UICON[(i-1)%6]],40)}</div>
     <div class="flap"></div><div class="seal">${seal}</div>
     ${r?`<div class="stamp">${fmt(r.best)}/60</div>`:''}
-    <div class="lbl">${mix?'اختبار جديد كل مرة':'النموذج'}<b>${mix?'اللانهائي':ORD[i-1]}</b><small>${mix?'مطابق للمواصفات':r?'أفضل درجة '+fmt(r.best)+' • محاولات '+r.n:'مختوم — لم يُفتح بعد'}</small></div></div></button>`);
-  b.onclick=()=>{b.classList.add('open');setTimeout(()=>startSheet(i),450);};
+    <div class="lbl">${mix?'اختبار جديد كل مرة':'النموذج'}<b>${mix?'اللانهائي':ORD[i-1]}</b><small>${AK?'اضغط لعرض الحل':inprog?'بدأت محاولة — أكمل محاولتك':mix?'مطابق للمواصفات':r?'أفضل درجة '+fmt(r.best)+' • محاولات '+r.n:'مختوم — لم يُفتح بعد'}</small></div></div></button>`);
+  b.onclick=()=>{if(inprog){exam();return;}b.classList.add('open');setTimeout(()=>startSheet(i),250);};
   return b;
 }
 function startSheet(id){
-  if(AK){const C=newSession(id,false);C.sub=true;C.key=1;C.plan.es.forEach((r,x)=>C.rev[x]=1);S.cur=C;exam();return;}
+  if(AK){const C=newSession(id,false);C.sub=true;C.key=1;S.cur=C;exam();return;}
   let timed=true;
   const s=$(`<div class="sheet"><div class="box">
     <h3>${id==='mix'?'∞ النموذج اللانهائي':'✉ النموذج '+id}</h3>
@@ -621,7 +633,9 @@ function stopTimer(){clearInterval(TM);TM=null;}
 function exam(){
   const C=S.cur;stopTimer();
   app.innerHTML='';
-  const bar=$(`<div class="ebar"><button class="back">→ خروج</button><span class="chip">${C.key?'نموذج إجابة – ':''}${C.id==='mix'?'∞ النموذج اللانهائي':'النموذج '+C.id}</span><span class="chip st1"></span><span class="chip st2"></span>${C.timed&&!C.sub?'<span class="timer">--:--</span>':''}</div>`);
+  const bar=$(`<div class="ebar"><button class="back">→ خروج</button><span class="chip">${C.key?'نموذج إجابة – ':''}${C.id==='mix'?'∞ النموذج اللانهائي':'النموذج '+C.id}</span><span class="chip st1"></span><span class="chip st2"></span>${C.timed&&!C.sub?'<span class="timer">--:--</span>':'<button class="calcb" aria-label="الآلة الحاسبة">🧮 الآلة الحاسبة</button>'}</div>`);
+  document.documentElement.classList.toggle('nocalc',!!(C.timed&&!C.sub));
+  {const cb=bar.querySelector('.calcb');if(cb)cb.onclick=()=>{const f=document.querySelector('.fcal-fab');if(f)f.click();else if(window.FCAL)FCAL.open();};}
   bar.querySelector('.back').onclick=()=>{save();home();};
   app.append(bar);
   function stats(){bar.querySelector('.st1').textContent='المقال: '+Object.keys(C.es).length+'/10 مُقيَّم';bar.querySelector('.st2').textContent='الموضوعي: '+Object.keys(C.ans).length+'/12';}
@@ -642,7 +656,7 @@ function exam(){
 
 function essays(area,C,stats){
   ES.length=0;const EPL=C.plan.es.map((r,x)=>x);
-  if(!C.key)area.append($(`<div class="tip">✍️ حلّ كل جزء على ورقتك أولًا. ثم «اكشف الحل»، وبعد ظهور الحل كاملًا <b>اضغط على كل خطوة صحيحة في حلّك</b> — المصحّح الذكي يحسب درجتك من خطواتك، ويمكنك تعديلها.</div>`));
+  area.append(C.timed&&!C.sub?$('<div class="tip">⏱️ <b>وضع القاعة:</b> حلّ الأسئلة على ورقتك. الحلول مخفية حتى تسلّم الورقة، ثم تكشفها وتقيّم خطواتك فتُضاف درجتها إلى كشف الدرجة. والآلة الحاسبة غير متاحة في وضع القاعة.</div>'):C.key?$('<div class="tip">✍️ حاول حل الجزء على ورقتك أولًا، ثم اكشف الحل خطوة بخطوة، أو اضغط «الحل كاملًا»، أو «شاهد الحل» لتشاهده بالصوت.</div>'):$(`<div class="tip">✍️ حلّ كل جزء على ورقتك أولًا. ثم «اكشف الحل»، وبعد ظهور الحل كاملًا <b>اضغط على كل خطوة صحيحة في حلّك</b> — المصحّح الذكي يحسب درجتك من خطواتك، ويمكنك تعديلها.</div>`));
   let lastQ=-1,k=0;
   C.plan.es.forEach((r,idx)=>{
     if(r.qi!==lastQ){lastQ=r.qi;const tot=M[0].qs[r.qi].p.reduce((a,p)=>a+p.m,0);area.append($(`<div class="qh"><b>السؤال ${QN[r.qi]} :</b><span class="mk">( ${tot} درجة )</span></div>`));}
@@ -659,24 +673,26 @@ function essays(area,C,stats){
     const steps=topSteps(paper);steps.forEach(s=>s.classList.add('step','hid'));
     const sb=c.querySelector('.sb'),ab=c.querySelector('.ab'),gb=c.querySelector('.gradebox'),sc=c.querySelector('.score'),stl=c.querySelector('.st');
     let n=0;const T=C.ticks[idx]||(C.ticks[idx]=[]);
-    function setScore(v,manual){v=Math.max(0,Math.min(P.m,Math.round(v*2)/2));C.es[idx]=v;sc.textContent=fmt(v);stl.innerHTML='<span class="done-badge">مُقيَّم '+fmt(v)+'/'+P.m+'</span>';save();stats();}
+    function setScore(v,manual){v=Math.max(0,Math.min(P.m,Math.round(v*2)/2));C.es[idx]=v;sc.textContent=fmt(v);stl.innerHTML='<span class="done-badge">مُقيَّم '+fmt(v)+'/'+P.m+'</span>';if(C.sub&&!C.key)recalc(C);save();stats();}
     function fromTicks(){const g=T.length;setScore(steps.length?P.m*g/steps.length:0);}
     function enableTicks(){steps.forEach((s,j)=>{s.classList.add('tick');if(T.includes(j))s.classList.add('got');s.onclick=()=>{const p=T.indexOf(j);if(p>=0)T.splice(p,1);else T.push(j);s.classList.toggle('got');fromTicks();};});}
     function step(all){paper.classList.remove('hide');if(all){steps.forEach(s=>{s.classList.remove('hid');inkAll(s);});n=steps.length;}else if(n<steps.length){steps[n].classList.remove('hid');steps[n].classList.add('now');inkReveal(steps[n],1,null,3000);n++;}
-      if(n>=steps.length){sb.disabled=ab.disabled=true;sb.textContent='اكتمل الحل ✓';gb.classList.add('show');enableTicks();C.rev[idx]=1;save();}else sb.textContent='الخطوة التالية ('+n+' / '+steps.length+')';}
+      if(n>=steps.length){sb.disabled=ab.disabled=true;sb.textContent='اكتمل الحل ✓';if(!C.key){gb.classList.add('show');enableTicks();}C.rev[idx]=1;save();}else sb.textContent='الخطوة التالية ('+n+' / '+steps.length+')';}
     sb.onclick=()=>step(false);ab.onclick=()=>step(true);c.querySelector('.tvb').onclick=()=>tv(ei,EPL);
     c.querySelector('.mn').onclick=()=>setScore((C.es[idx]||0)-0.5);c.querySelector('.pl').onclick=()=>setScore((C.es[idx]||0)+0.5);
     c.querySelector('.fl').onclick=()=>{T.length=0;steps.forEach((s,j)=>{T.push(j);s.classList.add('got');});setScore(P.m);};
     c.querySelector('.zr').onclick=()=>{T.length=0;steps.forEach(s=>s.classList.remove('got'));setScore(0);};
-    if(C.key){step(true);c.querySelector('.row').remove();gb.remove();steps.forEach(s=>{s.onclick=null;s.classList.remove('tick');});area.append(c);k++;return;}
+    if(C.key){gb.remove();area.append(c);k++;return;}
     if(C.rev[idx]){step(true);if(C.es[idx]!=null){sc.textContent=fmt(C.es[idx]);stl.innerHTML='<span class="done-badge">مُقيَّم '+fmt(C.es[idx])+'/'+P.m+'</span>';}}
+    if(C.timed&&!C.sub){c.querySelector('.row').remove();c.querySelector('.paper').remove();c.querySelector('.gradebox').remove();c.append($('<div class="lock">🔒 الحل وتقييم خطواتك يظهران بعد التسليم.</div>'));}
     area.append(c);k++;
   });
   const nv=$(`<div class="row" style="justify-content:flex-end"><button class="btn">انتقل إلى القسم الثاني ←</button></div>`);nv.querySelector('button').onclick=()=>exam.go('ob');area.append(nv);
 }
 
 function objective(area,C,stats){
-  const done=C.sub;
+  const done=C.sub&&!C.key;const KR=C.key?(C.kr||(C.kr={})):null;
+  if(C.key){area.append($('<div class="tip">● اختر إجابتك في كل بند أولًا، ثم تظهر الإجابة الصحيحة مع التفسير.</div>'));const rb=$('<div class="row"><button class="btn ghost">اكشف كل الإجابات</button></div>');rb.querySelector('button').onclick=()=>C.plan.ob.forEach((r,j)=>keyShow(j));area.append(rb);}
   if(!C.key)area.append($(`<div class="tip">${done?'✔ تم تصحيح البنود — الأخضر الإجابة الصحيحة، والأحمر اختيارك الخاطئ، مع التفسير.':'● اختر إجابتك من البند نفسه أو ظلّلها في <b>ورقة الإجابة الرسمية</b> أسفل الصفحة — الاثنان متزامنان. التصحيح يظهر بعد التسليم فقط.'}</div>`));
   const items=[];
   C.plan.ob.forEach((r,j)=>{
@@ -701,20 +717,26 @@ function objective(area,C,stats){
     else{b.onclick=()=>pick(j,k);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')pick(j,k);};}
     td.append(b);return td;}
   area.append(bs);
-  function pick(j,k){C.ans[j]=k;save();stats();
+  function keyShow(j){const c=items[j];if(!c||c.dataset.kr)return;c.dataset.kr=1;KR[j]=1;const o=obj(C.plan.ob[j]);
+    c.querySelectorAll('.op').forEach((b,i)=>{b.disabled=true;b.onclick=null;b.classList.remove('pick');if(i===o.a)b.classList.add('ok');else if(C.ans[j]===i)b.classList.add('no');});
+    const ok=C.ans[j]===o.a;const x=$(`<div class="xp ${C.ans[j]==null||ok?'good':'bad'}"><b>${C.ans[j]==null?'الإجابة الصحيحة':ok?'إجابتك صحيحة ✔':'إجابتك خاطئة ✘'}</b> — الإجابة (${LET[o.a]})${o.x?'<br>'+o.x:''}</div>`);c.append(x);tex(x);
+    tb.querySelectorAll('tr')[j+1].querySelectorAll('.bub').forEach((b,i)=>{b.onclick=null;b.onkeydown=null;if(i===o.a)b.classList.add('right');});}
+  if(C.key)Object.keys(KR).forEach(j=>keyShow(+j));
+  function pick(j,k){C.ans[j]=k;if(C.key){keyShow(j);return;}save();stats();
     items[j].querySelectorAll('.op').forEach((b,i)=>b.classList.toggle('pick',i===k));
     tb.querySelectorAll('tr')[j+1].querySelectorAll('.bub').forEach((b,i)=>b.classList.toggle('on',i===k));}
-  if(!done){const nv=$(`<div class="row" style="justify-content:flex-end"><button class="btn gold">إلى التسليم ←</button></div>`);nv.querySelector('button').onclick=()=>exam.go('sub');area.append(nv);}
+  if(!done&&!C.key){const nv=$(`<div class="row" style="justify-content:flex-end"><button class="btn gold">إلى التسليم ←</button></div>`);nv.querySelector('button').onclick=()=>exam.go('sub');area.append(nv);}
 }
 
 function confirmSub(area,C){
-  const ne=10-Object.keys(C.es).length,no=12-Object.keys(C.ans).length;
-  const c=$(`<div class="card" style="text-align:center"><div style="font-size:44px">📮</div><h3 style="margin:4px 0">جاهز لتسليم ورقتك؟</h3>
-    ${ne||no?`<div class="xp bad" style="text-align:right">${no?'• لديك '+no+' بند موضوعي بدون إجابة (يُحسب صفرًا).<br>':''}${ne?'• لديك '+ne+' جزء مقالي لم تقيّمه (يُحسب صفرًا).':''}</div>`:'<div class="xp good">أجبت عن كل البنود وقيّمت كل الأجزاء ✔</div>'}
+  const ne=C.timed?0:10-Object.keys(C.es).length,no=12-Object.keys(C.ans).length;
+  const c=$(`<div class="card" style="text-align:center"><div style="font-size:44px">📮</div><h3 style="margin:4px 0">جاهز لتسليم ورقتك؟</h3>${C.timed?'<div class="xp" style="text-align:right">بعد التسليم تظهر حلول أسئلة المقال، فتكشفها وتقيّم خطواتك، وتُضاف درجتها إلى كشف الدرجة.</div>':''}
+    ${ne||no?`<div class="xp bad" style="text-align:right">${no?'• لديك '+no+' بند موضوعي بدون إجابة (يُحسب صفرًا).<br>':''}${ne?'• لديك '+ne+' جزء مقالي لم تقيّمه (يُحسب صفرًا).':''}</div>`:(C.timed?'<div class="xp good">أجبت عن كل البنود الموضوعية ✔</div>':'<div class="xp good">أجبت عن كل البنود وقيّمت كل الأجزاء ✔</div>')}
     <div class="row" style="justify-content:center"><button class="btn gold sb">سلّم واحسب درجتي</button></div></div>`);
   c.querySelector('.sb').onclick=()=>submit(false);
   area.append(c);
 }
+function recalc(C){let es=0;Object.values(C.es).forEach(v=>es+=v);C.esT=Math.round(es*2)/2;C.total=(C.ob||0)+C.esT;const R=S.res[C.id];if(R&&C.total>R.best)R.best=C.total;}
 function submit(timeout){
   const C=S.cur;stopTimer();
   C.sub=true;C.timeout=timeout;C.used=Math.min(Math.round((Date.now()-C.start)/60000),255);C.date=Date.now();
@@ -736,6 +758,7 @@ function decode(s){s=(s||'').trim().toUpperCase();const m=s.match(/^([0-9A-Z]+)-
 
 /* ---------- slip ---------- */
 function slip(area,C){
+  {const ng=10-Object.keys(C.es).length;if(!C.key&&ng>0){const w=$('<div class="tip">✍️ بقي '+ng+' من أجزاء المقال لم تقيّمها بعد — اكشف حلولها وقيّم خطواتك لتكتمل درجتك. <button class="btn" style="margin-right:8px">قيّم أسئلة المقال</button></div>');w.querySelector('button').onclick=()=>exam.go('es');area.append(w);}}
   const p=pct(C.total,60),[g,col]=grade(p);const code=encode(C);
   const ue=Array(6).fill(0),um=Array(6).fill(0);
   C.plan.es.forEach((r,i)=>{const P=part(r);const u=SPEC_ES[r.qi+''+P.l];um[u]+=P.m;ue[u]+=C.es[i]||0;});
@@ -1185,5 +1208,7 @@ home();
 <script src="/anim/tbl.js" defer></script><script src="/anim/calc.js" defer></script>
 <script src="/s11/ga.js?v=4" charset="utf-8"></script>
 <script src="/nw.js?v=3" defer></script>
-<script id="motjs">(function(){var M=["من جدّ وجد، ومن زرع حصد", "أنت تقدر!", "شدّوا الهمّة يا شباب", "ثق بنفسك… فأنت أهلٌ للتفوّق", "كل مسألة تحلّها تقرّبك من الدرجة الكاملة", "اجتهد اليوم لتفخر غدًا", "تعب اليوم… فرحة النتيجة غدًا", "لا مستحيل مع الإصرار", "خطوة خطوة… وتصل إلى القمة", "ركّز… فالنجاح أقرب مما تتخيّل"],i=Math.floor(Math.random()*M.length);window.MOTX=function(){return M[i%M.length]};setInterval(function(){var els=document.querySelectorAll(".tv .mot");if(!els.length)return;els.forEach(function(e){e.classList.add("fade")});setTimeout(function(){i++;els.forEach(function(e){e.textContent=M[i%M.length];e.classList.remove("fade")})},600)},7000)})();</script><script id="tvfit">(function(){function fit(){document.querySelectorAll('.tv .tvboard').forEach(function(b){var W=b.clientWidth;if(!W)return;b.querySelectorAll('.stp').forEach(function(s){if(s.dataset.fs){s.style.fontSize='';delete s.dataset.fs}var w=s.scrollWidth;if(w>W+2){var f=Math.max(.55,W/w);s.style.fontSize=(f*100).toFixed(1)+'%';s.dataset.fs=1}})})}var t;function soon(){clearTimeout(t);t=setTimeout(fit,120)}new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var n=ms[i].target;if(n.closest&&n.closest('.tv')&&!(n.classList&&n.classList.contains('stp')&&ms[i].attributeName==='style')){soon();return}}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});var lw=innerWidth;addEventListener('resize',function(){if(Math.abs(innerWidth-lw)<2)return;lw=innerWidth;soon()})})();</script></body>
+<script id="motjs">(function(){var M=["من جدّ وجد، ومن زرع حصد", "أنت تقدر!", "شدّوا الهمّة يا شباب", "ثق بنفسك… فأنت أهلٌ للتفوّق", "كل مسألة تحلّها تقرّبك من الدرجة الكاملة", "اجتهد اليوم لتفخر غدًا", "تعب اليوم… فرحة النتيجة غدًا", "لا مستحيل مع الإصرار", "خطوة خطوة… وتصل إلى القمة", "ركّز… فالنجاح أقرب مما تتخيّل"],i=Math.floor(Math.random()*M.length);window.MOTX=function(){return M[i%M.length]};setInterval(function(){var els=document.querySelectorAll(".tv .mot");if(!els.length)return;els.forEach(function(e){e.classList.add("fade")});setTimeout(function(){i++;els.forEach(function(e){e.textContent=M[i%M.length];e.classList.remove("fade")})},600)},7000)})();</script><script id="tvkeep">(function(){setInterval(function(){var tv=document.querySelector('.tv');if(!tv)return;var sc=tv.querySelector('.scroller'),c=tv.querySelector('.tvboard .stp.cur');if(!sc||!c||!c.offsetParent)return;
+var lim=innerHeight;[tv.querySelector('.ctl'),tv.querySelector('.l3'),tv.querySelector('.tvcap')].forEach(function(e){if(!e||!e.offsetParent)return;var cs=getComputedStyle(e);if(cs.visibility==='hidden'||+cs.opacity<0.1)return;if(e.classList.contains('tvcap')&&!e.textContent.trim())return;var t=e.getBoundingClientRect().top;if(t>innerHeight*0.45&&t<lim)lim=t;});
+var r=c.getBoundingClientRect(),top=sc.getBoundingClientRect().top+50,over=r.bottom-(lim-14);if(over>2){var room=r.top-top;if(room>0)sc.scrollBy({top:Math.min(over,room),behavior:'smooth'});}},450);})();</script><script id="tvfit">(function(){function fit(){document.querySelectorAll('.tv .tvboard').forEach(function(b){var W=b.clientWidth;if(!W)return;b.querySelectorAll('.stp').forEach(function(s){if(s.dataset.fs){s.style.fontSize='';delete s.dataset.fs}var w=s.scrollWidth;if(w>W+2){var f=Math.max(.55,W/w);s.style.fontSize=(f*100).toFixed(1)+'%';s.dataset.fs=1}})})}var t;function soon(){clearTimeout(t);t=setTimeout(fit,120)}new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var n=ms[i].target;if(n.closest&&n.closest('.tv')&&!(n.classList&&n.classList.contains('stp')&&ms[i].attributeName==='style')){soon();return}}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});var lw=innerWidth;addEventListener('resize',function(){if(Math.abs(innerWidth-lw)<2)return;lw=innerWidth;soon()})})();</script></body>
 </html>
