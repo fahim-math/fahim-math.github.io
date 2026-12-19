@@ -32,6 +32,25 @@ button{font:inherit;cursor:pointer}
 @media(max-width:520px){.sol{font-size:15px}.sol .katex{font-size:1.05em}.sl.two>.c{padding:0 6px}.q .katex{font-size:1.05em}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="p1g">
+.fcal-fab{width:44px!important;height:44px!important;left:8px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:14px!important;opacity:.9}
+.fcal-fab svg{width:24px!important;height:24px!important}
+.nocalc .fcal-fab,.nocalc .fcal-chip{display:none!important}
+.p1-cfm{position:fixed;inset:0;z-index:2147483200;background:rgba(5,10,25,.6);display:flex;align-items:center;justify-content:center;padding:18px}
+.p1-cfm .bx{background:#fff;color:#0B2E59;border-radius:20px;padding:20px 18px;max-width:430px;width:100%;text-align:center;box-shadow:0 20px 50px -20px #000;direction:rtl}
+.p1-cfm .ic{font-size:38px;line-height:1.1}
+.p1-cfm h3{margin:6px 0 8px;font-size:19px;color:#0B2E59}
+.p1-cfm p{margin:0 0 14px;color:#3d5470;font-size:15px;line-height:1.8}
+.p1-cfm .r{display:flex;gap:10px}
+.p1-cfm .r button{flex:1;min-height:48px;border-radius:14px;font-weight:700;font-size:16px;font-family:inherit;border:0;cursor:pointer}
+.p1-cfm .ok{background:#0E86C8;color:#fff}
+.p1-cfm .no{background:#f1f3f8;color:#0B2E59;border:1.5px solid #d6dbe6!important}
+.p1-cfm .ok.warn{background:#f1f3f8;color:#9E1B1B;border:1.5px solid #e3c5c5!important}
+.p1note{margin:10px 0;border:1.5px dashed #b9c6d8;border-radius:14px;padding:10px 14px;background:#f4f8fd;color:#24405f;font-size:15px;line-height:1.8;text-align:center}
+</style>
+<script>window.P1ASK=function(o){var m=document.createElement('div');m.className='p1-cfm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.innerHTML='<div class="bx"><div class="ic"></div><h3></h3><p></p><div class="r"><button class="ok'+(o.warn?' warn':'')+'"></button><button class="no"></button></div></div>';m.querySelector('.ic').textContent=o.icon||'⏱️';m.querySelector('h3').textContent=o.title;m.querySelector('p').innerHTML=o.text;var ok=m.querySelector('.ok'),no=m.querySelector('.no');ok.textContent=o.ok;no.textContent=o.no||'رجوع';ok.onclick=function(){m.remove();o.onOk&&o.onOk()};no.onclick=function(){m.remove();o.onNo&&o.onNo()};document.body.appendChild(m);(o.warn?no:ok).focus()};
+window.P1CALC=function(on){document.documentElement.classList.toggle('nocalc',!!on)};
+window.P1LEAVE=function(cb,txt){P1ASK({title:'الخروج سينهي هذه المحاولة',text:txt||'لن تُحفظ إجاباتك في هذه المحاولة إذا خرجت الآن.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb})};</script>
 </head>
 <body>
 <style>
@@ -314,13 +333,15 @@ function report(){const {p,ans,mx,pc,full}=score();
  <div class="card"><div class="tag">خريطة الإتقان – 20 بندًا</div><div class="legend"><span><i style="background:var(--green)"></i>متقن 85% فأكثر</span><span><i style="background:var(--amber)"></i>متوسط</span><span><i style="background:var(--red)"></i>يحتاج مراجعة</span><span><i style="background:var(--navy2)"></i>لم تحاول</span></div>
  <div class="map">${tiles}</div>${weak.length?`<p><b>راجع الليلة:</b> ${weak.join('، ')}.</p>`:''}</div></div>`;}
 function render(){['E','O','R'].forEach(t=>$('t'+t).setAttribute('aria-selected',tab===t));$('mP').setAttribute('aria-pressed',S.mode==='p');$('mX').setAttribute('aria-pressed',S.mode==='x');
- chips();const m=$('main');m.innerHTML=tab==='R'?report():list();figs(m);math(m);head();}
+ chips();const m=$('main');m.innerHTML=tab==='R'?report():list();figs(m);math(m);head();P1CALC(exam());}
 document.addEventListener('click',e=>{if(e.target.id==='vm')closeV();});
 function closeV(){if(window.TVC){TVC.stop();window.TVC=null;}const vd=$('vmB').querySelector('video');if(vd)vd.pause();$('vmB').innerHTML='';$('vm').hidden=true;}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('vm').hidden)closeV();});
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
 function confetti(){const c=document.createElement('div');c.className='confetti';const cl=['#c3261f','#12306b','#18794e','#f2b54a','#1537a6'];
  c.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cl[i%5]};animation-delay:${Math.random()*.8}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),3600);}
+function askSim(){P1ASK({title:'محاكاة اختبار',text:'كل أسئلة المراجعة ('+D.E.length+' مسألة مقالية و'+D.O.length+' بندًا موضوعيًا) في <b>60 دقيقة</b>.<br>لا يظهر أي تصحيح قبل التسليم، والحلول تُفتح بعده.<br><b>تنبيه:</b> تُمسح إجاباتك الحالية في المراجعة عند البدء.',ok:'ابدأ الآن',no:'رجوع',onOk:()=>{S.mode='x';S.sub=false;S.o={};S.e={};rev={};S.streak=0;S.t0=null;save();startClock();tab='O';render();toast('بدأت المحاكاة: 60 دقيقة، والإجابات تظهر بعد التسليم');}});}
+window.S11BUSY=()=>exam();window.S11ASK=cb=>P1ASK({title:'المحاكاة ما زالت جارية',text:'المؤقت يستمر حتى لو خرجت، ويمكنك العودة لإكمالها قبل انتهاء الوقت.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb});
 function submit(){S.sub=true;save();stopClock();tab='R';render();if(score().pc>=85)confetti();scrollTo({top:0,behavior:'smooth'});}
 let tick=null;
 function startClock(){if(!S.t0)S.t0=Date.now();save();$('clock').hidden=false;clearInterval(tick);tick=setInterval(()=>{const left=Math.max(0,3600-Math.floor((Date.now()-S.t0)/1000));
@@ -328,8 +349,8 @@ function startClock(){if(!S.t0)S.t0=Date.now();save();$('clock').hidden=false;cl
 function stopClock(){clearInterval(tick);$('clock').hidden=true;}
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
  if(b.id==='tE'||b.id==='tO'||b.id==='tR'){tab=b.id[1];onlyWrong=false;render();return;}
- if(b.id==='mP'){if(S.mode!=='p'){S.mode='p';S.sub=false;S.t0=null;stopClock();save();render();}return;}
- if(b.id==='mX'){if(S.mode!=='x'){S.mode='x';S.sub=false;S.o={};S.e={};rev={};S.streak=0;S.t0=null;save();startClock();tab='O';render();toast('بدأت المحاكاة: 60 دقيقة، والإجابات تظهر بعد التسليم');}return;}
+ if(b.id==='mP'){if(S.mode!=='p'){const toP=()=>{S.mode='p';S.sub=false;S.t0=null;stopClock();save();render();};if(exam())P1ASK({title:'إنهاء المحاكاة؟',text:'ستنتهي المحاكاة دون تسليم ولن تُحسب لها درجة، وتعود إلى التدريب الحر.',ok:'إنهاء المحاكاة',no:'البقاء',warn:true,onOk:toP});else toP();}return;}
+ if(b.id==='mX'){if(S.mode!=='x')askSim();return;}
  if(b.dataset.u!=null){unit=+b.dataset.u;render();return;}
  if(b.id==='ow'){onlyWrong=!onlyWrong;render();return;}
  if(b.id==='sub'){submit();return;}
@@ -355,6 +376,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   const n=document.createElement('div');n.innerHTML=essay(e,i);const el=n.firstElementChild;ec.replaceWith(el);figs(el);math(el);head();}
 });
 if(S.mode==='x'&&!S.sub&&S.t0)startClock();
+{const h=location.hash.slice(1);if(h==='wrong'&&!exam()){onlyWrong=true;tab=Object.keys(S.o).some(i=>oState(i)===0)?'O':'E';}else if(h==='sim'&&!exam())setTimeout(askSim,350);}
 render();
 }
 </script>

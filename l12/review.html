@@ -22,6 +22,25 @@ button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sgv{display:inline-block;width:.7em;height:.95em;vertical-align:-.14em;margin:0 .1em;overflow:visible}
 </style>
+<style id="p1g">
+.fcal-fab{width:44px!important;height:44px!important;left:8px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:14px!important;opacity:.9}
+.fcal-fab svg{width:24px!important;height:24px!important}
+.nocalc .fcal-fab,.nocalc .fcal-chip{display:none!important}
+.p1-cfm{position:fixed;inset:0;z-index:2147483200;background:rgba(5,10,25,.6);display:flex;align-items:center;justify-content:center;padding:18px}
+.p1-cfm .bx{background:#fff;color:#0B2E59;border-radius:20px;padding:20px 18px;max-width:430px;width:100%;text-align:center;box-shadow:0 20px 50px -20px #000;direction:rtl}
+.p1-cfm .ic{font-size:38px;line-height:1.1}
+.p1-cfm h3{margin:6px 0 8px;font-size:19px;color:#0B2E59}
+.p1-cfm p{margin:0 0 14px;color:#3d5470;font-size:15px;line-height:1.8}
+.p1-cfm .r{display:flex;gap:10px}
+.p1-cfm .r button{flex:1;min-height:48px;border-radius:14px;font-weight:700;font-size:16px;font-family:inherit;border:0;cursor:pointer}
+.p1-cfm .ok{background:#0E86C8;color:#fff}
+.p1-cfm .no{background:#f1f3f8;color:#0B2E59;border:1.5px solid #d6dbe6!important}
+.p1-cfm .ok.warn{background:#f1f3f8;color:#9E1B1B;border:1.5px solid #e3c5c5!important}
+.p1note{margin:10px 0;border:1.5px dashed #b9c6d8;border-radius:14px;padding:10px 14px;background:#f4f8fd;color:#24405f;font-size:15px;line-height:1.8;text-align:center}
+</style>
+<script>window.P1ASK=function(o){var m=document.createElement('div');m.className='p1-cfm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.innerHTML='<div class="bx"><div class="ic"></div><h3></h3><p></p><div class="r"><button class="ok'+(o.warn?' warn':'')+'"></button><button class="no"></button></div></div>';m.querySelector('.ic').textContent=o.icon||'⏱️';m.querySelector('h3').textContent=o.title;m.querySelector('p').innerHTML=o.text;var ok=m.querySelector('.ok'),no=m.querySelector('.no');ok.textContent=o.ok;no.textContent=o.no||'رجوع';ok.onclick=function(){m.remove();o.onOk&&o.onOk()};no.onclick=function(){m.remove();o.onNo&&o.onNo()};document.body.appendChild(m);(o.warn?no:ok).focus()};
+window.P1CALC=function(on){document.documentElement.classList.toggle('nocalc',!!on)};
+window.P1LEAVE=function(cb,txt){P1ASK({title:'الخروج سينهي هذه المحاولة',text:txt||'لن تُحفظ إجاباتك في هذه المحاولة إذا خرجت الآن.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb})};</script>
 </head>
 <body>
 <style>
@@ -275,7 +294,7 @@ const GROUPS=[['1-1','التقدير'],['1-2','اختبارات الفروض'],[
 
 /* ---------- tabs ---------- */
 const tabs=[...document.querySelectorAll('.tab')];
-function show(p){tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='res')renderRes();if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);}
+function show(p){if(M&&p!=='mock'&&!window.__p1lv){P1LEAVE(()=>{clearInterval(tick);M=null;P1CALC(false);$('mockRun').hidden=true;$('mockStart').hidden=false;window.__p1lv=1;show(p);window.__p1lv=0});return}tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='res')renderRes();if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);}
 tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.p)));
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(tabs.some(t=>t.dataset.p===h))show(h)});
 
@@ -339,7 +358,7 @@ function pick(pool,k){return shuffle(pool).slice(0,k)}
 function startMock(){
   const tf=u=>D.obj.filter(o=>o.type==='tf'&&o.unit===u),mc=u=>D.obj.filter(o=>o.type==='mc'&&o.unit===u);
   const items=[...pick(tf(1),2),...pick(tf(2),2),...pick(mc(1),4),...pick(mc(2),3),...pick(mc(3),1)];
-  M={items,ans:{},end:Date.now()+20*60*1000};
+  M={items,ans:{},end:Date.now()+20*60*1000};P1CALC(true);
   $('mockStart').hidden=true;$('mockDone').hidden=true;$('mockRun').hidden=false;
   $('mockList').innerHTML=items.map((o,i)=>objCard(o,i+1,{mock:true})).join('');
   updProg();clearInterval(tick);tick=setInterval(()=>{const r=Math.max(0,M.end-Date.now());const m=Math.floor(r/60000),s=Math.floor(r%60000/1000);$('clock').textContent=AR(String(m).padStart(2,'0'))+':'+AR(String(s).padStart(2,'0'));if(r<=0)finishMock()},500);
@@ -348,7 +367,7 @@ function startMock(){
 function updProg(){$('mockProg').textContent=`أجبت ${AR(Object.keys(M.ans).length)} من ١٢`}
 $('mockList').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||!M)return;const card=b.closest('.q');card.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');M.ans[card.dataset.id]=+b.dataset.i;updProg()});
 function finishMock(){
-  if(!M)return;clearInterval(tick);
+  if(!M)return;clearInterval(tick);P1CALC(false);
   let sc=0;M.items.forEach(o=>{if(M.ans[o.id]===o.a)sc++});
   S.mock.best=Math.max(S.mock.best||0,sc);S.mock.hist.push(sc);
   M.items.forEach(o=>{if(!S.obj[o.id]&&M.ans[o.id]!==undefined)S.obj[o.id]={c:M.ans[o.id],ok:M.ans[o.id]===o.a}});save();
@@ -361,6 +380,7 @@ function finishMock(){
 }
 function mockBest(){$('mockBest').textContent=S.mock.best!=null?`أفضل درجة لك: ${AR(S.mock.best)} / ١٢ (${AR(S.mock.hist.length)} محاولة)`:''}
 $('mockGo').onclick=startMock;
+window.S11BUSY=()=>!!M;window.S11ASK=cb=>P1LEAVE(()=>{clearInterval(tick);M=null;P1CALC(false);cb()});
 function askSubmit(){const left=12-Object.keys(M.ans).length;if(left>0)confirmDlg(`بقي ${AR(left)} بند بلا إجابة. هل تريد التسليم الآن؟`,finishMock);else finishMock();}
 $('mockSubmit').onclick=askSubmit;$('mockSubmit2').onclick=askSubmit;
 

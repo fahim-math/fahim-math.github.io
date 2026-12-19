@@ -29,7 +29,26 @@ button{font:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style id="ovfix">html{overflow-x:clip}</style></head>
+<style id="ovfix">html{overflow-x:clip}</style><style id="p1g">
+.fcal-fab{width:44px!important;height:44px!important;left:8px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:14px!important;opacity:.9}
+.fcal-fab svg{width:24px!important;height:24px!important}
+.nocalc .fcal-fab,.nocalc .fcal-chip{display:none!important}
+.p1-cfm{position:fixed;inset:0;z-index:2147483200;background:rgba(5,10,25,.6);display:flex;align-items:center;justify-content:center;padding:18px}
+.p1-cfm .bx{background:#fff;color:#0B2E59;border-radius:20px;padding:20px 18px;max-width:430px;width:100%;text-align:center;box-shadow:0 20px 50px -20px #000;direction:rtl}
+.p1-cfm .ic{font-size:38px;line-height:1.1}
+.p1-cfm h3{margin:6px 0 8px;font-size:19px;color:#0B2E59}
+.p1-cfm p{margin:0 0 14px;color:#3d5470;font-size:15px;line-height:1.8}
+.p1-cfm .r{display:flex;gap:10px}
+.p1-cfm .r button{flex:1;min-height:48px;border-radius:14px;font-weight:700;font-size:16px;font-family:inherit;border:0;cursor:pointer}
+.p1-cfm .ok{background:#0E86C8;color:#fff}
+.p1-cfm .no{background:#f1f3f8;color:#0B2E59;border:1.5px solid #d6dbe6!important}
+.p1-cfm .ok.warn{background:#f1f3f8;color:#9E1B1B;border:1.5px solid #e3c5c5!important}
+.p1note{margin:10px 0;border:1.5px dashed #b9c6d8;border-radius:14px;padding:10px 14px;background:#f4f8fd;color:#24405f;font-size:15px;line-height:1.8;text-align:center}
+</style>
+<script>window.P1ASK=function(o){var m=document.createElement('div');m.className='p1-cfm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.innerHTML='<div class="bx"><div class="ic"></div><h3></h3><p></p><div class="r"><button class="ok'+(o.warn?' warn':'')+'"></button><button class="no"></button></div></div>';m.querySelector('.ic').textContent=o.icon||'⏱️';m.querySelector('h3').textContent=o.title;m.querySelector('p').innerHTML=o.text;var ok=m.querySelector('.ok'),no=m.querySelector('.no');ok.textContent=o.ok;no.textContent=o.no||'رجوع';ok.onclick=function(){m.remove();o.onOk&&o.onOk()};no.onclick=function(){m.remove();o.onNo&&o.onNo()};document.body.appendChild(m);(o.warn?no:ok).focus()};
+window.P1CALC=function(on){document.documentElement.classList.toggle('nocalc',!!on)};
+window.P1LEAVE=function(cb,txt){P1ASK({title:'الخروج سينهي هذه المحاولة',text:txt||'لن تُحفظ إجاباتك في هذه المحاولة إذا خرجت الآن.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb})};</script>
+</head>
 <body>
 <a class="homeb" href="../index.html" aria-label="الصفحة الرئيسية"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>الرئيسية</a>
 <style>.homeb{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;gap:7px;padding:9px 16px 9px 12px;min-height:46px;border-radius:999px;background:#0e1533;color:#fff;font:800 14.5px Cairo,system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 24px -8px #0009,inset 0 0 0 1px #ffffff26}.homeb:hover{background:#1b2566}</style>
@@ -396,7 +415,13 @@ function essayLab(){
 }
 let timer=null;
 function sim(){
- clearInterval(timer);
+ clearInterval(timer);window.SIMON=false;P1CALC(false);
+ V.innerHTML=`<h2 class="h2">اختبار المحاكاة</h2><div class="p1note" style="font-size:16px"><b>12 بندًا • 15 دقيقة • من 12 درجة</b><br>4 صواب وخطأ و8 اختيار من متعدد حسب جدول المواصفات.<br>لن يبدأ المؤقت حتى تضغط «ابدأ الآن»، والتصحيح بعد التسليم.</div><div class="tool"><button class="btn g" id="p1go">ابدأ الآن</button><button class="btn o" data-go="home">رجوع</button></div>`;
+ $('#p1go').onclick=simRun;
+}
+window.S11BUSY=()=>!!window.SIMON;window.S11ASK=cb=>P1LEAVE(()=>{window.SIMON=false;clearInterval(timer);P1CALC(false);cb();});
+function simRun(){
+ clearInterval(timer);window.SIMON=true;P1CALC(true);
  const pick=(arr,k,u,n)=>shuffle(arr.map((x,i)=>i).filter(i=>arr[i].l[0]===u)).slice(0,n).map(i=>[k,i]);
  const it=[...pick(D.tf,'t','1',1),...pick(D.tf,'t','2',2),...pick(D.tf,'t','3',1),...pick(D.mc,'m','1',3),...pick(D.mc,'m','2',3),...pick(D.mc,'m','3',1),...pick(D.mc,'m','4',1)];
  let b=`<h2 class="h2">اختبار المحاكاة</h2><p class="lead">12 بندًا تُسحب عشوائيًّا حسب جدول المواصفات: 4 صواب وخطأ و8 اختيار من متعدد، في 15 دقيقة. لا تصحيح قبل التسليم، تمامًا مثل ورقة الاختبار.</p>
@@ -404,7 +429,7 @@ function sim(){
  it.forEach(([k,i],n)=>b+=objCard(k,i,n+1,true));V.innerHTML=b+'</div>';const lv=$('#lv');KM(lv);
  const pickd={};lv.addEventListener('click',e=>{const bt=e.target.closest('.op');if(!bt||bt.disabled)return;const c=bt.closest('.obj');c.querySelectorAll('.op').forEach(o=>o.style.cssText='');bt.style.cssText='border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent)';pickd[c.dataset.k+c.dataset.i]=bt.dataset.v;$('#ansd').textContent=`أجبت ${Object.keys(pickd).length} من 12`});
  let t=900;timer=setInterval(()=>{t--;$('#clk').textContent=`${String(t/60|0).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;if(t<=0)finish()},1000);
- function finish(){clearInterval(timer);let sc=0;lv.querySelectorAll('.obj').forEach(c=>{c.querySelectorAll('.op').forEach(o=>o.style.cssText='');const v=pickd[c.dataset.k+c.dataset.i];if(reveal(c,v||'-'))sc++});
+ function finish(){clearInterval(timer);window.SIMON=false;P1CALC(false);let sc=0;lv.querySelectorAll('.obj').forEach(c=>{c.querySelectorAll('.op').forEach(o=>o.style.cssText='');const v=pickd[c.dataset.k+c.dataset.i];if(reveal(c,v||'-'))sc++});
   const msg=sc>=11?'ممتاز! أنت جاهز للاختبار.':sc>=9?'جيد جدًّا، راجع البنود الحمراء فقط.':sc>=6?'تحتاج مراجعة مركّزة للدروس التي أخطأت فيها.':'لا بأس، ابدأ من خريطة الدروس درسًا درسًا.';
   $('.simbar').outerHTML=`<div class="res"><div class="sc">${sc} / 12</div><div><b>${msg}</b><p>الوقت المستغرق ${String((900-t)/60|0)} دقيقة و${(900-t)%60} ثانية • الأخطاء موضّحة أدناه مع السبب.</p><div class="tool" style="margin:8px 0 0"><button class="btn g" data-go="sim">محاكاة جديدة</button><button class="btn o" data-go="report">تقرير نقاط الضعف</button></div></div></div>`;
   window.scrollTo({top:0,behavior:'smooth'})}
@@ -436,13 +461,13 @@ function episode(key){const k=key[0],i=+key.slice(1);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tv]');if(!b||!window.TV)return;e.stopPropagation();
  const keys=[...V.querySelectorAll('[data-tv]')].map(z=>z.dataset.tv);TV.open(keys.map(episode),keys.indexOf(b.dataset.tv))},true);
 /* ---------- routing ---------- */
-const R={home,objective:allObj,essay:essayLab,sim,surprise,report};
+const R={home,objective:allObj,essay:essayLab,sim,surprise,report,wrong:wrongOnly};
 function go(h){
- clearInterval(timer);h=h||'home';if(h==='lessons'){h='home';setTimeout(()=>{const x=document.getElementById('lessons');x&&x.scrollIntoView({behavior:'smooth'})},50)}document.body.dataset.v=h.startsWith('lesson-')?'lesson':h;
+ clearInterval(timer);window.SIMON=false;P1CALC(false);h=h||'home';if(h==='lessons'){h='home';setTimeout(()=>{const x=document.getElementById('lessons');x&&x.scrollIntoView({behavior:'smooth'})},50)}document.body.dataset.v=h.startsWith('lesson-')?'lesson':h;
  if(h.startsWith('lesson-'))lesson(h.slice(7));else(R[h]||home)();KM(V);
  document.querySelectorAll('.md-b').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===h)));
 }
-function nav(h){if(h==='lessons'){go('lessons');return}if(location.hash==='#'+h)go(h);else location.hash=h;const m=$('main');if(m.getBoundingClientRect().top<0)m.scrollIntoView()}
+function nav(h){if(window.SIMON){P1LEAVE(()=>{window.SIMON=false;clearInterval(timer);nav(h)});return}if(h==='lessons'){go('lessons');return}if(location.hash==='#'+h)go(h);else location.hash=h;const m=$('main');if(m.getBoundingClientRect().top<0)m.scrollIntoView()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){nav(g.dataset.go);return}
  const l=e.target.closest('[data-l]');if(l&&!e.target.closest('.q'))nav('lesson-'+l.dataset.l)});
 $('#map').addEventListener('keydown',e=>{const s=e.target.closest('.st');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();nav('lesson-'+s.dataset.l)}});

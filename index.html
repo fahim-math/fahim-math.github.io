@@ -265,9 +265,10 @@ footer .w{padding-block:26px 16px;display:grid;grid-template-columns:minmax(0,1.
 .night .nbb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .night .nbb a{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 12px;border-radius:16px;background:#fff;color:#0b1730;text-decoration:none;font:800 16.5px Tajawal;line-height:1.35;box-shadow:0 6px 16px -10px #000}
 .night .nbb a:first-child{background:#f5cf6b}
+.night .nbb.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .night .nbb i{font-style:normal;font-size:24px;flex:none}.night .nbb small{display:block;font:700 12.5px Tajawal;color:#4a5578}
 .night .nbb a:focus-visible{outline:3px solid #f5cf6b;outline-offset:2px}
-@media(max-width:640px){.night .nbb{grid-template-columns:1fr}.night .nbb a{min-height:58px;font-size:17px}}
+@media(max-width:640px){.night .nbb,.night .nbb.two{grid-template-columns:1fr}.night .nbb a{min-height:58px;font-size:17px}}
 .vtabs a{flex:none;text-decoration:none;font:700 14px Tajawal;padding:7px 12px;border-radius:10px;min-height:38px;display:inline-flex;align-items:center;color:#c9cfe6}
 .vtabs a[aria-current=page]{background:var(--vc);color:#fff}
 @media(max-width:760px){.vb{flex-wrap:wrap}.vtabs{order:3;max-width:100%;width:100%}}
@@ -397,7 +398,7 @@ const G=[
   s:[{k:'eps',t:'حلقات الوحدات',d:'أربع حلقات، لكل وحدة حلقة بالقواعد الذهبية وتحدّي السرعة والمسائل المحلولة خطوة بخطوة.',a:[['eps','ابدأ المشاهدة','e10/index.html#eps']]},
      {k:'rev',t:'مراجعة الاختبار',d:'كل تمرين وحده: 37 مسألة مقالية و42 بندًا موضوعيًا، وزر «شاهد الحل» لكل واحد.',a:[['rev','افتح المراجعة','e10/review/index.html']]},
      {k:'exam',t:'قاعة الاختبارات',d:'ستة نماذج تجريبية بمؤقت رسمي، وتصحيح آلي وكشف درجات من 60.',a:[['exam','ابدأ الاختبار','e10/hall/index.html']]},
-     {k:'ans',t:'نماذج الإجابة',d:'لكل سؤال في قاعة الاختبارات حل تلفزيوني خطوة بخطوة.',a:[['ans','عرض نموذج الإجابة','e10/hall/index.html?key']],note:'الحلول تُعرض داخل قاعة الاختبارات.'},
+     {k:'ans',t:'نماذج الإجابة',d:'لكل سؤال في قاعة الاختبارات حل تلفزيوني خطوة بخطوة.',a:[['ans','عرض نموذج الإجابة','e10/hall/index.html?key']],note:'افتح أي نموذج: الحل مخفي حتى تضغط «اكشف أول خطوة» أو «الحل كاملًا» أو «شاهد الحل»، وفي البنود الموضوعية اختر إجابتك أولًا لتظهر الإجابة الصحيحة.'},
      {k:'mcq',t:'حل البنود الموضوعية',d:'حل البنود الموضوعية (صواب وخطأ واختيار من متعدد) في الكتاب المدرسي ومهارات التفكير العليا وأسئلة استعد للاختبار، مع ذكر السبب لكل بند.',a:[['mcq','افتح البنود المحلولة','e10/bnood/']],note:'اختر الوحدة ثم الدرس من الشريط أعلى الصفحة لتنتقل إلى بنوده مباشرة.'}]},
  {id:'s11',n:'11',name:'الحادي عشر علمي',trk:'علمي',c:'var(--s11)',hex:'#2563eb',d:'ست حلقات للوحدات، ومراجعة شاملة، وثمانية نماذج تجريبية، وحل البنود الموضوعية بالسبب.',
   units:['الأعداد الحقيقية','الدوال الحقيقية','كثيرات الحدود','الأسية واللوغاريتمية','المتجهات','الإحصاء'],
@@ -417,7 +418,7 @@ const G=[
   s:[{k:'eps',t:'حلقات الوحدات',d:'أربع حلقات، لكل وحدة حلقة بفصول الدروس وأهم الأفكار والمسائل المحلولة.',a:[['eps','ابدأ المشاهدة','s12/index.html#episodes']]},
      {k:'rev',t:'مراجعة الاختبار',d:'كل تمرين وحده: 57 مسألة مقالية و72 بندًا موضوعيًا، وزر «شاهد الحل» لكل واحد.',a:[['rev','افتح المراجعة','s12/review/index.html']]},
      {k:'exam',t:'قاعة الاختبارات',d:'ثمانية نماذج تجريبية بمؤقت رسمي، وتصحيح آلي وكشف درجات من 60.',a:[['exam','ابدأ الاختبار','s12/hall/index.html']]},
-     {k:'ans',t:'نماذج الإجابة',d:'نموذج إجابة خطوة بخطوة لكل نموذج من النماذج الثمانية، مع زر «شاهد الحل تلفزيونيًّا» لكل جزء.',a:[['ans','عرض نموذج الإجابة','s12/hall/index.html?key']],note:'افتح أي نموذج في وضع التدريب واضغط «اكشف نموذج الإجابة»، أو سلّم الاختبار ليظهر نموذج الإجابة لكل جزء.'},
+     {k:'ans',t:'نماذج الإجابة',d:'نموذج إجابة خطوة بخطوة لكل نموذج من النماذج الثمانية، مع زر «شاهد الحل تلفزيونيًّا» لكل جزء.',a:[['ans','عرض نموذج الإجابة','s12/hall/index.html?key']],note:'افتح أي نموذج: نموذج إجابة كل جزء مخفي حتى تضغط «اكشف نموذج الإجابة» أو «شاهد الحل»، وفي البنود الموضوعية اختر إجابتك أولًا لتظهر الإجابة الصحيحة.'},
      {k:'mcq',t:'حل البنود الموضوعية',d:'مذكرة البنود الموضوعية محلولة مع ذكر السبب، مرتبة حسب بنود الكتاب، ومعها بنود الامتحانات السابقة 2014–2026 وسنة ورود كل بند.',a:[['mcq','افتح البنود المحلولة','s12/bnood/']],note:'اختر الوحدة ثم الدرس من الشريط أعلى الصفحة.'}]},
  {id:'l12',n:'12',name:'الثاني عشر أدبي',trk:'أدبي',c:'var(--l12)',hex:'#c026d3',d:'ثلاث حلقات للوحدات، ومراجعة شاملة، وأربعة نماذج تجريبية مع نماذج إجاباتها.',
   units:['التقدير واختبارات الفروض','الارتباط والانحدار','السلاسل الزمنية'],
@@ -469,10 +470,16 @@ const VK={};
 G.forEach(g=>g.s.forEach(s=>s.a.forEach(a=>VK[g.id+'-'+a[0]]={g,s,a})));
 const UL={g10:'e10/index.html#ep-',s11:'s11/index.html#unit-',l11:'l11/index.html#studio:u',s12:'s12/index.html#ep-',l12:'l12/index.html#ep-unit-'};
 G.forEach(g=>g.units.forEach((u,i)=>{const es=g.s.find(x=>x.k==='eps');VK[g.id+'-u'+(i+1)]={g,s:es,a:['u'+(i+1),u,UL[g.id]+(i+1)]}}));
-{const g=G.find(x=>x.id==='s11'),rv=g.s.find(x=>x.k==='rev');VK['s11-err']={g,s:rv,a:['err','صيد الأخطاء','s11/index.html#err']};VK['s11-sim']={g,s:rv,a:['sim','محاكاة سريعة 15 دقيقة','s11/index.html#sim']};}
+/* exam-night bar per grade: d = shown until this moment (Kuwait time); err/sim = [viewer title, url, button label, small line] */
+const NB={
+ s11:{d:'2026-12-21T00:00:00+03:00',err:['صيد الأخطاء','s11/index.html#err','راجع أخطاءك','صيد الأخطاء'],sim:['محاكاة سريعة 15 دقيقة','s11/index.html#sim','محاكاة سريعة 15 دقيقة','12 بندًا موضوعيًا'],ex:'ساعتان و15 دقيقة من 60'},
+ g10:{d:'2027-01-01T00:00:00+03:00',err:['أخطائي فقط','e10/review/index.html#wrong','راجع أخطاءك','أخطائي فقط في المراجعة'],sim:['محاكاة اختبار 60 دقيقة','e10/review/index.html#sim','محاكاة اختبار 60 دقيقة','كل أسئلة المراجعة'],ex:'ساعتان و15 دقيقة من 60'},
+ s12:{d:'2027-01-01T00:00:00+03:00',err:['جولة تصحيح الأخطاء','s12/review/index.html#wrong','راجع أخطاءك','جولة تصحيح الأخطاء'],sim:['اختبار المحاكاة 15 دقيقة','s12/review/index.html#sim','محاكاة سريعة 15 دقيقة','12 بندًا موضوعيًا'],ex:'ساعتان و45 دقيقة من 60'},
+ l11:{d:'2027-01-01T00:00:00+03:00',err:['صحّح أخطائي','l11/index.html#review:wrong','راجع أخطاءك','صحّح أخطائي'],sim:['محاكاة ليلة الاختبار 45 دقيقة','l11/index.html#review:sim','محاكاة 45 دقيقة','12 بندًا و4 أسئلة مقال'],ex:'ساعتان و45 دقيقة من 60'},
+ l12:{d:'2027-01-01T00:00:00+03:00',sim:['امتحان الليلة 20 دقيقة','l12/index.html#night','محاكاة سريعة 20 دقيقة','12 بندًا موضوعيًا'],ex:'ساعتان و15 دقيقة من 60'}};
+Object.keys(NB).forEach(id=>{const g=G.find(x=>x.id===id);if(!g)return;const rv=g.s.find(x=>x.k==='rev'),c=NB[id];if(c.err)VK[id+'-err']={g,s:rv,a:['err',c.err[0],c.err[1]]};if(c.sim)VK[id+'-sim']={g,s:rv,a:['sim',c.sim[0],c.sim[1]]};});
 /* exam-night bar: 11 Science, shown until the end of exam day (Sun 20 Dec 2026, Kuwait time) */
-const NIGHT={s11:'2026-12-21T00:00:00+03:00'};
-const nightOn=id=>NIGHT[id]&&Date.now()<Date.parse(NIGHT[id]);
+const nightOn=id=>!!(NB[id]&&NB[id].d&&Date.now()<Date.parse(NB[id].d));
 function renderGrade(g){try{window.__hitGrade&&__hitGrade(g.id)}catch(e){}
  $('crG').textContent=g.name;
  const gh=$('gh');gh.style.setProperty('--c',g.hex);
@@ -481,7 +488,7 @@ function renderGrade(g){try{window.__hitGrade&&__hitGrade(g.id)}catch(e){}
   <div class="hd"><span class="ix" aria-hidden="true">${SI[s.k]}</span><div><span class="lb">${i+1} · ${SEC[s.k]}</span><h3><a href="#${g.id}-${s.a[0][0]}">${s.t}</a></h3></div></div>
   <p>${s.d}</p>${s.note?`<p class="note">${s.note}</p>`:''}
   <div class="acts">${s.a.map((a,j)=>`<a class="act${j&&s.a.length>2?' ghost':''}" href="#${g.id}-${a[0]}">${a[1]}</a>`).join('')}</div></article>`).join('');
- const nb=$('night');if(nightOn(g.id)){nb.innerHTML=`<div class="nbt"><b>ليلة الاختبار</b><span>ابدأ من هنا بالترتيب</span></div><div class="nbb"><a href="#${g.id}-err"><i>🎯</i><span>راجع أخطاءك<small>صيد الأخطاء</small></span></a><a href="#${g.id}-sim"><i>⏱️</i><span>محاكاة سريعة 15 دقيقة<small>12 بندًا موضوعيًا</small></span></a><a href="#${g.id}-exam"><i>✉️</i><span>نموذج مؤقّت كامل<small>ساعتان و15 دقيقة من 60</small></span></a></div>`;nb.hidden=false;}else{nb.hidden=true;nb.innerHTML='';}
+ const nb=$('night');if(nightOn(g.id)){const c=NB[g.id];nb.innerHTML=`<div class="nbt"><b>ليلة الاختبار</b><span>ابدأ من هنا بالترتيب</span></div><div class="nbb${c.err?'':' two'}">${c.err?`<a href="#${g.id}-err"><i>🎯</i><span>${c.err[2]}<small>${c.err[3]}</small></span></a>`:''}<a href="#${g.id}-sim"><i>⏱️</i><span>${c.sim[2]}<small>${c.sim[3]}</small></span></a><a href="#${g.id}-exam"><i>✉️</i><span>نموذج مؤقّت كامل<small>${c.ex}</small></span></a></div>`;nb.hidden=false;}else{nb.hidden=true;nb.innerHTML='';}
  $('flow').innerHTML='<b>الترتيب المقترح:</b>'+(nightOn(g.id)?[['rev','المراجعة','#'+g.id+'-rev'],['sim','المحاكاة / النموذج المؤقّت','#'+g.id+'-sim'],['ans','نموذج الإجابة','#'+g.id+'-ans']].map(([k,t,h])=>`<a href="${h}">${t}</a>`).join('←'):[['eps','الحلقات'],['rev','المراجعة'],['exam','الاختبار'],['ans','نموذج الإجابة']].map(([k,t])=>{const x=g.s.find(y=>y.k===k);return x?`<a href="#${g.id}-${x.a[0][0]}">${t}</a>`:''}).filter(Boolean).join('←'));
  if(g.id==='s11'&&!window.__pf11){window.__pf11=1;['s11/index.html','s11/hall.html?key'].forEach(u=>{const l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.append(l);});}
  $('others').innerHTML=G.filter(x=>x!==g).map(x=>`<a href="#${x.id}" style="--c:${x.hex}"><i></i>${x.name}</a>`).join('');

@@ -26,6 +26,25 @@ button,input{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
 .band{padding:clamp(20px,3.5vw,46px) max(4vw,14px)}.wrap{max-width:1200px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="p1g">
+.fcal-fab{width:44px!important;height:44px!important;left:8px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:14px!important;opacity:.9}
+.fcal-fab svg{width:24px!important;height:24px!important}
+.nocalc .fcal-fab,.nocalc .fcal-chip{display:none!important}
+.p1-cfm{position:fixed;inset:0;z-index:2147483200;background:rgba(5,10,25,.6);display:flex;align-items:center;justify-content:center;padding:18px}
+.p1-cfm .bx{background:#fff;color:#0B2E59;border-radius:20px;padding:20px 18px;max-width:430px;width:100%;text-align:center;box-shadow:0 20px 50px -20px #000;direction:rtl}
+.p1-cfm .ic{font-size:38px;line-height:1.1}
+.p1-cfm h3{margin:6px 0 8px;font-size:19px;color:#0B2E59}
+.p1-cfm p{margin:0 0 14px;color:#3d5470;font-size:15px;line-height:1.8}
+.p1-cfm .r{display:flex;gap:10px}
+.p1-cfm .r button{flex:1;min-height:48px;border-radius:14px;font-weight:700;font-size:16px;font-family:inherit;border:0;cursor:pointer}
+.p1-cfm .ok{background:#0E86C8;color:#fff}
+.p1-cfm .no{background:#f1f3f8;color:#0B2E59;border:1.5px solid #d6dbe6!important}
+.p1-cfm .ok.warn{background:#f1f3f8;color:#9E1B1B;border:1.5px solid #e3c5c5!important}
+.p1note{margin:10px 0;border:1.5px dashed #b9c6d8;border-radius:14px;padding:10px 14px;background:#f4f8fd;color:#24405f;font-size:15px;line-height:1.8;text-align:center}
+</style>
+<script>window.P1ASK=function(o){var m=document.createElement('div');m.className='p1-cfm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.innerHTML='<div class="bx"><div class="ic"></div><h3></h3><p></p><div class="r"><button class="ok'+(o.warn?' warn':'')+'"></button><button class="no"></button></div></div>';m.querySelector('.ic').textContent=o.icon||'⏱️';m.querySelector('h3').textContent=o.title;m.querySelector('p').innerHTML=o.text;var ok=m.querySelector('.ok'),no=m.querySelector('.no');ok.textContent=o.ok;no.textContent=o.no||'رجوع';ok.onclick=function(){m.remove();o.onOk&&o.onOk()};no.onclick=function(){m.remove();o.onNo&&o.onNo()};document.body.appendChild(m);(o.warn?no:ok).focus()};
+window.P1CALC=function(on){document.documentElement.classList.toggle('nocalc',!!on)};
+window.P1LEAVE=function(cb,txt){P1ASK({title:'الخروج سينهي هذه المحاولة',text:txt||'لن تُحفظ إجاباتك في هذه المحاولة إذا خرجت الآن.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb})};</script>
 </head>
 <body>
 <a class="homeb" href="../index.html" aria-label="الصفحة الرئيسية"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>الرئيسية</a>
@@ -274,7 +293,7 @@ function esScore(c){return Object.values(c.marks).reduce((s,v)=>s+v,0)}
 function partHTML(m,i,c,p,pi){
  const show=c.sub||c.rev[pi];
  let h=`<div class="part" data-p="${pi}"><div class="pl"><div class="q">( ${p.l} ) ${p.q}</div><div class="g">( ${p.g} درجات )</div></div><div class="unit">${UN[p.u]||''}</div>`;
- if(c.key)return h+`<div class="sol">${p.s.join('')}</div></div>`;
+ if(c.key)return h+(c.rev[pi]?`<div class="ptools"><button class="tvbtn" data-tv="p${pi}"><i></i>شاهد الحل تلفزيونيًّا</button></div><div class="sol">${p.s.join('')}</div>`:`<div class="ptools"><button class="btn o" data-rev="${pi}">اكشف نموذج الإجابة</button><button class="tvbtn" data-tv="p${pi}"><i></i>شاهد الحل تلفزيونيًّا</button></div>`)+'</div>';
  if(!c.sub&&c.mode==='exam')h+=`<div class="ptools"><button class="chk" data-done="${pi}" aria-pressed="${!!c.done[pi]}">${c.done[pi]?'✓ أنهيت هذا الجزء':'حُلّ على ورقتك، ثم اضغط هنا عند الانتهاء'}</button></div>`;
  if(!c.sub&&c.mode==='train'&&!show)h+=`<div class="ptools"><button class="btn o" data-rev="${pi}">اكشف نموذج الإجابة</button><button class="tvbtn" data-tv="p${pi}"><i></i>شاهد الحل تلفزيونيًّا</button></div>`;
  if(show)h+=`<div class="ptools"><button class="tvbtn" data-tv="p${pi}"><i></i>شاهد الحل تلفزيونيًّا</button></div>`;
@@ -282,16 +301,16 @@ function partHTML(m,i,c,p,pi){
  return h+'</div>';
 }
 function objHTML(m,c,x,j){
- const a=c.ans[j],fb=c.sub||(c.mode==='train'&&a);
+ const a=c.ans[j],fb=c.key?(!!a||!!c.kall):c.sub||(c.mode==='train'&&a);
  const cls=l=>fb?(l===x.a?'ok':l===a?'bad':''):(l===a?'on':'');
  const opts=x.k==='t'?`<div class="tfo">${['a','b'].map(l=>`<button class="op ${cls(l)}" data-ob="${j}" data-v="${l}"><span class="lt">(${l})</span><span class="tx">${l==='a'?'صحيحة':'خاطئة'}</span></button>`).join('')}</div>`
   :`${x.img?`<div class="oimg">${x.img}</div>`:''}<div class="opts c${x.per}">${x.o.map((o,k)=>{const l='abcd'[k];return `<button class="op ${cls(l)}" data-ob="${j}" data-v="${l}"><span class="lt">(${l})</span>${o}</button>`}).join('')}</div>`;
- const why=c.key?`<div class="why"><span class="v">الإجابة الصحيحة ( ${x.a} )</span>${x.w?' – '+x.w:''}</div>`:fb?`<div class="why"><span class="v">${a===x.a?'✓ صحيح':a?'✗ الإجابة الصحيحة':'لم تُجب – الإجابة الصحيحة'} ( ${x.a} )</span>${x.w?' – '+x.w:''} <button class="tvbtn sm" data-tv="o${j}" style="margin-inline-start:6px;vertical-align:middle"><i></i>شاهد الحل</button></div>`:'';
+ const why=c.key?(fb?`<div class="why"><span class="v">${a?(a===x.a?'✓ إجابتك صحيحة – ':'✗ إجابتك خاطئة – '):''}الإجابة الصحيحة ( ${x.a} )</span>${x.w?' – '+x.w:''}</div>`:''):fb?`<div class="why"><span class="v">${a===x.a?'✓ صحيح':a?'✗ الإجابة الصحيحة':'لم تُجب – الإجابة الصحيحة'} ( ${x.a} )</span>${x.w?' – '+x.w:''} <button class="tvbtn sm" data-tv="o${j}" style="margin-inline-start:6px;vertical-align:middle"><i></i>شاهد الحل</button></div>`:'';
  return `<div class="it" id="it${j}"><div class="s">( ${j+1} ) ${x.q}</div>${opts}${why}</div>`;
 }
 function sheetHTML(m,c){
  const O=objs(m),fb=c.sub||c.mode==='train';
- const rows=O.map((x,j)=>{const a=c.ans[j],L=x.k==='t'?['a','b']:['a','b','c','d'],sh=fb&&a!=null||c.sub;
+ const rows=O.map((x,j)=>{const a=c.ans[j],L=x.k==='t'?['a','b']:['a','b','c','d'],sh=c.key?(a!=null||!!c.kall):(fb&&a!=null||c.sub);
   const cells=L.map(l=>{let k=l===a?'on':'';if(sh){if(l===x.a&&(a===x.a||c.key))k='ok';else if(l===x.a)k='ring';if(l===a&&a!==x.a)k='bad'}return `<td><button class="bub ${k}" data-ob="${j}" data-v="${l}" aria-label="البند ${j+1} الاختيار ${l}">${l}</button></td>`}).join('');
   const mk=c.key?'':sh?(a===x.a?'✓':'✗'):'';
   return `<tr><td class="mrk">${mk}</td>${cells}${x.k==='t'?'<td colspan="2"></td>':''}<td class="n">${j+1}</td></tr>`}).join('');
@@ -300,7 +319,9 @@ function sheetHTML(m,c){
  <div class="tot" ${c.key?'hidden':''}><span>ظلّلت ${nA} من 12</span>${fb?`<span>الموضوعي: <b>${objScore(m,c)}</b> / 12</span>`:''}</div></div>`;
 }
 function exam(i){
- const m=E[i];if(!m){home();return}const c=state(i);save();
+ const m=E[i];if(!m){home();return}
+ if(!AK&&!ST.cur[i]&&ST.mode==='exam'&&!window.__p1go){P1ASK({title:'النموذج ( '+m.name+' ) – اختبار رسمي',text:'المؤقت <b>ساعتان و45 دقيقة</b> ويبدأ عند الضغط على «ابدأ الآن».<br>نموذج الإجابة يظهر بعد تسليم الورقة.',ok:'ابدأ الآن',no:'رجوع',onOk:()=>{window.__p1go=1;exam(i);window.__p1go=0},onNo:()=>{location.hash='home'}});return}
+ const c=state(i);save();
  const P=parts(m);let pi=0,h=`<div class="lay"><div>`;
  if(c.sub&&!c.key)h+=resultHTML(m,i,c);
  h+=`<article class="paper"><div class="off"><div>دولة الكويت<br>وزارة التربية<br>المجال الدراسي : الرياضيات</div><div class="c"></div><div class="l">الزمن : ساعتان و 45 دقيقة<br>العام الدراسي : 2026 / 2027 م<br>الدرجة الكلية : 60</div></div>
@@ -311,11 +332,11 @@ function exam(i){
  h+=`<div class="end">" انتهت الأسئلة "</div></article></div><aside class="side" id="side">${sheetHTML(m,c)}<div class="scorebox" id="sb"></div></aside></div>`;
  V.innerHTML=h;KM(V);bar(i);sbox(i);
 }
-function sbox(i){if(AK){$('#sb').innerHTML='';return}const m=E[i],c=ST.cur[i],P=parts(m),nm=Object.keys(c.marks).length,nd=Object.keys(c.done).length;
+function sbox(i){if(AK){$('#sb').innerHTML=ST.cur[i]&&ST.cur[i].kall?'':'<button class="btn g" data-kall style="width:100%">اكشف كل إجابات البنود الموضوعية</button>';return}const m=E[i],c=ST.cur[i],P=parts(m),nm=Object.keys(c.marks).length,nd=Object.keys(c.done).length;
  $('#sb').innerHTML=c.sub||c.mode==='train'?`<div class="row"><span>المقالي (صحّحته بنفسك)</span><b>${esScore(c)} / 48</b></div><div class="row"><span>أجزاء مصحّحة</span><span>${nm} من ${P.length}</span></div><div class="row"><span>الموضوعي</span><b>${objScore(m,c)} / 12</b></div>${c.mode==='train'&&!c.sub?'<button class="btn g" data-submit style="width:100%;margin-top:8px">أنهِ التدريب واعرض كشف الدرجات</button>':''}`
  :`<div class="row"><span>أجزاء مقالية أنهيتها</span><span>${nd} من ${P.length}</span></div><div class="row"><span>بنود مظلّلة</span><span>${Object.keys(c.ans).length} من 12</span></div><div class="note">بعد التسليم يظهر نموذج الإجابة لكل جزء مقالي لتمنح نفسك درجته، ويُصحَّح الموضوعي آليًّا.</div>`}
 function bar(i){
- clearInterval(tick);const m=E[i],c=ST.cur[i];BAR.hidden=false;
+ clearInterval(tick);const m=E[i],c=ST.cur[i];BAR.hidden=false;P1CALC(!AK&&!c.sub&&c.mode==='exam');
  const tl=()=>TIME-(Date.now()-c.start)/1000;
  BAR.innerHTML=`<button class="btn o" data-go="home" style="color:#fff;border-color:#ffffff50">→ ${AK?'النماذج':'القاعة'}</button><span class="t">${AK?'نموذج إجابة ':''}النموذج ( ${m.name} )</span>`+(AK?'':
   (c.sub?`<span class="pill">سُلّمت الورقة • ${esScore(c)+objScore(m,c)} / 60</span><button class="btn r" data-retake>أعد الاختبار من جديد</button>`
@@ -395,8 +416,9 @@ function cur(){const h=location.hash.match(/^#model-(\d)$/);return h?+h[1]-1:-1}
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
  const i=cur();if(i<0)return;const c=ST.cur[i],m=E[i];
+ if(e.target.closest('[data-kall]')){c.kall=1;exam(i);return}
  const ob=e.target.closest('[data-ob]');
- if(ob&&!c.sub){const j=+ob.dataset.ob;if(c.mode==='train'&&c.ans[j])return;c.ans[j]=ob.dataset.v;save();
+ if(ob&&(!c.sub||(c.key&&!c.ans[ob.dataset.ob]&&!c.kall))){const j=+ob.dataset.ob;if(c.mode==='train'&&c.ans[j])return;c.ans[j]=ob.dataset.v;save();
   const O=objs(m),it=$('#it'+j),t=document.createElement('div');t.innerHTML=objHTML(m,c,O[j],j);it.replaceWith(t.firstChild);KM($('#it'+j));
   $('#side').firstElementChild.outerHTML=sheetHTML(m,c);sbox(i);
   if(ob.classList.contains('bub'))$('#it'+j).scrollIntoView({block:'nearest',behavior:'smooth'});return}
@@ -409,10 +431,10 @@ document.addEventListener('click',e=>{
  const cp=e.target.closest('[data-copy]');if(cp){const t=cp.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#cpd').textContent='نُسخت النتيجة، الصقها في رسالة لمعلمك.'}).catch(()=>{$('#cpd').textContent='تعذّر النسخ تلقائيًّا؛ حدّد الرمز أعلاه وانسخه يدويًّا.'});}
 });
 function rePart(i,pi){const m=E[i],c=ST.cur[i],p=parts(m)[pi],el=document.querySelector(`.part[data-p="${pi}"]`),t=document.createElement('div');t.innerHTML=partHTML(m,i,c,p,pi);el.replaceWith(t.firstChild);KM(document.querySelector(`.part[data-p="${pi}"]`))}
-function home(){BAR.hidden=true;clearInterval(tick);if(AK){V.innerHTML='<div class="pick"><div><b>اختر النموذج من الأعلى</b>تظهر إجابته كاملة مباشرة.</div></div>';return}V.innerHTML=`<div class="pick"><div><b>اختر ظرفًا من الأعلى واكسر ختمه</b>كل ظرف نموذج اختبار كامل: 4 أسئلة مقالية (48 درجة) و12 بندًا موضوعيًّا (12 درجة)، وفق جدول المواصفات. يمكنك إرسال رابط نموذج بعينه لطلابك بعد فتحه.</div></div>`}
+function home(){BAR.hidden=true;clearInterval(tick);P1CALC(false);if(AK){V.innerHTML='<div class="pick"><div><b>اختر النموذج من الأعلى</b>الحلول مخفية حتى تكشفها: اضغط «اكشف نموذج الإجابة» لكل جزء، واختر إجابتك في كل بند موضوعي لتظهر الإجابة الصحيحة.</div></div>';return}V.innerHTML=`<div class="pick"><div><b>اختر ظرفًا من الأعلى واكسر ختمه</b>كل ظرف نموذج اختبار كامل: 4 أسئلة مقالية (48 درجة) و12 بندًا موضوعيًّا (12 درجة)، وفق جدول المواصفات. يمكنك إرسال رابط نموذج بعينه لطلابك بعد فتحه.</div></div>`}
 function route(){const h=location.hash.slice(1),i=cur();if(i>=0)exam(i);else if(h==='verify')verify();else home();if(h&&h!=='home')$('main').scrollIntoView({behavior:'smooth'})}
 addEventListener('hashchange',route);
-if(AK){const h1=document.querySelector('.hd h1'),p=document.querySelector('.hd p');if(h1)h1.textContent='نماذج الإجابة';if(p)p.textContent='اختر النموذج لتظهر إجابته كاملة: حلول الأسئلة المقالية خطوة خطوة، وإجابات البنود الموضوعية.';['.who','#mhint','.vrf'].forEach(q=>{const e=document.querySelector(q);if(e)e.hidden=true});document.title='نماذج الإجابة – الثاني عشر علمي | أ. فهيم اليوسفي';}
+if(AK){const h1=document.querySelector('.hd h1'),p=document.querySelector('.hd p');if(h1)h1.textContent='نماذج الإجابة';if(p)p.textContent='اختر النموذج: نموذج إجابة كل جزء مقالي مخفي حتى تكشفه، وإجابة كل بند موضوعي تظهر بعد أن تختار.';['.who','#mhint','.vrf'].forEach(q=>{const e=document.querySelector(q);if(e)e.hidden=true});document.title='نماذج الإجابة – الثاني عشر علمي | أ. فهيم اليوسفي';}
 fetch('exams.json').then(r=>r.json()).then(d=>{E=d;envs();route()}).catch(()=>{V.innerHTML='<div class="empty">تعذّر تحميل الاختبارات، أعد تحميل الصفحة.</div>'});
 }
 </script>

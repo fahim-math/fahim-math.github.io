@@ -27,7 +27,26 @@ button{font:inherit;cursor:pointer;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sgv{display:inline-block;width:.7em;height:.95em;vertical-align:-.14em;margin:0 .1em;overflow:visible}
 </style>
-</head>
+<style id="p1g">
+.fcal-fab{width:44px!important;height:44px!important;left:8px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:14px!important;opacity:.9}
+.fcal-fab svg{width:24px!important;height:24px!important}
+.nocalc .fcal-fab,.nocalc .fcal-chip{display:none!important}
+.p1-cfm{position:fixed;inset:0;z-index:2147483200;background:rgba(5,10,25,.6);display:flex;align-items:center;justify-content:center;padding:18px}
+.p1-cfm .bx{background:#fff;color:#0B2E59;border-radius:20px;padding:20px 18px;max-width:430px;width:100%;text-align:center;box-shadow:0 20px 50px -20px #000;direction:rtl}
+.p1-cfm .ic{font-size:38px;line-height:1.1}
+.p1-cfm h3{margin:6px 0 8px;font-size:19px;color:#0B2E59}
+.p1-cfm p{margin:0 0 14px;color:#3d5470;font-size:15px;line-height:1.8}
+.p1-cfm .r{display:flex;gap:10px}
+.p1-cfm .r button{flex:1;min-height:48px;border-radius:14px;font-weight:700;font-size:16px;font-family:inherit;border:0;cursor:pointer}
+.p1-cfm .ok{background:#0E86C8;color:#fff}
+.p1-cfm .no{background:#f1f3f8;color:#0B2E59;border:1.5px solid #d6dbe6!important}
+.p1-cfm .ok.warn{background:#f1f3f8;color:#9E1B1B;border:1.5px solid #e3c5c5!important}
+.p1note{margin:10px 0;border:1.5px dashed #b9c6d8;border-radius:14px;padding:10px 14px;background:#f4f8fd;color:#24405f;font-size:15px;line-height:1.8;text-align:center}
+</style>
+<script>window.P1ASK=function(o){var m=document.createElement('div');m.className='p1-cfm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.innerHTML='<div class="bx"><div class="ic"></div><h3></h3><p></p><div class="r"><button class="ok'+(o.warn?' warn':'')+'"></button><button class="no"></button></div></div>';m.querySelector('.ic').textContent=o.icon||'⏱️';m.querySelector('h3').textContent=o.title;m.querySelector('p').innerHTML=o.text;var ok=m.querySelector('.ok'),no=m.querySelector('.no');ok.textContent=o.ok;no.textContent=o.no||'رجوع';ok.onclick=function(){m.remove();o.onOk&&o.onOk()};no.onclick=function(){m.remove();o.onNo&&o.onNo()};document.body.appendChild(m);(o.warn?no:ok).focus()};
+window.P1CALC=function(on){document.documentElement.classList.toggle('nocalc',!!on)};
+window.P1LEAVE=function(cb,txt){P1ASK({title:'الخروج سينهي هذه المحاولة',text:txt||'لن تُحفظ إجاباتك في هذه المحاولة إذا خرجت الآن.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb})};</script>
+<style>.p1lock .solrow,.p1lock .ansBtn{display:none!important}</style></head>
 <body>
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center;padding:34px 0 10px}
@@ -91,7 +110,7 @@ h1 em{font-style:normal;color:var(--brass)}
 .lnk:hover{border-color:var(--brass)}
 </style>
 <style>
-.akey .solrow,.akey .selfg,.akey .fd,.akey .ansBtn,.akey .moreBtn,.akey #gtw,.akey .seat,.akey .aside,.akey .mbar [data-act="submit"],.akey .mbar [data-act="full"],.akey #mClock,.akey #mProg,.akey .sub,.akey #home .lnk{display:none!important}
+.akey .selfg,.akey .fd,.akey #gtw,.akey .seat,.akey .aside,.akey .mbar [data-act="submit"],.akey .mbar [data-act="full"],.akey #mClock,.akey #mProg,.akey .sub,.akey #home .lnk{display:none!important}
 .akey .steps .sh{color:#b3261e}
 .akey .bub.peek{outline:3px solid #1b8a4b}
 .akey .cb.kok{background:#1b8a4b!important;color:#fff!important;border-color:#1b8a4b!important}
@@ -351,7 +370,7 @@ const norm=s=>String(s).replace(/[٠-٩]/g,d=>D.indexOf(d)).replace(/[٫,،]/g,'
 const KEY='hall12a-f1-v2';
 let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const AK=/(^|&)key(\b|=)/.test(location.search.slice(1));if(AK)document.documentElement.classList.add('akey');
-if(AK)addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('#home h1'),l=document.querySelector('#home .lead'),k=document.querySelector('#home .kick');if(h)h.innerHTML='نماذج <em>الإجابة</em>';if(l)l.textContent='اختر النموذج لتظهر إجابته كاملة: حلول الأسئلة المقالية خطوة خطوة، وإجابات البنود الموضوعية.';if(k)k.textContent='الثاني عشر الأدبي – الإحصاء';document.title='نماذج الإجابة – الثاني عشر أدبي | أ. فهيم اليوسفي';const fx=()=>document.querySelectorAll('#home .card').forEach(c=>c.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/ادخل اللجنة/.test(e.textContent))e.textContent='اعرض نموذج الإجابة ←';}));fx();setTimeout(fx,400);});
+if(AK)addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('#home h1'),l=document.querySelector('#home .lead'),k=document.querySelector('#home .kick');if(h)h.innerHTML='نماذج <em>الإجابة</em>';if(l)l.textContent='اختر النموذج: الحلول مخفية حتى تضغط «اظهر الخطوة الأولى» أو «اظهر الحل»، وإجابة كل بند تظهر بزر «اعرض الإجابة».';if(k)k.textContent='الثاني عشر الأدبي – الإحصاء';document.title='نماذج الإجابة – الثاني عشر أدبي | أ. فهيم اليوسفي';const fx=()=>document.querySelectorAll('#home .card').forEach(c=>c.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/ادخل اللجنة/.test(e.textContent))e.textContent='اعرض نموذج الإجابة ←';}));fx();setTimeout(fx,400);});
 const save=()=>{if(AK)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let X=null,mi=0,tick=null;
 const fmt=x=>AR(Math.round(x*2)/2);
@@ -364,7 +383,7 @@ try{const n=JSON.parse(localStorage.getItem(KEY+'-seat')||'{}');$('sName').value
 
 /* ---------- views ---------- */
 function view(v){['home','exam','teach'].forEach(k=>$(k).hidden=k!==v);window.scrollTo(0,0)}
-function home(){clearInterval(tick);view('home');
+function home(){clearInterval(tick);document.documentElement.classList.remove('p1lock');P1CALC(false);view('home');
  const ART=[
  '<svg class="art" viewBox="0 0 132 58" fill="none" stroke="var(--c)" stroke-width="1.8"><path d="M38 50 L38 26 L94 26 L94 50 Z" fill="var(--c)" fill-opacity=".12" stroke="none"/><path d="M4 50 C30 50 40 8 66 8 S102 50 128 50"/><path d="M4 50H128" stroke-opacity=".5"/><path d="M66 8V50" stroke-dasharray="3 3"/><path d="M38 44v12M94 44v12"/><text x="66" y="57" font-size="0">μ</text></svg>',
  '<svg class="art" viewBox="0 0 132 58" fill="var(--c)" stroke="var(--c)" stroke-width="1.8"><path d="M8 52H126M8 52V4" fill="none" stroke-opacity=".55"/><path d="M14 46L122 10" fill="none" stroke="var(--c2)" stroke-width="2.4"/><circle cx="22" cy="40" r="3"/><circle cx="34" cy="44" r="3"/><circle cx="46" cy="34" r="3"/><circle cx="60" cy="33" r="3"/><circle cx="72" cy="24" r="3"/><circle cx="86" cy="27" r="3"/><circle cx="98" cy="16" r="3"/><circle cx="112" cy="14" r="3"/></svg>',
@@ -390,6 +409,7 @@ function items(m){return m.tf.map(t=>({q:t.q,opts:['صحيحة','خاطئة'],a:
 const pageHd=(i,p)=>`<div class="run">اختبار ( تجريبي ) – الإحصاء – الصف الثاني عشر الأدبي – النموذج ( ${ML[i]} ) – العام الدراسي : ٢٠٢٦ / ٢٠٢٧ م</div><div class="dbl"></div>`;
 const foot=p=>`<div class="pno">- ${AR(p)} -</div><div class="sig">إعداد |<b>أ. فهيم اليوسفي</b></div>`;
 function open(i){
+ if(!AK&&!(S['m'+i]&&S['m'+i].start)&&$('useTimer').checked&&!window.__p1go){P1ASK({title:'النموذج ( '+ML[i]+' ) – بالمؤقت',text:'المؤقت <b>ساعتان و15 دقيقة</b> ويبدأ عند الضغط على «ابدأ الآن».<br>نموذج الإجابة يظهر بعد تسليم الورقة.',ok:'ابدأ الآن',no:'رجوع',onOk:()=>{window.__p1go=1;open(i);window.__p1go=0}});return}
  mi=i;const m=X[i];
  const R=AK?{ans:{},obj:{},rub:{},start:1}:(S['m'+i]||(S['m'+i]={ans:{},obj:{},rub:{}}));
  if(!R.start){R.start=Date.now();R.timer=$('useTimer').checked;R.name=$('sName').value.trim();R.cls=$('sClass').value.trim()}
@@ -426,7 +446,8 @@ function open(i){
   <div style="text-align:center;font-size:15px">لكل بند درجة واحدة فقط</div><div class="fin-line">" انتهت الأسئلة "</div><div id="stampBox"></div>${foot(pg++)}</article>`;
  $('sheets').innerHTML=h;fitTables($('sheets'));
  buildChips();
- if(AK){FULL=false;fullAns();document.querySelectorAll('.ag tr').forEach((tr,k)=>{if(!k)return;const o=its[k-1];const b=tr.querySelectorAll('.cb')[o.a];if(b)b.classList.add('kok');});window.scrollTo(0,0);return}
+ if(AK){FULL=false;window.scrollTo(0,0);return}
+ {const lk=!R.done&&!!R.timer;document.documentElement.classList.toggle('p1lock',lk);P1CALC(lk);if(lk)$('sheets').insertAdjacentHTML('afterbegin','<div class="p1note">⏱️ وضع الاختبار بالمؤقت: الحلول مخفية حتى تسلّم الورقة، ثم تكشفها وتقيّم حلّك.</div>');}
  if(R.done){mark(false)}else startClock();
  prog();
 }
@@ -468,7 +489,7 @@ function submit(force){const m=X[mi],R=S['m'+mi];if(R.done)return;let empty=0;
  m.essay.forEach((q,qi)=>q.parts.forEach((p,pi)=>{if((R.self||{})[`${qi}-${pi}`]===undefined)empty++}));empty+=12-Object.keys(R.obj).length;
  if(!force&&empty>0){$('dlgT').textContent=`بقيت ${AR(empty)} من البنود أو الأجزاء التي لم تقيّم حلّك فيها. هل تريد تسليم الورقة للتصحيح الآن؟`;$('dlg').hidden=false;$('dlgN').focus();return}doSubmit()}
 $('dlgY').onclick=()=>{$('dlg').hidden=true;doSubmit()};$('dlgN').onclick=()=>{$('dlg').hidden=true};
-function doSubmit(){const R=S['m'+mi];if(R.done)return;R.done=true;R.at=Date.now();clearInterval(tick);save();prog();mark(true)}
+function doSubmit(){const R=S['m'+mi];if(R.done)return;document.documentElement.classList.remove('p1lock');P1CALC(false);{const n=document.querySelector('.p1note');if(n)n.remove();}R.done=true;R.at=Date.now();clearInterval(tick);save();prog();mark(true)}
 
 /* ---------- red-pen marking ---------- */
 function okNum(v,t){const x=parseFloat(norm(v));return !isNaN(x)&&Math.abs(x-t)<=Math.max(0.011,Math.abs(t)*0.006)}

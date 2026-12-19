@@ -25,7 +25,8 @@ button{font-family:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .hide{display:none!important}
 </style>
-<script id="tvrelay">(function(){addEventListener('message',function(e){var d=e.data;if(!d||typeof d!=='object'||!('tvfull' in d))return;if(e.origin!==location.origin&&e.origin!=='null')return;var on=!!d.tvfull;document.documentElement.classList.toggle('tvfull',on);[].forEach.call(document.querySelectorAll('iframe'),function(f){if(f.contentWindow===e.source)f.classList.toggle('tvframe',on)});if(!on)[].forEach.call(document.querySelectorAll('iframe.tvframe'),function(f){f.classList.remove('tvframe')});try{if(parent!==window)parent.postMessage({tvfull:on?1:0},'*')}catch(x){}})})();</script><style id="tvrelaycss">html.tvfull iframe.tvframe{position:fixed!important;inset:0!important;width:100vw!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;z-index:2147483000!important;background:#03060c!important}html.tvfull,html.tvfull body{overflow:hidden!important}</style></head>
+<script id="tvrelay">(function(){addEventListener('message',function(e){var d=e.data;if(!d||typeof d!=='object'||!('tvfull' in d))return;if(e.origin!==location.origin&&e.origin!=='null')return;var on=!!d.tvfull;document.documentElement.classList.toggle('tvfull',on);[].forEach.call(document.querySelectorAll('iframe'),function(f){if(f.contentWindow===e.source)f.classList.toggle('tvframe',on)});if(!on)[].forEach.call(document.querySelectorAll('iframe.tvframe'),function(f){f.classList.remove('tvframe')});try{if(parent!==window)parent.postMessage({tvfull:on?1:0},'*')}catch(x){}})})();</script><style id="tvrelaycss">html.tvfull iframe.tvframe{position:fixed!important;inset:0!important;width:100vw!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;z-index:2147483000!important;background:#03060c!important}html.tvfull,html.tvfull body{overflow:hidden!important}</style><script>window.S11BUSY=function(){var f=document.querySelectorAll('iframe');for(var i=0;i<f.length;i++){try{var w=f[i].contentWindow;if(w.S11BUSY&&w.S11BUSY())return true}catch(e){}}return false};window.S11ASK=function(cb){var f=document.querySelectorAll('iframe');for(var i=0;i<f.length;i++){try{var w=f[i].contentWindow;if(w.S11BUSY&&w.S11BUSY()){w.S11ASK(cb);return}}catch(e){}}cb()};</script>
+</head>
 <body>
 <style>
 .sky{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 70% -5%,#26307a 0%,transparent 62%),radial-gradient(700px 520px at -10% 100%,rgba(190,45,110,.38),transparent 60%),linear-gradient(180deg,#141a4a,#0a0d22 70%)}
@@ -317,6 +318,25 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:70}
   table.qt th,table.qt td{font-size:12px;padding:2px 4px}
 }
 </style>
+<style id="p1g">
+.fcal-fab{width:44px!important;height:44px!important;left:8px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:14px!important;opacity:.9}
+.fcal-fab svg{width:24px!important;height:24px!important}
+.nocalc .fcal-fab,.nocalc .fcal-chip{display:none!important}
+.p1-cfm{position:fixed;inset:0;z-index:2147483200;background:rgba(5,10,25,.6);display:flex;align-items:center;justify-content:center;padding:18px}
+.p1-cfm .bx{background:#fff;color:#0B2E59;border-radius:20px;padding:20px 18px;max-width:430px;width:100%;text-align:center;box-shadow:0 20px 50px -20px #000;direction:rtl}
+.p1-cfm .ic{font-size:38px;line-height:1.1}
+.p1-cfm h3{margin:6px 0 8px;font-size:19px;color:#0B2E59}
+.p1-cfm p{margin:0 0 14px;color:#3d5470;font-size:15px;line-height:1.8}
+.p1-cfm .r{display:flex;gap:10px}
+.p1-cfm .r button{flex:1;min-height:48px;border-radius:14px;font-weight:700;font-size:16px;font-family:inherit;border:0;cursor:pointer}
+.p1-cfm .ok{background:#0E86C8;color:#fff}
+.p1-cfm .no{background:#f1f3f8;color:#0B2E59;border:1.5px solid #d6dbe6!important}
+.p1-cfm .ok.warn{background:#f1f3f8;color:#9E1B1B;border:1.5px solid #e3c5c5!important}
+.p1note{margin:10px 0;border:1.5px dashed #b9c6d8;border-radius:14px;padding:10px 14px;background:#f4f8fd;color:#24405f;font-size:15px;line-height:1.8;text-align:center}
+</style>
+<script>window.P1ASK=function(o){var m=document.createElement('div');m.className='p1-cfm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.innerHTML='<div class="bx"><div class="ic"></div><h3></h3><p></p><div class="r"><button class="ok'+(o.warn?' warn':'')+'"></button><button class="no"></button></div></div>';m.querySelector('.ic').textContent=o.icon||'⏱️';m.querySelector('h3').textContent=o.title;m.querySelector('p').innerHTML=o.text;var ok=m.querySelector('.ok'),no=m.querySelector('.no');ok.textContent=o.ok;no.textContent=o.no||'رجوع';ok.onclick=function(){m.remove();o.onOk&&o.onOk()};no.onclick=function(){m.remove();o.onNo&&o.onNo()};document.body.appendChild(m);(o.warn?no:ok).focus()};
+window.P1CALC=function(on){document.documentElement.classList.toggle('nocalc',!!on)};
+window.P1LEAVE=function(cb,txt){P1ASK({title:'الخروج سينهي هذه المحاولة',text:txt||'لن تُحفظ إجاباتك في هذه المحاولة إذا خرجت الآن.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb})};</scr​ipt>
 </head>
 <body>
 <div class="sky"></div><div class="stars"></div><div class="stars2"></div>
@@ -409,7 +429,7 @@ function wrongIds(){const lr=LS.get('lr',{});return D.items.filter(i=>i.id in lr
 
 /* ============ HOME ============ */
 function home(){
-  stopTimer();window.scrollTo(0,0);
+  stopTimer();window.scrollTo(0,0);P1CALC(false);
   const name=LS.get('name','');const hist=LS.get('hist',[]);const best=LS.get('best',{});
   const planets=D.lessons.map(L=>{const m=mastery(L.code),c=LCOL[L.code],st=m>=.9?3:m>=.7?2:m>=.4?1:0,C=2*Math.PI*36;
     return `<button class="planet" onclick="start('lesson','${L.code}')" title="${esc(L.title)}">
@@ -429,7 +449,7 @@ function home(){
   <div class="modes">
     <button class="mode" style="--c:#22d3ee" onclick="start('quick')"><div class="ic">${IC('bolt','#67e8f9','#0e7490')}</div><b>التحدي السريع</b><span>${ar(nO)} بندًا موضوعيًا بترتيب عشوائي ، تصحيح فوري ، وسلسلة إجابات صحيحة 🔥</span></button>
     <button class="mode" style="--c:#fbbf24" onclick="start('essay')"><div class="ic">${IC('essay','#fcd34d','#c2410c')}</div><b>ورشة المقال</b><span>${ar(nE)} سؤالًا : حُلّ في ورقتك ، ثم اكشف نموذج الإجابة خطوة خطوة وصحّح نفسك</span></button>
-    <button class="mode wide" style="--c:#a78bfa" onclick="start('sim')"><div class="ic">${IC('target','#c4b5fd','#5b21b6')}</div><div><b>محاكاة ليلة الاختبار</b><span>١٢ بندًا موضوعيًا + ٤ أسئلة مقال مختارة عشوائيًا حسب جدول المواصفات ، مؤقت ٤٥ دقيقة ، والتصحيح في النهاية كالامتحان الحقيقي</span></div></button>
+    <button class="mode wide" style="--c:#a78bfa" onclick="askSim()"><div class="ic">${IC('target','#c4b5fd','#5b21b6')}</div><div><b>محاكاة ليلة الاختبار</b><span>١٢ بندًا موضوعيًا + ٤ أسئلة مقال مختارة عشوائيًا حسب جدول المواصفات ، مؤقت ٤٥ دقيقة ، والتصحيح في النهاية كالامتحان الحقيقي</span></div></button>
     <button class="mode" style="--c:#fb7185;${nW?'':'opacity:.55'}" onclick="${nW?"start('wrong')":''}" ${nW?'':'disabled'}>${nW?`<span class="cnt">${ar(nW)}</span>`:''}<div class="ic">${IC('retry','#fda4af','#be123c')}</div><b>صحّح أخطائي</b><span>${nW?'أعد البنود التي أخطأت فيها حتى تتقنها':'لا توجد أخطاء محفوظة بعد'}</span></button>
     <button class="mode" style="--c:#34d399" onclick="pickLesson()"><div class="ic">${IC('map','#6ee7b7','#047857')}</div><b>تدريب حسب البند</b><span>اختر بندًا وتدرّب على كل أسئلته : المقال ثم الموضوعي</span></button>
   </div>
@@ -466,6 +486,8 @@ function start(mode,arg){
   if(mode==='sim'){S.end=Date.now()+45*60*1000;startTimer()}
   render();
 }
+function askSim(){P1ASK({title:'محاكاة ليلة الاختبار',text:'١٢ بندًا موضوعيًا و٤ أسئلة مقال حسب جدول المواصفات، في <b>٤٥ دقيقة</b>.<br>لن يبدأ المؤقت حتى تضغط «ابدأ الآن»، والتصحيح في النهاية كالامتحان الحقيقي.',ok:'ابدأ الآن',no:'رجوع',onOk:()=>start('sim')})}
+window.S11BUSY=()=>!!(S&&S.mode==='sim'&&S.phase==='q');window.S11ASK=cb=>P1LEAVE(()=>{stopTimer();S=null;P1CALC(false);cb()});
 function startTimer(){stopTimer();timerId=setInterval(()=>{const el=$('#tm');if(!S||!S.end)return;const r=Math.max(0,S.end-Date.now());
   if(el){el.textContent='⏱ '+ar(String(Math.floor(r/60000)).padStart(2,'0'))+':'+ar(String(Math.floor(r/1000)%60).padStart(2,'0'));el.classList.toggle('low',r<5*60000)}
   if(r<=0){stopTimer();toCorrection()}},1000)}
@@ -491,6 +513,7 @@ function render(){
   else body+=objUI(it,a);
   body+=`<div class="nav">${S.mode==='sim'&&S.i>0&&!correcting?`<button class="btn ghost" onclick="go(-1)">→ السابق</button>`:'<span></span>'}
     <button class="btn" id="nx" onclick="next()">${S.i===n-1||(correcting&&nextEssay(S.i)<0)?'إنهاء وعرض النتيجة 🏁':'التالي ←'}</button></div></div>`;
+  P1CALC(S.mode==='sim'&&!correcting);
   $('#app').innerHTML=`${top}<div class="mission"><span class="tag">${MODE_NAME[S.mode]}</span>${S.mode==='lesson'?LNICK[S.arg]:''}</div>${body}`;
   if(S.mode==='sim'&&!correcting){const el=$('#tm');el&&(el.textContent='⏱')}
   updNext();
@@ -618,6 +641,7 @@ function confetti(n){const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.
   let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
     if(++f<150)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})();}
 home();
+{const g=window.RVGO;if(g==='sim')setTimeout(askSim,300);else if(g==='wrong'&&wrongIds().length)start('wrong');}
 </scr​ipt>
 <script id="fitjs">
 (function(){
@@ -685,6 +709,25 @@ button{font-family:inherit;cursor:pointer}
 .wrap{max-width:900px;margin:0 auto;padding:18px 14px 110px}
 .hide{display:none!important}
 </style>
+<style id="p1g">
+.fcal-fab{width:44px!important;height:44px!important;left:8px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:14px!important;opacity:.9}
+.fcal-fab svg{width:24px!important;height:24px!important}
+.nocalc .fcal-fab,.nocalc .fcal-chip{display:none!important}
+.p1-cfm{position:fixed;inset:0;z-index:2147483200;background:rgba(5,10,25,.6);display:flex;align-items:center;justify-content:center;padding:18px}
+.p1-cfm .bx{background:#fff;color:#0B2E59;border-radius:20px;padding:20px 18px;max-width:430px;width:100%;text-align:center;box-shadow:0 20px 50px -20px #000;direction:rtl}
+.p1-cfm .ic{font-size:38px;line-height:1.1}
+.p1-cfm h3{margin:6px 0 8px;font-size:19px;color:#0B2E59}
+.p1-cfm p{margin:0 0 14px;color:#3d5470;font-size:15px;line-height:1.8}
+.p1-cfm .r{display:flex;gap:10px}
+.p1-cfm .r button{flex:1;min-height:48px;border-radius:14px;font-weight:700;font-size:16px;font-family:inherit;border:0;cursor:pointer}
+.p1-cfm .ok{background:#0E86C8;color:#fff}
+.p1-cfm .no{background:#f1f3f8;color:#0B2E59;border:1.5px solid #d6dbe6!important}
+.p1-cfm .ok.warn{background:#f1f3f8;color:#9E1B1B;border:1.5px solid #e3c5c5!important}
+.p1note{margin:10px 0;border:1.5px dashed #b9c6d8;border-radius:14px;padding:10px 14px;background:#f4f8fd;color:#24405f;font-size:15px;line-height:1.8;text-align:center}
+</style>
+<script>window.P1ASK=function(o){var m=document.createElement('div');m.className='p1-cfm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.innerHTML='<div class="bx"><div class="ic"></div><h3></h3><p></p><div class="r"><button class="ok'+(o.warn?' warn':'')+'"></button><button class="no"></button></div></div>';m.querySelector('.ic').textContent=o.icon||'⏱️';m.querySelector('h3').textContent=o.title;m.querySelector('p').innerHTML=o.text;var ok=m.querySelector('.ok'),no=m.querySelector('.no');ok.textContent=o.ok;no.textContent=o.no||'رجوع';ok.onclick=function(){m.remove();o.onOk&&o.onOk()};no.onclick=function(){m.remove();o.onNo&&o.onNo()};document.body.appendChild(m);(o.warn?no:ok).focus()};
+window.P1CALC=function(on){document.documentElement.classList.toggle('nocalc',!!on)};
+window.P1LEAVE=function(cb,txt){P1ASK({title:'الخروج سينهي هذه المحاولة',text:txt||'لن تُحفظ إجاباتك في هذه المحاولة إذا خرجت الآن.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb})};</scr​ipt>
 </head>
 <body>
 <style>
@@ -989,7 +1032,7 @@ const seatNo=()=>{let s=LS.get('seat',null);if(!s){s=String(Math.floor(100000+Ma
 
 /* ================= HALL ================= */
 function hall(){
-  stop();$('#dock').classList.add('hide');window.scrollTo(0,0);
+  stop();P1CALC(false);$('#dock').classList.add('hide');window.scrollTo(0,0);
   const best=LS.get('best',{}), hist=LS.get('hist',[]);
   const env=MOD.map((M,i)=>{const b=best[M.name],sv=LS.get('cur_'+M.name,null);
     return `<button class="env" id="env${i}" onclick="openEnv(${i})" aria-label="النموذج ${M.name}">
@@ -997,7 +1040,7 @@ function hall(){
       <div class="lab"><small>${sv&&!sv.done?'📌 امتحان محفوظ لم يكتمل':'النموذج ( '+M.name+' ) · ٦٠ درجة'}</small></div>
       ${b!=null?`<div class="stamp">${fmt(b)} / ٦٠</div>`:''}</button>`}).join('');
   const avg=hist.length?hist.reduce((a,h)=>a+h.s,0)/hist.length:null;
-  $('#app').innerHTML=`${(()=>{try{return parent!==window&&parent.hubHome}catch(e){return 0}})()?'<button class="hubb" id="hubb">→ العودة إلى المنصة</button>':''}<div class="hall-h"><div class="lamp">${HERO_LAMP}</div><h1>${window.AKEY?'نماذج الإجابة':'قاعة الامتحان الذكية'}</h1><p>${window.AKEY?'اختر النموذج لتظهر إجابته كاملة: حلول الأسئلة المقالية خطوة خطوة، وإجابات البنود الموضوعية.':'الإحصاء · الصف الحادي عشر الأدبي · الاختبارات التجريبية لنهاية الفصل الأول ٢٠٢٦ / ٢٠٢٧'}</p></div>
+  $('#app').innerHTML=`${(()=>{try{return parent!==window&&parent.hubHome}catch(e){return 0}})()?'<button class="hubb" id="hubb">→ العودة إلى المنصة</button>':''}<div class="hall-h"><div class="lamp">${HERO_LAMP}</div><h1>${window.AKEY?'نماذج الإجابة':'قاعة الامتحان الذكية'}</h1><p>${window.AKEY?'اختر النموذج: حل كل جزء مقالي مخفي حتى تكشفه خطوة بخطوة، وإجابة كل بند موضوعي تظهر بعد أن تختار.':'الإحصاء · الصف الحادي عشر الأدبي · الاختبارات التجريبية لنهاية الفصل الأول ٢٠٢٦ / ٢٠٢٧'}</p></div>
   <div class="seat" ${window.AKEY?'style="display:none"':''}><div class="ttl">بطاقة الجلوس</div><span class="l">اسم الطالب</span><input id="nm" maxlength="30" placeholder="اكتب اسمك هنا" value="${esc(LS.get('name',''))}"><span></span>
    <span class="l">رقم الجلوس</span><span class="no">${ar(seatNo())}</span><span class="l">${IC('seal','#e0393f','#7d0b10',34)}</span></div>
   <div class="hint">اختر ظرف الأسئلة واكسر الختم لتبدأ 👇</div>
@@ -1009,7 +1052,7 @@ function hall(){
   const hb=$('#hubb');hb&&(hb.onclick=()=>parent.hubHome());
 }
 function openEnv(i){
-  if(window.AKEY){const M=MOD[i];S={m:i,name:M.name,mode:'key',key:1,t0:Date.now(),end:null,obj:Array(12).fill(null),rev:{},mk:{},sub:true,done:false};M.Q.forEach((q,qi)=>q.forEach((p,pi)=>{S.rev[''+qi+pi]=p.s.length}));paper();return}
+  if(window.AKEY){const M=MOD[i];S={m:i,name:M.name,mode:'key',key:1,t0:Date.now(),end:null,obj:Array(12).fill(null),rev:{},mk:{},sub:true,done:false};paper();return}
   const M=MOD[i],sv=LS.get('cur_'+M.name,null);
   modal(`<h3>النموذج ( ${M.name} )</h3><p>كيف تريد أن تختبر نفسك ؟</p>
    ${sv&&!sv.done?`<button class="choice" data-a="resume"><span class="i">${IC('bookmark','#fbbf24','#b45309',46)}</span><div><b>متابعة امتحاني المحفوظ</b><span>من حيث توقفت ${sv.end?'، والمؤقت مستمر':''}</span></div></button>`:''}
@@ -1054,7 +1097,7 @@ function paper(){
       <div id="ans${qi}${pi}"></div></div>`});
   });
   h+=`<div class="qh" style="margin-top:26px"><span class="qt">القسم الثاني : البنود الموضوعية</span><span class="mbox" id="qb4">( ١٢ درجة )</span></div>
-    <div class="ins">أولًا : في البنود من (١) إلى (٤) عبارات ، ظلّل (أ) إذا كانت العبارة صحيحة ، و (ب) إذا كانت العبارة خاطئة .</div>`;
+    ${S.key?'<div style="text-align:center;margin:8px 0"><button class="btn" id="kall">اكشف كل إجابات البنود الموضوعية</button></div>':''}<div class="ins">أولًا : في البنود من (١) إلى (٤) عبارات ، ظلّل (أ) إذا كانت العبارة صحيحة ، و (ب) إذا كانت العبارة خاطئة .</div>`;
   obj.forEach((it,k)=>{
     if(k===4)h+=`<div class="ins">ثانيًا : في البنود من (٥) إلى (١٢) لكل بند أربعة اختيارات ، واحد فقط منها صحيح ، ظلّل الرمز الدال على الإجابة الصحيحة .</div>`;
     const opts=it.tf?['صحيحة','خاطئة']:it.o.map(o=>F[o]);
@@ -1077,6 +1120,8 @@ function paper(){
   document.querySelectorAll('.draw').forEach(setupDraw);
   for(let k=0;k<12;k++)paintObj(k);
   M.Q.forEach((q,qi)=>q.forEach((p,pi)=>paintPart(qi,pi)));
+  {const ka=$('#kall');if(ka)ka.onclick=()=>{S.kall=1;ka.remove();for(let k=0;k<12;k++)paintObj(k)};}
+  P1CALC(!S.key&&!!S.end&&!S.sub);
   $('#dock').classList.remove('hide');
   upd();
   stop();if(S.end&&!S.sub){tick=setInterval(timer,1000);timer()}
@@ -1090,13 +1135,14 @@ function timer(){const r=Math.max(0,S.end-Date.now()),el=$('#tm');if(!el)return;
 function choose(k,j){
   if(S.done)return;
   const obj=OBJ();
+  if(S.key){if(S.obj[k]!=null||S.kall)return;S.obj[k]=j;paintObj(k);return}
   if(S.sub&&S.mode!=='train')return;           // after submit answers are locked
   if(S.mode==='train'&&S.obj[k]!=null)return;  // instant: one try
   S.obj[k]=j;save();paintObj(k);upd();
   if(S.mode==='train'&&j===obj[k].k)burst(18);
 }
 function paintObj(k){
-  const it=OBJ()[k],a=S.obj[k],graded=S.sub&&(S.mode!=='train'||a!=null)||(S.mode==='train'&&a!=null),el=$('#it'+k);
+  const it=OBJ()[k],a=S.obj[k],graded=S.key?(a!=null||!!S.kall):S.sub&&(S.mode!=='train'||a!=null)||(S.mode==='train'&&a!=null),el=$('#it'+k);
   el.querySelectorAll('.op').forEach((b,j)=>{b.classList.toggle('sel',a===j);b.classList.toggle('right',graded&&j===it.k);b.classList.toggle('wrong',graded&&a===j&&j!==it.k)});
   const n=it.tf?2:4;for(let j=0;j<n;j++){const g=$('#g'+k+j);g.classList.toggle('sel',a===j);g.classList.toggle('right',graded&&j===it.k)}
   el.querySelector('.rk').innerHTML=S.key?'':graded?(a===it.k?CHECK:CROSS):'';
@@ -1107,7 +1153,7 @@ function partScore(qi,pi){const p=MOD[S.m].Q[qi][pi],id=''+qi+pi,mk=S.mk[id]||[]
   return Math.round(mk.reduce((t,v,j)=>t+(v===1?w[j]:0),0)*2)/2}
 function paintPart(qi,pi){
   const p=MOD[S.m].Q[qi][pi],id=''+qi+pi,r=S.rev[id]||0,mk=S.mk[id]||[],box=$('#ans'+id),w=partW(p);
-  if(S.key){let h='<div class="nb"><div class="nh">نموذج<br>الإجابة</div>';p.s.forEach(x=>{h+='<div class="st"><div class="sx">'+F[x]+'</div></div>'});box.innerHTML=h+'</div>';$('#pm'+id).innerHTML='( ٦ درجات )';return}
+  if(S.key){let h='<div class="nb"><div class="nh">نموذج<br>الإجابة</div>';if(!r)h+='<div style="text-align:center;font-family:Kufi;font-size:13px;color:#999;padding:10px">🔒 حاول حل الجزء في ورقتك أولًا ، ثم اكشف الحل</div>';for(let j=0;j<r;j++)h+='<div class="st"><div class="sx">'+F[p.s[j]]+'</div></div>';h+='</div>';if(r<p.s.length)h+='<div class="rv-btn"><button class="a" data-rv="'+id+':1">👁️ اكشف '+(r?'الخطوة التالية':'الخطوة الأولى')+' ('+ar(r+1)+' من '+ar(p.s.length)+')</button>'+(p.s.length>1?'<button class="b" data-rv="'+id+':99">اكشف الحل كاملًا</button>':'')+'</div>';box.innerHTML=h;$('#pm'+id).innerHTML='( ٦ درجات )';return}
   if(!S.sub){box.innerHTML=`<div class="space">✍️ اكتب حلك في ورقتك الخاصة … يُكشف نموذج الإجابة بعد تسليم الورقة</div>`;$('#pm'+id).innerHTML='( ٦ درجات )';return}
   let h=`<div class="nb"><div class="nh">نموذج<br>الإجابة</div>`;
   if(!r)h+=`<div style="text-align:center;font-family:Kufi;font-size:13px;color:#999;padding:10px">🔒 قارن حلك بنموذج الإجابة بعد كشفه</div>`;
@@ -1275,6 +1321,25 @@ button{font-family:inherit;cursor:pointer}
 .m .rm{display:inline-block;transform:scaleX(-1)}
 .katex .mord,.katex .mbin,.katex .mrel,.katex .mpunct,.katex .mathnormal,.katex .mathrm,.katex .text,.katex .minner,.katex .mop{font-family:Kufi,KaTeX_Main,serif;font-style:normal}
 </style>
+<style id="p1g">
+.fcal-fab{width:44px!important;height:44px!important;left:8px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:14px!important;opacity:.9}
+.fcal-fab svg{width:24px!important;height:24px!important}
+.nocalc .fcal-fab,.nocalc .fcal-chip{display:none!important}
+.p1-cfm{position:fixed;inset:0;z-index:2147483200;background:rgba(5,10,25,.6);display:flex;align-items:center;justify-content:center;padding:18px}
+.p1-cfm .bx{background:#fff;color:#0B2E59;border-radius:20px;padding:20px 18px;max-width:430px;width:100%;text-align:center;box-shadow:0 20px 50px -20px #000;direction:rtl}
+.p1-cfm .ic{font-size:38px;line-height:1.1}
+.p1-cfm h3{margin:6px 0 8px;font-size:19px;color:#0B2E59}
+.p1-cfm p{margin:0 0 14px;color:#3d5470;font-size:15px;line-height:1.8}
+.p1-cfm .r{display:flex;gap:10px}
+.p1-cfm .r button{flex:1;min-height:48px;border-radius:14px;font-weight:700;font-size:16px;font-family:inherit;border:0;cursor:pointer}
+.p1-cfm .ok{background:#0E86C8;color:#fff}
+.p1-cfm .no{background:#f1f3f8;color:#0B2E59;border:1.5px solid #d6dbe6!important}
+.p1-cfm .ok.warn{background:#f1f3f8;color:#9E1B1B;border:1.5px solid #e3c5c5!important}
+.p1note{margin:10px 0;border:1.5px dashed #b9c6d8;border-radius:14px;padding:10px 14px;background:#f4f8fd;color:#24405f;font-size:15px;line-height:1.8;text-align:center}
+</style>
+<script>window.P1ASK=function(o){var m=document.createElement('div');m.className='p1-cfm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.innerHTML='<div class="bx"><div class="ic"></div><h3></h3><p></p><div class="r"><button class="ok'+(o.warn?' warn':'')+'"></button><button class="no"></button></div></div>';m.querySelector('.ic').textContent=o.icon||'⏱️';m.querySelector('h3').textContent=o.title;m.querySelector('p').innerHTML=o.text;var ok=m.querySelector('.ok'),no=m.querySelector('.no');ok.textContent=o.ok;no.textContent=o.no||'رجوع';ok.onclick=function(){m.remove();o.onOk&&o.onOk()};no.onclick=function(){m.remove();o.onNo&&o.onNo()};document.body.appendChild(m);(o.warn?no:ok).focus()};
+window.P1CALC=function(on){document.documentElement.classList.toggle('nocalc',!!on)};
+window.P1LEAVE=function(cb,txt){P1ASK({title:'الخروج سينهي هذه المحاولة',text:txt||'لن تُحفظ إجاباتك في هذه المحاولة إذا خرجت الآن.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb})};</scr​ipt>
 </head>
 <body>
 <style>
@@ -1666,6 +1731,7 @@ function open(target,push){
   let html=tpl(app);
   if(app==='studio')html=html.replace("/*START*/'home'","/*START*/'"+(arg||'home')+"'");
   if(app==='exams'&&arg==='key')html=html.replace('<head>','<head><scr'+'ipt>window.AKEY=1</scr'+'ipt>');
+  if(app==='review'&&(arg==='sim'||arg==='wrong'))html=html.replace('<head>','<head><scr'+'ipt>window.RVGO="'+arg+'"</scr'+'ipt>');
   const ld=document.createElement('div');ld.className='load';ld.textContent='… جارٍ الفتح';document.body.appendChild(ld);
   setTimeout(()=>{
     if(fr)fr.remove();fr=document.createElement('iframe');fr.id='frame';fr.title='ليلة الاختبار';fr.setAttribute('allow','fullscreen');

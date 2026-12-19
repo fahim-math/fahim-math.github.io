@@ -31,6 +31,25 @@ button{font:inherit;cursor:pointer;color:inherit}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="p1g">
+.fcal-fab{width:44px!important;height:44px!important;left:8px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:14px!important;opacity:.9}
+.fcal-fab svg{width:24px!important;height:24px!important}
+.nocalc .fcal-fab,.nocalc .fcal-chip{display:none!important}
+.p1-cfm{position:fixed;inset:0;z-index:2147483200;background:rgba(5,10,25,.6);display:flex;align-items:center;justify-content:center;padding:18px}
+.p1-cfm .bx{background:#fff;color:#0B2E59;border-radius:20px;padding:20px 18px;max-width:430px;width:100%;text-align:center;box-shadow:0 20px 50px -20px #000;direction:rtl}
+.p1-cfm .ic{font-size:38px;line-height:1.1}
+.p1-cfm h3{margin:6px 0 8px;font-size:19px;color:#0B2E59}
+.p1-cfm p{margin:0 0 14px;color:#3d5470;font-size:15px;line-height:1.8}
+.p1-cfm .r{display:flex;gap:10px}
+.p1-cfm .r button{flex:1;min-height:48px;border-radius:14px;font-weight:700;font-size:16px;font-family:inherit;border:0;cursor:pointer}
+.p1-cfm .ok{background:#0E86C8;color:#fff}
+.p1-cfm .no{background:#f1f3f8;color:#0B2E59;border:1.5px solid #d6dbe6!important}
+.p1-cfm .ok.warn{background:#f1f3f8;color:#9E1B1B;border:1.5px solid #e3c5c5!important}
+.p1note{margin:10px 0;border:1.5px dashed #b9c6d8;border-radius:14px;padding:10px 14px;background:#f4f8fd;color:#24405f;font-size:15px;line-height:1.8;text-align:center}
+</style>
+<script>window.P1ASK=function(o){var m=document.createElement('div');m.className='p1-cfm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.innerHTML='<div class="bx"><div class="ic"></div><h3></h3><p></p><div class="r"><button class="ok'+(o.warn?' warn':'')+'"></button><button class="no"></button></div></div>';m.querySelector('.ic').textContent=o.icon||'⏱️';m.querySelector('h3').textContent=o.title;m.querySelector('p').innerHTML=o.text;var ok=m.querySelector('.ok'),no=m.querySelector('.no');ok.textContent=o.ok;no.textContent=o.no||'رجوع';ok.onclick=function(){m.remove();o.onOk&&o.onOk()};no.onclick=function(){m.remove();o.onNo&&o.onNo()};document.body.appendChild(m);(o.warn?no:ok).focus()};
+window.P1CALC=function(on){document.documentElement.classList.toggle('nocalc',!!on)};
+window.P1LEAVE=function(cb,txt){P1ASK({title:'الخروج سينهي هذه المحاولة',text:txt||'لن تُحفظ إجاباتك في هذه المحاولة إذا خرجت الآن.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb})};</script>
 </head>
 <body>
 
@@ -340,7 +359,7 @@ const MOT=[
 const sealSvg=(i)=>{let d='';const n=14;for(let k=0;k<n;k++){const a=k/n*2*Math.PI,r=k%2?33:36;d+=(k?'L':'M')+(37+r*Math.cos(a)).toFixed(1)+' '+(37+r*Math.sin(a)).toFixed(1)}
  return `<svg viewBox="0 0 74 74"><defs><radialGradient id="sw${i}" cx=".35" cy=".3"><stop offset="0" stop-color="#e2574b"/><stop offset=".6" stop-color="#a3201a"/><stop offset="1" stop-color="#5e0f0b"/></radialGradient></defs><path d="${d}Z" fill="url(#sw${i})"/><circle cx="37" cy="37" r="25" fill="none" stroke="#f3d893" stroke-opacity=".75" stroke-width="1.4"/><circle cx="37" cy="37" r="21" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2"/></svg>`;};
 const IC={clk:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',doc:'<svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>'};
-function hall(){stopClock();cur=-1;$('vExam').hidden=true;$('vHall').hidden=false;
+function hall(){stopClock();cur=-1;P1CALC(false);$('vExam').hidden=true;$('vHall').hidden=false;
  $('envs').innerHTML=X.M.map((m,ci)=>{const s=ST[ci],c=calc(ci),th=TH[ci];let st='مختوم – لم يُفتح بعد',stamp=`<div class="stamp"><b>60</b><small>درجة</small></div>`,go='افتح المظروف',meter='',rib='';
   if(s){if(s.sub||s.mode==='p'){st=s.mode==='x'?'تم التسليم والتصحيح':'وضع التدريب';const full=c.graded===c.parts;stamp=`<div class="stamp got"><b>${c.p}</b><small>من 60</small></div>`;go='راجع ورقتك';
     if(!full)st+=` · باقي ${c.parts-c.graded} أجزاء للتقييم`;if(full&&c.p>=54)rib='<span class="ribbon">متفوّق</span>';meter=`<span class="meter"><i style="width:${Math.round(c.p/60*100)}%"></i></span>`;}
@@ -355,7 +374,7 @@ function hall(){stopClock();cur=-1;$('vExam').hidden=true;$('vHall').hidden=fals
  scrollTo(0,0);}
 function dialog(t,b){$('dlgT').textContent=t;$('dlgB').innerHTML=b;$('dlg').hidden=false;const f=$('dlgB').querySelector('button');f&&f.focus();}
 function closeDlg(){$('dlg').hidden=true;}
-function enterKey(ci){closeDlg();cur=ci;rev={};X.M[ci].Q.forEach((q,qi)=>q.forEach((pt,pi)=>{rev[qi+'-'+pi]=pt.s.length;}));$('vHall').hidden=true;$('vExam').hidden=false;$('bt').textContent='نموذج إجابة النموذج ( '+X.M[ci].n+' )';stopClock();render();scrollTo(0,0);}
+function enterKey(ci){closeDlg();cur=ci;rev={};KS.o={};KS.all=false;$('vHall').hidden=true;$('vExam').hidden=false;$('bt').textContent='نموذج إجابة النموذج ( '+X.M[ci].n+' )';stopClock();render();scrollTo(0,0);}
 function openEnv(ci){if(AK){enterKey(ci);return;}const s=ST[ci];
  if(s){dialog('النموذج ( '+X.M[ci].n+' )',`<p>لديك محاولة محفوظة على هذا الجهاز.</p><div class="choice"><button data-go="cont" data-c="${ci}"><span class="ic">↩</span><span><b>أكمل من حيث توقفت</b><small>${s.sub||s.mode==='p'?'راجع التصحيح والحلول':'الوقت المتبقي محسوب منذ بدايتك'}</small></span></button><button data-go="new" data-c="${ci}"><span class="ic">✎</span><span><b>محاولة جديدة</b><small>تُمسح المحاولة السابقة لهذا النموذج</small></span></button></div><button class="btn ghost" data-go="close">إلغاء</button>`);return;}
  chooseMode(ci);}
@@ -364,15 +383,15 @@ function start(ci,mode){ST[ci]={mode,o:{},e:{},sub:false,t0:mode==='x'?Date.now(
 function enter(ci){closeDlg();cur=ci;rev={};$('vHall').hidden=true;$('vExam').hidden=false;$('bt').textContent='النموذج ( '+X.M[ci].n+' ) · '+(S().mode==='x'?'اختبار حقيقي':'تدريب');
  if(locked())startClock();else stopClock();render();scrollTo(0,0);}
 /* ---------- paper ---------- */
-function part(pt,qi,pi){if(AK)return `<div class="part" data-p="${qi}-${pi}"><div class="q"><span class="lt">( ${pt.l} )</span>&nbsp; ${pt.q} <bdi class="gr">( ${pt.g} درجات )</bdi></div>${pt.fig?`<img class="qf" data-f="${pt.fig}" alt="">`:''}${pt.tbl?`<table class="dt">${pt.tbl.slice(7,-8)}</table>`:''}<div class="kh">الحل :</div><div class="sol">${pt.s.join('')}</div></div>`;const id=qi+'-'+pi,s=S(),g=s.e[id],r=rev[id]||0,n=pt.s.length;
- const ck=!locked()&&r>=n,W0=ck?W(pt):null,K=(s.k&&s.k[id])||[];
+function part(pt,qi,pi){if(false)return `<div class="part" data-p="${qi}-${pi}"><div class="q"><span class="lt">( ${pt.l} )</span>&nbsp; ${pt.q} <bdi class="gr">( ${pt.g} درجات )</bdi></div>${pt.fig?`<img class="qf" data-f="${pt.fig}" alt="">`:''}${pt.tbl?`<table class="dt">${pt.tbl.slice(7,-8)}</table>`:''}<div class="kh">الحل :</div><div class="sol">${pt.s.join('')}</div></div>`;const id=qi+'-'+pi,s=S(),g=s.e[id],r=rev[id]||0,n=pt.s.length;
+ const ck=!AK&&!locked()&&r>=n,W0=ck?W(pt):null,K=(s.k&&s.k[id])||[];
  const steps=pt.s.slice(0,r).map((h,k)=>{h=k===r-1&&fresh===id?h.replace('class="sl','class="sl nw'):h;if(!ck)return h;const u=W0[k];return `<div class="ckr${u?'':' nz'}">${u?`<button class="ck${K.includes(k)?' on':''}" data-c="${k}" aria-pressed="${K.includes(k)}" aria-label="هذه الخطوة صحيحة في ورقتي، ${fm(u/2)} درجة"><i>${K.includes(k)?'✓':''}</i><b>${fm(u/2)}</b></button>`:'<span class="ckx"></span>'}<div class="ckb">${h}</div></div>`;}).join('');
  let acts;if(locked())acts=`<div class="work"><span class="pen">✍</span>حلّ هذا الجزء في ورقتك. ${pt.draw?'ارسم البيان على ورقة مربعات. ':''}يُفتح الحل بعد التسليم.</div>`;
- else acts=`<div class="acts"><button class="sbtn solid" data-a="step" ${r>=n?'disabled':''}>${r?'الخطوة التالية':'صحّح: اكشف أول خطوة'}</button><button class="sbtn" data-a="all" ${r>=n?'disabled':''}>الحل كاملًا</button><button class="sbtn aib" data-a="ai"><span aria-hidden="true">📷</span> صحّح ورقتي بالذكاء الاصطناعي</button><span class="gr">${r}/${n}</span><button class="tv" data-v="x${cur}_${qi}${pi}"><span class="tvi">▶</span>شاهد الحل تلفزيونيًا</button></div>`;
- const gb=!locked()&&(r>=n||g!=null)?`<div class="selfg"><span>درجتك في هذا الجزء</span><b>${g!=null?fm(g):'—'}</b><small>من ${pt.g}</small></div><div class="grade">أو ضع درجتك يدويًا:${Array.from({length:pt.g+1},(_,k)=>`<button data-g="${k}" class="${g===k?'on':''}" aria-label="${k} درجات">${k}</button>`).join('')}<span>من ${pt.g}</span></div>`:'';
+ else acts=`<div class="acts"><button class="sbtn solid" data-a="step" ${r>=n?'disabled':''}>${r?'الخطوة التالية':AK?'اكشف أول خطوة':'صحّح: اكشف أول خطوة'}</button><button class="sbtn" data-a="all" ${r>=n?'disabled':''}>الحل كاملًا</button>${AK?'':'<button class="sbtn aib" data-a="ai"><span aria-hidden="true">📷</span> صحّح ورقتي بالذكاء الاصطناعي</button>'}<span class="gr">${r}/${n}</span><button class="tv" data-v="x${cur}_${qi}${pi}"><span class="tvi">▶</span>شاهد الحل تلفزيونيًا</button></div>`;
+ const gb=!AK&&!locked()&&(r>=n||g!=null)?`<div class="selfg"><span>درجتك في هذا الجزء</span><b>${g!=null?fm(g):'—'}</b><small>من ${pt.g}</small></div><div class="grade">أو ضع درجتك يدويًا:${Array.from({length:pt.g+1},(_,k)=>`<button data-g="${k}" class="${g===k?'on':''}" aria-label="${k} درجات">${k}</button>`).join('')}<span>من ${pt.g}</span></div>`:'';
  return `<div class="part" data-p="${id}">${g!=null?`<span class="redmark">${fm(g)}<small>${pt.g}</small></span>`:''}<div class="q"><span class="lt">( ${pt.l} )</span>&nbsp; ${pt.q} <bdi class="gr">( ${pt.g} درجات )</bdi></div>${pt.fig?`<img class="qf" data-f="${pt.fig}" alt="">`:''}${pt.tbl?`<table class="dt">${pt.tbl.slice(7,-8)}</table>`:''}
  ${r?`${ck?'<div class="cktip">صحّح نفسك: قارن ورقتك بالحل، واضغط على درجة كل خطوة كتبتها صحيحة.</div>':''}<div class="sol${ck?' cks':''}">${steps}</div>`:''}${acts}${gb}</div>`;}
-function item(o){if(AK){const ops=o.o.map((t,k)=>`<button class="opt${k===o.a?' right':''}" disabled><span class="l">${'abcd'[k]}</span><span dir="auto">${t}</span></button>`).join('');
+function item(o){if(AK&&KS.all){const ops=o.o.map((t,k)=>`<button class="opt${k===o.a?' right':''}" disabled><span class="l">${'abcd'[k]}</span><span dir="auto">${t}</span></button>`).join('');
   return `<div class="item" data-o="${o.k+o.i}"><div class="q"><span class="n">( ${o.n} )</span>${o.q}</div>${o.fig?`<img class="qf" data-f="${o.fig}" alt="">`:''}<div class="opts ${o.k==='tf'||o.o.some(t=>t.length>70)?'c2':''}">${ops}</div><div class="kans">الإجابة : <b>( ${'abcd'[o.a]} )</b>${o.k==='tf'?(o.a===0?' – العبارة صحيحة':' – العبارة خاطئة'):''}</div></div>`;}
  const s=S(),v=s.o[o.k+o.i],fb=v!=null&&showFb();
  const ops=o.o.map((t,k)=>{let c='opt';if(v===k)c+=' sel';if(fb){c=c.replace(' sel','');if(k===o.a)c+=' right';else if(k===v)c+=' wrong';}
@@ -386,7 +405,7 @@ function paper(){const m=X.M[cur];let h=`<div class="ph"><div>دولة الكو�
  <p style="font-size:15px;margin:4px 0">أولًا : في البنود من (1) إلى (4) ظلّل (a) إذا كانت العبارة صحيحة، و (b) إذا كانت العبارة خاطئة.</p>`+ol.slice(0,4).map(item).join('')+
  `<p style="font-size:15px;margin:16px 0 4px">ثانيًا : في البنود من (5) إلى (12) لكل بند أربعة اختيارات، واحد فقط منها صحيح، ظلّل الرمز الدال على الإجابة الصحيحة.</p>`+ol.slice(4).map(item).join('')+`<div class="end">" انتهت الأسئلة "</div>`;
  return h;}
-function side(){if(AK){const ol=objList(X.M[cur]);return `<div class="score-card"><small>نموذج إجابة</small><div class="v">النموذج ( ${X.M[cur].n} )</div><small>الحل كامل لجميع الأسئلة</small></div><div class="sheet"><h4>إجابة البنود الموضوعية</h4><table class="bub"><tr><th>البند</th><th>a</th><th>b</th><th>c</th><th>d</th></tr>${ol.map(o=>`<tr><td class="rn">${o.n}</td>`+[0,1,2,3].map(k=>{if(o.k==='tf'&&k>1)return k===2?'<td class="hat" colspan="2"></td>':'';return `<td><button class="${k===o.a?'k':''}" disabled>${'abcd'[k]}</button></td>`;}).join('')+'</tr>').join('')}</table></div>`;}
+function side(){if(AK){const ol=objList(X.M[cur]);return `<div class="score-card"><small>نموذج إجابة</small><div class="v">النموذج ( ${X.M[cur].n} )</div><small>الحل مخفي حتى تكشفه</small></div>${KS.all?'':'<button class="submit" id="kall">اكشف كل إجابات البنود الموضوعية</button>'}<div class="sheet"><h4>إجابة البنود الموضوعية</h4><table class="bub"><tr><th>البند</th><th>a</th><th>b</th><th>c</th><th>d</th></tr>${ol.map(o=>`<tr><td class="rn">${o.n}</td>`+[0,1,2,3].map(k=>{if(o.k==='tf'&&k>1)return k===2?'<td class="hat" colspan="2"></td>':'';return `<td><button class="${k===o.a&&(KS.all||KS.o[o.k+o.i]!=null)?'k':''}" disabled>${'abcd'[k]}</button></td>`;}).join('')+'</tr>').join('')}</table></div>`;}
  const m=X.M[cur],s=S(),c=calc(cur),ol=objList(m),fb=showFb();
  const rows=ol.map(o=>{const v=s.o[o.k+o.i];return `<tr><td class="rn">${o.n}</td>`+[0,1,2,3].map(k=>{if(o.k==='tf'&&k>1)return k===2?'<td class="hat" colspan="2"></td>':'';
   let cl='';if(fb&&v!=null){if(k===o.a)cl='k';else if(k===v)cl='x';}else if(v===k)cl='f';if(fb&&v==null&&s.sub&&k===o.a)cl='k';
@@ -409,7 +428,7 @@ function board(){const s=S();if(locked()||AK)return '';const m=X.M[cur],c=calc(c
  <div class="acts"><button class="btn" id="share">أرسل نتيجتي</button><button class="btn ghost" id="again">محاولة جديدة لهذا النموذج</button></div></div></div>
  <div class="specw"><table class="spec"><tr><th>الوحدة</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th>المجموع</th></tr>${body}</table></div>
  <div class="legend"><span>درجتك على جدول المواصفات الرسمي:</span><span><i style="background:var(--green)"></i>متقن</span><span><i style="background:var(--amber)"></i>متوسط</span><span><i style="background:var(--red)"></i>يحتاج مراجعة</span><span>? = جزء لم تقيّمه بعد</span></div></section>`;}
-function render(){const p=$('paper');p.innerHTML=paper();done(p);refresh();}
+function render(){const p=$('paper');p.innerHTML=paper();done(p);refresh();P1CALC(!AK&&locked());}
 function refresh(){const sd=$('side');sd.innerHTML=side();$('board').innerHTML=board();const b=$('board');done(b);
  if(AK){$('prog').style.width='100%';return;}const s=S(),c=calc(cur);const tot=c.parts+12,dn=(locked()?c.ans:c.ans+c.graded);$('prog').style.width=Math.round(dn/tot*100)+'%';}
 function redo(sel,html){const old=document.querySelector(sel);if(!old)return;const d=document.createElement('div');d.innerHTML=html;const n=d.firstElementChild;old.replaceWith(n);done(n);}
@@ -433,6 +452,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  if(b.classList.contains('env')){openEnv(+b.dataset.c);return;}
  const go=b.dataset.go;if(go){const ci=+b.dataset.c;if(go==='close')closeDlg();else if(go==='cont')enter(ci);else if(go==='new'){delete ST[ci];save();chooseMode(ci);}else if(go==='x'||go==='p')start(ci,go);return;}
  if(b.id==='back'){hall();return;}
+ if(b.id==='kall'){KS.all=true;render();return;}
  if(b.id==='sub'){const c=calc(cur);dialog('تسليم الورقة',`<p>${c.ans<12?`لم تُجب عن ${12-c.ans} من البنود الموضوعية. `:''}بعد التسليم يتوقف المؤقت وتبدأ التصحيح.</p><div class="acts"><button class="btn red" data-go2="sub">نعم، سلّم الورقة</button><button class="btn ghost" data-go="close">أكمل الحل</button></div>`);return;}
  if(b.dataset.go2==='sub'){closeDlg();submit();return;}
  if(b.id==='again'){dialog('محاولة جديدة',`<p>ستُمسح درجتك الحالية لهذا النموذج.</p><div class="acts"><button class="btn red" data-go="new" data-c="${cur}">نعم، ابدأ من جديد</button><button class="btn ghost" data-go="close">إلغاء</button></div>`);return;}
