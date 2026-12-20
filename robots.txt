@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://fahim-math.github.io/sitemap.xml
+Sitemap: https://fahim-math.com/sitemap.xml
