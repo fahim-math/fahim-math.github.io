@@ -473,10 +473,11 @@ G.forEach(g=>g.units.forEach((u,i)=>{const es=g.s.find(x=>x.k==='eps');VK[g.id+'
 /* exam-night bar per grade: d = shown until this moment (Kuwait time); err/sim = [viewer title, url, button label, small line] */
 const NB={
  s11:{d:'2026-12-21T00:00:00+03:00',err:['صيد الأخطاء','s11/index.html#err','راجع أخطاءك','صيد الأخطاء'],sim:['محاكاة سريعة 15 دقيقة','s11/index.html#sim','محاكاة سريعة 15 دقيقة','12 بندًا موضوعيًا'],ex:'ساعتان و15 دقيقة من 60'},
- g10:{d:'2026-12-28T00:00:00+03:00',err:['أخطائي فقط','e10/review/index.html#wrong','راجع أخطاءك','أخطائي فقط في المراجعة'],sim:['محاكاة اختبار 60 دقيقة','e10/review/index.html#sim','محاكاة اختبار 60 دقيقة','كل أسئلة المراجعة'],ex:'ساعتان و15 دقيقة من 60'},
+ g10:{d:'2026-12-28T00:00:00+03:00',err:['أخطائي فقط','e10/review/index.html#wrong','راجع أخطاءك','أخطائي فقط في المراجعة'],sim:['محاكاة سريعة 15 دقيقة','e10/review/index.html#quick','محاكاة سريعة 15 دقيقة','12 بندًا من الوحدات الأربع'],ex:'ساعتان و15 دقيقة من 60'},
  s12:{d:'2027-01-11T00:00:00+03:00',err:['جولة تصحيح الأخطاء','s12/review/index.html#wrong','راجع أخطاءك','جولة تصحيح الأخطاء'],sim:['اختبار المحاكاة 15 دقيقة','s12/review/index.html#sim','محاكاة سريعة 15 دقيقة','12 بندًا موضوعيًا'],ex:'ساعتان و45 دقيقة من 60'},
  l11:{d:'2026-12-29T00:00:00+03:00',err:['صحّح أخطائي','l11/index.html#review:wrong','راجع أخطاءك','صحّح أخطائي'],sim:['محاكاة ليلة الاختبار 45 دقيقة','l11/index.html#review:sim','محاكاة 45 دقيقة','12 بندًا و4 أسئلة مقال'],ex:'ساعتان و45 دقيقة من 60'},
  l12:{d:'2027-01-21T00:00:00+03:00',sim:['امتحان الليلة 20 دقيقة','l12/index.html#night','محاكاة سريعة 20 دقيقة','12 بندًا موضوعيًا'],ex:'ساعتان و15 دقيقة من 60'}};
+{const g=G.find(x=>x.id==='g10');if(g){const rv=g.s.find(x=>x.k==='rev');VK['g10-full']={g,s:rv,a:['full','المحاكاة الشاملة 60 دقيقة','e10/review/index.html#sim']};}}
 Object.keys(NB).forEach(id=>{const g=G.find(x=>x.id===id);if(!g)return;const rv=g.s.find(x=>x.k==='rev'),c=NB[id];if(c.err)VK[id+'-err']={g,s:rv,a:['err',c.err[0],c.err[1]]};if(c.sim)VK[id+'-sim']={g,s:rv,a:['sim',c.sim[0],c.sim[1]]};});
 /* exam-night bar: 11 Science, shown until the end of exam day (Sun 20 Dec 2026, Kuwait time) */
 const nightOn=id=>!!(NB[id]&&NB[id].d&&Date.now()<Date.parse(NB[id].d));

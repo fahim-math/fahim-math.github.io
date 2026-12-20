@@ -49,6 +49,8 @@ button{font:inherit;cursor:pointer}
 .p1note{margin:10px 0;border:1.5px dashed #b9c6d8;border-radius:14px;padding:10px 14px;background:#f4f8fd;color:#24405f;font-size:15px;line-height:1.8;text-align:center}
 </style>
 <script>window.P1ASK=function(o){var m=document.createElement('div');m.className='p1-cfm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.innerHTML='<div class="bx"><div class="ic"></div><h3></h3><p></p><div class="r"><button class="ok'+(o.warn?' warn':'')+'"></button><button class="no"></button></div></div>';m.querySelector('.ic').textContent=o.icon||'⏱️';m.querySelector('h3').textContent=o.title;m.querySelector('p').innerHTML=o.text;var ok=m.querySelector('.ok'),no=m.querySelector('.no');ok.textContent=o.ok;no.textContent=o.no||'رجوع';ok.onclick=function(){m.remove();o.onOk&&o.onOk()};no.onclick=function(){m.remove();o.onNo&&o.onNo()};document.body.appendChild(m);(o.warn?no:ok).focus()};
+window.EX10AT=Date.parse('2026-12-27T08:00:00+03:00');
+window.EX10LEFT=function(){var t=Math.floor((EX10AT-Date.now())/1000);if(!(t>0))return null;var d=Math.floor(t/86400),r=t%86400,p=function(v){return String(v).padStart(2,'0')};return{d:d,hms:p(r/3600|0)+':'+p((r%3600)/60|0)+':'+p(r%60),days:d<1?'':(d===1?'يوم واحد و':d===2?'يومان و':d<=10?d+' أيام و':d+' يومًا و')}};
 window.P1CALC=function(on){document.documentElement.classList.toggle('nocalc',!!on)};
 window.P1LEAVE=function(cb,txt){P1ASK({title:'الخروج سينهي هذه المحاولة',text:txt||'لن تُحفظ إجاباتك في هذه المحاولة إذا خرجت الآن.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb})};</script>
 </head>
@@ -83,6 +85,8 @@ window.P1LEAVE=function(cb,txt){P1ASK({title:'الخروج سينهي هذه ا�
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,215,122,.55),0 14px 40px -10px rgba(242,181,74,.7)}70%{box-shadow:0 0 0 22px rgba(255,215,122,0),0 14px 40px -10px rgba(242,181,74,.7)}100%{box-shadow:0 0 0 0 rgba(255,215,122,0),0 14px 40px -10px rgba(242,181,74,.7)}}
 .clockline{margin-top:26px;font-size:14px;color:#9aa6d8;opacity:0;animation:fu 1s 5.6s forwards}
 .clockline b{font:700 18px Kalam,monospace;color:#fff;direction:ltr;display:inline-block;margin-inline:6px}
+.clockline .cdd{color:#ffd77a;font-size:15px;font-weight:700}.clockline #dawnD{color:#fff;font-weight:700}
+.cine[hidden]{display:none!important}
 .cue{display:block;margin:22px auto 0;color:#b9c4f5;font-size:12px;opacity:0;animation:fu 1s 6.2s forwards;background:none;border:0}
 .cue i{display:block;width:22px;height:34px;border:2px solid #b9c4f5;border-radius:12px;margin:6px auto 0;position:relative}
 .cue i::after{content:"";position:absolute;top:6px;left:50%;width:4px;height:7px;margin-left:-2px;background:#ffd77a;border-radius:2px;animation:wh 1.6s infinite}
@@ -96,12 +100,12 @@ window.P1LEAVE=function(cb,txt){P1ASK({title:'الخروج سينهي هذه ا�
  <div class="lb t"></div><div class="lb b"></div>
  <button class="skip" id="skip">تخطَّ المقدمة</button>
  <div class="cin">
-  <div class="ck">رياضيات الصف العاشر · <b>الفصل الأول</b> · قبل الاختبار بساعات</div>
+  <div class="ck">رياضيات الصف العاشر · <b>الفصل الأول</b> · الاختبار الأحد 27/12/2026</div>
   <h1 class="ttl">ليلة الاختبار</h1>
   <div class="lines"><span>79 سؤالًا.</span><span>20 بندًا.</span><span>79 حلًا بالفيديو.</span></div>
   <div class="cnt"><div><b data-n="79">0</b><small>سؤالًا بحلولها</small></div><div><b data-n="116">0</b><small>نقطة تنتظرك</small></div><div><b data-n="20">0</b><small>بندًا في خريطة الإتقان</small></div></div>
-  <div class="ctas"><button class="cta" id="goP">▶ &nbsp;<span id="goT">ابدأ المهمة</span></button><button class="cta alt" id="goX">⏱ &nbsp;محاكاة اختبار 60 دقيقة</button></div>
-  <div class="clockline">الوقت المتبقي حتى صباح الاختبار<b id="dawn">--:--:--</b>استغلّه جيدًا</div>
+  <div class="ctas"><button class="cta" id="goP">▶ &nbsp;<span id="goT">ابدأ المهمة</span></button><button class="cta alt" id="goX">⏱ &nbsp;محاكاة سريعة 15 دقيقة</button></div>
+  <div class="clockline" id="cdl">الوقت المتبقي حتى بداية الاختبار<br><small class="cdd">الأحد 27/12/2026 – الساعة 8:00 صباحًا</small><br><span id="dawnD"></span><b id="dawn">--:--:--</b></div>
   <button class="cue" id="cue">انزل للمراجعة<i></i></button>
  </div>
 </section>
@@ -124,12 +128,15 @@ rs();addEventListener('resize',rs);requestAnimationFrame(fr);
 const mo=document.getElementById('moon');addEventListener('pointermove',e=>{if(red)return;mo.style.transform=`translate(${(e.clientX/innerWidth-.5)*-24}px,${(e.clientY/innerHeight-.5)*-16}px)`;});
 const cnt=()=>document.querySelectorAll('.cnt b').forEach(b=>{const n=+b.dataset.n,t1=performance.now();const f=now=>{const k=Math.min(1,(now-t1)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
 let cd=setTimeout(cnt,red?0:4700);
-document.getElementById('skip').onclick=()=>{document.getElementById('cine').classList.add('fast');clearTimeout(cd);cnt();};
-const dawn=document.getElementById('dawn');const tk=()=>{const n=new Date(),d=new Date(n);d.setHours(7,30,0,0);if(d<=n)d.setDate(d.getDate()+1);let s=Math.floor((d-n)/1000);dawn.textContent=[s/3600|0,(s%3600)/60|0,s%60].map(v=>String(v).padStart(2,'0')).join(':');};tk();setInterval(tk,1000);
-const go=()=>document.querySelector('.top').scrollIntoView({behavior:'smooth'});
+const SKK='rlx10-skip',remember=()=>{try{localStorage.setItem(SKK,'1')}catch(e){}};
+{let sk=false;try{sk=localStorage.getItem(SKK)==='1'}catch(e){}if(sk||/^#(wrong|sim|quick|map|random)$/.test(location.hash)){const ce=document.getElementById('cine');ce.classList.add('fast');ce.hidden=true;clearTimeout(cd);}}
+addEventListener('scroll',function f(){if(scrollY>innerHeight*.8){remember();removeEventListener('scroll',f);}},{passive:true});
+document.getElementById('skip').onclick=()=>{remember();document.getElementById('cine').classList.add('fast');clearTimeout(cd);cnt();go();};
+const dawn=document.getElementById('dawn');const tk=()=>{const r=window.EX10LEFT();if(r==null){document.getElementById('cdl').hidden=true;return;}dawn.textContent=r.hms;document.getElementById('dawnD').textContent=r.days;};tk();setInterval(tk,1000);
+function go(){remember();document.querySelector('.top').scrollIntoView({behavior:'smooth'});}
 document.getElementById('cue').onclick=go;
 document.getElementById('goP').onclick=()=>{go();};
-document.getElementById('goX').onclick=()=>{document.getElementById('mX').click();go();};
+document.getElementById('goX').onclick=()=>{go();document.getElementById('mQ').click();};
 try{const s=JSON.parse(localStorage.getItem('rlx10-v1')||'null');if(s&&(Object.keys(s.o||{}).length||Object.keys(s.e||{}).length))document.getElementById('goT').textContent='أكمل المهمة';}catch(e){}
 })();
 </script>
@@ -146,12 +153,15 @@ try{const s=JSON.parse(localStorage.getItem('rlx10-v1')||'null');if(s&&(Object.k
 .ring small{color:#c9d5ef;font-size:13px}
 .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:#dfe7f8}
 .stats span b{font-size:18px;color:#fff;margin-inline-end:4px}
+.exd{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e9eefb;font-size:14.5px;width:fit-content;max-width:100%}
+.exd b{color:#ffd77a}.exd .exl b{direction:ltr;unicode-bidi:isolate;font-family:Kalam,monospace;font-size:16px}
 @media(max-width:620px){.tw{grid-template-columns:1fr}.ring{width:150px;height:150px;margin:auto}.ring b{font-size:36px}}
 </style>
 <header class="top"><div class="tw">
  <div>
   <h1>مراجعة ليلة الاختبار: اختبر نفسك</h1>
   <p>رياضيات الصف العاشر – الفترة الدراسية الأولى. حلّ البنود الموضوعية فتُصحَّح فورًا، وحلّ الأسئلة المقالية في ورقتك ثم اكشف الحل خطوة خطوة وقيّم نفسك.</p>
+  <div class="exd" id="exd"><span>📅 اختبار العاشر: <b>الأحد 27/12/2026</b> الساعة <b>8:00 صباحًا</b></span><span class="exl">متبقٍّ: <span id="exdD"></span> <b id="exdT">…</b></span></div>
   <div class="stats"><span><b id="sAns">0</b>من 79 سؤالًا</span><span><b id="sPts">0</b>نقطة من 116</span><span><b id="sStreak">0</b>إجابات صحيحة متتالية</span></div>
  </div>
  <div class="ring" aria-label="نسبة الدرجة"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#ff6b5e" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .8s"/></svg><div class="v"><b id="pct">0%</b><small id="pcl">دقّتك فيما حللت</small></div></div>
@@ -166,6 +176,11 @@ try{const s=JSON.parse(localStorage.getItem('rlx10-v1')||'null');if(s&&(Object.k
 .chip[aria-pressed=true]{background:var(--navy2);border-color:var(--navy);color:var(--ink);font-weight:700}
 .mode{margin-inline-start:auto;display:flex;gap:6px;align-items:center}
 .mode button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.mode{flex-wrap:wrap}.tools{gap:8px}
+.tl{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px}
+#mQ{border-color:var(--red);color:var(--red);font-weight:700}
+.card.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--amber)}100%{box-shadow:none}}
+@media(max-width:640px){.bar .panel>.row:first-child{display:grid;grid-template-columns:1fr;gap:8px}.bar .tabs,.bar .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bar .tabs button:last-child{grid-column:1/-1}.bar .mode{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bar .mode #mQ{grid-column:1/-1;order:-1}.bar .tabs button,.bar .tl,.bar .mode button{padding:8px 10px;line-height:1.35}}
 .timer{font:700 20px Kalam,sans-serif;color:var(--red);min-width:70px;text-align:center}
 .sep{height:1px;background:var(--line);margin:10px 0}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
@@ -175,9 +190,10 @@ try{const s=JSON.parse(localStorage.getItem('rlx10-v1')||'null');if(s&&(Object.k
   <div class="tabs row" role="tablist">
    <button role="tab" id="tE" aria-selected="true">الأسئلة المقالية <span id="cE"></span></button>
    <button role="tab" id="tO" aria-selected="false">البنود الموضوعية <span id="cO"></span></button>
-   <button role="tab" id="tR" aria-selected="false">تقريري</button>
+   <button role="tab" id="tR" aria-selected="false" title="درجتك ونسبة إتقانك لكل وحدة ودرس، والدروس التي تحتاج مراجعة">بطاقة الدرجات ونقاط الضعف</button>
   </div>
-  <div class="mode"><button id="mP" aria-pressed="true">تدريب حر</button><button id="mX" aria-pressed="false">محاكاة اختبار</button><span class="timer" id="clock" hidden>60:00</span></div>
+  <div class="tools row"><button class="tl" id="tMap">🗺️ خريطة الدروس</button><button class="tl" id="tRnd">🎲 سؤال عشوائي</button></div>
+  <div class="mode"><button id="mP" aria-pressed="true">تدريب حر</button><button id="mQ" aria-pressed="false">⏱ محاكاة سريعة 15 دقيقة</button><button id="mX" aria-pressed="false">محاكاة شاملة 60 دقيقة</button><span class="timer" id="clock" hidden>60:00</span></div>
  </div>
  <div class="sep"></div>
  <div class="row" id="chips"></div>
@@ -198,7 +214,26 @@ main{max-width:1100px;margin:22px auto 60px;padding:0 max(3vw,12px)}
 .stamp{position:absolute;top:12px;left:14px;font:700 26px Kalam,sans-serif;transform:rotate(-8deg)}
 .stamp.ok{color:var(--green)}.stamp.no{color:var(--red)}.stamp.half{color:var(--amber)}
 </style>
+<style id="qs10">
+.qs[hidden]{display:none!important}
+.qs{position:fixed;inset:0;z-index:58;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.qs .qh{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;display:flex;flex-wrap:nowrap;align-items:center;gap:8px 12px;padding:10px max(3vw,12px)}
+.qs .qh h2{margin:0;font:700 17px "IBM Plex Sans Arabic"}
+.qs .qh .qt{font:700 22px Kalam,monospace;color:#ffd77a;direction:ltr;min-width:72px;text-align:center}
+.qs .qh .qp{font-size:13px;color:#c9d5ef;white-space:nowrap}
+@media(max-width:430px){.qs .qh h2 span{display:none}.qs .qh .qt{font-size:20px;min-width:62px}.qs .qh .qp{font-size:12px}}
+.qs .qh button{margin-inline-start:auto;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:12px;min-height:44px;padding:0 14px;font-weight:700}
+.qs .qb{max-width:900px;margin:0 auto;padding:12px max(3vw,12px) 110px}
+.qs .qsec{font:700 17px "IBM Plex Sans Arabic";color:var(--navy);margin:18px 4px 6px}
+:root[data-theme=dark] .qs .qsec{color:#9fb6ef}
+.qs .qf2{position:sticky;bottom:0;padding:12px;display:flex;justify-content:center;background:linear-gradient(transparent,var(--bg) 40%)}
+.qs .qf2 .btn{background:var(--red);box-shadow:0 8px 24px rgba(195,38,31,.35);padding:12px 26px}
+.qs .qres{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;text-align:center}
+.qs .qres .big{font-size:clamp(48px,10vw,70px)}
+.qs .qres .acts{justify-content:center}
+</style>
 <main id="main" aria-live="polite"></main>
+<div class="qs" id="qs" hidden role="dialog" aria-modal="true" aria-label="محاكاة سريعة 15 دقيقة"><div class="qh"><h2>⏱<span> محاكاة سريعة</span></h2><span class="qt" id="qsT">15:00</span><span class="qp" id="qsP"></span><button id="qsX">خروج</button></div><div class="qb" id="qsB"></div></div>
 
 <style>
 .opts{direction:ltr;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -327,10 +362,10 @@ function report(){const {p,ans,mx,pc,full}=score();
  const bars=[1,2,3,4].map(u=>{const v=un[u],r=v?v[0]/v[1]:null;return `<div class="ubar"><div class="h"><span>${UN[u].split(' : ')[1]}</span><span>${v?Math.round(r*100)+'%':'لم تبدأ'}</span></div><div class="t"><div class="f" style="width:${v?r*100:0}%;background:${col(r)}"></div></div></div>`;}).join('');
  const tiles=Object.keys(D.LES).map(l=>{const v=per[l],r=v?v[0]/v[1]:null;return `<div class="tile" style="border-color:${col(r)};background:color-mix(in srgb,${col(r)} ${v?14:0}%,var(--paper))"><b>البند ${l}</b>${D.LES[l]}<div class="p" style="color:${col(r)}">${v?Math.round(r*100)+'%':'—'}</div></div>`;}).join('');
  const weak=Object.keys(per).filter(l=>per[l][0]/per[l][1]<.6).map(l=>D.LES[l]);
- return `<div class="rep"><div class="card"><div class="tag">نتيجتك</div><div class="big">${exam()?'؟':pc+'%'}</div><div class="grade">${exam()?'سلّم الاختبار لترى درجتك':gr[0]}</div>
+ return `<div class="rep"><div class="card"><div class="tag">بطاقة الدرجات – نسبة إتقان الوحدات الأربع</div><div class="big">${exam()?'؟':pc+'%'}</div><div class="grade">${exam()?'سلّم الاختبار لترى درجتك':gr[0]}</div>
  <p>${exam()?'':gr[1]}</p><p>أجبت عن <b>${ans}</b> من 79 سؤالًا، ومجموعك <b>${exam()?'—':p}</b> من ${full?116:mx} نقطة${full?'':' ممّا حللت'} (البند الموضوعي نقطة، والسؤال المقالي نقطتان).${!full&&ans<79&&!exam()?` الإنجاز: ${Math.round(ans/79*100)}% من المراجعة.`:''}</p>
  ${bars}<div class="acts"><button class="btn" id="retry">أعد حلّ أخطائي فقط</button><button class="btn ghost" id="copy">انسخ نتيجتي</button><button class="btn ghost" id="reset">ابدأ من جديد</button></div></div>
- <div class="card"><div class="tag">خريطة الإتقان – 20 بندًا</div><div class="legend"><span><i style="background:var(--green)"></i>متقن 85% فأكثر</span><span><i style="background:var(--amber)"></i>متوسط</span><span><i style="background:var(--red)"></i>يحتاج مراجعة</span><span><i style="background:var(--navy2)"></i>لم تحاول</span></div>
+ <div class="card" id="mapc"><div class="tag">خريطة الدروس – نسبة إتقانك لكل درس (20 درسًا)</div><div class="legend"><span><i style="background:var(--green)"></i>متقن 85% فأكثر</span><span><i style="background:var(--amber)"></i>متوسط</span><span><i style="background:var(--red)"></i>يحتاج مراجعة</span><span><i style="background:var(--navy2)"></i>لم تحاول</span></div>
  <div class="map">${tiles}</div>${weak.length?`<p><b>راجع الليلة:</b> ${weak.join('، ')}.</p>`:''}</div></div>`;}
 function render(){['E','O','R'].forEach(t=>$('t'+t).setAttribute('aria-selected',tab===t));$('mP').setAttribute('aria-pressed',S.mode==='p');$('mX').setAttribute('aria-pressed',S.mode==='x');
  chips();const m=$('main');m.innerHTML=tab==='R'?report():list();figs(m);math(m);head();P1CALC(exam());}
@@ -340,8 +375,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('vm').hidden)closeV();});
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
 function confetti(){const c=document.createElement('div');c.className='confetti';const cl=['#c3261f','#12306b','#18794e','#f2b54a','#1537a6'];
  c.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cl[i%5]};animation-delay:${Math.random()*.8}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),3600);}
-function askSim(){P1ASK({title:'محاكاة اختبار',text:'كل أسئلة المراجعة ('+D.E.length+' مسألة مقالية و'+D.O.length+' بندًا موضوعيًا) في <b>60 دقيقة</b>.<br>لا يظهر أي تصحيح قبل التسليم، والحلول تُفتح بعده.<br><b>تنبيه:</b> تُمسح إجاباتك الحالية في المراجعة عند البدء.',ok:'ابدأ الآن',no:'رجوع',onOk:()=>{S.mode='x';S.sub=false;S.o={};S.e={};rev={};S.streak=0;S.t0=null;save();startClock();tab='O';render();toast('بدأت المحاكاة: 60 دقيقة، والإجابات تظهر بعد التسليم');}});}
-window.S11BUSY=()=>exam();window.S11ASK=cb=>P1ASK({title:'المحاكاة ما زالت جارية',text:'المؤقت يستمر حتى لو خرجت، ويمكنك العودة لإكمالها قبل انتهاء الوقت.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb});
+function askSim(){P1ASK({title:'المحاكاة الشاملة 60 دقيقة',text:'كل أسئلة المراجعة ('+D.E.length+' مسألة مقالية و'+D.O.length+' بندًا موضوعيًا) في <b>60 دقيقة</b>.<br>لا يظهر أي تصحيح قبل التسليم، والحلول تُفتح بعده.<br><b>تنبيه:</b> تُمسح إجاباتك الحالية في المراجعة عند البدء.',ok:'ابدأ الآن',no:'رجوع',onOk:()=>{S.mode='x';S.sub=false;S.o={};S.e={};rev={};S.streak=0;S.t0=null;save();startClock();tab='O';render();toast('بدأت المحاكاة: 60 دقيقة، والإجابات تظهر بعد التسليم');}});}
+window.S11BUSY=()=>exam()||(typeof qBusy==='function'&&qBusy());window.S11ASK=cb=>(typeof qBusy==='function'&&qBusy())?qAskLeave(cb):P1ASK({title:'المحاكاة ما زالت جارية',text:'المؤقت يستمر حتى لو خرجت، ويمكنك العودة لإكمالها قبل انتهاء الوقت.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb});
 function submit(){S.sub=true;save();stopClock();tab='R';render();if(score().pc>=85)confetti();scrollTo({top:0,behavior:'smooth'});}
 let tick=null;
 function startClock(){if(!S.t0)S.t0=Date.now();save();$('clock').hidden=false;clearInterval(tick);tick=setInterval(()=>{const left=Math.max(0,3600-Math.floor((Date.now()-S.t0)/1000));
@@ -375,9 +410,70 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   else if(b.dataset.g!=null){fresh=-1;S.e[i]=+b.dataset.g;rev[i]=e.s.length;save();}else return;
   const n=document.createElement('div');n.innerHTML=essay(e,i);const el=n.firstElementChild;ec.replaceWith(el);figs(el);math(el);head();}
 });
+
+/* ===== quick 15-minute simulation ===== */
+const QK='rlx10-qs-v1',QDUR=900;let Q=null;try{Q=JSON.parse(localStorage.getItem(QK)||'null');}catch(e){}
+const qsave=()=>{try{localStorage.setItem(QK,JSON.stringify(Q));}catch(e){}};
+const QSPEC=[[1,'tf',1],[2,'tf',1],[3,'tf',1],[4,'tf',1],[1,'mc',2],[2,'mc',3],[3,'mc',3]];
+function qpick(){const out=[];QSPEC.forEach(([u,k,n])=>{const p=D.O.map((o,i)=>i).filter(i=>D.O[i].u===u&&D.O[i].k===k);for(let j=p.length-1;j>0;j--){const r=Math.random()*(j+1)|0;[p[j],p[r]]=[p[r],p[j]];}out.push(...p.slice(0,n));});return out;}
+const qBusy=()=>!!(Q&&Q.t0&&!Q.done);
+const qLeft=()=>Math.max(0,QDUR-Math.floor((Date.now()-Q.t0)/1000));
+const mmss=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+let qtick=null;
+function qItem(i,n){const o=D.O[i],v=Q.ans[i],dn=Q.done;
+ const ops=o.o.map((t,k)=>{let c='opt';if(v===k)c+=' sel';if(dn){if(k===o.a)c+=' right';else if(k===v)c+=' wrong';}
+  return `<button class="${c}" data-qk="${k}" ${dn?'disabled':''}><span class="l">${'abcd'[k]}</span><span dir="auto">${t}</span></button>`;}).join('');
+ const st=dn?`<span class="stamp ${v===o.a?'ok':'no'}">${v===o.a?'✓':v==null?'—':'✗'}</span>`:'';
+ return `<article class="card ${dn?(v===o.a?'done':'bad'):''}" data-qi="${i}">${st}<span class="tag">البند ${o.l} : ${D.LES[o.l]}</span>
+ <div class="q"><span class="n">${n+1}</span>${o.q}</div>${o.fig?`<img class="qf" data-f="${o.fig}" alt="">`:''}
+ <div class="opts ${o.k==='tf'||o.o.some(t=>t.length>60)?'c2':''}">${ops}</div>${dn&&v==null?'<div class="lock">لم تُجب عن هذا البند.</div>':''}</article>`;}
+function qResult(){const ok=Q.it.filter(i=>Q.ans[i]===D.O[i].a).length,un={};
+ Q.it.forEach(i=>{const u=D.O[i].u;un[u]=un[u]||[0,0];un[u][1]++;if(Q.ans[i]===D.O[i].a)un[u][0]++;});
+ const ul=[1,2,3,4].filter(u=>un[u]).map(u=>`${UN[u].split(' : ')[1]}: ${un[u][0]} من ${un[u][1]}`).join(' • ');
+ const wrong=Q.it.length-ok;
+ return `<div class="qres"><div class="tag">نتيجة المحاكاة السريعة</div><div class="big">${ok} <small style="font-size:.4em">من</small> ${Q.it.length}</div>
+ <p>${ul}</p><p>${wrong?(Q.merged?`أُضيفت البنود التي أخطأت فيها إلى «أخطائي فقط» في المراجعة.`:'راجع البنود المعلَّمة بالأحمر أدناه.'):'أجبت عن كل البنود إجابة صحيحة.'}</p>
+ <div class="acts">${wrong&&Q.merged?'<button class="btn" id="qsW">راجع أخطائي فقط</button>':''}<button class="btn ghost" id="qsN">محاولة جديدة ببنود أخرى</button><button class="btn ghost" id="qsC">إغلاق</button></div></div>`;}
+function qRender(){const b=$('qsB');const tf=Q.it.filter(i=>D.O[i].k==='tf'),mc=Q.it.filter(i=>D.O[i].k!=='tf');let n=0;
+ b.innerHTML=(Q.done?qResult():'<p class="lock">ظلّل إجابتك في كل بند، ثم سلّم. يظهر التصحيح بعد التسليم.</p>')+
+  '<h3 class="qsec">أولًا: صواب أو خطأ</h3>'+tf.map(i=>qItem(i,n++)).join('')+'<h3 class="qsec">ثانيًا: اختيار من متعدد</h3>'+mc.map(i=>qItem(i,n++)).join('')+
+  (Q.done?'':'<div class="qf2"><button class="btn" id="qsS">سلّم المحاكاة واعرف درجتك</button></div>');
+ figs(b);math(b);qHead();}
+function qHead(){const m=$('mQ');if(m)m.textContent=qBusy()?'⏱ أكمل المحاكاة السريعة ('+mmss(qLeft())+')':'⏱ محاكاة سريعة 15 دقيقة';if(!Q)return;const a=Object.keys(Q.ans).length;$('qsP').textContent=Q.done?'تم التسليم':`أجبت عن ${a} من ${Q.it.length}`;$('qsT').textContent=Q.done?'✓':mmss(qLeft());$('qsX').textContent=Q.done?'إغلاق':'خروج';}
+function qOpen(){$('qs').hidden=false;document.documentElement.style.overflow='hidden';P1CALC(true);qRender();$('qs').scrollTop=0;
+ clearInterval(qtick);if(qBusy())qtick=setInterval(()=>{if(!qBusy()){clearInterval(qtick);return;}qHead();if(!qLeft()){toast('انتهى الوقت – تم تسليم المحاكاة');qSubmit();}},500);}
+function qClose(){$('qs').hidden=true;document.documentElement.style.overflow='';P1CALC(exam());clearInterval(qtick);if(qBusy())qtick=setInterval(()=>{if(!qBusy()){clearInterval(qtick);return;}qHead();if(!qLeft())qSubmit(true);},1000);qHead();}
+function qSubmit(silent){if(!Q||Q.done)return;Q.done=true;Q.merged=false;
+ if(S.mode==='p'){Q.it.forEach(i=>{if(Q.ans[i]!=null&&S.o[i]==null)S.o[i]=Q.ans[i];});Q.merged=true;save();}
+ qsave();clearInterval(qtick);if(silent){render();qHead();return;}qRender();$('qs').scrollTop=0;render();
+ if(Q.it.every(i=>Q.ans[i]===D.O[i].a))confetti();}
+function askQuick(){if(qBusy()){qOpen();return;}
+ if(exam()){P1ASK({title:'المحاكاة الشاملة جارية',text:'أنهِ المحاكاة الشاملة أو سلّمها أولًا، ثم ابدأ المحاكاة السريعة.',ok:'حسنًا',no:'إغلاق'});return;}
+ P1ASK({title:'محاكاة سريعة 15 دقيقة',text:'<b>12 بندًا موضوعيًا</b> من الوحدات الأربع (4 صواب أو خطأ و8 اختيار من متعدد) في <b>15 دقيقة</b>.<br>لا يبدأ المؤقّت حتى تضغط «ابدأ الآن»، ويظهر التصحيح فور التسليم.<br>مراجعتك المحفوظة لا تُمسح، والبنود التي تخطئ فيها تُضاف إلى «أخطائي فقط».',ok:'ابدأ الآن',no:'رجوع',
+  onOk:()=>{Q={it:qpick(),ans:{},t0:Date.now(),done:false};qsave();qOpen();}});}
+function qAskLeave(cb){P1ASK({title:'المحاكاة السريعة ما زالت جارية',text:'المؤقّت يستمر حتى لو خرجت، ويمكنك العودة لإكمالها من زر «أكمل المحاكاة السريعة» قبل انتهاء الوقت.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb});}
+$('qs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;ev.stopPropagation();
+ if(b.id==='qsX'){if(qBusy())qAskLeave(qClose);else qClose();return;}
+ if(b.id==='qsS'){const left=Q.it.filter(i=>Q.ans[i]==null).length;if(left)P1ASK({title:'تسليم المحاكاة؟',text:`بقي <b>${left}</b> من البنود دون إجابة. البند المتروك لا يُحسب.`,ok:'سلّم الآن',no:'أكمل الإجابة',onOk:()=>qSubmit()});else qSubmit();return;}
+ if(b.id==='qsC'){qClose();return;}
+ if(b.id==='qsN'){qClose();Q.done=true;askQuick();return;}
+ if(b.id==='qsW'){qClose();onlyWrong=true;unit=0;tab='O';render();document.querySelector('.bar').scrollIntoView({behavior:'smooth'});return;}
+ const c=b.closest('[data-qi]');if(c&&b.dataset.qk!=null&&!Q.done){const i=+c.dataset.qi;Q.ans[i]=+b.dataset.qk;qsave();
+  c.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));qHead();}
+});
+function goMap(){tab='R';onlyWrong=false;render();setTimeout(()=>{const m=$('mapc');if(m)m.scrollIntoView({behavior:'smooth',block:'start'});},60);}
+function goRandom(){const pool=[];D.E.forEach((e,i)=>{if(S.e[i]==null)pool.push(['E',i]);});D.O.forEach((o,i)=>{if(S.o[i]==null)pool.push(['O',i]);});
+ if(!pool.length){D.E.forEach((e,i)=>pool.push(['E',i]));D.O.forEach((o,i)=>pool.push(['O',i]));}
+ const [t,i]=pool[Math.random()*pool.length|0];tab=t;unit=0;onlyWrong=false;render();
+ const el=document.querySelector(t==='E'?`[data-e="${i}"]`:`[data-o="${i}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1700);}}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.id==='mQ'){askQuick();}else if(b.id==='tMap'){goMap();}else if(b.id==='tRnd'){goRandom();}});
+if(qBusy()){if(!qLeft())qSubmit(true);else{clearInterval(qtick);qtick=setInterval(()=>{if(!qBusy()){clearInterval(qtick);return;}qHead();if(!qLeft())qSubmit(true);},1000);}}
 if(S.mode==='x'&&!S.sub&&S.t0)startClock();
-{const h=location.hash.slice(1);if(h==='wrong'&&!exam()){onlyWrong=true;tab=Object.keys(S.o).some(i=>oState(i)===0)?'O':'E';}else if(h==='sim'&&!exam())setTimeout(askSim,350);}
-render();
+{const h=location.hash.slice(1);if(h==='wrong'&&!exam()){onlyWrong=true;tab=Object.keys(S.o).some(i=>oState(i)===0)?'O':'E';}else if(h==='sim'&&!exam())setTimeout(askSim,350);else if(h==='quick')setTimeout(askQuick,350);}
+render();qHead();
+{const h=location.hash.slice(1);if(h==='map')setTimeout(goMap,200);else if(h==='random')setTimeout(goRandom,200);else if(h==='wrong')setTimeout(()=>document.querySelector('.bar').scrollIntoView(),150);}
+{const ex=()=>{const r=window.EX10LEFT(),e=$('exd');if(!e)return;if(r==null){e.hidden=true;return;}$('exdD').textContent=r.days;$('exdT').textContent=r.hms;};ex();setInterval(ex,1000);}
 }
 </script>
 <style id="fitfx">
