@@ -198,6 +198,9 @@ img{max-width:100%}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .act{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;font:800 15.5px Tajawal;background:var(--c);color:#fff;text-decoration:none}
 .act.ghost{background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c)}
+.act.soon{background:var(--soft);color:var(--mute);cursor:default}
+.sc.empty{cursor:default;opacity:.92}.sc.empty:hover{transform:none}
+.tsw{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}.tsw a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink,inherit);font:700 15px Tajawal;text-decoration:none}.tsw a[aria-current]{background:var(--c);border-color:var(--c);color:#fff}
 .gshare{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px dashed var(--line)}
 .gshare span{flex:1;min-width:200px;color:var(--mute);font-size:15px}
 .other{margin-top:30px}.other h2{font-size:22px;margin-bottom:12px}
@@ -482,8 +485,13 @@ const NB={
 Object.keys(NB).forEach(id=>{const g=G.find(x=>x.id===id);if(!g)return;const rv=g.s.find(x=>x.k==='rev'),c=NB[id];if(c.err)VK[id+'-err']={g,s:rv,a:['err',c.err[0],c.err[1]]};if(c.sim)VK[id+'-sim']={g,s:rv,a:['sim',c.sim[0],c.sim[1]]};});
 /* exam-night bar: 11 Science, shown until the end of exam day (Sun 20 Dec 2026, Kuwait time) */
 const nightOn=id=>!!(NB[id]&&NB[id].d&&Date.now()<Date.parse(NB[id].d));
-function renderGrade(g){try{window.__hitGrade&&__hitGrade(g.id)}catch(e){}
- $('crG').textContent=g.name;
+/* terms: 11 Science is split into semester 1 (all current content) and semester 2 (same sections, no files yet) */
+const TERMS={s11:['الفصل الدراسي الأول','الفصل الدراسي الثاني']};
+const backOf=g=>TERMS[g.id]?g.id+'-t1':g.id;
+function renderGrade(g,term){try{window.__hitGrade&&__hitGrade(g.id)}catch(e){}
+ if(TERMS[g.id]&&!term){renderTerms(g);return}
+ $('crG').innerHTML=TERMS[g.id]?`<a href="#${g.id}">${g.name}</a> ‹ ${TERMS[g.id][term-1]}`:g.name;
+ if(term===2){renderEmptyTerm(g);return}
  const gh=$('gh');gh.style.setProperty('--c',g.hex);
  gh.innerHTML=`<span class="gi" aria-hidden="true">${IC[g.id]}</span><div><h1>${g.name}</h1><p>${g.d}</p><ul class="units">${g.units.map((u,i)=>`<li><a href="#${g.id}-u${i+1}">${u}</a></li>`).join('')}</ul></div>`;
  $('secs').innerHTML=g.s.map((s,i)=>`<article class="sc" style="--c:${g.hex}" data-href="#${g.id}-${s.a[0][0]}">
@@ -491,12 +499,30 @@ function renderGrade(g){try{window.__hitGrade&&__hitGrade(g.id)}catch(e){}
   <p>${s.d}</p>${s.note?`<p class="note">${s.note}</p>`:''}
   <div class="acts">${s.a.map((a,j)=>`<a class="act${j&&s.a.length>2?' ghost':''}" href="#${g.id}-${a[0]}">${a[1]}</a>`).join('')}</div></article>`).join('');
  const nb=$('night');if(nightOn(g.id)){const c=NB[g.id];nb.innerHTML=`<div class="nbt"><b>ليلة الاختبار</b><span>ابدأ من هنا بالترتيب</span></div><div class="nbb${c.err?'':' two'}">${c.err?`<a href="#${g.id}-err"><i>🎯</i><span>${c.err[2]}<small>${c.err[3]}</small></span></a>`:''}<a href="#${g.id}-sim"><i>⏱️</i><span>${c.sim[2]}<small>${c.sim[3]}</small></span></a><a href="#${g.id}-exam"><i>✉️</i><span>نموذج مؤقّت كامل<small>${c.ex}</small></span></a></div>`;nb.hidden=false;}else{nb.hidden=true;nb.innerHTML='';}
- $('flow').innerHTML='<b>الترتيب المقترح:</b>'+(nightOn(g.id)?[['rev','المراجعة','#'+g.id+'-rev'],['sim','المحاكاة / النموذج المؤقّت','#'+g.id+'-sim'],['ans','نموذج الإجابة','#'+g.id+'-ans']].map(([k,t,h])=>`<a href="${h}">${t}</a>`).join('←'):[['eps','الحلقات'],['rev','المراجعة'],['exam','الاختبار'],['ans','نموذج الإجابة']].map(([k,t])=>{const x=g.s.find(y=>y.k===k);return x?`<a href="#${g.id}-${x.a[0][0]}">${t}</a>`:''}).filter(Boolean).join('←'));
+ $('flow').style.display='';$('flow').innerHTML='<b>الترتيب المقترح:</b>'+(nightOn(g.id)?[['rev','المراجعة','#'+g.id+'-rev'],['sim','المحاكاة / النموذج المؤقّت','#'+g.id+'-sim'],['ans','نموذج الإجابة','#'+g.id+'-ans']].map(([k,t,h])=>`<a href="${h}">${t}</a>`).join('←'):[['eps','الحلقات'],['rev','المراجعة'],['exam','الاختبار'],['ans','نموذج الإجابة']].map(([k,t])=>{const x=g.s.find(y=>y.k===k);return x?`<a href="#${g.id}-${x.a[0][0]}">${t}</a>`:''}).filter(Boolean).join('←'));
  if(g.id==='s11'&&!window.__pf11){window.__pf11=1;['s11/index.html','s11/hall.html?key'].forEach(u=>{const l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.append(l);});}
  $('others').innerHTML=G.filter(x=>x!==g).map(x=>`<a href="#${x.id}" style="--c:${x.hex}"><i></i>${x.name}</a>`).join('');
+ termBar(g,term);
  shareUrl=SITE+PAGE[g.id]+'/';
  $('gWa').href=waLink('📘 رياضيات '+g.name+' – أ. فهيم اليوسفي\nحلقات ومراجعة واختبارات تجريبية محلولة:',shareUrl);
 }
+
+function termBar(g,term){let tb=$('tsw');if(!TERMS[g.id]||!term){if(tb)tb.remove();return}
+ if(!tb){tb=document.createElement('nav');tb.id='tsw';tb.className='tsw';tb.setAttribute('aria-label','الفصل الدراسي');$('secs').before(tb)}
+ tb.style.setProperty('--c',g.hex);tb.innerHTML=TERMS[g.id].map((t,i)=>`<a href="#${g.id}-t${i+1}"${i+1===term?' aria-current="page"':''}>${t}</a>`).join('')}
+function ghHead(g,units,txt){const gh=$('gh');gh.style.setProperty('--c',g.hex);
+ gh.innerHTML=`<span class="gi" aria-hidden="true">${IC[g.id]}</span><div><h1>${g.name}</h1><p>${txt||g.d}</p>${units?`<ul class="units">${g.units.map((u,i)=>`<li><a href="#${g.id}-u${i+1}">${u}</a></li>`).join('')}</ul>`:''}</div>`;}
+function commonTail(g){$('night').hidden=true;$('night').innerHTML='';$('flow').style.display='none';
+ $('others').innerHTML=G.filter(x=>x!==g).map(x=>`<a href="#${x.id}" style="--c:${x.hex}"><i></i>${x.name}</a>`).join('');
+ shareUrl=SITE+PAGE[g.id]+'/';$('gWa').href=waLink('📘 رياضيات '+g.name+' – أ. فهيم اليوسفي\nحلقات ومراجعة واختبارات تجريبية محلولة:',shareUrl);}
+function renderTerms(g){$('crG').textContent=g.name;ghHead(g,false,'اختر الفصل الدراسي: الفصل الأول بكل محتواه، والفصل الثاني يُضاف محتواه تباعًا.');termBar(g,0);
+ const T=TERMS[g.id],ic=['<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M10.5 14.5l1.5-1v5"/></svg>','<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M10 14a2 2 0 0 1 4 0c0 1.5-4 2.5-4 4.5h4"/></svg>'];
+ const d=[`${g.s.length} أقسام: ${g.s.map(x=>SEC[x.k]).join('، ')}.`,'الأقسام نفسها، ويُضاف محتواها تباعًا.'];
+ $('secs').innerHTML=T.map((t,i)=>`<article class="sc" style="--c:${g.hex}" data-href="#${g.id}-t${i+1}"><div class="hd"><span class="ix" aria-hidden="true">${ic[i]}</span><div><span class="lb">${i+1} · ${g.name}</span><h3><a href="#${g.id}-t${i+1}">${t}</a></h3></div></div><p>${d[i]}</p><div class="acts"><a class="act${i?' ghost':''}" href="#${g.id}-t${i+1}">افتح ${t.replace('الدراسي ','')}</a></div></article>`).join('');
+ commonTail(g);}
+function renderEmptyTerm(g){ghHead(g,false,'الفصل الدراسي الثاني: الأقسام جاهزة، ويُضاف محتواها تباعًا.');termBar(g,2);
+ $('secs').innerHTML=g.s.map((s,i)=>`<article class="sc empty" style="--c:${g.hex}"><div class="hd"><span class="ix" aria-hidden="true">${SI[s.k]}</span><div><span class="lb">${i+1} · ${SEC[s.k]}</span><h3>${s.t}</h3></div></div><p>لم تُضف ملفات هذا القسم بعد.</p><div class="acts"><span class="act soon">قريبًا</span></div></article>`).join('');
+ commonTail(g);}
 
 /* viewer */
 let cur=null;
@@ -505,7 +531,7 @@ function openV(key){
  const vw=$('vw');vw.style.setProperty('--vc',g.hex);
  $('vS').textContent=g.name+' ‹ '+SEC[s.k];
  $('vT').textContent=/^(ابدأ المشاهدة|افتح المراجعة|ابدأ الاختبار|عرض نموذج الإجابة|افتح البنود المحلولة)$/.test(a[1])?s.t:s.t+' – '+a[1];
- $('vBackT').textContent=g.name;
+ $('vBackT').textContent=TERMS[g.id]?g.name+' – الفصل الأول':g.name;
  $('vTabs').innerHTML=g.s.map(x=>`<a href="#${g.id}-${x.a[0][0]}"${x===s?' aria-current="page"':''}>${SEC[x.k]}</a>`).join('');
  LS.set({k:key,t:Date.now()});
  if(cur!==key){cur=key;const box=$('vBox');box.querySelector('iframe')?.remove();
@@ -516,8 +542,8 @@ function openV(key){
  vw.classList.add('on');document.body.style.overflow='hidden';
 }
 function closeV(){$('vw').classList.remove('on');document.body.style.overflow=''}
-$('vBack').addEventListener('click',()=>{const v=VK[cur];location.hash=v?v.g.id:''});
-$('vw').addEventListener('click',e=>{const a=e.target.closest('#vTabs a,#vBack');if(!a)return;try{const w=$('vBox').querySelector('iframe').contentWindow;if(w.S11BUSY&&w.S11BUSY()){e.preventDefault();e.stopImmediatePropagation();w.S11ASK(()=>{if(a.id==='vBack'){const v=VK[cur];location.hash=v?v.g.id:''}else location.hash=a.getAttribute('href').slice(1)})}}catch(x){}},true);
+$('vBack').addEventListener('click',()=>{const v=VK[cur];location.hash=v?backOf(v.g):''});
+$('vw').addEventListener('click',e=>{const a=e.target.closest('#vTabs a,#vBack');if(!a)return;try{const w=$('vBox').querySelector('iframe').contentWindow;if(w.S11BUSY&&w.S11BUSY()){e.preventDefault();e.stopImmediatePropagation();w.S11ASK(()=>{if(a.id==='vBack'){const v=VK[cur];location.hash=v?backOf(v.g):''}else location.hash=a.getAttribute('href').slice(1)})}}catch(x){}},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('vw').classList.contains('on'))$('vBack').click()});
 
 /* router */
@@ -527,7 +553,8 @@ function mark(id){document.querySelectorAll('#pills a').forEach(a=>a.toggleAttri
 function route(){
  const h=decodeURIComponent(location.hash.slice(1));
  if(h==='cards'){closeV();show('home');mark('');return}
- if(VK[h]){const v=VK[h];renderGrade(v.g);show('grade');mark(v.g.id);openV(h);document.title=v.s.t+' – '+v.g.name+' | بوابة الرياضيات';return}
+ {const m=h.match(/^([a-z0-9]+)-t([12])$/);if(m&&TERMS[m[1]]&&byId[m[1]]){const g=byId[m[1]],t=+m[2];closeV();renderGrade(g,t);show('grade');mark(g.id);document.title=TERMS[g.id][t-1]+' – '+g.name+' | بوابة الرياضيات';return}}
+ if(VK[h]){const v=VK[h];renderGrade(v.g,TERMS[v.g.id]?1:undefined);show('grade');mark(v.g.id);openV(h);document.title=v.s.t+' – '+v.g.name+' | بوابة الرياضيات';return}
  closeV();
  const g=byId[h];
  if(g){renderGrade(g);show('grade');mark(g.id);document.title='رياضيات '+g.name+' | بوابة الرياضيات – أ. فهيم اليوسفي';return}
