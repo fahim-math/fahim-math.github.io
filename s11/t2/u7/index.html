@@ -66,12 +66,12 @@ button{font:inherit;cursor:pointer}
 .ps.h .x,.ps.g .x{direction:ltr;text-align:center}.ps.t .katex,.ps.box .katex{white-space:nowrap}.ps.m .x{direction:ltr;text-align:center;font-size:clamp(16px,2vw,20px);line-height:2.1}
 .ps.t .x,.ps.box .x{direction:rtl;text-align:right;font-size:clamp(15px,1.8vw,17px);font-weight:700;line-height:2.1}
 .ps.box .x{display:inline-block;max-width:100%;border:2px solid var(--ok);background:#effaf2;border-radius:12px;padding:3px 12px}
-.ps.add .x::after{content:"شرح المعلم";font:700 10.5px Cairo;color:#6b7a91;background:#eef2f7;border-radius:6px;padding:1px 6px;margin-inline-start:8px;vertical-align:middle}
+.ps.m.add .x::after,.st.m.add .x::after{display:table;margin:0 auto}.ps.add .x::after{content:"شرح المعلم";font:700 10.5px Cairo;color:#6b7a91;background:#eef2f7;border-radius:6px;padding:1px 6px;margin-inline-start:8px;vertical-align:middle}
 .ps.fin{background:linear-gradient(90deg,rgba(242,207,115,0),rgba(242,207,115,.22) 30%,rgba(242,207,115,.22) 70%,rgba(242,207,115,0));padding-top:16px;margin-top:6px}
 .pstamp{position:absolute;inset-inline-end:6px;top:-6px;background:var(--gold);color:#0b1d36;font:800 12px Cairo;border-radius:8px;padding:2px 9px;transform:rotate(-4deg)}
 .ps .gr{max-width:620px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.ps.sh{animation:none}}@media(max-width:420px){.th{padding:12px 10px 10px}.ps{padding:3px 2px}.ps.m .x{font-size:15px}}
-.th .wt{margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--teal);font-weight:800;font-size:14px}
+.sg{white-space:nowrap}.x.brk .sg{display:block;margin:3px 0}.c2{white-space:nowrap}.x.brk2 .c2{display:block}.st.t .x,.st.box .x,.ps.t .x,.ps.box .x,.st.m .x,.ps.m .x{white-space:nowrap}.th .wt{margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--teal);font-weight:800;font-size:14px}
 .th.seen .no{background:var(--ok)}
 .th.seen .sn::before{content:"✓ شاهدته  ";color:var(--ok);font-weight:700}
 /* ===== player ===== */
@@ -129,7 +129,7 @@ button{font:inherit;cursor:pointer}
 .st .pt{display:block;font-weight:800;color:var(--teal);font-size:15px;margin:6px 0 2px;text-align:right}
 .st.m .x{direction:ltr;text-align:center;font-size:clamp(17px,2.2vw,22px);line-height:2.1}
 .st.t .x,.st.box .x{direction:rtl;text-align:right;font-size:clamp(15px,1.9vw,19px);font-weight:700;line-height:2.1}
-.st.box .x{display:inline-block;border:2px solid var(--ok);background:#effaf2;border-radius:12px;padding:4px 14px}
+.st.box .x{display:inline-block;max-width:100%;box-sizing:border-box;border:2px solid var(--ok);background:#effaf2;border-radius:12px;padding:4px 14px}
 .st.box{text-align:right}
 .st .ink{display:inline-block;max-width:100%;clip-path:inset(0 0 0 100%);transition:none}
 .st.m .ink,.st.h .ink,.st.g .ink{clip-path:inset(0 100% 0 0)}
@@ -248,6 +248,11 @@ let dia='fu';try{dia=localStorage.getItem(KEY)==='kw'?'kw':'fu'}catch(e){}
 let seen={};try{seen=JSON.parse(localStorage.getItem(SEEN)||'{}')}catch(e){}
 const TY={essay:'سؤال مقالي',tf:'صواب أو خطأ',mc:'اختيار من متعدد'};
 function km(s){if(!window.katex)return s;return s.replace(/\\\((.+?)\\\)/g,(m,x)=>{try{return katex.renderToString(x,{throwOnError:false})}catch(e){return x}})}
+function spl(s,isB){const o=[];let cur='',i=0;const push=()=>{if(cur.trim())o.push(cur.trim());cur='';};while(i<s.length){if(s.startsWith('\\(',i)){const j=s.indexOf('\\)',i);const e=j<0?s.length:j+2;const tk=s.slice(i,e);if(!isB&&/^\\\(\s*\\therefore/.test(tk)&&cur.trim())push();cur+=tk;i=e;continue;}const c=s[i];cur+=c;i++;if(isB?c==='،':(c===':'&&s[i]===' '))push();}push();return o}
+function lns(s){const a=spl(s,1);const f=t=>{const b=spl(t,0);return b.length>1?b.map(u=>`<span class="c2">${km(u)}</span>`).join(' '):km(t)};if(a.length<2&&spl(s,0).length<2)return km(s);return a.map(t=>`<span class="sg">${f(t)}</span>`).join(' ')}
+function fit(x){if(!x)return;x.classList.remove('brk','brk2');x.style.fontSize='';const w=()=>Math.max(x.scrollWidth,...[...x.children].map(c=>c.scrollWidth));if(x.clientWidth<20)return;if(w()<=x.clientWidth+1)return;if(x.querySelector('.sg')){x.classList.add('brk');if(w()<=x.clientWidth+1)return;}if(x.querySelector('.c2')){x.classList.add('brk2');if(w()<=x.clientWidth+1)return;}const f=parseFloat(getComputedStyle(x).fontSize),r=Math.max(.6,(x.clientWidth-2)/w());x.style.fontSize=(f*r).toFixed(1)+'px';}
+function fitAll(r){(r||document).querySelectorAll('.ps.sh .x, #sb .st .x').forEach(fit)}
+let _ft;addEventListener('resize',()=>{clearTimeout(_ft);_ft=setTimeout(()=>fitAll(),150)});
 function kd(x){if(!window.katex)return x;try{return katex.renderToString(x,{throwOnError:false,displayMode:false})}catch(e){return x}}
 function setDia(d){dia=d;try{localStorage.setItem(KEY,d)}catch(e){}document.querySelectorAll('[data-dl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dl===d))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b)return;const was=dia;setDia(b.dataset.dl);if(P.open&&was!==dia)P.redo()});
@@ -257,7 +262,7 @@ function index(){const ess=D.Q.filter(q=>q.kind==='essay'),obj=D.Q.filter(q=>q.k
  const card=q=>{const i=D.Q.indexOf(q);return `<div class="th${seen[q.n]?' seen':''}" data-i="${i}"><span class="hd"><span class="no">${q.n}</span><span class="ty">${TY[q.kind]}</span><span class="sn">${q.steps.length} خطوات</span></span><span class="qq">${km(q.q)}</span><div class="pap"></div><div class="acts"><button class="a1" data-rv="next">اكشف الخطوة التالية</button><button class="a2" data-rv="all">الحل كاملًا</button><button class="a3" data-go="${i}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5l11 6.5-11 6.5z" fill="currentColor"/></svg>شاهد الحل</button></div></div>`};
  $('idx').innerHTML=D.B.map(([b,t])=>{const e=D.Q.filter(q=>q.b===b&&q.kind==='essay'),o=D.Q.filter(q=>q.b===b&&q.kind!=='essay');return `<h2 class="bh" id="b${b}"><span>البند <bdi dir="ltr">${b}</bdi></span>${t}</h2>`+(e.length?`<div class="sec">أسئلة المقال<i></i></div><div class="grid">${e.map(card).join('')}</div>`:'')+(o.length?`<div class="sec">البنود الموضوعية<i></i></div><div class="grid">${o.map(card).join('')}</div>`:'')}).join('');}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){P.start(+b.dataset.go,false);}});
-function paper(q){const L=q.steps.length-1;return `${q.fig?`<div class="qfig">${q.fig}</div>`:''}${q.opts?`<div class="pops">${q.opts.map((o,j)=>`<span class="pop" data-o="${j}"><b>${'abcd'[j]}</b>${q.kind==='tf'?o:kd(o)}</span>`).join('')}</div>`:''}${(q.note||[]).map(t=>`<div class="nt">◆ ${km(t)}</div>`).join('')}<div class="phl">✎ ${q.kind==='essay'?'الحل':'التوضيح'}</div>${q.steps.map((st,j)=>`<div class="ps ${st.k}${st.add?' add':''}${j===L?' fin':''}">${st.p?`<span class="pt">${st.p}</span>`:''}<div class="x">${st.k==='m'?kd(st.x):km(st.x)}</div>${j===L?`<span class="pstamp">${q.kind==='essay'?'الإجابة النهائية':'الإجابة: '+'abcd'[q.ans]}</span>`:''}</div>`).join('')}`}
+function paper(q){const L=q.steps.length-1;return `${q.fig?`<div class="qfig">${q.fig}</div>`:''}${q.opts?`<div class="pops">${q.opts.map((o,j)=>`<span class="pop" data-o="${j}"><b>${'abcd'[j]}</b>${q.kind==='tf'?o:kd(o)}</span>`).join('')}</div>`:''}${(q.note||[]).map(t=>`<div class="nt">◆ ${km(t)}</div>`).join('')}<div class="phl">✎ ${q.kind==='essay'?'الحل':'التوضيح'}</div>${q.steps.map((st,j)=>`<div class="ps ${st.k}${st.add?' add':''}${j===L?' fin':''}">${st.p?`<span class="pt">${st.p}</span>`:''}<div class="x">${st.k==='m'?kd(st.x):(st.k==='t'||st.k==='box')?lns(st.x):km(st.x)}</div>${j===L?`<span class="pstamp">${q.kind==='essay'?'الإجابة النهائية':'الإجابة: '+'abcd'[q.ans]}</span>`:''}</div>`).join('')}`}
 function rvUI(c){const q=D.Q[+c.dataset.i],n=c.querySelectorAll('.ps.sh').length,N=q.steps.length,a1=c.querySelector('.a1'),a2=c.querySelector('.a2');
  a1.disabled=n>=N;a1.textContent=n>=N?'اكتمل الحل ✓':(n?`اكشف الخطوة التالية (${n+1} من ${N})`:'اكشف الخطوة التالية');a2.textContent=n>=N?'أخفِ الحل':'الحل كاملًا';a2.dataset.rv=n>=N?'hide':'all';
  if(n>=N&&q.opts){const o=c.querySelector(`.pop[data-o="${q.ans}"]`);if(o)o.classList.add('ok');}}
@@ -266,7 +271,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(!
  if(!pp.innerHTML){pp.innerHTML=paper(q);c.classList.add('open');}
  const all=[...pp.querySelectorAll('.ps')];let last=null;
  if(m==='all')all.forEach(x=>{if(!x.classList.contains('sh')){x.classList.add('sh');last=x;}});else{last=all.find(x=>!x.classList.contains('sh'));if(last)last.classList.add('sh');}
- rvUI(c);if(last)setTimeout(()=>last.scrollIntoView({block:'nearest',behavior:'smooth'}),60);});
+ fitAll(c);rvUI(c);if(last)setTimeout(()=>last.scrollIntoView({block:'nearest',behavior:'smooth'}),60);});
 $('playAll').onclick=()=>P.start(0,true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bj]');if(b){const h=document.getElementById('b'+b.dataset.bj);if(h)h.scrollIntoView({behavior:'smooth'});}});
 /* ---------- audio ---------- */
@@ -285,8 +290,9 @@ const P={open:false,i:0,k:-1,auto:false,playing:false,spd:1,cc:true,tok:0,
  load(i,first){this.stop();this.i=i;this.k=-1;this.qdone=false;const q=D.Q[i],sl=$('sl');
   const ops=q.opts?`<div class="ops${q.kind==='tf'?' two':(q.opts.some(o=>o.length>26)?' long':'')}">${q.opts.map((o,j)=>`<div class="op" data-o="${j}"><span class="l">${'abcd'[j]}</span><span>${q.kind==='tf'?o:kd(o)}</span></div>`).join('')}</div>`:'';
   sl.innerHTML=`<div class="sq" id="sq"><div class="r"><span class="no">${q.n}</span><div class="qt">${km(q.q)}</div>${q.fig?`<div class="qfig">${q.fig}</div>`:''}</div><div class="bd">${q.src.map(s=>`<span class="${/المراجعة/.test(s)?'fr':''}">${s}</span>`).join('')}</div>${ops}${(q.note||[]).map(t=>`<div class="nt">◆ ${km(t)}</div>`).join('')}</div>
-  <div class="sb" id="sb"><div class="hl">✎ ${q.kind==='essay'?'الحل':'التوضيح'}</div>${q.steps.map((s,j)=>`<div class="st ${s.k}${s.add?' add':''}${j===q.steps.length-1?' fin':''}" data-j="${j}">${s.p?`<span class="pt">${s.p}</span>`:''}<div class="x"><span class="ink">${s.k==='m'?kd(s.x):km(s.x)}</span></div>${j===q.steps.length-1?'<span class="stamp">'+(q.kind==='essay'?'الإجابة النهائية':'الإجابة: '+'abcd'[q.ans])+'</span>':''}</div>`).join('')}<svg class="pen" id="pen" viewBox="0 0 24 24"><path d="M3 21l3.5-1 11-11-2.5-2.5-11 11z" fill="#F2CF73" stroke="#7a5a12" stroke-width="1"/><path d="M14.5 6.5l2.5 2.5 2-2a1.8 1.8 0 0 0-2.5-2.5z" fill="#13233f"/><circle cx="3.6" cy="20.4" r="1.4" fill="#13233f"/></svg></div>`;
+  <div class="sb" id="sb"><div class="hl">✎ ${q.kind==='essay'?'الحل':'التوضيح'}</div>${q.steps.map((s,j)=>`<div class="st ${s.k}${s.add?' add':''}${j===q.steps.length-1?' fin':''}" data-j="${j}">${s.p?`<span class="pt">${s.p}</span>`:''}<div class="x"><span class="ink">${s.k==='m'?kd(s.x):(s.k==='t'||s.k==='box')?lns(s.x):km(s.x)}</span></div>${j===q.steps.length-1?'<span class="stamp">'+(q.kind==='essay'?'الإجابة النهائية':'الإجابة: '+'abcd'[q.ans])+'</span>':''}</div>`).join('')}<svg class="pen" id="pen" viewBox="0 0 24 24"><path d="M3 21l3.5-1 11-11-2.5-2.5-11 11z" fill="#F2CF73" stroke="#7a5a12" stroke-width="1"/><path d="M14.5 6.5l2.5 2.5 2-2a1.8 1.8 0 0 0-2.5-2.5z" fill="#13233f"/><circle cx="3.6" cy="20.4" r="1.4" fill="#13233f"/></svg></div>`;
   {const O=sl.querySelector('.ops');if(O&&!O.classList.contains('two')&&[...O.querySelectorAll('.op')].some(e=>e.scrollWidth>e.clientWidth+1))O.classList.add('long');}
+  fitAll(sl);if(document.fonts)document.fonts.ready.then(()=>fitAll(sl));
   sl.classList.remove('in','out');void sl.offsetWidth;sl.classList.add('in');
   $('pbar').innerHTML=Array.from({length:q.steps.length+1},()=>'<i><b></b></i>').join('');
   $('pSec').textContent=`التمرين ${q.n} • ${i+1} من ${D.Q.length}`;$('bugT').innerHTML=`الأعداد المركبة • البند <bdi dir="ltr">${q.b}</bdi>`;
