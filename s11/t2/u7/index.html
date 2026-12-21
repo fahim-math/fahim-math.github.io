@@ -89,7 +89,7 @@ button{font:inherit;cursor:pointer}
 .op{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #cfe2e0;border-radius:12px;padding:6px 10px;min-height:44px;font-weight:700;transition:all .35s}
 .ops.two .op{direction:rtl}
 .ops.long{grid-template-columns:repeat(2,minmax(0,1fr))}
-.qt .katex,.op .katex{white-space:nowrap}
+.qt .katex,.op .katex{white-space:nowrap}.st.t .katex,.st.box .katex{white-space:nowrap}@media(max-width:600px){.sq .r{flex-wrap:wrap}.sq .qfig{flex:0 0 100%;max-width:230px;margin:2px auto 0}}
 .op .l{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:700 13px "Times New Roman",serif;flex:none}
 .op.ok{background:#e4f6ea;border-color:var(--ok);box-shadow:0 0 0 4px rgba(31,143,78,.15);transform:scale(1.03)}
 .op.ok .l{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -107,7 +107,12 @@ button{font:inherit;cursor:pointer}
 .st.box .x{display:inline-block;border:2px solid var(--ok);background:#effaf2;border-radius:12px;padding:4px 14px}
 .st.box{text-align:right}
 .st .ink{display:inline-block;max-width:100%;clip-path:inset(0 0 0 100%);transition:none}
-.st.m .ink{clip-path:inset(0 100% 0 0)}
+.st.m .ink,.st.h .ink,.st.g .ink{clip-path:inset(0 100% 0 0)}
+.st.h .x,.st.g .x{direction:ltr;text-align:center}
+.st.g .ink{width:min(100%,620px)}
+.gr{width:100%;height:auto;display:block}.st.fin .gr{margin-top:26px}.gr .gt{font:700 16px "Times New Roman",serif;fill:#3a4a63;paint-order:stroke;stroke:#fbfdff;stroke-width:4px;stroke-linejoin:round}.gr .gl{font:italic 700 14px "Times New Roman",serif;fill:#13233f}
+.vt{border-collapse:collapse;margin:4px auto;font-size:clamp(14px,1.9vw,18px);background:#fff}.vt td,.vt th{border:1.5px solid #2f5bd3;padding:4px 10px;min-width:42px;text-align:center}.vt th{background:#eaf1ff;font-weight:400}.vt th.yy{background:#fff8e4}
+.qfig{direction:ltr;flex:none;width:clamp(120px,24vw,230px);align-self:center}.qfig svg{width:100%;height:auto;display:block}.tri .tv{font:700 17px "Times New Roman",serif;fill:#13233f}.tri .ta{font:700 14px "Times New Roman",serif;fill:#a3431f}.tri .ts{font:italic 700 14px "Times New Roman",serif;fill:#13233f}
 .st.done .ink{clip-path:inset(0 0 0 0)!important}
 .st .ink.run{transition:clip-path var(--d,900ms) cubic-bezier(.45,.05,.3,1)}
 .st .ink.run.go{clip-path:inset(0 0 0 0)}
@@ -224,7 +229,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!
 setDia(dia);
 /* ---------- index ---------- */
 function index(){const ess=D.Q.filter(q=>q.kind==='essay'),obj=D.Q.filter(q=>q.kind!=='essay');
- const card=q=>`<button class="th${seen[q.n]?' seen':''}" data-go="${q.n-1}"><span class="hd"><span class="no">${q.n}</span><span class="ty">${TY[q.kind]}</span><span class="sn">${q.steps.length} خطوات</span></span><span class="qq">${km(q.q)}</span><span class="wt">▶ شاهد الحل</span></button>`;
+ const card=q=>`<button class="th${seen[q.n]?' seen':''}" data-go="${D.Q.indexOf(q)}"><span class="hd"><span class="no">${q.n}</span><span class="ty">${TY[q.kind]}</span><span class="sn">${q.steps.length} خطوات</span></span><span class="qq">${km(q.q)}</span><span class="wt">▶ شاهد الحل</span></button>`;
  $('idx').innerHTML=D.B.map(([b,t])=>{const e=D.Q.filter(q=>q.b===b&&q.kind==='essay'),o=D.Q.filter(q=>q.b===b&&q.kind!=='essay');return `<h2 class="bh" id="b${b}"><span>البند <bdi dir="ltr">${b}</bdi></span>${t}</h2>`+(e.length?`<div class="sec">أسئلة المقال<i></i></div><div class="grid">${e.map(card).join('')}</div>`:'')+(o.length?`<div class="sec">البنود الموضوعية<i></i></div><div class="grid">${o.map(card).join('')}</div>`:'')}).join('');}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){P.start(+b.dataset.go,false);}});
 $('playAll').onclick=()=>P.start(0,true);
@@ -241,15 +246,15 @@ const SP=[1,1.25,1.5,.75];
 const P={open:false,i:0,k:-1,auto:false,playing:false,spd:1,cc:true,tok:0,
  start(i,auto){this.auto=auto;this.open=true;$('pl').classList.add('on');document.documentElement.style.overflow='hidden';meter();try{au.src=this.src(D.Q[i],0);au.load()}catch(e){}this.load(i,true);this.play();},
  close(){this.open=false;this.stop();$('pl').classList.remove('on');document.documentElement.style.overflow='';index();},
- src(q,j){return D.A[dia][q.n-1][j]+'?v='+V},
+ src(q,j){return D.A[dia][D.Q.indexOf(q)][j]+'?v='+V},
  load(i,first){this.stop();this.i=i;this.k=-1;this.qdone=false;const q=D.Q[i],sl=$('sl');
   const ops=q.opts?`<div class="ops${q.kind==='tf'?' two':(q.opts.some(o=>o.length>26)?' long':'')}">${q.opts.map((o,j)=>`<div class="op" data-o="${j}"><span class="l">${'abcd'[j]}</span><span>${q.kind==='tf'?o:kd(o)}</span></div>`).join('')}</div>`:'';
-  sl.innerHTML=`<div class="sq" id="sq"><div class="r"><span class="no">${q.n}</span><div class="qt">${km(q.q)}</div></div><div class="bd">${q.src.map(s=>`<span class="${/المراجعة/.test(s)?'fr':''}">${s}</span>`).join('')}</div>${ops}${(q.note||[]).map(t=>`<div class="nt">◆ ${km(t)}</div>`).join('')}</div>
+  sl.innerHTML=`<div class="sq" id="sq"><div class="r"><span class="no">${q.n}</span><div class="qt">${km(q.q)}</div>${q.fig?`<div class="qfig">${q.fig}</div>`:''}</div><div class="bd">${q.src.map(s=>`<span class="${/المراجعة/.test(s)?'fr':''}">${s}</span>`).join('')}</div>${ops}${(q.note||[]).map(t=>`<div class="nt">◆ ${km(t)}</div>`).join('')}</div>
   <div class="sb" id="sb"><div class="hl">✎ ${q.kind==='essay'?'الحل':'التوضيح'}</div>${q.steps.map((s,j)=>`<div class="st ${s.k}${s.add?' add':''}${j===q.steps.length-1?' fin':''}" data-j="${j}">${s.p?`<span class="pt">${s.p}</span>`:''}<div class="x"><span class="ink">${s.k==='m'?kd(s.x):km(s.x)}</span></div>${j===q.steps.length-1?'<span class="stamp">'+(q.kind==='essay'?'الإجابة النهائية':'الإجابة: '+'abcd'[q.ans])+'</span>':''}</div>`).join('')}<svg class="pen" id="pen" viewBox="0 0 24 24"><path d="M3 21l3.5-1 11-11-2.5-2.5-11 11z" fill="#F2CF73" stroke="#7a5a12" stroke-width="1"/><path d="M14.5 6.5l2.5 2.5 2-2a1.8 1.8 0 0 0-2.5-2.5z" fill="#13233f"/><circle cx="3.6" cy="20.4" r="1.4" fill="#13233f"/></svg></div>`;
   {const O=sl.querySelector('.ops');if(O&&!O.classList.contains('two')&&[...O.querySelectorAll('.op')].some(e=>e.scrollWidth>e.clientWidth+1))O.classList.add('long');}
   sl.classList.remove('in','out');void sl.offsetWidth;sl.classList.add('in');
   $('pbar').innerHTML=Array.from({length:q.steps.length+1},()=>'<i><b></b></i>').join('');
-  $('pSec').textContent=`التمرين ${q.n} من ${D.Q[D.Q.length-1].n}`;$('bugT').innerHTML=`الأعداد المركبة • البند <bdi dir="ltr">${q.b}</bdi>`;
+  $('pSec').textContent=`التمرين ${q.n} • ${i+1} من ${D.Q.length}`;$('bugT').innerHTML=`الأعداد المركبة • البند <bdi dir="ltr">${q.b}</bdi>`;
   $('lstG').innerHTML=D.Q.map((x,j)=>`<button class="${j===i?'cur':''}" data-li="${j}">${x.n}</button>`).join('');
   if(!first){const t=document.createElement('div');t.className='card tt';t.innerHTML=`<div class="in"><div class="k">${TY[q.kind]}</div><div class="big">التمرين ${q.n}</div></div>`;$('sl').parentNode.appendChild(t);setTimeout(()=>t.remove(),1900);}
   this.ui();},
@@ -278,7 +283,7 @@ const P={open:false,i:0,k:-1,auto:false,playing:false,spd:1,cc:true,tok:0,
  show(j,anim){const q=D.Q[this.i],E=this.steps();this.k=j;$('sb').classList.add('go');
   E.forEach((e,x)=>{e.classList.toggle('sh',x<=j);e.classList.toggle('cur',x===j);e.classList.toggle('past',x<j);if(x<j)e.classList.add('done');if(x>j){e.classList.remove('done','flash');const k=e.querySelector('.ink');k.classList.remove('run','go');}});
   const e=E[j];const ink=e.querySelector('.ink');this.inkEnd=0;
-  if(anim){e.classList.remove('done');ink.classList.remove('run','go');void ink.offsetWidth;const w=ink.getBoundingClientRect().width;const d=Math.min(2200,Math.max(650,w*4.2))/this.spd;ink.style.setProperty('--d',d+'ms');ink.classList.add('run');requestAnimationFrame(()=>ink.classList.add('go'));this.inkEnd=Date.now()+d;this.pen(e,ink,d);}
+  if(anim){e.classList.remove('done');ink.classList.remove('run','go');void ink.offsetWidth;const w=ink.getBoundingClientRect().width;const d=(e.classList.contains('g')?3600:Math.min(2200,Math.max(650,w*4.2)))/this.spd;ink.style.setProperty('--d',d+'ms');ink.classList.add('run');requestAnimationFrame(()=>ink.classList.add('go'));this.inkEnd=Date.now()+d;this.pen(e,ink,d);}
   else e.classList.add('done');
   if(j===q.steps.length-1){setTimeout(()=>{if(this.k===j){e.classList.add('flash');chime();if(q.opts)this.mark(q.ans);}},anim?this.inkEnd-Date.now()+150:0);}
   else if(q.opts)this.mark(-1);
@@ -311,7 +316,7 @@ $('bLst').onclick=()=>$('lst').classList.toggle('on');
 $('lst').addEventListener('click',e=>{const b=e.target.closest('[data-li]');if(b){$('lst').classList.remove('on');P.go(+b.dataset.li);}else if(e.target.id==='lst')$('lst').classList.remove('on');});
 addEventListener('keydown',e=>{if(!P.open)return;if(e.key===' '){e.preventDefault();$('bPP').click()}else if(e.key==='ArrowLeft')P.stepFwd();else if(e.key==='ArrowRight')P.stepBack();else if(e.key==='Escape')P.close();});
 if(parent!==window)document.querySelector('.hero .tp .btn').style.display='none';
-const boot=()=>{index();const m=location.hash.match(/^#q(\d+)$/);if(m){const i=+m[1]-1;if(D.Q[i])setTimeout(()=>{index()},0);}};
+const boot=()=>{index();const m=location.hash.match(/^#q(\d+)$/);if(m){const i=D.Q.findIndex(x=>x.n==+m[1]);if(D.Q[i])setTimeout(()=>{index()},0);}};
 if(window.katex)boot();else addEventListener('load',boot);
 window.__P=P;loop();
 })();

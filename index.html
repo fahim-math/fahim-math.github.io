@@ -489,7 +489,7 @@ const nightOn=id=>!!(NB[id]&&NB[id].d&&Date.now()<Date.parse(NB[id].d));
 const TERMS={s11:['الفصل الدراسي الأول','الفصل الدراسي الثاني']};
 const backOf=(g,v)=>TERMS[g.id]?g.id+(v&&v.t2?'-t2':'-t1'):g.id;
 /* semester-2 content (each item opens in the viewer; deep link #<key>) */
-const T2={s11:[{k:'rev',key:'s11-t2u7',t:'مراجعة الوحدة السابعة: الأعداد المركبة',u:'s11/t2/u7/index.html',d:'الوحدة كاملة (7-1 ، 7-2 ، 7-3): 57 تمرينًا، كل تمرين في شريحة، والحل يُكتب خطوة خطوة بصوت الأستاذ (فصحى أو كويتي).'}]};
+const T2={s11:[{k:'rev',key:'s11-t2u7',t:'مراجعة الوحدة السابعة: الأعداد المركبة',u:'s11/t2/u7/index.html',d:'الوحدة كاملة (7-1 ، 7-2 ، 7-3): 57 تمرينًا، كل تمرين في شريحة، والحل يُكتب خطوة خطوة بصوت الأستاذ (فصحى أو كويتي).'},{k:'rev',key:'s11-t2u8',t:'مراجعة الوحدة الثامنة: حساب المثلثات',u:'s11/t2/u8/index.html',d:'الوحدة كاملة (8-1 ، 8-3 ، 8-4 ، 8-5): 54 تمرينًا، كل تمرين في شريحة، مع الرسوم البيانية والأشكال، والحل يُكتب خطوة خطوة بصوت الأستاذ (فصحى أو كويتي).'}]};
 Object.keys(T2).forEach(id=>{const g=G.find(x=>x.id===id);if(!g)return;T2[id].forEach(it=>{const sec=g.s.find(x=>x.k===it.k);VK[it.key]={g,s:Object.assign({},sec,{t:it.t}),a:[it.key.slice(id.length+1),it.t,it.u],t2:1};});});
 function renderGrade(g,term){try{window.__hitGrade&&__hitGrade(g.id)}catch(e){}
  if(TERMS[g.id]&&!term){renderTerms(g);return}
