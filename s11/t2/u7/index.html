@@ -46,6 +46,31 @@ button{font:inherit;cursor:pointer}
 .th .ty{font-size:12.5px;font-weight:700;color:var(--teal);background:var(--teal2);border-radius:999px;padding:2px 10px}
 .th .sn{margin-inline-start:auto;font-size:12px;color:var(--mute)}
 .th .qq{font-size:15px;line-height:1.9;max-height:7.2em;overflow:hidden;font-weight:600}
+.th.open{grid-column:1/-1;transform:none!important}.th.open .qq{max-height:none;font-size:16px}.th .qq .katex{white-space:nowrap}
+.th .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:7px;padding-top:4px}
+.th .acts button{font:800 13px Cairo,sans-serif;border-radius:999px;padding:7px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;line-height:1.2}
+.th .a1{background:var(--teal);color:#fff;border:1px solid var(--teal)}.th .a1:disabled{background:#e9f6ee;color:var(--ok);border-color:#bfe3cc;cursor:default}
+.th .a2{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.th .a3{background:var(--navy);color:var(--gold2);border:1px solid var(--navy)}
+.th .acts button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.th .pap:empty{display:none}.th .pap{border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.th .pap .qfig{margin:0 auto 4px;width:min(260px,80%)}
+.pops{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:2px 0 6px}
+.pop{border:1px solid var(--line);border-radius:10px;padding:5px 10px;display:flex;align-items:center;gap:8px;font-weight:700;background:#fff}.pop b{width:22px;height:22px;border-radius:50%;border:1.5px solid #9aa6b8;display:grid;place-items:center;font:700 13px "Times New Roman",serif;flex:none}
+.pop.ok{border-color:var(--ok);background:#effaf2}.pop.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.phl{font-weight:800;color:var(--teal);font-size:14px}
+.ps{display:none;position:relative;padding:3px 8px;border-radius:10px}.ps.sh{display:block;animation:psIn .35s ease}
+@keyframes psIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ps .pt{display:block;font-weight:800;color:var(--teal);font-size:14px;margin:4px 0 0}
+.ps .x{overflow-x:auto;overflow-y:hidden}
+.ps.h .x,.ps.g .x{direction:ltr;text-align:center}.ps.t .katex,.ps.box .katex{white-space:nowrap}.ps.m .x{direction:ltr;text-align:center;font-size:clamp(16px,2vw,20px);line-height:2.1}
+.ps.t .x,.ps.box .x{direction:rtl;text-align:right;font-size:clamp(15px,1.8vw,17px);font-weight:700;line-height:2.1}
+.ps.box .x{display:inline-block;max-width:100%;border:2px solid var(--ok);background:#effaf2;border-radius:12px;padding:3px 12px}
+.ps.add .x::after{content:"شرح المعلم";font:700 10.5px Cairo;color:#6b7a91;background:#eef2f7;border-radius:6px;padding:1px 6px;margin-inline-start:8px;vertical-align:middle}
+.ps.fin{background:linear-gradient(90deg,rgba(242,207,115,0),rgba(242,207,115,.22) 30%,rgba(242,207,115,.22) 70%,rgba(242,207,115,0));padding-top:16px;margin-top:6px}
+.pstamp{position:absolute;inset-inline-end:6px;top:-6px;background:var(--gold);color:#0b1d36;font:800 12px Cairo;border-radius:8px;padding:2px 9px;transform:rotate(-4deg)}
+.ps .gr{max-width:620px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.ps.sh{animation:none}}@media(max-width:420px){.th{padding:12px 10px 10px}.ps{padding:3px 2px}.ps.m .x{font-size:15px}}
 .th .wt{margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--teal);font-weight:800;font-size:14px}
 .th.seen .no{background:var(--ok)}
 .th.seen .sn::before{content:"✓ شاهدته  ";color:var(--ok);font-weight:700}
@@ -229,9 +254,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!
 setDia(dia);
 /* ---------- index ---------- */
 function index(){const ess=D.Q.filter(q=>q.kind==='essay'),obj=D.Q.filter(q=>q.kind!=='essay');
- const card=q=>`<button class="th${seen[q.n]?' seen':''}" data-go="${D.Q.indexOf(q)}"><span class="hd"><span class="no">${q.n}</span><span class="ty">${TY[q.kind]}</span><span class="sn">${q.steps.length} خطوات</span></span><span class="qq">${km(q.q)}</span><span class="wt">▶ شاهد الحل</span></button>`;
+ const card=q=>{const i=D.Q.indexOf(q);return `<div class="th${seen[q.n]?' seen':''}" data-i="${i}"><span class="hd"><span class="no">${q.n}</span><span class="ty">${TY[q.kind]}</span><span class="sn">${q.steps.length} خطوات</span></span><span class="qq">${km(q.q)}</span><div class="pap"></div><div class="acts"><button class="a1" data-rv="next">اكشف الخطوة التالية</button><button class="a2" data-rv="all">الحل كاملًا</button><button class="a3" data-go="${i}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5l11 6.5-11 6.5z" fill="currentColor"/></svg>شاهد الحل</button></div></div>`};
  $('idx').innerHTML=D.B.map(([b,t])=>{const e=D.Q.filter(q=>q.b===b&&q.kind==='essay'),o=D.Q.filter(q=>q.b===b&&q.kind!=='essay');return `<h2 class="bh" id="b${b}"><span>البند <bdi dir="ltr">${b}</bdi></span>${t}</h2>`+(e.length?`<div class="sec">أسئلة المقال<i></i></div><div class="grid">${e.map(card).join('')}</div>`:'')+(o.length?`<div class="sec">البنود الموضوعية<i></i></div><div class="grid">${o.map(card).join('')}</div>`:'')}).join('');}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){P.start(+b.dataset.go,false);}});
+function paper(q){const L=q.steps.length-1;return `${q.fig?`<div class="qfig">${q.fig}</div>`:''}${q.opts?`<div class="pops">${q.opts.map((o,j)=>`<span class="pop" data-o="${j}"><b>${'abcd'[j]}</b>${q.kind==='tf'?o:kd(o)}</span>`).join('')}</div>`:''}${(q.note||[]).map(t=>`<div class="nt">◆ ${km(t)}</div>`).join('')}<div class="phl">✎ ${q.kind==='essay'?'الحل':'التوضيح'}</div>${q.steps.map((st,j)=>`<div class="ps ${st.k}${st.add?' add':''}${j===L?' fin':''}">${st.p?`<span class="pt">${st.p}</span>`:''}<div class="x">${st.k==='m'?kd(st.x):km(st.x)}</div>${j===L?`<span class="pstamp">${q.kind==='essay'?'الإجابة النهائية':'الإجابة: '+'abcd'[q.ans]}</span>`:''}</div>`).join('')}`}
+function rvUI(c){const q=D.Q[+c.dataset.i],n=c.querySelectorAll('.ps.sh').length,N=q.steps.length,a1=c.querySelector('.a1'),a2=c.querySelector('.a2');
+ a1.disabled=n>=N;a1.textContent=n>=N?'اكتمل الحل ✓':(n?`اكشف الخطوة التالية (${n+1} من ${N})`:'اكشف الخطوة التالية');a2.textContent=n>=N?'أخفِ الحل':'الحل كاملًا';a2.dataset.rv=n>=N?'hide':'all';
+ if(n>=N&&q.opts){const o=c.querySelector(`.pop[data-o="${q.ans}"]`);if(o)o.classList.add('ok');}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(!b)return;const c=b.closest('.th'),q=D.Q[+c.dataset.i],pp=c.querySelector('.pap'),m=b.dataset.rv;
+ if(m==='hide'){c.classList.remove('open');pp.innerHTML='';rvUI(c);c.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
+ if(!pp.innerHTML){pp.innerHTML=paper(q);c.classList.add('open');}
+ const all=[...pp.querySelectorAll('.ps')];let last=null;
+ if(m==='all')all.forEach(x=>{if(!x.classList.contains('sh')){x.classList.add('sh');last=x;}});else{last=all.find(x=>!x.classList.contains('sh'));if(last)last.classList.add('sh');}
+ rvUI(c);if(last)setTimeout(()=>last.scrollIntoView({block:'nearest',behavior:'smooth'}),60);});
 $('playAll').onclick=()=>P.start(0,true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bj]');if(b){const h=document.getElementById('b'+b.dataset.bj);if(h)h.scrollIntoView({behavior:'smooth'});}});
 /* ---------- audio ---------- */
