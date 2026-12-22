@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مغامرة القدرات – العب وتعلّم | أ. فهيم اليوسفي</title>
-<meta name="description" content="لعبة تعليمية لاختبار القدرات الأكاديمية – الرياضيات: 513 سؤالًا، عوالم ومستويات وتحديات وحلول بالخطوات.">
+<meta name="description" content="لعبة تعليمية لاختبار القدرات الأكاديمية – الرياضيات: 729 سؤالًا، عوالم ومستويات وتحديات وحلول بالخطوات.">
 <meta name="theme-color" content="#141A46">
 <link rel="icon" href="../../favicon.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -305,7 +305,7 @@ function show(){const q=cur();if(!q){finish();return}G.answered=false;G.fifty=fa
   <div class="track" aria-hidden="true"><i style="width:${G.i/G.q.length*100}%"></i></div>
   ${G.hearts?`<span class="hearts" aria-label="${G.hearts} محاولات متبقية">${'❤️'.repeat(G.hearts)}</span>`:''}
   ${G.total?'<span class="timer" id="tm"></span>':''}</div>
- <article class="qcard"><div class="qmeta"><span class="chip">${TY[q.t][0]}</span><span class="chip g">${G.label} • ${G.i+1} من ${G.q.length}</span><span class="chip g">${q.m?`النموذج ${q.m} – سؤال ${q.n}`:`${q.src} – سؤال ${q.n}`}</span>${G.combo>=2?`<span class="combo">🔥 ×${G.combo}</span>`:''}</div>
+ <article class="qcard"><div class="qmeta"><span class="chip">${TY[q.t][0]}</span><span class="chip g">${G.label} • ${G.i+1} من ${G.q.length}</span><span class="chip g">${q.m?`النموذج ${q.m} – سؤال ${q.n}`:(/^(ola|wz)-/.test(q.id)?q.src:`${q.src} – سؤال ${q.n}`)}</span>${G.combo>=2?`<span class="combo">🔥 ×${G.combo}</span>`:''}</div>
  <div class="qt">${q.Q}</div>
  <div class="opts${long?' one':''}">${q.O.map((o,k)=>`<button class="opt" data-k="${'abcd'[k]}"><span class="l">${'abcd'[k]}</span><span class="v">${o}</span></button>`).join('')}</div>
  ${G.noTools?'':`<div class="tools"><button class="tool" id="hintb">💡 تلميح</button><button class="tool" id="fifty" ${S.coins<3?'disabled':''}>✂️ احذف خيارين <span class="cost">3 🪙</span></button></div><div id="hint"></div>`}
