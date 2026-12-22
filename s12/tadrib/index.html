@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<script>(function(){try{if(window.top!==window.self&&window.top.location.hostname!==location.hostname)throw 0}catch(e){try{window.top.location.replace(location.href)}catch(x){document.documentElement.style.visibility="hidden"}}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رحلة الموضوعي – الثاني عشر علمي | أ. فهيم اليوسفي</title>
+<meta name="description" content="رحلة الموضوعي: لعبة تعليمية على 221 بندًا للصف الثاني عشر علمي – صواب وخطأ واختيار من متعدد مع الحل والسبب – إعداد أ. فهيم اليوسفي.">
+<meta name="theme-color" content="#0b1730">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1730;--ink2:#14244a;--paper:#f4f6fb;--line:#dfe4f0;--gold:#f2c14e;--gold2:#c9971c;--ok:#12a36b;--bad:#e0453a;--blue:#2563eb;--txt:#121833;--mut:#5c6788;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--txt);font:500 15px/1.6 Rubik,Tahoma,sans-serif;min-height:100vh;-webkit-user-select:none;user-select:none;
+ background-image:linear-gradient(rgba(37,99,235,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.05) 1px,transparent 1px);background-size:22px 22px}
+button{font:inherit;color:inherit;cursor:pointer}
+img{-webkit-user-drag:none;user-select:none}
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;box-shadow:0 8px 24px -12px rgba(0,0,0,.6);padding-top:env(safe-area-inset-top)}
+.bar{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:9px 12px}
+.bar h1{margin:0;font:700 18px 'Reem Kufi',Rubik,sans-serif;letter-spacing:.2px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar h1 small{display:block;font:500 11px Rubik,sans-serif;color:#aeb9d6;letter-spacing:0}
+.ib{flex:none;width:40px;height:40px;border-radius:12px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);display:grid;place-items:center;color:#fff;text-decoration:none;font-size:18px}
+.ib:focus-visible,.btn:focus-visible,.opt:focus-visible,.tile:focus-visible,.les:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.08);font:700 13px Rubik;color:#fff}
+.chip b{color:var(--gold)}
+main{max-width:820px;margin:0 auto;padding:14px 12px 90px}
+.view{display:none}.view.on{display:block;animation:vin .35s ease}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---------- home ---------- */
+.hero{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(135deg,#0b1730,#1a2f66 60%,#2453c7);color:#fff;padding:18px 18px 16px;box-shadow:0 18px 40px -22px rgba(11,23,48,.8)}
+.hero:after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;border:30px solid rgba(242,193,78,.12)}
+.hero .lv{display:flex;align-items:center;gap:12px}
+.badge{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe7a3,var(--gold) 55%,var(--gold2));color:#3b2a00;font:800 22px Rubik;box-shadow:0 0 0 4px rgba(255,255,255,.12),0 10px 20px -8px rgba(0,0,0,.6)}
+.hero h2{margin:0;font:700 22px 'Reem Kufi',Rubik}
+.hero p{margin:2px 0 0;color:#c6d0ea;font-size:13px}
+.xpbar{position:relative;height:10px;border-radius:9px;background:rgba(255,255,255,.14);margin:14px 0 6px;overflow:hidden}
+.xpbar i{position:absolute;inset:0 0 0 auto;width:0;background:linear-gradient(90deg,#ffd76e,var(--gold));border-radius:9px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.xpt{display:flex;justify-content:space-between;font-size:12px;color:#c6d0ea}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;position:relative;z-index:1}
+.stats div{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 4px;text-align:center}
+.stats b{display:block;font:800 19px Rubik;color:#fff}.stats span{font-size:11px;color:#b8c3e2}
+.sec{margin:22px 4px 10px;font:700 17px 'Reem Kufi',Rubik;color:var(--ink);display:flex;align-items:center;gap:8px}
+.sec:after{content:"";flex:1;height:1.5px;background:var(--line)}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{position:relative;text-align:right;border:0;border-radius:var(--r);padding:14px 14px 13px;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(11,23,48,.5);min-height:118px;display:flex;flex-direction:column;gap:4px;transition:transform .15s}
+.tile:active{transform:scale(.98)}
+.tile .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;color:#fff;margin-bottom:4px}
+.tile h3{margin:0;font:700 15.5px Rubik}
+.tile p{margin:0;color:var(--mut);font-size:12.5px;line-height:1.5}
+.tile .cnt{position:absolute;top:12px;left:12px;font:800 12px Rubik;background:#fde9e7;color:var(--bad);border-radius:999px;padding:2px 9px}
+.unit{background:#fff;border-radius:var(--r);margin-bottom:10px;box-shadow:0 1px 0 var(--line),0 10px 24px -20px rgba(11,23,48,.5);overflow:hidden}
+.uh{width:100%;display:flex;align-items:center;gap:10px;border:0;background:none;padding:12px 14px;text-align:right}
+.uh .num{flex:none;width:36px;height:36px;border-radius:11px;background:var(--c);color:#fff;font:800 16px Rubik;display:grid;place-items:center}
+.uh .t{flex:1}.uh .t b{display:block;font:700 15px Rubik}.uh .t span{font-size:12px;color:var(--mut)}
+.ring{--p:0;flex:none;width:42px;height:42px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#e8ebf3 0);display:grid;place-items:center}
+.ring i{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 11px Rubik;font-style:normal;color:var(--ink)}
+.ls{display:none;padding:0 10px 10px}.unit.open .ls{display:block}
+.les{width:100%;display:flex;align-items:center;gap:10px;border:0;background:#f7f8fc;border-radius:12px;padding:9px 10px;margin-top:6px;text-align:right}
+.les code{flex:none;font:800 12px Rubik;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);border-radius:8px;padding:3px 7px;direction:ltr}
+.les .nm{flex:1;font-size:13.5px;font-weight:600}
+.les .st{flex:none;font-size:13px;letter-spacing:1px;color:#cfd5e4}.les .st .on{color:var(--gold2)}
+.les .go{flex:none;font:700 12px Rubik;color:var(--mut)}
+/* ---------- play ---------- */
+.hud{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.prog{flex:1;height:9px;border-radius:9px;background:#e3e7f1;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#5b8cff);border-radius:9px;transition:width .4s}
+.hearts{font-size:16px;letter-spacing:1px}.hearts .off{filter:grayscale(1);opacity:.3}
+.score{font:800 15px Rubik;color:var(--ink);min-width:54px;text-align:left}
+.timer{--t:1;flex:none;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--blue) calc(var(--t)*360deg),#e3e7f1 0);display:grid;place-items:center}
+.timer i{width:31px;height:31px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 13px Rubik;font-style:normal}
+.timer.low{background:conic-gradient(var(--bad) calc(var(--t)*360deg),#f6dcda 0)}
+.card{background:#fff;border-radius:22px;box-shadow:0 1px 0 var(--line),0 18px 36px -26px rgba(11,23,48,.6);overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 14px 0}
+.tag{font:700 12px Rubik;border-radius:999px;padding:3px 10px;background:#eef2fb;color:var(--ink2)}
+.tag.k{background:var(--ink);color:#fff}
+.tag.u{background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.qimg{padding:8px 10px 4px}
+.qimg img,.limg img{display:block;max-width:100%;height:auto;border-radius:12px;cursor:zoom-in}
+.qimg.zm,.limg.zm{overflow-x:auto}.qimg.zm img,.limg.zm img{max-width:none;cursor:zoom-out}
+.limg{padding:0 10px 4px}
+.ask{margin:6px 14px 2px;font:700 13px Rubik;color:var(--mut)}
+.opts{display:grid;gap:9px;padding:8px 12px 14px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{position:relative;display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:9px 11px;min-height:58px;text-align:right;transition:border-color .15s,transform .1s,background .2s}
+.opt:hover{border-color:#b9c4e0}.opt:active{transform:scale(.985)}
+.opt .bub{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 15px Rubik;color:var(--ink);overflow:hidden;background:#fff}
+.opt .bub:before{content:"";position:absolute;inset:0;background:var(--ink);transform:scale(0);border-radius:50%;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.opt .bub span{position:relative;z-index:1}
+.opt.pick .bub:before{transform:scale(1)}.opt.pick .bub{color:#fff}
+.opt .val{flex:1;min-width:0;display:flex;justify-content:flex-start}
+.opt .val img{display:block;max-width:100%;height:auto;max-height:140px;mix-blend-mode:multiply}
+.qimg img,.limg img,.board img{mix-blend-mode:multiply}
+.opt .tx{font:700 17px Rubik}
+.opts.tf .opt{justify-content:center;min-height:64px}.opts.tf .opt .val{flex:none}
+.opts.lt{grid-template-columns:repeat(4,1fr)}.opts.lt .opt{justify-content:center}
+.opt.ok{border-color:var(--ok);background:#e9f8f1}.opt.ok .bub{border-color:var(--ok)}.opt.ok .bub:before{background:var(--ok);transform:scale(1)}.opt.ok .bub{color:#fff}
+.opt.no{border-color:var(--bad);background:#fdeeed;animation:shake .4s}.opt.no .bub{border-color:var(--bad)}.opt.no .bub:before{background:var(--bad)}
+.opt.dim{opacity:.38}
+.opt.gone{visibility:hidden}
+.opts.lock .opt{pointer-events:none}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.tools{display:flex;gap:8px;padding:0 12px 12px;justify-content:flex-start}
+.btn{border:0;border-radius:14px;padding:11px 18px;font:700 15px Rubik;background:var(--ink);color:#fff;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.gold{background:linear-gradient(180deg,#ffd66b,var(--gold));color:#3b2a00;box-shadow:0 8px 18px -10px rgba(201,151,28,.9)}
+.btn.ghost{background:#eef2fb;color:var(--ink2)}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:default}
+.verdict{display:none;margin:12px 0 0;border-radius:18px;padding:12px 14px;align-items:center;gap:12px;font:700 15px Rubik}
+.verdict.on{display:flex;animation:vin .3s}
+.verdict.ok{background:#e4f7ee;color:#0b7a4f}.verdict.no{background:#fdecea;color:#b3261e}
+.verdict .em{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#fff}
+.verdict.ok .em{background:var(--ok)}.verdict.no .em{background:var(--bad)}
+.verdict .vt{flex:1}.verdict .vt small{display:block;font:500 12.5px Rubik;opacity:.85}
+.xp{font:800 15px Rubik;color:var(--gold2);white-space:nowrap}
+.sol{display:none;margin-top:12px}.sol.on{display:block}
+.solh{display:flex;align-items:center;gap:8px;margin:0 4px 8px;font:700 15px 'Reem Kufi',Rubik;color:var(--ink)}
+.solh:before{content:"";width:8px;height:22px;border-radius:4px;background:var(--gold)}
+.board{position:relative;background:#fff;border-radius:20px;padding:8px;box-shadow:0 1px 0 var(--line),0 16px 30px -24px rgba(11,23,48,.7);overflow:hidden}
+.board img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:12px;clip-path:inset(0 0 100% 0);cursor:zoom-in}
+.board.zm{overflow-x:auto}.board.zm img{max-width:none;cursor:zoom-out}
+.zh{margin:6px 4px 0;font-size:12px;color:var(--mut);text-align:center}
+.board.go img{animation:wipe var(--d,1.8s) cubic-bezier(.45,.05,.3,1) forwards}
+.board .pen{position:absolute;right:10px;left:10px;height:3px;top:8px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;border-radius:3px}
+.board.go .pen{animation:pen var(--d,1.8s) cubic-bezier(.45,.05,.3,1) forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes pen{0%{opacity:1;top:8px}95%{opacity:1}100%{opacity:0;top:calc(100% - 10px)}}
+.nav{position:fixed;inset:auto 0 0 0;z-index:15;background:rgba(244,246,251,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none}
+.nav.on{display:block}
+.nav .in{max-width:820px;margin:0 auto;display:flex;gap:8px}
+.nav .btn{flex:1}
+.flag.on{background:#fff2cf;color:#7a5600}
+.combo{position:fixed;top:84px;left:50%;transform:translateX(-50%) scale(.6);opacity:0;z-index:30;background:var(--ink);color:var(--gold);font:800 18px Rubik;padding:8px 18px;border-radius:999px;pointer-events:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}
+.combo.on{animation:pop 1.3s ease forwards}
+@keyframes pop{15%{opacity:1;transform:translateX(-50%) scale(1.08)}25%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-14px)}}
+/* ---------- summary ---------- */
+.sum{text-align:center;background:#fff;border-radius:24px;padding:22px 16px;box-shadow:0 1px 0 var(--line),0 18px 36px -26px rgba(11,23,48,.6)}
+.stars{font-size:44px;letter-spacing:6px;color:#d9dee9;margin:2px 0 6px}.stars .on{color:var(--gold);text-shadow:0 4px 12px rgba(242,193,78,.5);display:inline-block;animation:star .5s both}
+@keyframes star{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+.big{font:800 46px Rubik;color:var(--ink);line-height:1.1}.big small{font-size:20px;color:var(--mut)}
+.sumgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.sumgrid div{background:#f4f6fb;border-radius:14px;padding:10px 4px}.sumgrid b{display:block;font:800 18px Rubik}.sumgrid span{font-size:12px;color:var(--mut)}
+.rev{margin-top:14px;text-align:right}
+.ri{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:9px 12px;margin-bottom:7px;border:0;width:100%;text-align:right;box-shadow:0 1px 0 var(--line)}
+.ri .m{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 14px Rubik}
+.ri .m.ok{background:var(--ok)}.ri .m.no{background:var(--bad)}
+.ri .rt{flex:1;font-size:13.5px;font-weight:600;line-height:1.45}.ri .rt small{display:block;font:500 12px Rubik;color:var(--mut)}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;z-index:40;background:var(--ink);color:#fff;border-radius:16px;padding:10px 16px;font:700 14px Rubik;display:flex;gap:10px;align-items:center;transition:.35s;pointer-events:none;max-width:92vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast b{color:var(--gold)}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.bd{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 1px 0 var(--line);font:600 13px Rubik;color:var(--mut)}
+.bd i{font-style:normal;font-size:20px;filter:grayscale(1);opacity:.35}
+.bd.on{color:var(--ink)}.bd.on i{filter:none;opacity:1}
+.pickl{display:grid;gap:8px}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(11,23,48,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .pn{background:#fff;width:100%;max-width:820px;border-radius:24px 24px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;animation:up .3s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{margin:0 0 4px;font:700 18px 'Reem Kufi',Rubik}.sheet p{margin:0 0 12px;color:var(--mut);font-size:13px}
+.ck{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:9px 12px;background:#fff;width:100%;text-align:right;font:600 14px Rubik}
+.ck .bx{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #b9c2d9;display:grid;place-items:center;color:#fff;font-size:14px}
+.ck.on{border-color:var(--c,var(--blue))}.ck.on .bx{background:var(--c,var(--blue));border-color:var(--c,var(--blue))}
+.seg{display:flex;gap:6px;margin:10px 0 14px}.seg button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px;font:700 13px Rubik}.seg button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.foot{margin:26px 0 0;text-align:center;color:var(--mut);font-size:12px}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+.ov{text-decoration:overline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+.hat{position:relative;display:inline-block}.hat:before{content:"^";position:absolute;top:-.55em;left:0;right:0;text-align:center;font-size:.8em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25}.fr .nu{border-bottom:1.6px solid currentColor;padding:0 .2em}.fr .de{padding:0 .2em}
+.sb{font-size:.7em;vertical-align:-.45em;display:inline-block}.sb .fr{line-height:1.05}
+.sq{display:inline-block;border-top:1.5px solid currentColor;padding:0 .15em;margin-right:.55em;position:relative}.sq:before{content:"√";position:absolute;right:-.62em;top:-.12em}
+.dt{border-collapse:collapse;margin:8px auto;font-size:.88em}.dt td{border:1.5px solid #9aa6c4;padding:4px 9px;text-align:center}.dt tr td:first-child{background:#eef2fb;font-weight:700}
+.qtext .dt{display:table}
+.qtext{font:600 20px/2 Rubik,Tahoma,sans-serif;color:#0f1a3a;padding:6px 8px 4px;text-align:right;overflow-x:auto}
+.qtext .katex,.opt .tx2 .katex,.ctt .katex{white-space:nowrap}
+.ctxb{background:color-mix(in srgb,var(--c) 7%,#fff);border-radius:14px;padding:8px 10px;margin:0 2px}.ctt{font:600 16.5px/1.9 Rubik,Tahoma,sans-serif;color:#0f1a3a}
+.katex{font-size:1.06em;direction:ltr;unicode-bidi:isolate}
+.qfig{display:flex;justify-content:center;padding:6px 4px 2px}.qfig img{max-width:100%;height:auto;border-radius:10px;mix-blend-mode:multiply;cursor:zoom-in}
+.opt .tx2{font:600 18px/1.7 Rubik,Tahoma,sans-serif;color:#0f1a3a;text-align:right}
+.opts.txt .opt{min-height:62px;padding:10px 12px}
+/* ---------- journey map ---------- */
+.world{position:relative;background:#fff;border-radius:22px;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 14px 30px -24px rgba(11,23,48,.6)}
+.wh{display:flex;align-items:center;gap:12px;padding:14px 14px 12px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#0b1730));color:#fff}
+.wh .wn{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;font:800 21px Rubik}
+.wh .wt{flex:1;min-width:0}.wh .wt small{display:block;font:600 11.5px Rubik;opacity:.8}.wh .wt b{display:block;font:700 16.5px 'Reem Kufi',Rubik;line-height:1.35}
+.wh .ws{flex:none;text-align:center;font:800 14px Rubik;background:rgba(0,0,0,.18);border-radius:12px;padding:5px 9px}.wh .ws span{color:#ffd76e}
+.route{position:relative;padding:10px 12px 12px}
+.route:before{content:"";position:absolute;top:30px;bottom:44px;right:38px;border-right:3px dashed color-mix(in srgb,var(--c) 40%,#fff)}
+.stn{position:relative;width:100%;display:flex;align-items:center;gap:12px;border:0;background:none;padding:7px 4px;text-align:right;border-radius:14px}
+.stn:hover{background:#f7f8fc}
+.dot{--p:0;position:relative;z-index:1;flex:none;width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#e6e9f2 0);display:grid;place-items:center;transition:transform .2s}
+.dot i{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 13px Rubik;font-style:normal;color:var(--c);direction:ltr}
+.stn.done .dot i{background:var(--c);color:#fff}
+.stn.gold .dot{background:conic-gradient(#f2c14e 100%,#f2c14e 0);box-shadow:0 0 0 3px #fff3cf}
+.stn.gold .dot i{background:linear-gradient(160deg,#ffe08a,#f2b829);color:#3b2a00}
+.stn.here .dot{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 45%,transparent)}50%{box-shadow:0 0 0 9px transparent}}
+.stn .sx{flex:1;min-width:0}.stn .sx b{display:block;font:700 14px Rubik;line-height:1.45}.stn .sx small{display:block;font:500 12px Rubik;color:var(--mut)}
+.stn .st3{flex:none;font-size:15px;letter-spacing:1px;color:#d5dae7}.stn .st3 .on{color:#e8a90f}
+.here-tag{display:inline-block;margin-inline-start:6px;font:800 10.5px Rubik;color:#fff;background:var(--c);border-radius:999px;padding:1px 8px;vertical-align:2px}
+.stn.boss .dot{width:58px;height:58px;margin-inline:-3px;background:conic-gradient(#1f2937 100%,#000 0)}
+.stn.boss .dot i{width:48px;height:48px;background:#0b1730;color:#ffd76e;font-size:22px}
+.stn.boss.lock{opacity:.6}.stn.boss.lock .dot i{background:#9aa3b8;color:#fff}
+.stn.boss.won .dot{background:conic-gradient(#f2c14e 100%,#f2c14e 0)}
+.lvp{font:700 12.5px Rubik;color:var(--mut);white-space:nowrap}
+.ctx{padding:8px 10px 0}.ctx img{display:block;max-width:100%;height:auto;border-radius:12px;mix-blend-mode:multiply;cursor:zoom-in}.ctx.zm{overflow-x:auto}.ctx.zm img{max-width:none}
+.ctx .cl{font:700 12px Rubik;color:var(--mut);margin:0 4px 4px}
+.retry{display:inline-block;font:700 12px Rubik;background:#fff2cf;color:#7a5600;border-radius:999px;padding:2px 9px}
+.tile.daily{background:linear-gradient(135deg,#fff8e1,#fff)}.tile.daily.donev{opacity:.75}
+@media (max-width:520px){.opts.two{grid-template-columns:1fr}.stats b{font-size:16px}.tile{min-height:112px}.bar h1{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.board img{clip-path:none}}
+.rx{position:relative;display:inline-block;margin-right:.45em}.rxi{position:absolute;right:-.7em;top:-.05em;font-size:.55em;line-height:1;font-weight:700}.fs{font-size:.62em;vertical-align:.5em;line-height:1.05}.fs .nu{border-bottom-width:1.2px}sup .fs{font-size:1em;vertical-align:0}.ltn{display:inline-block;min-width:150px;border:1.5px solid #c9d3ea;border-radius:12px;overflow:hidden;background:#fff;margin:4px 0}.lth{margin:0;background:#0f2a5c;color:#fff;font:700 14px Rubik,Tahoma;text-align:center;padding:6px 10px}.lti{display:flex;align-items:center;gap:10px;padding:6px 12px;border-top:1px solid #eef1f8;direction:ltr}.ltl{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #0f1a3a;display:grid;place-items:center;font:700 13px Rubik}.ltx{font-size:18px}.dt.ltr{direction:ltr}.yr{display:inline-block;font:700 11px Rubik,Tahoma;color:#8a6a12;background:#fdf3d7;border:1px solid #e6c66a;border-radius:20px;padding:1px 8px;margin:0 3px;vertical-align:middle;line-height:1.6}</style></head><body>
+<div class="top"><div class="bar">
+ <a class="ib" href="/#s12" aria-label="العودة إلى صفحة الصف">&#8594;</a>
+ <h1 id="ttl">رحلة الموضوعي<small>12 علمي • الفصل الأول • أ. فهيم اليوسفي</small></h1>
+ <span class="chip" title="سلسلة الأيام"><span aria-hidden="true">🔥</span><b id="stk">0</b></span>
+ <button class="ib" id="snd" aria-label="الصوت" title="الصوت">🔊</button>
+</div></div>
+<main>
+<!-- HOME -->
+<section class="view on" id="vHome">
+ <div class="hero">
+  <div class="lv"><div class="badge" id="lvN">1</div><div><h2 id="lvT">مبتدئ</h2><p id="lvS">ابدأ أول جولة واجمع النقاط</p></div></div>
+  <div class="xpbar"><i id="xpB"></i></div>
+  <div class="xpt"><span id="xpA">0 نقطة</span><span id="xpN"></span></div>
+  <div class="stats"><div><b id="sDone">0</b><span>بندًا محلولًا</span></div><div><b id="sAcc">–</b><span>الدقة</span></div><div><b id="sStar">0</b><span>نجومك</span></div><div><b id="sMast">0%</b><span>الإتقان</span></div></div>
+ </div>
+ <div class="sec">ألعاب سريعة</div>
+ <div class="modes">
+  <button class="tile daily" id="mDaily"><span class="ic" style="background:#e8a90f">☀</span><h3>تحدي اليوم</h3><p id="dailyP">5 بنود جديدة كل يوم، و30 نقطة إضافية عند إكمالها.</p></button>
+  <button class="tile" id="mRace"><span class="ic" style="background:#e0453a">⚡</span><h3>سباق النقاط</h3><p>10 بنود عشوائية، 40 ثانية لكل بند، 3 قلوب، ونقاط إضافية للسرعة والسلسلة.</p></button>
+  <button class="tile" id="mExam"><span class="ic" style="background:#0b1730">⏱</span><h3>اختبار قصير</h3><p>12 بندًا كما في الامتحان: 4 صواب وخطأ و8 اختيار من متعدد، والتصحيح في النهاية.</p></button>
+  <button class="tile" id="mReview"><span class="ic" style="background:#c9971c">↺</span><h3>بنك أخطائي</h3><p>كل بند أخطأت فيه يعود إليك حتى تجيبه صحيحًا مرتين متتاليتين.</p><span class="cnt" id="revN" hidden>0</span></button>
+ </div>
+ <div class="sec">خريطة الرحلة</div>
+ <p style="margin:-4px 4px 12px;color:var(--mut);font-size:13px">كل محطة درس: أجب عن بنوده، وما تخطئ فيه يعود إليك حتى تتقنه. اجمع النجوم، ثم واجه تحدي الوحدة 👑.</p>
+ <div id="units"></div>
+ <div class="sec">الأوسمة</div>
+ <div class="badges" id="bdg"></div>
+ <p class="foot">221 بندًا من مذكرة البنود الموضوعية – الثاني عشر علمي، محلولة بالسبب • إعداد أ. فهيم اليوسفي<br><a href="../bnood/" style="color:var(--blue)">تصفح كتيّب حلول البنود كاملًا</a> • <button class="btn sm ghost" id="reset" style="margin-top:8px">تصفير التقدم</button></p>
+</section>
+<!-- PLAY -->
+<section class="view" id="vPlay">
+ <div class="hud"><button class="ib" id="quit" style="background:var(--ink)" aria-label="إنهاء الجولة">✕</button><div class="prog"><i id="pg"></i></div><span class="lvp" id="lvp" hidden></span><span class="hearts" id="hearts" hidden></span><div class="timer" id="tmr" hidden><i id="tmrN">40</i></div><span class="score" id="scr" hidden>0</span></div>
+ <div class="card" id="card">
+  <div class="meta" id="meta"></div>
+  <div class="limg" id="lst" hidden></div>
+  <div class="ctx" id="ctx" hidden></div>
+  <div class="qimg" id="q"></div>
+  <div class="ask" id="ask"></div>
+  <div class="opts" id="opts"></div>
+  <div class="tools" id="tools"></div>
+ </div>
+ <div class="verdict" id="ver"></div>
+ <div class="sol" id="sol"><div class="solh">الحل والسبب</div><div class="board" id="board"><div class="pen"></div><img id="simg" alt="حل البند وسببه"></div><p class="zh">اضغط على الحل لتكبيره</p></div>
+</section>
+<!-- SUMMARY -->
+<section class="view" id="vSum"><div class="sum" id="sumBox"></div><div class="rev" id="revList"></div></section>
+</main>
+<div class="nav" id="nav"><div class="in"><button class="btn ghost flag" id="flag">☆ للمراجعة</button><button class="btn gold" id="next">التالي</button></div></div>
+<div class="combo" id="combo"></div>
+<div class="toast" id="toast"></div>
+<div class="sheet" id="sheet"><div class="pn" id="sheetPn"></div></div>
+<canvas id="cf"></canvas>
+<script src="data.js?v=1"></script><script>const NONUM=true;</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='fahim-s12-game-v1';
+const LETTERS={a:'a',b:'b',c:'c',d:'d'};
+const BYID={};ITEMS.forEach(it=>BYID[it.id]=it);
+const unitOf=it=>+it.l.split('-')[0]-UNIT0;
+const LESSONS=[...new Set(ITEMS.map(it=>it.l))];
+const lesItems=l=>ITEMS.filter(it=>it.l===l).sort((a,b)=>a.n-b.n);
+const unitLes=u=>LESSONS.filter(l=>+l.split('-')[0]-UNIT0===u);
+const MAXSTARS=LESSONS.length*3+UNITS.length*3;
+const LEVELS=[[0,'مبتدئ'],[150,'متدرّب'],[400,'مجتهد'],[800,'متمكّن'],[1400,'محترف'],[2200,'خبير الموضوعي'],[3200,'أسطورة الموضوعي']];
+const BADGES=[['first','🎯','أول إجابة صحيحة',s=>s.tc>=1],['s5','🔥','سلسلة 5 صحيحة',s=>s.best>=5],['s10','☄️','سلسلة 10 صحيحة',s=>s.best>=10],['c50','🏅','50 إجابة صحيحة',s=>s.tc>=50],['c150','🏆','150 إجابة صحيحة',s=>s.tc>=150],['fast','⚡','5 إجابات صحيحة في أقل من 10 ثوانٍ',s=>s.fast>=5],['exam','📝','12 من 12 في الاختبار القصير',s=>s.full12],['race','🚀','1000 نقطة في السباق',s=>s.bestRace>=1000],['boss','🐉','الفوز في أول تحدي وحدة',s=>Object.keys(s.boss).length>=1],['world','👑','كل نجوم وحدة كاملة',s=>UNITS.some((u,i)=>unitLes(i).every(l=>(s.lv[l]||0)===3)&&(s.boss[i]||0)===3)],['daily','☀','3 تحديات يومية',s=>Object.keys(s.daily).length>=3],['fix','♻️','تصحيح 10 أخطاء من البنك',s=>s.fixed>=10]];
+/* ---------- state ---------- */
+let S;
+function blank(){return{xp:0,tc:0,ta:0,best:0,cur:0,fast:0,fixed:0,bestRace:0,full12:false,days:[],it:{},rev:{},flag:{},badges:{},lv:{},boss:{},daily:{},snd:true}}
+function load(){try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=blank()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+load();
+/* ---------- sound ---------- */
+let AC=null;
+function tone(f,d,t,v){if(!S.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const sfx={ok(){tone(660,.12);setTimeout(()=>tone(880,.18),90)},no(){tone(220,.25,'triangle',.07)},tick(){tone(1200,.04,'square',.02)},win(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.2),i*110))},pick(){tone(440,.05,'sine',.04)}};
+function setSnd(){$('snd').textContent=S.snd?'🔊':'🔇';$('snd').setAttribute('aria-pressed',S.snd?'true':'false')}
+$('snd').onclick=()=>{S.snd=!S.snd;save();setSnd()};setSnd();
+/* ---------- helpers ---------- */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function streakDays(){const set=new Set(S.days);let n=0;const d=new Date();for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+function level(){let i=0;LEVELS.forEach((l,j)=>{if(S.xp>=l[0])i=j});return i}
+function mastery(u){const its=ITEMS.filter(it=>unitOf(it)===u);return its.filter(it=>S.it[it.id]&&S.it[it.id].ok).length/its.length}
+function lesMastery(l){const its=ITEMS.filter(it=>it.l===l);return [its.filter(it=>S.it[it.id]&&S.it[it.id].ok).length,its.length]}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function toast(h,ms){const t=$('toast');t.innerHTML=h;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),ms||2400)}
+function totalStars(){return Object.values(S.lv).reduce((a,b)=>a+b,0)+Object.values(S.boss).reduce((a,b)=>a+b,0)}
+function rng(seed){return()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}}
+function dailyIds(){const d=today();let h=7;for(const ch of d)h=(h*31+ch.charCodeAt(0))%2147483647;const r=rng(h);const a=ITEMS.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,5).map(it=>it.id)}
+function nextLesson(){return LESSONS.find(l=>!S.lv[l])||LESSONS.find(l=>S.lv[l]<3)||null}
+const KIND={tf:'صواب أم خطأ',mc:'اختيار من متعدد',mt:'مزاوجة'};
+const NN=n=>(typeof NONUM!=='undefined'&&NONUM)?'':'تمرين '+n;
+const LT=l=>(typeof AR!=='undefined'&&AR)?({a:'أ',b:'ب',c:'ج',d:'د'}[l]||l):l;
+const ASK={tf:'ظلّل ('+LT('a')+') إذا كانت العبارة صحيحة، و('+LT('b')+') إذا كانت خاطئة:',mc:'ظلّل رمز الإجابة الصحيحة:',mt:'اختر من القائمة (2) ما يناسب السؤال:'};
+/* ---------- home ---------- */
+function show(v){['vHome','vPlay','vSum'].forEach(x=>$(x).classList.toggle('on',x===v));$('nav').classList.toggle('on',v==='vPlay'&&G&&G.answered&&G.mode!=='exam');scrollTo({top:0,behavior:'instant'})}
+function renderHome(){
+ const li=level(),lo=LEVELS[li][0],hi=LEVELS[li+1]?LEVELS[li+1][0]:null;
+ $('lvN').textContent=li+1;$('lvT').textContent=LEVELS[li][1];
+ $('lvS').textContent=hi?('باقٍ '+(hi-S.xp)+' نقطة على مستوى «'+LEVELS[li+1][1]+'»'):'وصلت إلى أعلى مستوى';
+ $('xpB').style.width=(hi?Math.min(100,(S.xp-lo)/(hi-lo)*100):100)+'%';$('xpA').textContent=S.xp+' نقطة';$('xpN').textContent=hi?hi+'':'';
+ const solved=Object.values(S.it).filter(x=>x.ok).length;
+ $('sDone').textContent=solved;$('sAcc').textContent=S.ta?Math.round(S.tc/S.ta*100)+'%':'–';$('sStar').textContent=totalStars()+'/'+MAXSTARS;
+ $('sMast').textContent=Math.round(solved/ITEMS.length*100)+'%';$('stk').textContent=streakDays();
+ const rn=Object.keys(S.rev).length;$('revN').hidden=!rn;$('revN').textContent=rn;
+ const here=nextLesson();
+ $('units').innerHTML=UNITS.map((u,i)=>{const ls=unitLes(i);const got=ls.reduce((a,l)=>a+(S.lv[l]||0),0)+(S.boss[i]||0);
+  const open=ls.every(l=>S.lv[l]>=1),bs=S.boss[i]||0;
+  return `<div class="world" style="--c:${u[1]}"><div class="wh"><span class="wn">${i+UNIT0}</span><span class="wt"><small>الوحدة ${['','الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة'][i+UNIT0]||''}</small><b>${u[0]}</b></span><span class="ws"><span>★</span> ${got}/${ls.length*3+3}</span></div><div class="route">`+
+  ls.map(l=>{const [a,n]=lesMastery(l),st=S.lv[l]||0,cls=st===3?'done gold':st?'done':'';
+   return `<button class="stn ${cls} ${l===here?'here':''}" data-l="${l}"><span class="dot" style="--p:${Math.round(a/n*100)}"><i>${l}</i></span><span class="sx"><b>${LES[l]}${l===here?'<span class="here-tag">ابدأ هنا</span>':''}</b><small>${n} بندًا • أتقنت ${a}</small></span><span class="st3">${[1,2,3].map(k=>`<span class="${k<=st?'on':''}">★</span>`).join('')}</span></button>`}).join('')+
+  `<button class="stn boss ${open?'':'lock'} ${bs?'won':''}" data-b="${i}"><span class="dot"><i>${open?'👑':'🔒'}</i></span><span class="sx"><b>تحدي الوحدة ${i+UNIT0}</b><small>${open?'10 بنود، 45 ثانية لكل بند، و3 قلوب':'يُفتح بعد نجمة واحدة على الأقل في كل درس'}</small></span><span class="st3">${[1,2,3].map(k=>`<span class="${k<=bs?'on':''}">★</span>`).join('')}</span></button></div></div>`}).join('');
+ const dd=!!S.daily[today()];$('mDaily').classList.toggle('donev',dd);$('dailyP').textContent=dd?'أكملت تحدي اليوم ('+S.daily[today()]+' من 5). عد غدًا لتحدٍ جديد، ويمكنك إعادته للتدريب.':'5 بنود جديدة كل يوم، و30 نقطة إضافية عند إكمالها.';
+ $('bdg').innerHTML=BADGES.map(b=>`<span class="bd ${S.badges[b[0]]?'on':''}" title="${b[2]}"><i>${b[1]}</i>${b[2]}</span>`).join('');
+}
+function startLesson(l){start('level',lesItems(l).map(it=>it.id),{title:'محطة '+l+': '+LES[l],les:l})}
+function startBoss(u){const pool=ITEMS.filter(it=>unitOf(it)===u);const fresh=shuffle(pool.filter(it=>!(S.it[it.id]&&S.it[it.id].c>=2))),old=shuffle(pool.filter(it=>S.it[it.id]&&S.it[it.id].c>=2));
+ start('boss',fresh.concat(old).slice(0,10).map(it=>it.id),{title:'تحدي الوحدة '+(u+UNIT0)+': '+UNITS[u][0],u})}
+$('units').addEventListener('click',e=>{const b=e.target.closest('.stn');if(!b)return;
+ if(b.dataset.l)return startLesson(b.dataset.l);
+ const u=+b.dataset.b;if(b.classList.contains('lock')){const miss=unitLes(u).filter(l=>!S.lv[l]);toast('🔒 أكمل أولًا: '+miss.join('، '),3000);return}
+ sheet(`<h3>👑 تحدي الوحدة ${u+UNIT0}</h3><p>10 بنود من الوحدة كلها، 45 ثانية لكل بند، و3 قلوب، ومعك «احذف إجابتين» مرة واحدة. تفوز إذا أنهيت البنود العشرة وبقي معك قلب، ونجومك بعدد القلوب الباقية.</p><button class="btn gold" style="width:100%" id="goBoss">ابدأ التحدي</button>`);
+ $('goBoss').onclick=()=>{$('sheet').classList.remove('on');startBoss(u)}});
+/* ---------- pickers ---------- */
+function sheet(html){$('sheetPn').innerHTML=html;$('sheet').classList.add('on')}
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').classList.remove('on')});
+function unitPicker(title,desc,cb,withType){
+ let sel=new Set(UNITS.map((u,i)=>i)),typ='all';
+ const draw=()=>sheet(`<h3>${title}</h3><p>${desc}</p><div class="pickl">`+UNITS.map((u,i)=>`<button class="ck ${sel.has(i)?'on':''}" data-i="${i}" style="--c:${u[1]}"><span class="bx">✓</span>${i+UNIT0}. ${u[0]}</button>`).join('')+`</div>`+
+  (withType?`<div class="seg"><button data-t="all" class="${typ==='all'?'on':''}">الكل</button><button data-t="tf" class="${typ==='tf'?'on':''}">صواب وخطأ</button><button data-t="mc" class="${typ==='mc'?'on':''}">اختيار من متعدد</button></div>`:'<div style="height:12px"></div>')+
+  `<button class="btn gold" id="goPick" style="width:100%" ${sel.size?'':'disabled'}>ابدأ</button>`);
+ draw();
+ $('sheetPn').onclick=e=>{const c=e.target.closest('.ck');if(c){const i=+c.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);draw();return}
+  const t=e.target.closest('[data-t]');if(t){typ=t.dataset.t;draw();return}
+  if(e.target.id==='goPick'){$('sheet').classList.remove('on');cb([...sel],typ)}};
+}
+$('mDaily').onclick=()=>start('daily',dailyIds(),{title:'تحدي اليوم'});
+$('mRace').onclick=()=>unitPicker('سباق النقاط','10 بنود عشوائية من الوحدات التي تختارها. 40 ثانية لكل بند، ولديك 3 قلوب.',us=>{
+ start('race',shuffle(ITEMS.filter(it=>us.includes(unitOf(it)))).slice(0,10).map(it=>it.id),{title:'سباق النقاط'})});
+$('mExam').onclick=()=>unitPicker('اختبار قصير','12 بندًا كما في القسم الثاني من الامتحان: 4 صواب وخطأ، ثم 8 اختيار من متعدد. لا يظهر التصحيح إلا في النهاية.',us=>{
+ const p=ITEMS.filter(it=>us.includes(unitOf(it)));const tf=shuffle(p.filter(it=>it.t==='tf')).slice(0,4),mc=shuffle(p.filter(it=>it.t!=='tf')).slice(0,8);
+ if(tf.length+mc.length<4){toast('اختر وحدات أكثر');return}
+ start('exam',tf.concat(mc).map(it=>it.id),{title:'اختبار قصير'})});
+$('mReview').onclick=()=>{const ids=Object.keys(S.rev).concat(Object.keys(S.flag).filter(k=>!S.rev[k]));
+ if(!ids.length){sheet('<h3>بنك أخطائي فارغ</h3><p>كل بند تخطئ فيه، أو تضع عليه نجمة «للمراجعة»، سيظهر هنا لتعيد حله حتى تتقنه.</p><button class="btn gold" style="width:100%" onclick="document.getElementById(\'sheet\').classList.remove(\'on\')">حسنًا</button>');return}
+ start('review',shuffle(ids).slice(0,15),{title:'بنك أخطائي'})};
+$('reset').onclick=()=>sheet('<h3>تصفير التقدم؟</h3><p>ستُحذف نقاطك وأوسمتك وبنك أخطائك من هذا الجهاز، ولا يمكن التراجع.</p><div style="display:flex;gap:8px"><button class="btn ghost" style="flex:1" id="rN">إلغاء</button><button class="btn" style="flex:1;background:var(--bad)" id="rY">تصفير</button></div>');
+document.addEventListener('click',e=>{if(e.target.id==='rN')$('sheet').classList.remove('on');if(e.target.id==='rY'){const snd=S.snd;S=blank();S.snd=snd;save();$('sheet').classList.remove('on');renderHome();toast('تم تصفير التقدم')}});
+/* ---------- game ---------- */
+let G=null,TM=null;
+function start(mode,ids,o){
+ if(!ids.length){toast('لا توجد بنود هنا');return}
+ const timed=mode==='race'||mode==='boss';
+ G={mode,ids:ids.slice(),i:0,res:[],score:0,combo:0,hearts:3,title:o.title,les:o.les,u:o.u,timed,t0:Date.now(),fifty:timed?1:0,answered:false,first:{},uniq:new Set(ids).size,mast:new Set()};
+ $('hearts').hidden=!timed;$('tmr').hidden=!timed;$('scr').hidden=mode!=='race';$('lvp').hidden=mode!=='level';
+ if(!S.days.includes(today())){S.days.push(today());S.days=S.days.slice(-60);save()}
+ show('vPlay');render();
+}
+function src(f){return 'i/'+f+'.webp'}
+function M(el){if(window.renderMathInElement){try{renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}else addEventListener('load',()=>M(el),{once:true})}
+function preload(i){const it=BYID[G.ids[i]];if(!it)return;[it.id+'q',it.id+'s'].concat((it.o||[]).map(o=>o[1])).concat(it.Lf?[it.Lf]:[]).concat(it.C?[it.C[0]]:[]).forEach(f=>{const im=new Image();im.src=src(f)})}
+function render(){
+ const it=BYID[G.ids[G.i]];G.answered=false;G.pick=null;G.tq=Date.now();
+ $('pg').style.width=(G.mode==='level'?G.mast.size/G.uniq:G.i/G.ids.length)*100+'%';
+ if(G.mode==='level')$('lvp').textContent='أتقنت '+G.mast.size+' من '+G.uniq;
+ $('nav').classList.remove('on');$('ver').className='verdict';$('ver').innerHTML='';$('sol').classList.remove('on');$('board').classList.remove('go');
+ const u=UNITS[unitOf(it)];
+ $('card').style.setProperty('--c',u[1]);
+ $('meta').innerHTML=`<span class="tag k">${G.mode==='level'?(NN(it.n)||LES[it.l]):(G.i+1)+' / '+G.ids.length}</span>${G.first[it.id]===false?'<span class="retry">↺ عاد إليك لتتقنه</span>':''}<span class="tag u" style="--c:${u[1]}">${it.l} ${LES[it.l]}</span><span class="tag">${KIND[it.t]} ${NN(it.n)?'• '+NN(it.n):''}</span>`;
+ $('q').innerHTML=it.Q?`<div class="qtext">${it.Q}</div>${it.F?`<div class="qfig"><img src="${src(it.F[0])}" width="${it.F[1]}" height="${it.F[2]}" style="width:${Math.round(it.F[1]*1.1)}px" alt="شكل البند" draggable="false"></div>`:''}`:`<img src="${src(it.id+'q')}" width="${it.q[0]}" height="${it.q[1]}" style="width:${Math.round(it.q[0]*.72)}px" alt="نص البند ${it.n} من درس ${it.l}" draggable="false">`;
+ $('lst').hidden=it.t!=='mt';$('lst').innerHTML=it.t==='mt'&&it.LT?`<div class="ltn"><p class="lth">القائمة (2)</p>${it.LT.map((x,i)=>`<div class="lti"><span class="ltl">${LT(it.ls[i])}</span><span class="ltx">${x}</span></div>`).join('')}</div>`:it.t==='mt'?`<img src="${src(it.Lf)}" width="${it.L[0]}" height="${it.L[1]}" style="width:${Math.round(it.L[0]*.72)}px" alt="القائمة (2)" draggable="false">`:'';
+ $('ctx').hidden=!(it.C||it.CT);$('ctx').classList.remove('zm');$('ctx').innerHTML=it.CT?`<div class="ctxb"><p class="cl">معطيات مشتركة:</p><div class="ctt">${it.CT}</div>${it.CF?`<div class="qfig"><img src="${src(it.CF[0])}" width="${it.CF[1]}" height="${it.CF[2]}" style="width:${Math.round(it.CF[1]*1.15)}px" alt="الشكل المشترك" draggable="false"></div>`:''}</div>`:it.C?`<p class="cl">معطيات مشتركة:</p><img src="${src(it.C[0])}" width="${it.C[1]}" height="${it.C[2]}" style="width:${Math.round(it.C[1]*.72)}px" alt="معطيات وشكل مشترك للبند" draggable="false">`:'';if(it.CT)M($('ctx'));
+ $('ask').textContent=ASK[it.t];$('q').classList.remove('zm');$('lst').classList.remove('zm');
+ const O=$('opts');O.className='opts';
+ if(it.t==='tf'){O.classList.add('tf','two');O.innerHTML=[['a','صحيحة'],['b','خاطئة']].map(x=>`<button class="opt" data-l="${x[0]}" aria-label="(${x[0]}) ${x[1]}"><span class="bub"><span>${LT(x[0])}</span></span><span class="val"><span class="tx">${x[1]}</span></span></button>`).join('')}
+ else if(it.t==='mt'){O.classList.add('lt');O.innerHTML=it.ls.split('').map(l=>`<button class="opt" data-l="${l}" aria-label="الاختيار ${l}"><span class="bub"><span>${l}</span></span></button>`).join('')}
+ else if(it.O&&it.O.every(x=>x!==null)){const len=it.O.map(x=>x.replace(/\\[a-zA-Z]+|[{}\\^_]/g,'').length);if(len.every(n=>n<=26))O.classList.add('two');O.classList.add('txt');
+  O.innerHTML=it.o.map((o,i)=>`<button class="opt" data-l="${o[0]}" aria-label="الاختيار ${o[0]}"><span class="bub"><span>${LT(o[0])}</span></span><span class="val"><span class="tx2">${it.O[i]}</span></span></button>`).join('')}
+ else{const narrow=it.o.every(o=>o[2]<=330&&o[3]<=150);if(narrow)O.classList.add('two');
+  O.innerHTML=it.o.map(o=>`<button class="opt" data-l="${o[0]}" aria-label="الاختيار ${o[0]}"><span class="bub"><span>${LT(o[0])}</span></span><span class="val"><img src="${src(o[1])}" width="${o[2]}" height="${o[3]}" alt="" draggable="false" style="width:${Math.round(o[2]*1.05)}px"></span></button>`).join('')}
+ $('tools').innerHTML=G.timed&&it.t!=='tf'&&G.fifty?'<button class="btn sm ghost" id="fifty">✂ احذف إجابتين (مرة واحدة)</button>':'';
+ if($('fifty'))$('fifty').onclick=()=>{G.fifty=0;$('fifty').disabled=true;const wrong=shuffle([...O.querySelectorAll('.opt')].filter(b=>b.dataset.l!==it.a)).slice(0,2);wrong.forEach(b=>b.classList.add('gone'));sfx.pick()};
+ if(G.timed){$('hearts').innerHTML=[0,1,2].map(k=>`<span class="${k<G.hearts?'':'off'}">❤️</span>`).join('');$('scr').textContent=G.score;startTimer()}
+ preload(G.i+1);
+ M($('q'));M($('lst'));M(O);
+}
+function startTimer(){clearInterval(TM);const T=G.mode==='boss'?45:40,t0=Date.now();const upd=()=>{const left=Math.max(0,T-(Date.now()-t0)/1000);$('tmr').style.setProperty('--t',left/T);$('tmrN').textContent=Math.ceil(left);$('tmr').classList.toggle('low',left<=10);
+ if(left<=5&&left>0&&Math.abs(left-Math.round(left))<.06)sfx.tick();if(left<=0){clearInterval(TM);answer(null)}};upd();TM=setInterval(upd,100)}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||G.answered)return;answer(b.dataset.l)});
+document.addEventListener('keydown',e=>{if(!$('vPlay').classList.contains('on'))return;const k=e.key.toLowerCase();
+ if(!G.answered&&'abcd'.includes(k)&&k.length===1){const b=$('opts').querySelector(`.opt[data-l="${k}"]`);if(b&&!b.classList.contains('gone'))answer(k)}
+ else if(!G.answered&&'1234'.includes(k)&&k.length===1){const b=$('opts').querySelectorAll('.opt')[+k-1];if(b&&!b.classList.contains('gone'))answer(b.dataset.l)}
+ else if(G.answered&&(e.key==='Enter'||e.key===' ')){e.preventDefault();next()}});
+function answer(l){
+ const it=BYID[G.ids[G.i]];G.answered=true;clearInterval(TM);
+ const ok=l===it.a,dt=(Date.now()-G.tq)/1000;const isRetry=G.first[it.id]!==undefined;if(!isRetry)G.first[it.id]=ok;if(ok)G.mast.add(it.id);G.res.push({id:it.id,pick:l,ok,dt,retry:isRetry});
+ const O=$('opts');O.classList.add('lock');
+ const pb=l&&O.querySelector(`.opt[data-l="${l}"]`);if(pb)pb.classList.add('pick');sfx.pick();
+ /* stats */
+ const rec=S.it[it.id]||{n:0,c:0,ok:false};rec.n++;S.ta++;
+ let gain=0;
+ if(ok){rec.c++;S.tc++;S.cur++;S.best=Math.max(S.best,S.cur);gain=rec.ok?5:10;if(!rec.ok)rec.ok=true;if(dt<10)S.fast++;
+  if(S.rev[it.id]){S.rev[it.id]++;if(S.rev[it.id]>=3){delete S.rev[it.id];S.fixed++}}}
+ else{S.cur=0;S.rev[it.id]=1}
+ S.it[it.id]=rec;
+ if(G.timed){if(ok){G.combo++;const pts=100+Math.round(Math.max(0,40-dt)*5);G.score+=pts*Math.min(3,1+Math.floor(G.combo/3));$('scr').textContent=G.score;gain+=5}else{G.combo=0;G.hearts--;$('hearts').innerHTML=[0,1,2].map(k=>`<span class="${k<G.hearts?'':'off'}">❤️</span>`).join('')}}
+ if(G.mode==='level'&&!ok){const pos=Math.min(G.ids.length,G.i+3);G.ids.splice(pos,0,it.id)}
+ S.xp+=gain;save();
+ if(G.mode==='exam'){setTimeout(()=>next(),380);return}
+ setTimeout(()=>{
+  O.querySelectorAll('.opt').forEach(b=>{if(b.dataset.l===it.a)b.classList.add('ok');else if(b.dataset.l===l)b.classList.add('no');else b.classList.add('dim')});
+  ok?sfx.ok():sfx.no();
+  const right=it.t==='tf'?(it.a==='a'?'العبارة صحيحة ('+LT('a')+')':'العبارة خاطئة ('+LT('b')+')'):'الإجابة الصحيحة ('+LT(it.a)+')';
+  const msg=ok?['إجابة صحيحة','أصبت، وهذا هو السبب','إجابة صحيحة، واصل'][Math.floor(Math.random()*3)]:(l?'إجابة غير صحيحة':'انتهى الوقت');
+  const sub=ok?(S.cur>=3?'سلسلة '+S.cur+' إجابات صحيحة متتالية':'اقرأ السبب لتثبّت الفكرة'):right+(G.mode==='level'?' – اقرأ السبب، وسيعود إليك هذا البند بعد قليل':' – اقرأ السبب بتمعّن');
+  $('ver').className='verdict on '+(ok?'ok':'no');
+  $('ver').innerHTML=`<span class="em">${ok?'✓':'✕'}</span><span class="vt">${msg}<small>${sub}</small></span>${gain?`<span class="xp">+${gain}</span>`:''}`;
+  if(ok&&S.cur&&S.cur%5===0)combo('🔥 سلسلة '+S.cur+'!');else if(G.timed&&ok&&G.combo>=3&&G.combo%3===0)combo('⚡ مضاعف ×'+Math.min(3,1+Math.floor(G.combo/3)));
+  /* solution board */
+  const im=$('simg');im.src=src(it.id+'s');im.width=it.s[0];im.height=it.s[1];im.style.width=Math.round(it.s[0]*.72)+'px';$('board').classList.remove('zm');
+  $('board').style.setProperty('--d',Math.min(3.2,Math.max(1.2,it.s[1]/260))+'s');
+  $('sol').classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>$('board').classList.add('go')));
+  $('flag').classList.toggle('on',!!S.flag[it.id]);$('flag').textContent=S.flag[it.id]?'★ في المراجعة':'☆ للمراجعة';
+  $('next').textContent=(G.timed&&G.hearts<=0)||G.i>=G.ids.length-1?'النتيجة':'التالي';
+  $('nav').classList.add('on');
+  setTimeout(()=>{$('ver').scrollIntoView({behavior:'smooth',block:'start'})},420);
+  checkBadges();
+ },420);
+}
+function combo(t){const c=$('combo');c.textContent=t;c.classList.remove('on');void c.offsetWidth;c.classList.add('on')}
+$('board').onclick=()=>{const b=$('board'),im=$('simg'),it=BYID[G.ids[G.i]];b.classList.toggle('zm');im.style.width=Math.round(it.s[0]*(b.classList.contains('zm')?1.15:.72))+'px'};
+['ctx','lst'].forEach(id=>$(id).addEventListener('click',e=>{const im=e.target.closest('img');if(!im)return;const box=$(id);box.classList.toggle('zm');const w=+im.getAttribute('width');im.style.width=Math.round(w*(box.classList.contains('zm')?1.1:.72))+'px'}));
+$('flag').onclick=()=>{const it=BYID[G.ids[G.i]];if(S.flag[it.id])delete S.flag[it.id];else S.flag[it.id]=1;save();$('flag').classList.toggle('on',!!S.flag[it.id]);$('flag').textContent=S.flag[it.id]?'★ في المراجعة':'☆ للمراجعة'};
+$('next').onclick=next;
+function next(){if(!G)return;if(G.timed&&G.hearts<=0)return finish();if(G.i>=G.ids.length-1)return finish();G.i++;render();scrollTo({top:0,behavior:'smooth'})}
+$('quit').onclick=()=>{clearInterval(TM);if(G&&G.res.length)finish();else{G=null;renderHome();show('vHome')}};
+function checkBadges(){BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[3](S)){S.badges[b[0]]=Date.now();save();setTimeout(()=>{toast(`<span style="font-size:24px">${b[1]}</span><span>وسام جديد: <b>${b[2]}</b></span>`,3200);sfx.win()},900)}})}
+function finish(){
+ clearInterval(TM);$('nav').classList.remove('on');
+ const n=G.res.length,c=G.res.filter(r=>r.ok).length,pct=n?c/n:0;let st=pct>=.9?3:pct>=.7?2:pct>=.5?1:0;
+ const secs=Math.round((Date.now()-G.t0)/1000);
+ if(G.mode==='exam'&&n===12&&c===12)S.full12=true;
+ if(G.mode==='race')S.bestRace=Math.max(S.bestRace,G.score);
+ let bonus=G.mode==='exam'?c*2:0,head=`<div class="big">${c}<small> / ${n}</small></div>`,line='',nextL=null;
+ if(G.mode==='level'){const done=G.mast.size===G.uniq,fa=Object.values(G.first).filter(Boolean).length,acc=G.uniq?fa/G.uniq:0;
+  st=done?(acc>=.9?3:acc>=.7?2:1):0;const prev=S.lv[G.les]||0;if(st>prev){bonus+=(st-prev)*15;S.lv[G.les]=st}
+  head=`<div class="big">${fa}<small> / ${G.uniq}</small></div><p style="color:var(--mut);margin:4px 0 0">صحيحة من المحاولة الأولى</p>`;
+  line=!done?'لم تكمل المحطة بعد: أتقنت '+G.mast.size+' من '+G.uniq+' بنود، وتُحسب النجوم عند إتقانها كلها':st===3?'أتقنت المحطة بثلاث نجوم':st===2?'أتقنت المحطة، وتبقى نجمة: أعدها لتصيب من المحاولة الأولى':'أتقنت المحطة. أعدها بعد قراءة الحلول لتجمع نجومًا أكثر';
+  if(done){const k=LESSONS.indexOf(G.les);nextL=LESSONS[k+1]||null}}
+ else if(G.mode==='boss'){const won=G.hearts>0&&n>=G.ids.length;st=won?G.hearts:0;const prev=S.boss[G.u]||0;if(st>prev){bonus+=(st-prev)*25;S.boss[G.u]=st}
+  head=`<div class="big">${c}<small> / ${n}</small></div>`;line=won?'فزت في تحدي الوحدة '+(G.u+UNIT0):'نفدت القلوب. راجع حلول البنود ثم أعد التحدي';}
+ else if(G.mode==='daily'){const first=!S.daily[today()];if(n>=5){S.daily[today()]=Math.max(S.daily[today()]||0,c);if(first)bonus+=30}
+  line=n>=5?(first?'أكملت تحدي اليوم: +30 نقطة':'أعدت تحدي اليوم للتدريب'):'لم تكمل تحدي اليوم';}
+ if(G.mode==='race')head=`<div class="big">${G.score}<small> نقطة</small></div><p style="color:var(--mut);margin:4px 0 0">أفضل نتيجة لك: ${S.bestRace}</p>`;
+ if(!line)line=st===3?'أداء متقن، انتقل إلى درس جديد':st===2?'قريب من الإتقان، راجع البنود التي أخطأت فيها':st===1?'بداية جيدة، أعد الجولة بعد قراءة الحلول':'لا بأس، اقرأ الحلول ثم أعد المحاولة';
+ S.xp+=bonus;save();checkBadges();
+ $('sumBox').innerHTML=`<div style="font:700 16px Reem Kufi,Rubik;color:var(--mut)">${G.title}</div><div class="stars">${[1,2,3].map(k=>`<span class="${k<=st?'on':''}" style="animation-delay:${k*.18}s">★</span>`).join('')}</div>${head}<p style="margin:6px 0 0;font-weight:700">${line}</p>
+ <div class="sumgrid"><div><b>${Math.round(pct*100)}%</b><span>الدقة</span></div><div><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b><span>الوقت</span></div><div><b>${S.xp}</b><span>مجموع نقاطك${bonus?' (+'+bonus+')':''}</span></div></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">${nextL?`<button class="btn gold" id="nextL">المحطة التالية: ${nextL}</button>`:''}<button class="btn ${nextL?'ghost':'gold'}" id="again">${G.mode==='level'||G.mode==='boss'?'أعد المحاولة':'أعد الجولة'}</button>${G.mode!=='level'&&G.res.some(r=>!r.ok)?'<button class="btn" id="fixw">صحّح أخطاء الجولة</button>':''}<button class="btn ghost" id="home">الرئيسية</button></div>`;
+ $('revList').innerHTML=(G.mode==='exam'?'<div class="sec">التصحيح: اضغط أي بند لترى حله</div>':'<div class="sec">بنود الجولة</div>')+G.res.map((r,k)=>{const it=BYID[r.id];return `<button class="ri" data-k="${k}"><span class="m ${r.ok?'ok':'no'}">${r.ok?'✓':'✕'}</span><span class="rx">${it.l} ${LES[it.l]} ${NN(it.n)?'– '+NN(it.n):''}<small>${KIND[it.t]} • ${r.pick?'إجابتك ('+LT(r.pick)+')':'بلا إجابة'} • الصحيحة (${LT(it.a)})</small></span></button>`}).join('');
+ const last=G;$('again').onclick=()=>{if(last.mode==='level')startLesson(last.les);else if(last.mode==='boss')startBoss(last.u);else if(last.mode==='daily')start('daily',dailyIds(),{title:'تحدي اليوم'});else start(last.mode,shuffle([...new Set(last.ids)]),{title:last.title})};
+ if($('nextL'))$('nextL').onclick=()=>startLesson(nextL);
+ if($('fixw'))$('fixw').onclick=()=>start('practice',[...new Set(last.res.filter(r=>!r.ok).map(r=>r.id))],{title:'تصحيح أخطاء الجولة'});
+ $('home').onclick=()=>{G=null;renderHome();show('vHome')};
+ $('revList').onclick=e=>{const b=e.target.closest('.ri');if(!b)return;const r=last.res[+b.dataset.k],it=BYID[r.id];
+  sheet(`<h3>${it.l} ${NN(it.n)?'• '+NN(it.n):''}</h3><p>${r.pick?'إجابتك ('+LT(r.pick)+') – ':''}الإجابة الصحيحة (${LT(it.a)})</p>${it.C?`<img src="${src(it.C[0])}" style="width:100%;height:auto;border-radius:12px" alt="معطيات مشتركة">`:''}<img src="${src(it.id+'q')}" style="width:100%;height:auto;border-radius:12px" alt="نص البند"><div class="board go" style="margin-top:10px"><img src="${src(it.id+'s')}" style="clip-path:none" alt="الحل والسبب"></div><button class="btn gold" style="width:100%;margin-top:12px" onclick="document.getElementById('sheet').classList.remove('on')">إغلاق</button>`)};
+ G.answered=false;show('vSum');
+ if(st===3){sfx.win();confetti()}
+}
+/* ---------- confetti ---------- */
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cv=$('cf'),cx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+ const P=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,r:Math.random()*6+3,c:['#f2c14e','#2563eb','#12a36b','#e0453a','#7c3aed'][Math.floor(Math.random()*5)],a:Math.random()*6}));
+ let f=0;(function step(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);cx.restore()});if(++f<110)requestAnimationFrame(step);else cx.clearRect(0,0,cv.width,cv.height)})()}
+try{if(window.top!==window.self){document.querySelector('.bar a.ib').style.display='none'}}catch(e){}
+renderHome();
+})();
+</script>
+</body></html>
