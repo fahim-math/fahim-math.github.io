@@ -110,6 +110,14 @@ footer b{font-family:var(--disp)}
 .opt:active:not(:disabled){transform:scale(.98)}
 .opt .l{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 14px var(--disp);background:#fff;border:2px solid #C9CEDD;color:var(--mut)}
 .opt .v{flex:1;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.plan{margin:6px 0 4px;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--c) 7%,#fff);border:1px dashed color-mix(in srgb,var(--c) 45%,#fff)}
+.plan>b{display:block;font:700 15px/1.6 var(--disp);margin-bottom:8px}.pl{display:grid;gap:8px}
+.pc{background:#fff;border:2px solid var(--line);border-radius:14px;padding:2px 4px;text-align:start;transition:border-color .15s}.pc:hover:not(:disabled){border-color:var(--c)}
+.pc .sb{padding:6px 10px}.pc.ok{border-color:var(--ok);background:var(--okt)}.pc.bad{border-color:var(--red);background:var(--badt)}.pm{margin:8px 2px 0;font:600 14px/1.7 var(--text);color:var(--mut)}
+.labq{font:700 15px/1.7 var(--disp);margin:6px 0}.lsteps{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px;counter-reset:st}
+.lsteps li{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 8px}
+.lsteps li::before{content:"الخطوة " attr(data-n);flex:none;font:700 12px/2.4 var(--disp);color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:10px;padding:0 8px;margin-top:6px}
+.lsteps li .sb{padding:4px 0;flex:1;min-width:0}.lsteps li.err{border-color:var(--red);background:var(--badt)}.sb.fix{margin-top:8px;border:2px solid var(--ok);border-radius:14px;background:var(--okt);padding:6px 12px}
 .opt.ok{border-color:var(--ok);background:var(--okt)}
 .opt.ok .l{background:var(--ok);border-color:var(--ok);color:#fff}
 .opt.bad{border-color:var(--red);background:var(--badt);animation:shake .35s}
@@ -221,7 +229,8 @@ function pre(s){FR.store=[];FR.sup=[];
  return out}
 function fmt(s){return render(conv(pre(s)))}
 function fmtT(s){const c=conv(pre(s));let o='',re=/[^\u0600-\u06FF]+/g,last=0,m;
- while((m=re.exec(c))){o+=E(c.slice(last,m.index));const run=m[0],a=run.match(/^[\s،؛:.!؟()«»]*/)[0],z=run.slice(a.length).match(/[\s،؛:.!؟«»]*$/)[0],core=run.slice(a.length,run.length-z.length);
+ while((m=re.exec(c))){o+=E(c.slice(last,m.index));const run=m[0];let a=run.match(/^[\s،؛:.!؟()«»]*/)[0];let z=run.slice(a.length).match(/[\s،؛:.!؟«»]*$/)[0];let core=run.slice(a.length,run.length-z.length);
+  {const cnt=(t,ch)=>t.split(ch).length-1;while(a.endsWith('(')&&cnt(core,')')>cnt(core,'(')){a=a.slice(0,-1);core='('+core}while(core.endsWith('(')&&cnt(core,'(')>cnt(core,')')){core=core.slice(0,-1);z='('+z}}
   o+=E(a)+(/[A-Za-z0-9\u0001\u0003∅ℜ]/.test(core)?`<bdi dir="ltr">${render(core)}</bdi>`:render(core))+E(z);last=m.index+run.length}
  return o+E(c.slice(last))}
 return {fmt,fmtT,store:[],sup:[]}})();
@@ -278,10 +287,13 @@ function home(){clearInterval(TM);const r=rank();const seenOk=Object.values(S.se
   <button class="mode" style="--c:#2459D6" data-go="sprint"><span class="ic">⏱️</span><span><b>سباق الزمن</b><span>أكبر عدد من الإجابات في دقيقتين</span><span class="tag">أفضل نتيجة: ${S.best.sprint||0}</span></span></button>
   <button class="mode" style="--c:#151B45" data-go="exam"><span class="ic">🎓</span><span><b>محاكاة الاختبار</b><span>20 سؤالًا في 30 دقيقة مثل الاختبار</span><span class="tag">أفضل نتيجة: ${S.best.exam!=null?S.best.exam+' / 20':'—'}</span></span></button>
   <button class="mode" style="--c:#D7263D" data-go="mistakes"><span class="ic">🧹</span><span><b>بنك الأخطاء</b><span>أعد الأسئلة التي أخطأت فيها</span><span class="tag">${wrongN} سؤال</span></span></button>
+  <button class="mode" style="--c:#0E9468" data-go="plan"><span class="ic">🧭</span><span><b>خطّط ثم حل</b><span>حدّد الخطوة الأولى قبل أن تجيب</span><span class="tag">+5 لكل خطة صحيحة</span></span></button>
+  <button class="mode" style="--c:#6D3FD1" data-go="lab"><span class="ic">🔍</span><span><b>مختبر الأخطاء</b><span>اكتشف الخطوة الخاطئة في حل طالب</span><span class="tag">${S.best.lab?'أفضل نتيجة: '+S.best.lab+' / 8':'+10 لكل كشف'}</span></span></button>
+  <button class="mode" style="--c:#C42A7A" data-go="gen"><span class="ic">♾️</span><span><b>تمارين لا تنتهي</b><span>أسئلة جديدة بأرقام مختلفة كل مرة</span><span class="tag">بأسلوب اختبار القدرات</span></span></button>
  </nav>
  <h3 class="sec">العوالم الستة</h3><p class="secd">كل عالم نوع من أسئلة القدرات. أنهِ المستوى بخمس إجابات صحيحة من المحاولة الأولى على الأقل ليُفتح التالي، واجمع النجوم الثلاث، ثم واجه الزعيم.</p>
  ${ORDER.map(t=>{const[T,d,sym,c]=TY[t];const L=LV[t];const st=L.reduce((a,_,i)=>a+starsOf(t,i),0);const cur=L.findIndex((_,i)=>!starsOf(t,i));const bossOpen=worldDone(t);
-  return `<section class="world" style="--c:${c}"><div class="wh"><span class="sym">${sym}</span><div><h4>${T}</h4><p>${d} • ${BY[t].length} سؤالًا</p></div><div class="prog">${st}/${L.length*3}<small>نجمة</small></div></div>
+  return `<section class="world" style="--c:${c}"><div class="wh"><span class="sym">${sym}</span><div><h4>${T}</h4><p>${d} • ${BY[t].length} سؤالًا • أتقنت ${Math.round(BY[t].filter(q=>S.seen[q.id]&&S.seen[q.id].c).length/BY[t].length*100)}%</p></div><div class="prog">${st}/${L.length*3}<small>نجمة</small></div></div>
   <div class="path">${L.map((_,i)=>{const s=starsOf(t,i),u=unlocked(t,i);return `${i?'<i class="link"></i>':''}<button class="node${s?' done':''}${u?'':' lock'}${i===cur?' cur':''}" data-lv="${t}-${i}" ${u?'':'aria-disabled="true"'} aria-label="المستوى ${i+1}${s?'، '+s+' نجوم':''}${u?'':'، مغلق'}">${u?i+1:'🔒'}<span class="st">${s?'★'.repeat(s):''}</span></button>`}).join('')}<i class="link"></i><button class="node boss${bossOpen?'':' lock'}" data-boss="${t}" aria-label="الزعيم${bossOpen?'':'، يُفتح بعد جمع نجمة في كل المستويات'}">${S.boss[t]?'👑':'👹'}</button></div></section>`}).join('')}
  <h3 class="sec">الأوسمة</h3><p class="secd">أوسمة تجمعها أثناء رحلتك.</p>
  <div class="badges">${BADGES.map(b=>`<div class="bd${S.badges[b[0]]?' on':''}"><span class="e">${b[3]}</span><b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}</div>
@@ -316,19 +328,19 @@ function show(){const q=cur();if(!q){finish();return}G.answered=false;G.fifty=fa
  APP.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b.dataset.k));
  if(!G.noTools){$('#hintb').onclick=()=>{const H=HINT[q.t];if(G.hintN>=H.length)return;$('#hint').innerHTML=`<div class="hint">💡 ${H.slice(0,++G.hintN).map(FR.fmtT).join('<br>💡 ')}</div>`;if(G.hintN>=H.length)$('#hintb').disabled=true};
   $('#fifty').onclick=()=>{if(G.fifty||S.coins<3)return;G.fifty=true;S.coins-=3;save();hud();beep('coin');const wrong=shuffle([...'abcd'].filter(k=>k!==q.a)).slice(0,2);wrong.forEach(k=>{const b=APP.querySelector(`.opt[data-k="${k}"]`);b.classList.add('gone');b.disabled=true});$('#fifty').disabled=true}}
-}
+ planStage(q)}
 function popXP(n,el){if(!n)return;const r=el.getBoundingClientRect();const d=document.createElement('div');d.className='pop';d.textContent='+'+n;d.style.left=(r.left+r.width/2-20)+'px';d.style.top=(r.top-10)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
 function answer(k){if(G.answered)return;G.answered=true;const q=cur(),ok=k===q.a,dt=(Date.now()-G.qt0)/1000,firstTry=!(q.id in G.first);
  if(firstTry)G.first[q.id]=ok;
  G.log.push({id:q.id,k,ok,dt,first:firstTry});
  APP.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.k===q.a)b.classList.add('ok');else if(b.dataset.k===k)b.classList.add('bad')});
- const prev=S.seen[q.id];S.seen[q.id]={c:ok||(prev&&prev.c)};
+ if(!q.gen){const prev=S.seen[q.id];S.seen[q.id]={c:ok||(prev&&prev.c)}}
  let gain=0;
  if(ok){G.combo++;G.bestCombo=Math.max(G.bestCombo,G.combo);gain=firstTry?10:4;if(firstTry&&dt<=30)gain+=5;if(G.combo>=3)gain+=Math.min(G.combo,10);G.coins+=1;S.coins+=1;
   if(S.wrong[q.id]){delete S.wrong[q.id];S.fixed=(S.fixed||0)+1;if(S.fixed>=10)award('fixer')}
   if(dt<20){S.speed=(S.speed||0)+1;if(S.speed>=5)award('speed')}
   if(G.combo>=10)award('combo10');beep('ok')}
- else{G.combo=0;S.wrong[q.id]=1;beep('bad');if(G.hearts){G.hearts--;const h=APP.querySelector('.hearts');if(h)h.textContent='❤️'.repeat(G.hearts)+'🖤'}if(G.requeue&&firstTry)G.q.push(q.id)}
+ else{G.combo=0;if(!q.gen)S.wrong[q.id]=1;beep('bad');if(G.hearts){G.hearts--;const h=APP.querySelector('.hearts');if(h)h.textContent='❤️'.repeat(G.hearts)+'🖤'}if(G.requeue&&firstTry)G.q.push(q.id)}
  G.xp+=gain;S.xp+=gain;save();hud();
  const chosen=APP.querySelector(`.opt[data-k="${ok?k:q.a}"]`);popXP(gain,chosen);
  if(Object.values(S.seen).filter(v=>v.c).length>=ITEMS.length)award('all');
@@ -352,11 +364,13 @@ function finish(timeUp){clearInterval(TM);if(!G)return;const g=G;G=null;const fi
  if(g.mode==='sprint'){const sc=okAll;const best=S.best.sprint||0;if(sc>best)S.best.sprint=sc;title=timeUp?'انتهى الوقت!':'انتهت الجولة';sub=`${sc} إجابة صحيحة${sc>best?' – أفضل نتيجة لك!':' (أفضل نتيجة: '+best+')'}`}
  if(g.mode==='exam'){const sc=firstOk;if(S.best.exam==null||sc>S.best.exam)S.best.exam=sc;if(sc>=16)award('exam');title='نتيجة المحاكاة';sub=`درجتك ${sc} من 20${timeUp?' – انتهى الوقت':''}. الزمن المتوسط ${avg} ثانية للسؤال (المستهدف 90 ثانية).`}
  if(g.mode==='mistakes'){title='جولة بنك الأخطاء';sub=`صحّحت ${okAll} سؤالًا، وبقي في البنك ${Object.keys(S.wrong).length}.`}
+ if(g.mode==='plan'){title='خطّط ثم حل';sub=`خططت صحيحًا لـ ${g.planOk||0} سؤالًا، وأجبت إجابة صحيحة من المحاولة الأولى عن ${firstOk} من ${n}.`}
+ if(g.mode==='gen'){title='تمارين لا تنتهي';sub=`${firstOk} إجابة صحيحة من المحاولة الأولى من ${n}. كل جولة أسئلة جديدة بأرقام مختلفة.`}
  save();hud();
  const wrongs=[...new Set(g.log.filter(x=>!x.ok).map(x=>x.id))];
  const yours={};g.log.forEach(x=>{if(!x.ok&&!yours[x.id])yours[x.id]=x.k});
  APP.innerHTML=`<div class="wrap play"><div class="res">
- ${stars>=0?`<div class="stars" aria-label="${stars} نجوم">${[0,1,2].map(i=>`<span data-s="${i}">★</span>`).join('')}</div>`:`<div style="font-size:52px">${g.mode==='sprint'?'⏱️':g.mode==='exam'?'🎓':g.mode==='boss'?(S.boss[g.t]?'👑':'👹'):g.mode==='daily'?'☀️':'🧹'}</div>`}
+ ${stars>=0?`<div class="stars" aria-label="${stars} نجوم">${[0,1,2].map(i=>`<span data-s="${i}">★</span>`).join('')}</div>`:`<div style="font-size:52px">${g.mode==='sprint'?'⏱️':g.mode==='exam'?'🎓':g.mode==='boss'?(S.boss[g.t]?'👑':'👹'):g.mode==='daily'?'☀️':g.mode==='plan'?'🧭':g.mode==='gen'?'♾️':'🧹'}</div>`}
  <h2>${title}</h2><p style="color:var(--mut);margin:0">${sub}</p>${extra?`<p style="color:#C76A0A;font-weight:700;margin:6px 0 0">${extra}</p>`:''}
  <div class="rgrid"><div><b>+${g.xp}</b><span>نقطة خبرة</span></div><div><b>${g.log.length?Math.round(okAll/g.log.length*100):0}%</b><span>دقة الإجابات</span></div><div><b>${avg}<small style="font-size:13px"> ث</small></b><span>متوسط زمن السؤال</span></div></div>
  <div style="display:flex;gap:10px;flex-wrap:wrap">${g.again?'<button class="btn y" id="again">العب مرة أخرى</button>':''}${g.mode==='level'&&stars&&LV[g.t][+g.lv+1]?'<button class="btn" id="nxl">المستوى التالي</button>':''}<a class="btn o" href="#" id="hm">الخريطة</a></div>
@@ -377,11 +391,161 @@ function sprintSetup(){APP.innerHTML=`<div class="wrap play"><div class="res"><d
  APP.querySelectorAll('.pk').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true'));
  $('#go').onclick=()=>{const ts=[...APP.querySelectorAll('.pk[aria-pressed=true]')].map(b=>b.dataset.t);if(!ts.length){toast('اختر عالمًا واحدًا على الأقل');return}
   const pool=ITEMS.filter(q=>ts.includes(q.t)&&q.t!=='life'||ts.includes(q.t)&&q.Q.length<160);start({mode:'sprint',label:'سباق الزمن',ids:pick(pool.map(q=>q.id),80),total:120,hearts:3,cfgHearts:true,fast:true,noTools:true,again:true})}}
+/* ===== خطّط ثم حل • مختبر الأخطاء • تمارين لا تنتهي ===== */
+const RI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const ONE=a=>a[Math.random()*a.length|0];
+const TX=x=>'\\('+x+'\\)';
+const NB=x=>{x=Math.round(x*1000)/1000;return String(x)};
+const NL=x=>NB(x).replace('-','−');
+function sgn(c,first){if(c===0)return '';const s=c<0?'-':(first?'':'+'),a=Math.abs(c);return s+(a===1?'':a)}
+function poly(b,c){let s='x^2';if(b)s+=(b<0?'-':'+')+(Math.abs(b)===1?'':Math.abs(b))+'x';if(c)s+=(c<0?'-':'+')+Math.abs(c);return s}
+function lin(a,b){let s=(a===1?'':a===-1?'-':a)+'x';if(b)s+=(b<0?'-':'+')+Math.abs(b);return s}
+let GN=0;
+function mk(t,Q,good,bad,s,k,txt){
+ const seen=new Set([good]),w=[];bad.forEach(x=>{if(x!=null&&!seen.has(x)){seen.add(x);w.push(x)}});
+ if(w.length<3)return null;
+ const f=txt?(x=>x):TX;let O,a;
+ if(Math.random()<.22){O=shuffle(w.slice(0,3)).map(f).concat(['ليس أيًّا مما سبق']);a='d';s=s.concat(['الناتج الصحيح غير موجود بين الخيارات ⇒ الإجابة: ليس أيًّا مما سبق'])}
+ else{const sh=shuffle([good,...w.slice(0,3)]);O=sh.map(f);a='abcd'[sh.indexOf(good)]}
+ const id='g'+(++GN);IDX[id]={id,t,Q,O,a,s,k,gen:1};return id}
+const GENS=[
+ function(){/* تخفيضان متتاليان */const p1=ONE([10,20,25,30,40,50]),p2=ONE([10,20,25]);const P=RI(2,15)*100,m=P*(100-p1)/100,f=m*(100-p2)/100;if(f%1)return null;
+  return mk('life',`سعر سلعة \\(${P}\\) دينار. خُفِّض سعرها بنسبة \\(${p1}\\%\\) ثم خُفِّض السعر الجديد بنسبة \\(${p2}\\%\\). فإن سعرها النهائي:`,
+  NB(f)+'\\ \\text{KD}',[P*(100-p1-p2)/100,m,f+P*p2/100,f-10].map(x=>NB(x)+'\\ \\text{KD}'),
+  [`$ ${P} × ${NB((100-p1)/100)} = ${NB(m)}`,`$ ${NB(m)} × ${NB((100-p2)/100)} = ${NB(f)}`],[`$ ${P} × ${NB((100-p1)/100)} × ${NB((100-p2)/100)} = ${NB(f)}`,'لا تجمع النسبتين: التخفيض الثاني يُحسب من السعر الجديد.'])},
+ function(){/* السعر الأصلي */const p=ONE([10,20,25,30,40,50]),O=RI(3,30)*20,A=O*(100-p)/100;if(A%1)return null;
+  return mk('life',`بعد تخفيض بنسبة \\(${p}\\%\\) أصبح سعر جهاز \\(${A}\\) دينارًا. فإن سعره قبل التخفيض:`,
+  NB(O)+'\\ \\text{KD}',[A*(100+p)/100,A+p,O+20,O-20].map(x=>NB(x)+'\\ \\text{KD}'),
+  [`السعر بعد التخفيض = ${100-p}% من السعر الأصلي:`,`$ ${NB((100-p)/100)}x = ${A}`,`$ x = ${A} ÷ ${NB((100-p)/100)} = ${O}`],[`$ ${A} ÷ ${NB((100-p)/100)} = ${O}`,'خطأ شائع: إضافة النسبة إلى السعر الجديد.'])},
+ function(){/* نسبة التغير */const up=Math.random()<.5,p=ONE(up?[10,20,25,40,50,75]:[10,20,25,40,50]),A=RI(2,20)*20,B=A*(100+(up?p:-p))/100;if(B%1)return null;
+  const rel=Math.round(Math.abs(B-A)/B*1000)/10;
+  return mk('life',`${up?'ارتفع':'انخفض'} سعر سلعة من \\(${A}\\) دينار إلى \\(${B}\\) دينار. فإن نسبة ${up?'الزيادة':'الانخفاض'}:`,
+  p+'\\%',[rel+'\\%',(p+5)+'\\%',(p*2)+'\\%',(p-5)+'\\%'],
+  [`مقدار التغير = ${NB(Math.abs(B-A))}`,`$ ${NB(Math.abs(B-A))} ÷ ${A} × 100% = ${p}%`],[`$ (${NB(Math.abs(B-A))} ÷ ${A}) × 100% = ${p}%`,'النسبة تُحسب دائمًا من القيمة الأصلية.'])},
+ function(){/* أعداد متتالية */const n=ONE([3,4,5]),x=RI(4,60),S=n*x+n*(n-1)/2,L=x+n-1;
+  return mk('real',`مجموع \\(${n}\\) أعداد صحيحة متتالية يساوي \\(${S}\\). فإن أكبر هذه الأعداد:`,
+  String(L),[x,L+1,x+1,L+2].map(String),
+  [`نفرض أصغر الأعداد x:`,`$ ${n}x + ${n*(n-1)/2} = ${S} ⇒ ${n}x = ${S-n*(n-1)/2} ⇒ x = ${x}`,`$ أكبر الأعداد = ${x} + ${n-1} = ${L}`.replace('$ أكبر الأعداد = ','أكبر الأعداد = ')],[`$ ${S} ÷ ${n} = ${NB(S/n)}`,`العدد الأوسط ${NB(S/n)} ، فالأكبر ${L}`])},
+ function(){/* عمال وأيام */const w=RI(3,12),d=RI(4,15),P=w*d;const ws=[];for(let i=2;i<=P;i++)if(P%i===0&&i!==w&&P/i!==d&&P/i<=60&&i<=40)ws.push(i);if(!ws.length)return null;const w2=ONE(ws),ans=P/w2;
+  return mk('life',`يستطيع \\(${w}\\) عمال إنجاز عمل ما في \\(${d}\\) يومًا. كم يومًا يحتاج \\(${w2}\\) عاملًا لإنجاز العمل نفسه بالمعدل نفسه؟`,
+  String(ans),[Math.round(d*w2/w),d+w-w2,ans+1,ans+2,P].filter(x=>x>0).map(String),
+  ['علاقة عكسية: عدد العمال × عدد الأيام ثابت',`$ ${w} × ${d} = ${w2} × x`,`$ x = ${P} ÷ ${w2} = ${ans}`],[`$ ${P} ÷ ${w2} = ${ans}`])},
+ function(){/* حذف عدد من المتوسط */const k=RI(4,8),A=RI(10,40),B=A+ONE([-4,-3,-2,2,3,4]),r=k*A-(k-1)*B;if(r<=0)return null;
+  return mk('life',`المتوسط الحسابي لـ \\(${k}\\) أعداد يساوي \\(${A}\\). إذا حذفنا أحد هذه الأعداد أصبح المتوسط الحسابي للأعداد الباقية \\(${B}\\). فإن العدد المحذوف:`,
+  String(r),[A-B,r+(B-A),r-(B-A),A+B,r+k].filter(x=>x>0).map(String),
+  [`$ مجموع ${k} أعداد = ${k} × ${A} = ${k*A}`.replace('$ ',''),`$ مجموع ${k-1} أعداد = ${k-1} × ${B} = ${(k-1)*B}`.replace('$ ',''),`$ العدد المحذوف = ${k*A} − ${(k-1)*B} = ${r}`.replace('$ ','')],[`$ ${k} × ${A} − ${k-1} × ${B} = ${r}`])},
+ function(){/* مستطيل */const w=RI(2,12),d=RI(1,7),L=w+d,ar=w*L;
+  return mk('life',`مستطيل يزيد طوله بمقدار \\(${d}\\ cm\\) عن عرضه، ومساحته \\(${ar}\\ cm^2\\). فإن طوله:`,
+  L+'\\ cm',[w,L+d,2*(L+w),L+1].map(x=>x+'\\ cm'),
+  ['نفرض العرض x ، فالطول x + '+d+':',`$ x(x + ${d}) = ${ar} ⇒ x² + ${d}x − ${ar} = 0`,`$ (x − ${w})(x + ${L}) = 0 ⇒ x = ${w}`,`$ الطول = ${w} + ${d} = ${L}`.replace('$ ','')],[`نبحث عن عددين حاصل ضربهما ${ar} والفرق بينهما ${d}:`,`$ ${w} × ${L} = ${ar} ⇒ الطول = ${L}`.replace('⇒ الطول = ','⇒ ')])},
+ function(){/* مكعب */const a=RI(2,9),S=6*a*a,V=a*a*a;
+  return mk('life',`مكعب مساحته الكلية \\(${S}\\ cm^2\\). فإن حجمه:`,
+  V+'\\ cm^3',[a*a,S*a,(a+1)**3,V-a].map(x=>x+'\\ cm^3'),
+  [`$ 6a² = ${S} ⇒ a² = ${a*a} ⇒ a = ${a}`,`$ V = a³ = ${a}³ = ${V}`],[`$ ${S} ÷ 6 = ${a*a} ⇒ a = ${a} ⇒ V = ${V}`])},
+ function(){/* متباينة قيمة مطلقة */const c=RI(-6,8),r=RI(2,9),lt=Math.random()<.6,A=c-r,B=c+r;const inner=c===0?'x':(c>0?`x-${c}`:`x+${-c}`);
+  const inA=`(${A},${B})`,outA=`(-\\infty,${A})\\cup(${B},\\infty)`;
+  return mk('abs',`مجموعة حل المتباينة \\(\\lvert ${inner}\\rvert ${lt?'\\lt':'\\gt'} ${r}\\) هي:`,
+  lt?inA:outA,lt?[outA,`[${A},${B}]`,`(${-B},${-A})`,`(${A},\\infty)`]:[inA,`(-\\infty,${A}]\\cup[${B},\\infty)`,`(-\\infty,${-B})\\cup(${-A},\\infty)`,`(${B},\\infty)`],
+  lt?[`$ −${r} < ${inner.replace('-','−')} < ${r}`,`$ ${NL(A)} < x < ${NL(B)}`]:[`$ ${inner.replace('-','−')} > ${r}   أو   ${inner.replace('-','−')} < −${r}`.replace(/   أو   /,' , '),`$ x > ${NL(B)}   ،   x < ${NL(A)}`],
+  [lt?`الحل فترة مركزها ${NL(c)} ونصف طولها ${r}`:`الحل خارج الفترة التي مركزها ${NL(c)} ونصف طولها ${r}`])},
+ function(){/* معادلة تربيعية */let r1=RI(-7,7),r2=RI(-7,7);if(!r1||!r2||r1===r2||r1===-r2)return null;const b=-(r1+r2),c=r1*r2;
+  const S=(p,q)=>`\\{${Math.min(p,q)},${Math.max(p,q)}\\}`;
+  return mk('eq',`مجموعة حل المعادلة \\(${poly(b,c)}=0\\) هي:`,
+  S(r1,r2),[S(-r1,-r2),S(r1,-r2),S(-r1,r2)],
+  [`نبحث عن عددين حاصل ضربهما ${NL(c)} ومجموعهما ${NL(-b)}:`,`$ (x ${r1<0?'+':'−'} ${Math.abs(r1)})(x ${r2<0?'+':'−'} ${Math.abs(r2)}) = 0`,`x = ${NL(r1)} أو x = ${NL(r2)}`],[`$ مجموع الحلين = ${NL(r1+r2)} ، حاصل ضربهما = ${NL(c)}`.replace('$ ','')])},
+ function(){/* تعويض في دالة */const b=RI(-6,6),c=RI(-9,9),h=ONE([1,2,-1]);const B=b+2*h,C=h*h+b*h+c;
+  const g=poly(B,C);
+  return mk('func',`إذا كان \\(f(x)=${poly(b,c)}\\) فإن \\(f(x${h>0?'+'+h:h})=\\)`,
+  g,[poly(b,c+h),poly(b+h,C),poly(B,c),poly(b+2*h,c+h*h)],
+  fSteps(b,c,h,g),['نعوّض x'+(h>0?' + '+h:' − '+(-h))+' مكان x ثم نجمع الحدود المتشابهة.'])},
+ function(){/* معادلة أسية */const P=ONE([[2,4,2],[2,8,3],[3,9,2],[3,27,3],[5,25,2]]),m=RI(1,4),bb=RI(-5,5)||2,x=P[2]*m-bb;
+  return mk('real',`إذا كان \\(${P[0]}^{x${bb>0?'+'+bb:bb}}=${P[1]}^{${m}}\\) فإن \\(x=\\)`,
+  String(x),[m-bb,P[2]*m+bb,P[2]*(m-bb),x+1].map(String),
+  [`$ ${P[1]}^${m} = ${P[0]}^(${P[2]*m})`,`$ x ${bb>0?'+':'−'} ${Math.abs(bb)} = ${P[2]*m} ⇒ x = ${NL(x)}`],[`نوحّد الأساس ${P[0]} ثم نساوي الأسس.`])},
+ function(){/* تحويل السرعة */const v=RI(1,8)*18,ans=v*50/3;
+  return mk('life',`سيارة سرعتها \\(${v}\\ km/h\\) ، فإن سرعتها مقدرة بـ \\(m/min\\):`,
+  String(ans),[v*60,v*5/18,v*1000,ans/10].map(x=>String(NB(x))),
+  [`$ ${v} km = ${v*1000} m   ،   الساعة = 60 دقيقة`.replace('   ،   الساعة = 60 دقيقة',''),`$ ${v*1000} ÷ 60 = ${ans} m/min`],[`$ ${v} × 1000 ÷ 60 = ${ans}`])},
+ function(){/* متباينة خطية */const k=ONE([-4,-3,-2,2,3,4]),m=RI(-6,6),a=RI(-5,7),c=a-k;if(!a||!c)return null;const b=RI(-9,9),d=b+k*m;
+  const L=lin(a,b),Rr=lin(c,d),ok=k>0?`(-\\infty,${m})`:`(${m},\\infty)`,no=k>0?`(${m},\\infty)`:`(-\\infty,${m})`;
+  return mk('ineq',`مجموعة حل المتباينة \\(${L}\\lt ${Rr}\\) هي:`,
+  ok,[no,k>0?`(-\\infty,${m}]`:`[${m},\\infty)`,k>0?`(-\\infty,${-m})`:`(${-m},\\infty)`,k>0?`(${-m},\\infty)`:`(-\\infty,${-m})`],
+  [`$ ${NL(a)}x − ${c<0?'(':''}${NL(c)}${c<0?')':''}x < ${NL(d)} − ${b<0?'(':''}${NL(b)}${b<0?')':''}`,`$ ${NL(k)}x < ${NL(d-b)}`,k>0?`$ x < ${NL(m)}`:`نقسم على عدد سالب فنعكس الإشارة:`].concat(k>0?[]:[`$ x > ${NL(m)}`]),[k<0?'انتبه: القسمة على عدد سالب تعكس اتجاه المتباينة.':'نجمع حدود x في طرف والثوابت في الطرف الآخر.'])},
+ function(){/* تقسيم بنسبة */const a=RI(1,7),b=RI(2,9);if(a===b)return null;const u=RI(2,20)*5,T=(a+b)*u,big=Math.max(a,b)*u;
+  return mk('life',`وُزِّع مبلغ \\(${T}\\) دينار بين أخوين بنسبة \\(${a}:${b}\\). فإن نصيب الأكبر حظًا:`,
+  big+'\\ \\text{KD}',[Math.min(a,b)*u,T/2,big+u,Math.max(a,b)*T/Math.min(a,b)>T?T-u:big-u].map(x=>NB(x)+'\\ \\text{KD}'),
+  [`$ عدد الأجزاء = ${a} + ${b} = ${a+b}`.replace('$ ',''),`$ قيمة الجزء = ${T} ÷ ${a+b} = ${u}`.replace('$ ',''),`$ ${Math.max(a,b)} × ${u} = ${big}`],[`$ ${T} × ${Math.max(a,b)}/${a+b} = ${big}`])},
+ function(){/* أعمار */const y=RI(3,14),t=RI(2,8),k=ONE([2,3]),d=k*(y+t)-y-t;if(d<=0)return null;
+  return mk('life',`يكبر أحمد أخاه سالم بـ \\(${d}\\) سنة. بعد \\(${t}\\) سنوات يصبح عمر أحمد ${k===2?'ضعف':'ثلاثة أضعاف'} عمر سالم. فإن عمر سالم الآن:`,
+  y+'',[y+t,y+d,d,y+1].map(String),
+  ['نفرض عمر سالم الآن x ، فعمر أحمد x + '+d+':',`$ x + ${d+t} = ${k}(x + ${t}) ⇒ x + ${d+t} = ${k}x + ${k*t}`,(k===2?`$ x = ${d+t-k*t}`:`$ ${k-1}x = ${d+t-k*t} ⇒ x = ${y}`)],[`$ x + ${d+t} = ${k}(x + ${t}) ⇒ x = ${y}`])}
+];
+function fSteps(b,c,h,g){const X='(x'+(h>0?' + '+h:' − '+(-h))+')';const T=(v,txt)=>v?(v<0?' − ':' + ')+(Math.abs(v)===1&&txt?'':Math.abs(v))+txt:'';
+ return ['$ f'+X+' = '+X+'²'+T(b,X)+T(c,''),'$ = x²'+T(2*h,'x')+T(h*h,'')+T(b,'x')+T(b*h,'')+T(c,''),'$ = '+g.replace('^2','²').replace(/-/g,' − ').replace(/\+/g,' + ')]}
+function genRound(n){const ids=[];let guard=0;while(ids.length<n&&guard++<400){const g=GENS[Math.random()*GENS.length|0];let id=null;try{id=g()}catch(e){id=null}if(id)ids.push(id)}return ids}
+
+/* --- خطّط ثم حل --- */
+const NUMS=s=>(String(s).replace(/\\[a-zA-Z]+/g,' ').match(/\d+(?:\.\d+)?/g)||[]);
+function planChoices(q){if(q.s.length<4||q.s.length>8)return null;const mine=q.s[0];const rest=[...new Set(q.s.slice(1))].filter(l=>l!==mine&&l.length<140);if(rest.length<3)return null;
+ const last=rest[rest.length-1];const mid=pick(rest.slice(0,-1),2);return shuffle([mine,last,...mid].slice(0,4))}
+function planStage(q){if(!G||!G.plan)return;G.pd=G.pd||{};if(G.pd[q.id])return;const ch=planChoices(q);if(!ch)return;
+ const opts=APP.querySelector('.opts'),tools=APP.querySelector('.tools');opts.hidden=true;if(tools)tools.hidden=true;
+ const box=document.createElement('div');box.className='plan';
+ box.innerHTML=`<b>🧭 قبل أن تحل: هذه خطوات من حل السؤال. أيّها الخطوة الأولى؟</b><div class="pl">${ch.map((c,i)=>`<button class="pc" data-i="${i}"><div class="sb">${fmtSol([c])}</div></button>`).join('')}</div>`;
+ opts.before(box);
+ box.querySelectorAll('.pc').forEach(b=>b.onclick=()=>{G.pd[q.id]=1;const ok=ch[+b.dataset.i]===q.s[0];
+  box.querySelectorAll('.pc').forEach(x=>{x.disabled=true;if(ch[+x.dataset.i]===q.s[0])x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+  if(ok){G.xp+=5;S.xp+=5;G.planOk=(G.planOk||0)+1;save();hud();popXP(5,b);beep('ok')}else beep('bad');
+  const m=document.createElement('p');m.className='pm';m.textContent=ok?'خطة صحيحة! الآن أكمل الحل واختر الإجابة.':'هذه خطوة لاحقة، والبداية الصحيحة مظللة بالأخضر. أكمل الحل الآن.';box.appendChild(m);
+  setTimeout(()=>{opts.hidden=false;if(tools)tools.hidden=false;opts.scrollIntoView({behavior:'smooth',block:'nearest'})},ok?500:1200)})}
+
+/* --- مختبر الأخطاء --- */
+let LB=null;
+function labItem(){for(let tr=0;tr<300;tr++){const q=ITEMS[Math.random()*ITEMS.length|0];if(q.s.length<3||q.s.length>7)continue;
+ const cand=q.s.map((l,i)=>i).filter(i=>{const l=q.s[i];if(!l.startsWith('$')||/[≈∞]/.test(l))return false;const e=l.lastIndexOf('=');if(e<0)return false;const tail=l.slice(e+1);return /\d/.test(tail)&&tail.length<30&&!/[a-zA-Z]{2}/.test(tail)});
+ if(!cand.length)continue;const j=ONE(cand),l=q.s[j],e=l.lastIndexOf('='),tail=l.slice(e+1);const ms=[...tail.matchAll(/\d+/g)],mm=ms[ms.length-1],n=+mm[0];
+ let nn=n+ONE([1,2,-1,-2,10]);if(nn<0||nn===n)nn=n+1;
+ const bad=l.slice(0,e+1)+tail.slice(0,mm.index)+nn+tail.slice(mm.index+mm[0].length);
+ return {q,j,bad}}return null}
+function labStart(){LB={i:0,n:8,ok:0,xp:0,cur:null};labShow()}
+function labShow(){if(!LB)return;if(LB.i>=LB.n){labEnd();return}const P=labItem();LB.cur=P;const q=P.q,c=TY[q.t][3];
+ const steps=q.s.map((l,i)=>i===P.j?P.bad:l);const N=steps.length;
+ let opts=[...Array(N).keys()];if(N>4){opts=pick(opts.filter(i=>i!==P.j),3).concat([P.j]).sort((a,b)=>a-b)}
+ P.opts=opts;
+ APP.innerHTML=`<div class="wrap play" style="--c:${c}">
+ <div class="ptop"><button class="quit" id="quit" aria-label="خروج"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="track" aria-hidden="true"><i style="width:${LB.i/LB.n*100}%"></i></div></div>
+ <article class="qcard"><div class="qmeta"><span class="chip">🔍 مختبر الأخطاء</span><span class="chip g">${LB.i+1} من ${LB.n}</span></div>
+ <div class="qt">${q.Q}</div>
+ <p class="labq">حلّ طالبٌ هذا السؤال وأخطأ في خطوة واحدة. في أي خطوة وقع الخطأ؟</p>
+ <ol class="lsteps">${steps.map((l,i)=>`<li data-n="${i+1}"><div class="sb">${fmtSol([l])}</div></li>`).join('')}</ol>
+ <div class="opts">${opts.map((i,k)=>`<button class="opt" data-s="${i}"><span class="l">${'abcd'[k]}</span><span class="v">الخطوة ${i+1}</span></button>`).join('')}</div>
+ <div id="fb"></div></article></div>
+ <div class="nextbar" id="nb" hidden><div class="wrap"><button class="btn" id="next">التالي</button></div></div>`;
+ math(APP.querySelector('.qcard'));$('#quit').onclick=quitAsk;
+ APP.querySelectorAll('.opt').forEach(b=>b.onclick=()=>labAnswer(+b.dataset.s))}
+function labAnswer(s){const P=LB.cur;if(P.done)return;P.done=1;const ok=s===P.j;
+ APP.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.s===P.j)b.classList.add('ok');else if(+b.dataset.s===s)b.classList.add('bad')});
+ const li=APP.querySelectorAll('.lsteps li')[P.j];li.classList.add('err');
+ if(ok){LB.ok++;LB.xp+=10;S.xp+=10;S.coins+=1;beep('ok')}else beep('bad');save();hud();
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><span class="em">${ok?'🔍':'💡'}</span><div><b>${ok?'أحسنت الكشف! الخطأ في الخطوة '+(P.j+1):'الخطأ في الخطوة '+(P.j+1)}</b><span>الصواب في هذه الخطوة:</span></div>${ok?'<span class="xp">+10</span>':''}</div>
+ <div class="sb fix">${fmtSol([P.q.s[P.j]])}</div>
+ <details class="sol"><summary>📝 الحل الصحيح كاملًا</summary><div class="sb">${fmtSol(P.q.s)}<div class="fin">الإجابة الصحيحة: ( ${P.q.a} )</div></div></details>`;
+ const nb=$('#nb');nb.hidden=false;const nx=$('#next');nx.textContent=LB.i+1>=LB.n?'إنهاء':'التالي';nx.onclick=()=>{LB.i++;labShow();scrollTo({top:0,behavior:'smooth'})};
+ $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function labEnd(){const L=LB;LB=null;S.best.lab=Math.max(S.best.lab||0,L.ok);save();hud();
+ APP.innerHTML=`<div class="wrap play"><div class="res"><div style="font-size:52px">🔍</div><h2>نتيجة مختبر الأخطاء</h2><p style="color:var(--mut);margin:0">اكتشفت ${L.ok} أخطاء من ${L.n}. التحقق من الحل خطوة بخطوة يحميك من فخاخ الاختبار.</p>
+ <div class="rgrid"><div><b>+${L.xp}</b><span>نقطة خبرة</span></div><div><b>${Math.round(L.ok/L.n*100)}%</b><span>دقة الكشف</span></div><div><b>${S.best.lab}</b><span>أفضل نتيجة</span></div></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn y" id="again">العب مرة أخرى</button><a class="btn o" href="#">الخريطة</a></div></div></div>`;
+ if(L.ok/L.n>=.7){beep('win');confetti()}$('#again').onclick=labStart;scrollTo(0,0)}
+
 function route(again){clearInterval(TM);const h=location.hash.slice(1);
  if(h.startsWith('lv-')){const[,t,i]=h.split('-');if(!LV[t]||!LV[t][+i]||!unlocked(t,+i)){location.hash='';return}start({mode:'level',t,lv:i,label:`${TY[t][0]} • المستوى ${+i+1}`,ids:LV[t][+i],requeue:true,again:true});return}
  if(h.startsWith('boss-')){const t=h.slice(5);if(!TY[t]||!worldDone(t)){location.hash='';return}start({mode:'boss',t,label:'معركة الزعيم 👹',ids:pick(BY[t].map(q=>q.id),10),hearts:3,cfgHearts:true,total:10*75,again:true});return}
  if(h==='daily'){const rnd=seeded('d'+today());start({mode:'daily',label:'التحدي اليومي',ids:pick(ITEMS.map(q=>q.id),5,rnd)});return}
  if(h==='sprint'){sprintSetup();return}
+ if(h==='plan'){const el=ITEMS.filter(q=>planChoices(q));start({mode:'plan',plan:true,label:'خطّط ثم حل',ids:pick(el.map(q=>q.id),10),again:true});return}
+ if(h==='gen'){start({mode:'gen',label:'تمارين لا تنتهي',ids:genRound(10),again:true});return}
+ if(h==='lab'){labStart();return}
  if(h==='exam'){const mix={life:6,eq:5,real:4,func:2,ineq:2,abs:1};let ids=[];ORDER.forEach(t=>ids.push(...pick(BY[t].map(q=>q.id),mix[t])));start({mode:'exam',label:'محاكاة الاختبار',ids:shuffle(ids),total:30*60,noTools:true,again:true});return}
  if(h==='mistakes'){const w=Object.keys(S.wrong).filter(i=>IDX[i]);if(!w.length){APP.innerHTML=`<div class="wrap play"><div class="res"><div style="font-size:52px">🧹</div><h2>بنك الأخطاء فارغ</h2><p style="color:var(--mut)">كل سؤال تخطئ فيه يُحفظ هنا تلقائيًّا لتعيده حتى تتقنه.</p><a class="btn" href="#">العودة إلى الخريطة</a></div></div>`;return}
   start({mode:'mistakes',label:'بنك الأخطاء',ids:shuffle(w).slice(0,15),again:true});return}
