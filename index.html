@@ -489,9 +489,9 @@ const nightOn=id=>!!(NB[id]&&NB[id].d&&Date.now()<Date.parse(NB[id].d));
 const TERMS={s11:['الفصل الدراسي الأول','الفصل الدراسي الثاني']};
 const backOf=(g,v)=>TERMS[g.id]?g.id+(v&&v.t2?'-t2':'-t1'):g.id;
 /* semester-2 content (each item opens in the viewer; deep link #<key>) */
-const T2={s11:[{k:'rev',key:'s11-t2u7',t:'مراجعة الوحدة السابعة: الأعداد المركبة',u:'s11/t2/u7/index.html',d:'الوحدة كاملة (7-1 ، 7-2 ، 7-3): 57 تمرينًا، كل تمرين في شريحة، والحل يُكتب خطوة خطوة بصوت الأستاذ (فصحى أو كويتي).'},{k:'rev',key:'s11-t2u8',t:'مراجعة الوحدة الثامنة: حساب المثلثات',u:'s11/t2/u8/index.html',d:'الوحدة كاملة (8-1 ، 8-3 ، 8-4 ، 8-5): 54 تمرينًا، كل تمرين في شريحة، مع الرسوم البيانية والأشكال، والحل يُكتب خطوة خطوة بصوت الأستاذ (فصحى أو كويتي).'},{k:'rev',key:'s11-t2u9',t:'مراجعة الوحدة التاسعة: المتطابقات والمعادلات المثلثية',u:'s11/t2/u9/index.html',d:'الوحدة كاملة (9-2 ، 9-3 ، 9-4 ، 9-5): 59 تمرينًا، كل تمرين في شريحة، والحل يُكتب خطوة خطوة بصوت الأستاذ (فصحى أو كويتي).'},
-{k:'rev',key:'s11-t2u10',t:'مراجعة الوحدة العاشرة: الهندسة الفضائية',u:'s11/t2/u10/index.html',d:'الوحدة كاملة (10-1 ، 10-2 ، 10-3 ، 10-4): 43 تمرينًا، كل تمرين في شريحة، والحل يُكتب خطوة خطوة بصوت الأستاذ (فصحى أو كويتي).'},
-{k:'rev',key:'s11-t2u11',t:'مراجعة الوحدة الحادية عشرة: الجبر المتقطع',u:'s11/t2/u11/index.html',d:'الوحدة كاملة (11-1 ، 11-2 ، 11-3): 28 تمرينًا، كل تمرين في شريحة، والحل يُكتب خطوة خطوة بصوت الأستاذ (فصحى أو كويتي).'}]};
+const T2={s11:[{k:'rev',key:'s11-t2u7',t:'مراجعة الوحدة السابعة: الأعداد المركبة',u:'s11/t2/u7/index.html'},{k:'rev',key:'s11-t2u8',t:'مراجعة الوحدة الثامنة: حساب المثلثات',u:'s11/t2/u8/index.html'},{k:'rev',key:'s11-t2u9',t:'مراجعة الوحدة التاسعة: المتطابقات والمعادلات المثلثية',u:'s11/t2/u9/index.html'},
+{k:'rev',key:'s11-t2u10',t:'مراجعة الوحدة العاشرة: الهندسة الفضائية',u:'s11/t2/u10/index.html'},
+{k:'rev',key:'s11-t2u11',t:'مراجعة الوحدة الحادية عشرة: الجبر المتقطع',u:'s11/t2/u11/index.html'}]};
 Object.keys(T2).forEach(id=>{const g=G.find(x=>x.id===id);if(!g)return;T2[id].forEach(it=>{const sec=g.s.find(x=>x.k===it.k);VK[it.key]={g,s:Object.assign({},sec,{t:it.t}),a:[it.key.slice(id.length+1),it.t,it.u],t2:1};});});
 function renderGrade(g,term){try{window.__hitGrade&&__hitGrade(g.id)}catch(e){}
  if(TERMS[g.id]&&!term){renderTerms(g);return}
@@ -527,7 +527,7 @@ function renderTerms(g){$('crG').textContent=g.name;ghHead(g,false,'اختر ا�
  commonTail(g);}
 function renderEmptyTerm(g){ghHead(g,false,'الفصل الدراسي الثاني: الأقسام جاهزة، ويُضاف محتواها تباعًا.');termBar(g,2);
  const it2=T2[g.id]||[];
- $('secs').innerHTML=g.s.map((s,i)=>{const its=it2.filter(x=>x.k===s.k);if(its.length)return `<article class="sc" style="--c:${g.hex}" data-href="#${its[0].key}"><div class="hd"><span class="ix" aria-hidden="true">${SI[s.k]}</span><div><span class="lb">${i+1} · ${SEC[s.k]}</span><h3><a href="#${its[0].key}">${s.t}</a></h3></div></div>${its.map(x=>`<p>${x.d}</p>`).join('')}<div class="acts">${its.map(x=>`<a class="act" href="#${x.key}">${x.t}</a>`).join('')}</div></article>`;
+ $('secs').innerHTML=g.s.map((s,i)=>{const its=it2.filter(x=>x.k===s.k);if(its.length)return `<article class="sc" style="--c:${g.hex}" data-href="#${its[0].key}"><div class="hd"><span class="ix" aria-hidden="true">${SI[s.k]}</span><div><span class="lb">${i+1} · ${SEC[s.k]}</span><h3><a href="#${its[0].key}">${s.t}</a></h3></div></div><div class="acts">${its.map(x=>`<a class="act" href="#${x.key}">${x.t}</a>`).join('')}</div></article>`;
   return `<article class="sc empty" style="--c:${g.hex}"><div class="hd"><span class="ix" aria-hidden="true">${SI[s.k]}</span><div><span class="lb">${i+1} · ${SEC[s.k]}</span><h3>${s.t}</h3></div></div><p>لم تُضف ملفات هذا القسم بعد.</p><div class="acts"><span class="act soon">قريبًا</span></div></article>`;}).join('');
  commonTail(g);}
 
