@@ -285,7 +285,7 @@ function home(){clearInterval(TM);const r=rank();const seenOk=Object.values(S.se
   <div class="path">${L.map((_,i)=>{const s=starsOf(t,i),u=unlocked(t,i);return `${i?'<i class="link"></i>':''}<button class="node${s?' done':''}${u?'':' lock'}${i===cur?' cur':''}" data-lv="${t}-${i}" ${u?'':'aria-disabled="true"'} aria-label="المستوى ${i+1}${s?'، '+s+' نجوم':''}${u?'':'، مغلق'}">${u?i+1:'🔒'}<span class="st">${s?'★'.repeat(s):''}</span></button>`}).join('')}<i class="link"></i><button class="node boss${bossOpen?'':' lock'}" data-boss="${t}" aria-label="الزعيم${bossOpen?'':'، يُفتح بعد جمع نجمة في كل المستويات'}">${S.boss[t]?'👑':'👹'}</button></div></section>`}).join('')}
  <h3 class="sec">الأوسمة</h3><p class="secd">أوسمة تجمعها أثناء رحلتك.</p>
  <div class="badges">${BADGES.map(b=>`<div class="bd${S.badges[b[0]]?' on':''}"><span class="e">${b[3]}</span><b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}</div>
- <footer>الأسئلة من نماذج اختبار القدرات الأكاديمية – الرياضيات، والحلول بالخطوات من نماذج الإجابة.<br>إعداد <b>أ. فهيم اليوسفي</b></footer></div>`;
+ <footer>إعداد <b>أ. فهيم اليوسفي</b></footer></div>`;
  hud();
  APP.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{const[t,i]=b.dataset.lv.split('-');if(!unlocked(t,+i)){toast('🔒 اجمع نجمة واحدة على الأقل في المستوى السابق');return}location.hash='lv-'+t+'-'+i});
  APP.querySelectorAll('[data-boss]').forEach(b=>b.onclick=()=>{const t=b.dataset.boss;if(!worldDone(t)){toast('👹 الزعيم يظهر بعد جمع نجمة في كل مستويات هذا العالم');return}location.hash='boss-'+t});
@@ -305,7 +305,7 @@ function show(){const q=cur();if(!q){finish();return}G.answered=false;G.fifty=fa
   <div class="track" aria-hidden="true"><i style="width:${G.i/G.q.length*100}%"></i></div>
   ${G.hearts?`<span class="hearts" aria-label="${G.hearts} محاولات متبقية">${'❤️'.repeat(G.hearts)}</span>`:''}
   ${G.total?'<span class="timer" id="tm"></span>':''}</div>
- <article class="qcard"><div class="qmeta"><span class="chip">${TY[q.t][0]}</span><span class="chip g">${G.label} • ${G.i+1} من ${G.q.length}</span><span class="chip g">${q.m?`النموذج ${q.m} – سؤال ${q.n}`:(/^(ola|wz)-/.test(q.id)?q.src:`${q.src} – سؤال ${q.n}`)}</span>${G.combo>=2?`<span class="combo">🔥 ×${G.combo}</span>`:''}</div>
+ <article class="qcard"><div class="qmeta"><span class="chip">${TY[q.t][0]}</span><span class="chip g">${G.label} • ${G.i+1} من ${G.q.length}</span>${G.combo>=2?`<span class="combo">🔥 ×${G.combo}</span>`:''}</div>
  <div class="qt">${q.Q}</div>
  <div class="opts${long?' one':''}">${q.O.map((o,k)=>`<button class="opt" data-k="${'abcd'[k]}"><span class="l">${'abcd'[k]}</span><span class="v">${o}</span></button>`).join('')}</div>
  ${G.noTools?'':`<div class="tools"><button class="tool" id="hintb">💡 تلميح</button><button class="tool" id="fifty" ${S.coins<3?'disabled':''}>✂️ احذف خيارين <span class="cost">3 🪙</span></button></div><div id="hint"></div>`}
