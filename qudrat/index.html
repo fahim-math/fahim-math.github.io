@@ -136,7 +136,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 44px;
 .qh .tg{border-radius:999px;padding:3px 12px;font:600 12.5px var(--text);color:#fff}
 .paper{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:hidden;cursor:zoom-in;position:relative;padding-bottom:30px!important}
 .paper.tq{cursor:default;padding:14px 16px!important}.paper.tq::after{display:none}.tqq{font:600 18px/1.9 var(--text)}.tqo{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:10px;font:500 17px/1.9 var(--text)}.tqo.one{grid-template-columns:1fr}.tqo b{color:var(--mut);font-weight:700}.paper.tq .katex{direction:ltr;unicode-bidi:isolate;font-size:1.08em}@media(max-width:560px){.tqo{grid-template-columns:1fr}.tqq{font-size:17px}}
-.paper img{display:block;width:100%;height:auto;max-width:860px;margin:0 auto}
+.paper .im{position:relative;max-width:860px;margin:0 auto}.paper .cov{position:absolute;background:#fff}.paper img{display:block;width:100%;height:auto;max-width:860px;margin:0 auto}
 .paper::after{content:"اضغط للتكبير";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font:600 11.5px var(--text);color:var(--mut);background:var(--paper);border-radius:999px;padding:1px 12px;pointer-events:none;white-space:nowrap}
 .ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;direction:ltr}
 .ab{--rc:var(--red);--fc:transparent;--tc:var(--red);border:1px solid var(--line);background:var(--sheet) radial-gradient(circle at 50% 50%,var(--fc) 0 16px,var(--rc) 16.5px 18px,transparent 18.5px) no-repeat center;border-radius:14px;min-height:56px;font:700 19px/1 var(--disp);color:var(--tc);display:grid;place-items:center;transition:border-color .2s,background-color .2s}
@@ -320,7 +320,7 @@ function qcard(q,k,opt){opt=opt||{};const t=TY[q.t],chosen=opt.pick;
   fb=`<div class="fb ok">${P.shown?'الإجابة الصحيحة هي':'أحسنت، الإجابة الصحيحة'} ( ${q.a} )<span class="tries">${P.shown?'تم إظهارها':first?'من المحاولة الأولى':'من المحاولة '+n}</span> <button class="redo" data-redo>أعد حل السؤال</button></div>`+solBox(q,false)}
  else if(P&&(P.w||[]).length){const n=P.w.length;fb=`<div class="fb try">✗ ليست هذه، حاول مرة أخرى<span class="tries">المحاولة ${n+1}</span>${n>=2?' <button class="reveal" data-reveal>أظهر الإجابة</button>':''}</div>`}
  return `<article class="q${cls}" data-q="${id(q)}">${badge}<div class="qh"><span class="no">${k}</span><span>${q.m===EXTRA?'تمرين إضافي '+q.n:'النموذج '+q.m+' • السؤال '+q.n}</span><span class="tg" style="background:${t[4]}">${t[0]}</span></div>
- ${q.x?`<div class="paper tq" data-xm="${q.m}" data-xn="${q.n}"><span class="sub" style="margin:0">جارٍ تحميل السؤال…</span></div>`:`<div class="paper"><img data-m="${q.m}" data-n="${q.n}" width="${q.w}" height="${q.h}" alt="السؤال ${q.n} من النموذج ${q.m}"></div>`}
+ ${q.x?`<div class="paper tq" data-xm="${q.m}" data-xn="${q.n}"><span class="sub" style="margin:0">جارٍ تحميل السؤال…</span></div>`:`<div class="paper"><div class="im"><img data-m="${q.m}" data-n="${q.n}" width="${q.w}" height="${q.h}" alt="السؤال ${q.n} من النموذج ${q.m}">${(opt.live||opt.hide)&&q.c?`<span class="cov" data-c="${q.c}" style="left:${q.c[0]}%;top:${q.c[1]}%;width:${q.c[2]}%;height:${q.c[3]}%"></span>`:''}</div></div>`}
  <div class="ans">${['a','b','c','d'].map(l=>`<button class="ab ${st(l)}" data-v="${l}" ${dis(l)}>${l}</button>`).join('')}</div>${fb}</article>`}
 
 const MODELS=Array.from({length:26},(_,i)=>i+1),EXTRA=100;const SOLM=[...MODELS,EXTRA];const SL={};
@@ -402,7 +402,7 @@ new MutationObserver(hyd).observe(document.getElementById('view'),{childList:tru
 function exam(){const C=S.cur;if(!C){home();return}const qs=C.qs.map(byId),i=C.i,q=qs[i];
  if(C.sub){result();return}
  V.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 class="h2" style="margin:0">${C.title}</h2><span class="sub" style="margin:0">السؤال ${i+1} من ${qs.length}</span></div>
- <div class="ex"><div>${qcard(q,i+1,{pick:C.pick[id(q)]})}
+ <div class="ex"><div>${qcard(q,i+1,{pick:C.pick[id(q)],hide:C.kind==='quiz'})}
  <div class="row" style="justify-content:space-between"><button class="btn o" data-mv="-1" ${i?'':'disabled'}>→ السابق</button><button class="btn o" data-flag>${C.flag[id(q)]?'إلغاء العلامة':'ضع علامة للمراجعة'}</button><button class="btn" data-mv="1" ${i+1<qs.length?'':'disabled'}>التالي ←</button></div></div>
  <aside class="nav"><b>ورقة الإجابة</b><div class="navg" style="margin-top:8px">${qs.map((x,k)=>`<button class="nb ${C.pick[id(x)]?'done':''} ${k===i?'cur':''} ${C.flag[id(x)]?'flag':''}" data-j="${k}">${k+1}</button>`).join('')}</div>
  <div class="legend">أجبت ${Object.keys(C.pick).length} من ${qs.length} • النقطة الذهبية: علامة مراجعة</div>
@@ -428,7 +428,7 @@ function result(){const C=S.cur,qs=C.qs.map(byId),n=qs.length,sc=C.score,p=sc/n;
  <div class="brk">${ORDER.filter(t=>per[t]).map(t=>{const [a,b]=per[t],r=a/b;return `<div class="brr"><span>${TY[t][0]}</span><span class="pb"><i style="width:${r*100}%;background:${r>=.75?'#22c55e':r>=.5?'#f5b83d':'#f0566a'}"></i></span><span class="p">${a} / ${b}</span></div>`}).join('')}</div>
  <div class="row" style="margin-top:12px">${C.kind==='model'?`<button class="btn g" data-model="${C.model}" data-retry>أعد النموذج</button><button class="btn o" data-go="models">نماذج أخرى</button>`:`<button class="btn g" data-go="quiz">اختبار جديد</button>`}</div></div></section>
  <h2 class="h2">مراجعة الإجابات</h2><p class="sub">الأخضر الإجابة الصحيحة، والأحمر اختيارك إن كان خاطئًا.</p>
- ${qs.map((q,k)=>qcard(q,k+1,{review:true,pick:C.pick[id(q)]})).join('')}`;V.dataset.mode='result'}
+ ${qs.map((q,k)=>qcard(q,k+1,{review:true,pick:C.pick[id(q)],hide:C.kind==='quiz'})).join('')}`;V.dataset.mode='result'}
 function models(){V.innerHTML=`<h2 class="h2">نماذج الاختبارات</h2><p class="sub">26 نموذجًا، كل نموذج اختبار كامل. اختر مدة الاختبار ثم افتح النموذج.</p>
  <div class="chips" id="mins">${[30,45,60].map(k=>`<button class="chip" data-min="${k}" aria-pressed="${(S.mins||30)===k}">${k} دقيقة</button>`).join('')}</div>${board()}<h2 class="h2" style="margin-top:26px">نماذج الإجابة</h2><p class="sub">الحل المفصّل لكل نموذج.</p><a class="btn g" href="#keys">افتح نماذج الإجابة</a>`;V.dataset.mode='models';
  $('#mins').onclick=e=>{const b=e.target.closest('[data-min]');if(!b)return;S.mins=+b.dataset.min;save();models()}}
@@ -451,7 +451,7 @@ document.addEventListener('click',e=>{
   if(V.dataset.mode==='exam'){S.cur.pick[k]=ab.dataset.v;save();exam();return}}
  const rv=e.target.closest('[data-reveal]');if(rv){const card=rv.closest('.q'),k=card.dataset.q,q=byId(k),P=S.a[k];P.done=true;P.shown=true;save();redraw(card,q,false);return}
  const rd=e.target.closest('[data-redo]');if(rd){const card=rd.closest('.q'),k=card.dataset.q,q=byId(k),P=S.a[k];if(P){P.done=false;P.w=[];delete P.shown}save();redraw(card,q,false);return}
- const pp=e.target.closest('.paper');if(pp){const im=pp.querySelector('img');if(im&&im.src){const lb=document.createElement('div');lb.id='lb';const port=innerHeight>innerWidth&&im.naturalWidth/im.naturalHeight>1.6;if(port)lb.classList.add('rot');lb.innerHTML=`<img src="${im.src}" alt=""><button class="x" aria-label="إغلاق">✕</button><div class="hint">${port?'اقلب الجوال أفقيًّا للقراءة':'اضغط في أي مكان للإغلاق'}</div>`;lb.onclick=()=>lb.remove();document.body.appendChild(lb)}return}
+ const pp=e.target.closest('.paper');if(pp){const im=pp.querySelector('img');if(im&&im.src){let src=im.src;const cv=pp.querySelector('.cov');if(cv&&im.naturalWidth){try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);const k=cv.dataset.c.split(',').map(Number);x.fillStyle='#fff';x.fillRect(k[0]/100*c.width,k[1]/100*c.height,k[2]/100*c.width,k[3]/100*c.height);src=c.toDataURL('image/png')}catch(_){}}const lb=document.createElement('div');lb.id='lb';const port=innerHeight>innerWidth&&im.naturalWidth/im.naturalHeight>1.6;if(port)lb.classList.add('rot');lb.innerHTML=`<img src="${src}" alt=""><button class="x" aria-label="إغلاق">✕</button><div class="hint">${port?'اقلب الجوال أفقيًّا للقراءة':'اضغط في أي مكان للإغلاق'}</div>`;lb.onclick=()=>lb.remove();document.body.appendChild(lb)}return}
  const mv=e.target.closest('[data-mv]');if(mv&&!mv.disabled){S.cur.i+=+mv.dataset.mv;save();exam();return}
  const nb=e.target.closest('.nb');if(nb&&V.dataset.mode==='exam'){S.cur.i=+nb.dataset.j;save();exam();return}
  if(e.target.closest('[data-flag]')){const k=S.cur.qs[S.cur.i];S.cur.flag[k]=!S.cur.flag[k];save();exam();return}
