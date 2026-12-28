@@ -51,6 +51,7 @@ button{font:inherit;cursor:pointer}
 <script>window.P1ASK=function(o){var m=document.createElement('div');m.className='p1-cfm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.innerHTML='<div class="bx"><div class="ic"></div><h3></h3><p></p><div class="r"><button class="ok'+(o.warn?' warn':'')+'"></button><button class="no"></button></div></div>';m.querySelector('.ic').textContent=o.icon||'⏱️';m.querySelector('h3').textContent=o.title;m.querySelector('p').innerHTML=o.text;var ok=m.querySelector('.ok'),no=m.querySelector('.no');ok.textContent=o.ok;no.textContent=o.no||'رجوع';ok.onclick=function(){m.remove();o.onOk&&o.onOk()};no.onclick=function(){m.remove();o.onNo&&o.onNo()};document.body.appendChild(m);(o.warn?no:ok).focus()};
 window.EX10AT=Date.parse('2026-12-27T08:00:00+03:00');
 window.EX10LEFT=function(){var t=Math.floor((EX10AT-Date.now())/1000);if(!(t>0))return null;var d=Math.floor(t/86400),r=t%86400,p=function(v){return String(v).padStart(2,'0')};return{d:d,hms:p(r/3600|0)+':'+p((r%3600)/60|0)+':'+p(r%60),days:d<1?'':(d===1?'يوم واحد و':d===2?'يومان و':d<=10?d+' أيام و':d+' يومًا و')}};
+window.EX10DONE=function(){var e=document.getElementById('exd');if(e&&!e.classList.contains('done')){e.classList.add('done');e.innerHTML='<span>انتهى موعد الاختبار — يمكنك مراجعة أخطائك والنماذج في أي وقت</span>';}var c=document.getElementById('cdl');if(c)c.hidden=true;var k=document.getElementById('ckD');if(k)k.hidden=true;var h=document.getElementById('revH');if(h)h.textContent='مراجعة الاختبار: اختبر نفسك';document.title='مراجعة الاختبار – الصف العاشر';};
 window.P1CALC=function(on){document.documentElement.classList.toggle('nocalc',!!on)};
 window.P1LEAVE=function(cb,txt){P1ASK({title:'الخروج سينهي هذه المحاولة',text:txt||'لن تُحفظ إجاباتك في هذه المحاولة إذا خرجت الآن.',ok:'الخروج',no:'البقاء',warn:true,onOk:cb})};</script>
 </head>
@@ -100,7 +101,7 @@ window.P1LEAVE=function(cb,txt){P1ASK({title:'الخروج سينهي هذه ا�
  <div class="lb t"></div><div class="lb b"></div>
  <button class="skip" id="skip">تخطَّ المقدمة</button>
  <div class="cin">
-  <div class="ck">رياضيات الصف العاشر · <b>الفصل الأول</b> · الاختبار الأحد 27/12/2026</div>
+  <div class="ck">رياضيات الصف العاشر · <b>الفصل الأول</b><span id="ckD"> · الاختبار الأحد 27/12/2026</span></div>
   <h1 class="ttl">ليلة الاختبار</h1>
   <div class="lines"><span>79 سؤالًا.</span><span>20 بندًا.</span><span>79 حلًا بالفيديو.</span></div>
   <div class="cnt"><div><b data-n="79">0</b><small>سؤالًا بحلولها</small></div><div><b data-n="116">0</b><small>نقطة تنتظرك</small></div><div><b data-n="20">0</b><small>بندًا في خريطة الإتقان</small></div></div>
@@ -154,14 +155,14 @@ try{const s=JSON.parse(localStorage.getItem('rlx10-v1')||'null');if(s&&(Object.k
 .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:#dfe7f8}
 .stats span b{font-size:18px;color:#fff;margin-inline-end:4px}
 .exd{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e9eefb;font-size:14.5px;width:fit-content;max-width:100%}
-.exd b{color:#ffd77a}.exd .exl b{direction:ltr;unicode-bidi:isolate;font-family:Kalam,monospace;font-size:16px}
+.exd[hidden]{display:none!important}.exd.done{color:#dfe7f8}.exd b{color:#ffd77a}.exd .exl b{direction:ltr;unicode-bidi:isolate;font-family:Kalam,monospace;font-size:16px}
 @media(max-width:620px){.tw{grid-template-columns:1fr}.ring{width:150px;height:150px;margin:auto}.ring b{font-size:36px}}
 </style>
 <header class="top"><div class="tw">
  <div>
-  <h1>مراجعة ليلة الاختبار: اختبر نفسك</h1>
+  <h1 id="revH">مراجعة ليلة الاختبار: اختبر نفسك</h1>
   <p>رياضيات الصف العاشر – الفترة الدراسية الأولى. حلّ البنود الموضوعية فتُصحَّح فورًا، وحلّ الأسئلة المقالية في ورقتك ثم اكشف الحل خطوة خطوة وقيّم نفسك.</p>
-  <div class="exd" id="exd"><span>📅 اختبار العاشر: <b>الأحد 27/12/2026</b> الساعة <b>8:00 صباحًا</b></span><span class="exl">متبقٍّ: <span id="exdD"></span> <b id="exdT">…</b></span></div>
+  <div class="exd" id="exd"><span>📅 اختبار العاشر: <b>الأحد 27/12/2026</b> الساعة <b>8:00 صباحًا</b></span><span class="exl">متبقٍّ: <span id="exdD"></span> <b id="exdT">…</b></span></div><script>if(window.EX10LEFT&&window.EX10LEFT()==null)EX10DONE();</script>
   <div class="stats"><span><b id="sAns">0</b>من 79 سؤالًا</span><span><b id="sPts">0</b>نقطة من 116</span><span><b id="sStreak">0</b>إجابات صحيحة متتالية</span></div>
  </div>
  <div class="ring" aria-label="نسبة الدرجة"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#ff6b5e" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .8s"/></svg><div class="v"><b id="pct">0%</b><small id="pcl">دقّتك فيما حللت</small></div></div>
@@ -473,7 +474,7 @@ if(S.mode==='x'&&!S.sub&&S.t0)startClock();
 {const h=location.hash.slice(1);if(h==='wrong'&&!exam()){onlyWrong=true;tab=Object.keys(S.o).some(i=>oState(i)===0)?'O':'E';}else if(h==='sim'&&!exam())setTimeout(askSim,350);else if(h==='quick')setTimeout(askQuick,350);}
 render();qHead();
 {const h=location.hash.slice(1);if(h==='map')setTimeout(goMap,200);else if(h==='random')setTimeout(goRandom,200);else if(h==='wrong')setTimeout(()=>document.querySelector('.bar').scrollIntoView(),150);}
-{const ex=()=>{const r=window.EX10LEFT(),e=$('exd');if(!e)return;if(r==null){e.hidden=true;return;}$('exdD').textContent=r.days;$('exdT').textContent=r.hms;};ex();setInterval(ex,1000);}
+{let iv=0;const ex=()=>{const r=window.EX10LEFT(),e=$('exd');if(!e)return;if(r==null){window.EX10DONE&&EX10DONE();if(iv){clearInterval(iv);iv=0}return;}$('exdD').textContent=r.days;$('exdT').textContent=r.hms;};ex();if(window.EX10LEFT())iv=setInterval(ex,1000);}
 }
 </script>
 <style id="fitfx">
