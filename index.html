@@ -428,10 +428,11 @@ const SI={
  eps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10 9v5l4.5-2.5z" fill="currentColor"/><path d="M8 21h8"/></svg>',
  rev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg>',
  exam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
- ans:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>'
+ ans:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',
+ tbl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16M15 9v11M3 14.5h18"/></svg>'
 };
 
-const SEC={eps:'الحلقات التعليمية',rev:'المراجعات',exam:'الاختبارات',ans:'نماذج الإجابة',mcq:'البنود الموضوعية'};
+const SEC={eps:'الحلقات التعليمية',rev:'المراجعات',exam:'الاختبارات',ans:'نماذج الإجابة',mcq:'البنود الموضوعية',tbl:'الجداول والقوانين'};
 const G=[
  {id:'g10',n:'10',name:'الصف العاشر',trk:'مشترك',c:'var(--g10)',hex:'#f59e0b',d:'أربع حلقات للوحدات (حلقات ليلة الاختبار)، ومراجعة تفاعلية، وستة نماذج تجريبية.',
   units:['الجبر وحل المعادلات','الهندسة المستوية','حساب المثلثات','المنطق والإحصاء'],
@@ -467,7 +468,8 @@ const G=[
      {k:'rev',t:'مراجعة الاختبار',d:'كل تمرين وحده: 27 مسألة مقالية و39 بندًا موضوعيًا، وامتحان محاكاة وخريطة نجوم لتقدمك.',a:[['rev','افتح المراجعة','l12/index.html#night']]},
      {k:'exam',t:'قاعة الاختبارات',d:'أربعة نماذج تجريبية بمؤقت رسمي، وتصحيح آلي بالقلم الأحمر، وكشف درجات من 60.',a:[['exam','ابدأ الاختبار','l12/index.html#hall']]},
      {k:'ans',t:'نماذج الإجابة',d:'حلول الاختبارات التجريبية وحلول المراجعة كعرض تلفزيوني، خطوة بخطوة بخط اليد.',a:[['ans','عرض نموذج الإجابة','l12/hall.html?key'],['ansR','حلول المراجعة','l12/index.html#studio-review','sh-review']]},
-     {k:'mcq',t:'حل البنود الموضوعية',d:'رحلة تدريبية تفاعلية في 69 بندًا من كتاب التمارين (صواب وخطأ واختيار من متعدد): تجيب عن البند، ثم ترى الحل والسبب، وتجمع النجوم والنقاط.',a:[['mcqT','رحلة الموضوعي: العب وتعلّم','l12/tadrib/']]}]}
+     {k:'mcq',t:'حل البنود الموضوعية',d:'رحلة تدريبية تفاعلية في 69 بندًا من كتاب التمارين (صواب وخطأ واختيار من متعدد): تجيب عن البند، ثم ترى الحل والسبب، وتجمع النجوم والنقاط.',a:[['mcqT','رحلة الموضوعي: العب وتعلّم','l12/tadrib/']]},
+     {k:'tbl',t:'الجداول والقوانين',d:'جدول التوزيع الطبيعي المعياري وجدول التوزيع ت وورقة القوانين كما ترفق بالاختبار، مع أداة للبحث في الجدولين.',a:[['tbl','افتح الجداول والقوانين','l12/tables.html']]}]}
 ];
 
 const byId={};G.forEach(g=>byId[g.id]=g);
