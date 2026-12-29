@@ -51,7 +51,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .brand .lg{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--red);display:grid;place-items:center;color:var(--red);position:relative}
 .brand .lg::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--lead)}
 .brand b{display:block;font:800 20px/1.2 var(--disp)}.brand small{color:var(--mut);font-size:13px}
-.sig{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}.sig b{font-family:Samt,serif;font-weight:400;font-size:26px;color:var(--ink);line-height:1}.sig i{width:1.5px;height:22px;background:var(--red)}
+.sig{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}.sig b{font:800 15px/1.2 var(--disp);color:var(--ink);word-spacing:.12em}.sig i{width:1.5px;height:22px;background:var(--red)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(22px,4vw,44px)}
 @media(max-width:860px){.hgrid{grid-template-columns:1fr}}
 h1{margin:0;font:800 clamp(36px,6.2vw,70px)/1.12 var(--disp);letter-spacing:-.5px;color:var(--ink);text-wrap:balance}
@@ -77,7 +77,7 @@ h1 span{color:inherit}
 .bb.f{background:var(--lead);border-color:var(--lead);color:transparent;animation:fill .35s both;animation-delay:calc(var(--d)*45ms + .3s)}
 @keyframes fill{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .pct{display:flex;align-items:baseline;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2)}
-.pct b{font:800 40px/1 var(--disp);direction:ltr}.pct span{color:var(--mut);font-size:13.5px;line-height:1.4}
+.pct b{font:800 40px/1 var(--disp);direction:ltr;color:var(--ink);flex:none}.hst dt small{font-size:.42em;font-weight:700;margin-left:4px;vertical-align:.35em;color:inherit}.pct span{color:var(--mut);font-size:13.5px;line-height:1.4}
 .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;border:1px solid var(--line);border-radius:10px}
 .mini div{padding:6px 4px;text-align:center;font-size:12.5px;color:var(--mut)}.mini div+div{border-inline-start:1px solid var(--line)}
 .mini b{display:block;font:800 20px/1.3 var(--disp);color:var(--ink)}
@@ -86,6 +86,7 @@ h1 span{color:inherit}
 .bar{position:sticky;top:0;z-index:20;background:#ffffffee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}
 .bar .wrap::-webkit-scrollbar{display:none}
+@media(max-width:820px){.bar .wrap{flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:0}.bar .tab{padding:9px 9px 8px;min-height:42px;font-size:14px}}
 .tab{flex:none;display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:14px 12px 12px;min-height:52px;font:600 15px var(--text);color:var(--mut);border-bottom:3px solid transparent;border-radius:0}
 .tab svg.i{width:19px;height:19px}
 .tab:hover{color:var(--ink)}
@@ -260,22 +261,23 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 44px;
 .hero .mode .ic{background:#fdf3d6;color:#9a6a00}
 .hero .mode b{color:#0e1d48}
 @media(max-width:520px){.hst{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.hero .lead{font-size:17px}}
+h1,h2,.h2,.brand b,.md b,.kb span,.ty b{word-spacing:.12em}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
- <div class="top"><div class="brand"><span class="lg" aria-hidden="true"></span><span><b>قاعة القدرات</b><small>اختبار القدرات الأكاديمية – الرياضيات</small></span></div><div class="sig"><span>إعداد</span><i></i><b>أ. فهيم اليوسفي</b></div><a class="home" href="../" target="_top" aria-label="بوابة الرياضيات"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>البوابة</a></div>
+ <div class="top"><div class="brand"><span class="lg" aria-hidden="true"></span><span><b>قاعة القدرات</b><small>اختبار القدرات الأكاديمية – الرياضيات</small></span></div><div class="sig"><b>إعداد أ. فهيم اليوسفي</b></div><a class="home" href="../" target="_top" aria-label="بوابة الرياضيات"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>البوابة</a></div>
  <div class="hgrid"><div>
   <h1>طريقك إلى <span class="gd">الدرجة الكاملة</span> في قدرات الرياضيات</h1>
   <p class="lead">أسئلة 26 نموذجًا وتمارين إضافية مرتبة حسب نوع السؤال، مع الحل خطوة بخطوة لكل سؤال، ونماذج كاملة بمؤقت بمستوى الاختبار الحقيقي.</p>
-  <dl class="hst" aria-label="محتوى القاعة"><div><dt id="hq">729</dt><dd>سؤالًا محلولًا</dd></div><div><dt id="hm">26</dt><dd>نموذجًا</dd></div><div><dt id="ht">6</dt><dd>أنواع أسئلة</dd></div><div><dt>20</dt><dd>سؤالًا في النموذج</dd></div></dl>
+  <dl class="hst" aria-label="محتوى القاعة"><div><dt id="hq">729</dt><dd>سؤالًا محلولًا</dd></div><div><dt id="hm">26</dt><dd>نموذجًا</dd></div><div><dt id="ht">6</dt><dd>أنواع أسئلة</dd></div><div><dt id="hn"><small>حتى</small> 20</dt><dd>سؤالًا في النموذج</dd></div></dl>
   <nav class="modes" aria-label="طرق التدريب">
    <button class="mode" data-go="train"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="5"/><path d="M14.5 3.5l6 6-7.5 7.5-3 .5.5-3z"/></svg></span><span><b>تدريب</b><span>حسب نوع السؤال، بتصحيح فوري</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
    <button class="mode" data-go="quiz"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><span><b>اختبر نفسك</b><span>أسئلة عشوائية تختار نوعها وعددها</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
    <button class="mode" data-go="models"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2"/><path d="M10 2.5h4M12 2.5V6M18.5 6.5l1.5-1.5"/></svg></span><span><b>نماذج اختبارات</b><span>26 نموذجًا بمؤقت وكشف درجات</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
    <a class="mode" href="game/" style="text-decoration:none;color:inherit"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.8" r="1" fill="currentColor"/></svg></span><span><b>مغامرة القدرات</b><span>العب وتعلّم: عوالم ومستويات ونجوم و729 سؤالًا</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
   </nav></div>
-  <aside class="ring" aria-label="ورقة إجابتك"><div class="sh"><b>ورقة إجابتك</b><small>كل صف = 30 سؤالًا</small></div><div id="ring"></div>
+  <aside class="ring" aria-label="ورقة إجابتك"><div class="sh"><b>ورقة إجابتك</b><small>كل صف = 30 سؤالًا</small></div><div id="ring"><div class="br"><span>1</span><i class="bb" style="--d:0">a</i><i class="bb" style="--d:0">b</i><i class="bb" style="--d:0">c</i><i class="bb" style="--d:0">d</i></div><div class="br"><span>2</span><i class="bb" style="--d:1">a</i><i class="bb" style="--d:1">b</i><i class="bb" style="--d:1">c</i><i class="bb" style="--d:1">d</i></div><div class="br"><span>3</span><i class="bb" style="--d:2">a</i><i class="bb" style="--d:2">b</i><i class="bb" style="--d:2">c</i><i class="bb" style="--d:2">d</i></div><div class="br"><span>4</span><i class="bb" style="--d:3">a</i><i class="bb" style="--d:3">b</i><i class="bb" style="--d:3">c</i><i class="bb" style="--d:3">d</i></div><div class="br"><span>5</span><i class="bb" style="--d:4">a</i><i class="bb" style="--d:4">b</i><i class="bb" style="--d:4">c</i><i class="bb" style="--d:4">d</i></div><div class="br"><span>6</span><i class="bb" style="--d:5">a</i><i class="bb" style="--d:5">b</i><i class="bb" style="--d:5">c</i><i class="bb" style="--d:5">d</i></div><div class="br"><span>7</span><i class="bb" style="--d:6">a</i><i class="bb" style="--d:6">b</i><i class="bb" style="--d:6">c</i><i class="bb" style="--d:6">d</i></div><div class="br"><span>8</span><i class="bb" style="--d:7">a</i><i class="bb" style="--d:7">b</i><i class="bb" style="--d:7">c</i><i class="bb" style="--d:7">d</i></div><div class="br"><span>9</span><i class="bb" style="--d:8">a</i><i class="bb" style="--d:8">b</i><i class="bb" style="--d:8">c</i><i class="bb" style="--d:8">d</i></div><div class="br"><span>10</span><i class="bb" style="--d:9">a</i><i class="bb" style="--d:9">b</i><i class="bb" style="--d:9">c</i><i class="bb" style="--d:9">d</i></div><div class="br"><span>11</span><i class="bb" style="--d:10">a</i><i class="bb" style="--d:10">b</i><i class="bb" style="--d:10">c</i><i class="bb" style="--d:10">d</i></div><div class="br"><span>12</span><i class="bb" style="--d:11">a</i><i class="bb" style="--d:11">b</i><i class="bb" style="--d:11">c</i><i class="bb" style="--d:11">d</i></div></div>
    <div class="pct"><b id="pc">0%</b><span>من بنك الأسئلة<br>تقدّمك محفوظ في هذا المتصفح</span></div>
    <div class="mini"><div><b id="s1">0</b>أجبت</div><div><b id="s2">0%</b>دقة</div><div><b id="s3">0</b>نماذج</div></div></aside>
  </div>
@@ -488,7 +490,7 @@ function route(){clearInterval(timer);$('#clk').hidden=true;const h=location.has
  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',String((h.startsWith('key-')&&t.dataset.go==='keys')||h.startsWith(t.dataset.go)&&!(t.dataset.go==='key')||(h==='exam'&&t.dataset.go==='models'&&S.cur&&S.cur.kind==='model')||(h==='exam'&&t.dataset.go==='quiz'&&S.cur&&S.cur.kind==='quiz'))));
  if(h!=='home')document.querySelector('.bar').scrollIntoView({behavior:'smooth'})}
 addEventListener('hashchange',route);
-fetch('bank.json').then(r=>r.json()).then(d=>{B=d;{const t=(i,v)=>{const e=document.getElementById(i);if(e)e.textContent=v};t('hq',B.length);t('hm',new Set(B.filter(q=>q.m!==EXTRA).map(q=>q.m)).size);t('ht',new Set(B.map(q=>q.t)).size);}ring();route()}).catch(()=>{V.innerHTML='<div class="empty">تعذّر تحميل الأسئلة، أعد تحميل الصفحة.</div>'});
+fetch('bank.json').then(r=>r.json()).then(d=>{B=d;{const t=(i,v)=>{const e=document.getElementById(i);if(e)e.textContent=v};t('hq',B.length);t('hm',new Set(B.filter(q=>q.m!==EXTRA).map(q=>q.m)).size);t('ht',new Set(B.map(q=>q.t)).size);{const c={};B.forEach(q=>{if(q.m!==EXTRA)c[q.m]=(c[q.m]||0)+1});const v=Object.values(c),mx=Math.max(...v),mn=Math.min(...v),e=document.getElementById('hn');if(e&&v.length)e.innerHTML=(mn===mx?'':'<small>حتى</small> ')+mx;}}ring();route()}).catch(()=>{V.innerHTML='<div class="empty">تعذّر تحميل الأسئلة، أعد تحميل الصفحة.</div>'});
 }
 </script>
 <script>try{var i=new Image();i.referrerPolicy="no-referrer";i.src="https://hits.sh/fahim-math.github.io/qudrat.svg"}catch(e){}</script>

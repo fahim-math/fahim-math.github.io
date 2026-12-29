@@ -30,6 +30,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.env .sheet-in{padding-top:5px!important;line-height:1.5}
+@media(max-width:560px){.env .sheet-in{width:84%!important}.env:not(:hover) .sheet-in{transform:translate(-50%,-24px)}}
 </style>
 <style id="p1g">
 .fcal-fab{width:44px!important;height:44px!important;left:8px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:14px!important;opacity:.9}
