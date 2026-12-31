@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>حاسبة فهيم العلمية</title>
 <meta name="claude:search" content="A bilingual Arabic/English scientific calculator styled like a gold-rimmed navy handheld with a wide LCD screen. Students compute exact fractions, factor polynomials, solve equations and linear systems, run matrix operations, and evaluate limits, definite integrals and derivatives. Every result opens full-screen solution steps such as synthetic division, Cramer's rule and the conjugate method.">
 <link rel="manifest" href="/calc/manifest.webmanifest">
@@ -200,6 +200,28 @@ body.ovon{overflow:hidden}
 .calc[data-th=rose] .stat{background:linear-gradient(180deg,#fbeef2,#f3e0e6);border-color:#e3c2cc}
 .calc[data-th=emerald]{--b0:#1f5a4a;--b1:#144236;--b2:#0a2820;--rim:linear-gradient(145deg,#f6dc8c,#c99a26 30%,#8c6512 55%,#e7c25e 80%,#b8891f);--f1:#e2c35a;--f2:#a98420;--fg:rgba(226,195,90,.3);--lcd:#eef3e6;--lcd2:#e0e8d5;--k1:#2c6b59;--k2:#1f5446;--ks:#0c2a22;--n1:#f7f4e8;--n2:#e8e0c8}
 .calc[data-th=emerald] .stat{background:linear-gradient(180deg,#eef3e6,#e2e9d8);border-color:#c5d0b6}
+
+/* ---- phone: fill the screen exactly like a native app ---- */
+@media (max-width:600px){
+  html,body{background:var(--b2)}
+  body{padding:0;min-height:100dvh}
+  .wrap{gap:0}
+  .calc{max-width:none;border-radius:0;padding:0;min-height:100dvh;display:flex;box-shadow:none}
+  .shell{flex:1;border-radius:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px calc(env(safe-area-inset-bottom,0px) + 6px)}
+  .top{margin:0 2px 8px}
+  .frame{flex:1 1 0;display:flex;min-height:110px;border-radius:16px;padding:4px}
+  .lcd{flex:1;min-height:0!important;max-height:none!important;border-radius:12px}
+  .modes{margin:8px 0 2px;gap:5px}.modes button{padding:4px 0 3px}
+  .keys{margin-top:4px}
+  .fn{row-gap:2px;column-gap:7px}.num{row-gap:2px;column-gap:8px;margin-top:6px;padding-bottom:4px}
+  .cell .s{height:15px;font-size:10.5px}
+  .k{height:40px;font-size:19px}.k.t{font-size:14px}
+  .num .k{height:46px;font-size:25px}
+  .dpad{min-height:84px}
+  .foot{display:none}
+  .brand .pill{padding:1px 14px 4px}
+}
+@media (max-width:600px) and (max-height:700px){.k{height:34px;font-size:17px}.num .k{height:39px;font-size:22px}.cell .s{height:12px;font-size:9.5px}.frame{min-height:96px}.top{margin-bottom:4px}.brand b{font-size:21px}.modes button{font-size:10px}.modes button i{font-size:13px}.dpad{min-height:74px}}
 /* theme picker */
 .calc .lng.inst{color:#1a2540!important;background:linear-gradient(180deg,#f3cf5a,#cf9f27)!important;border-color:#f5d98a!important}
 #thm{position:absolute;z-index:20;top:72px;inset-inline-end:16px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(330px,calc(100% - 32px))}
@@ -1946,7 +1968,7 @@ const Sym = (() => {
   }
   function equals() {
     try { equals0(); } catch (e) { const r = $(RID[S.mode]); S.steps = null; if (r) errOut(r, e); }
-    requestAnimationFrame(() => { const r = document.querySelector('.pane.on [id^="r_"]'); const l = $('lcd'); if (r && r.innerHTML && S.mode !== 'comp') { const t = r.offsetTop - 70; if (t > l.scrollTop) l.scrollTo({ top: t, behavior: 'smooth' }); } });
+    requestAnimationFrame(() => { const r = document.querySelector('.pane.on [id^="r_"]'); const l = $('lcd'); if (r && r.innerHTML) { const t = r.offsetTop - (S.mode === 'comp' ? 40 : 70); if (t > l.scrollTop) l.scrollTo({ top: t, behavior: 'smooth' }); } });
   }
   function sdToggle() { S.sd = !S.sd; $('sdInd').textContent = S.sd ? 'Dec' : 'Math'; const r = $(RID[S.mode]); if (S.mode === 'comp') { if (S.last) { renderComp(); try { S.steps = compSteps(S.last.ast, $('r_comp').dataset.t); } catch (e) { } stepBtn(); } } else if (r && r.innerHTML) equals(); }
   function drg() { S.deg = !S.deg; $('drg').textContent = S.deg ? 'D' : 'R'; if (S.mode === 'comp' && S.done) compEq(); }
@@ -2112,7 +2134,7 @@ const Sym = (() => {
   if (EMB) {
     document.body.classList.add('emb'); $('xBtn').hidden = !/[?&]embed=1/.test(location.search);
     $('xBtn').onclick = () => { try { parent.postMessage({ fcalc: 'close' }, location.origin); } catch (e) { } };
-    const fit = () => { const c = $('calc'); c.style.zoom = 1; const h = c.offsetHeight + 56; c.style.zoom = Math.max(0.6, Math.min(1, innerHeight / h)); };
+    const fit = () => { const c = $('calc'); c.style.zoom = 1; if (innerWidth <= 600) return; const h = c.offsetHeight + 56; c.style.zoom = Math.max(0.6, Math.min(1, innerHeight / h)); };
     addEventListener('resize', fit); fit(); setTimeout(fit, 300); document.fonts && document.fonts.ready.then(fit);
   }
   const sleep = ms => new Promise(r => setTimeout(r, ms));
