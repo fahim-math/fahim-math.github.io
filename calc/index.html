@@ -91,7 +91,7 @@ body{padding:14px 10px 28px;display:flex;justify-content:center}
 .sys .fld{min-height:32px;font-size:17px;padding:3px 6px;text-align:center}
 .sys span{font:500 18px 'KaTeX_Main',serif;color:#1f3158;text-align:center;white-space:nowrap}
 /* modes */
-.modes{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:14px 0 6px}
+.modes{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:14px 0 6px}
 .modes button{border:1.5px solid rgba(216,173,58,.45);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.12));color:var(--mt);border-radius:12px;padding:6px 0 5px;
   font:700 11.5px Tajawal;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2}
 .modes button i{font:700 15px 'KaTeX_Main',serif;font-style:normal;color:#f2cf6b;direction:ltr;unicode-bidi:isolate}
@@ -535,16 +535,25 @@ body.emb .brand b{font-size:25px}
       <div id="a_dms" hidden><div class="lbl dmsr"><div class="fld sm" id="f_ad"></div><b>°</b><div class="fld sm" id="f_am"></div><b>′</b><div class="fld sm" id="f_as"></div><b>″</b></div></div>
       <div id="r_ang"></div>
     </div>
+    <!-- DERIVATIVE -->
+    <div class="pane" data-p="der">
+      <div class="lbl"><span data-t="derL"></span><div class="seg" id="dSeg"><button class="on" data-v="1" data-t="dO1"></button><button data-v="2" data-t="dO2"></button><button data-v="3" data-t="dO3"></button></div></div>
+      <div class="fld" id="f_der" data-ph="مثال: (x^2+1)(3x-2)"></div>
+      <div class="pv" id="pv_der"></div>
+      <div class="lbl" style="margin-top:6px"><span data-t="derAt"></span><div class="fld sm" id="f_derx" style="flex:1;min-width:80px"></div></div>
+      <div id="r_der"></div>
+      <div class="chips" data-for="f_der"><button class="chip">x^3-2x^2+5x-1</button><button class="chip">(x^2+1)(3x-2)</button><button class="chip">(2x+1)/(x-3)</button><button class="chip">sin(3x^2)</button><button class="chip">√(x^2+4)</button><button class="chip">e^(2x)sin(x)</button><button class="chip">ln(x^2+1)</button><button class="chip">(x^2-1)^5</button><button class="chip">tan(x)/x</button><button class="chip">x^x</button></div>
+    </div>
     <!-- CALCULUS -->
     <div class="pane" data-p="cal">
-      <div class="lbl"><div class="seg" id="calSeg"><button class="on" data-v="int" data-t="cInt"></button><button data-v="der" data-t="cDer"></button></div></div>
+      <div class="lbl"><div class="seg" id="calSeg"><button class="on" data-v="int" data-t="cInt"></button><button data-v="indef" data-t="cIndef"></button><button data-v="der" data-t="cDer"></button></div></div>
       <div class="lbl" data-t="fLbl"></div>
       <div class="fld" id="f_cal" data-ph="مثال: x^2+1"></div>
       <div class="lbl" style="margin-top:8px" id="calAB"><span data-t="from"></span> <div class="fld sm" id="f_cala" style="flex:1;min-width:70px" data-ph="a"></div> <span data-t="to"></span> <div class="fld sm" id="f_calb" style="flex:1;min-width:70px" data-ph="b"></div></div>
       <div class="lbl" style="margin-top:8px" id="calX" hidden><span data-t="at"></span> <div class="fld sm" id="f_calx" style="flex:1;min-width:70px" data-ph="a"></div></div>
       <div class="pv" id="pv_cal"></div>
       <div id="r_cal"></div>
-      <div class="chips" data-for="f_cal"><button class="chip" data-a="0" data-b="3">x^2</button><button class="chip" data-a="0" data-b="π">sin(x)</button><button class="chip" data-a="1" data-b="e">1/x</button><button class="chip" data-a="0" data-b="1">x√(1-x^2)</button></div>
+      <div class="chips" data-for="f_cal"><button class="chip" data-a="0" data-b="3">x^2</button><button class="chip" data-a="0" data-b="π">sin(x)</button><button class="chip" data-a="1" data-b="e">1/x</button><button class="chip" data-a="0" data-b="1">x√(1-x^2)</button><button class="chip" data-a="0" data-b="1">xe^x</button><button class="chip" data-a="0" data-b="π/2">sin(x)cos(x)</button><button class="chip" data-a="2" data-b="3">(3x+5)/(x^2+x-2)</button><button class="chip" data-a="0" data-b="1">1/(x^2+1)</button></div>
     </div>
   </div></div>
 
@@ -556,6 +565,7 @@ body.emb .brand b{font-size:25px}
     <button data-m="cplx"><i>a+bi</i><span data-t="m_cplx"></span></button>
     <button data-m="mat"><i>[ ]</i><span data-t="m_mat"></span></button>
     <button data-m="lim"><i>lim</i><span data-t="m_lim"></span></button>
+    <button data-m="der"><i>f′</i><span data-t="m_der"></span></button>
     <button data-m="cal"><i>∫</i><span data-t="m_cal"></span></button>
     <button data-m="graph"><i><svg viewBox="0 0 24 18" width="22" height="16" style="vertical-align:-2px"><path d="M2 16h20M4 2v15" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".6"/><path d="M5 15C9 15 9 4 13 4s5 9 9 9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></i><span data-t="m_graph"></span></button>
     <button data-m="ang"><i>θ°</i><span data-t="m_ang"></span></button>
@@ -596,6 +606,7 @@ body.emb .brand b{font-size:25px}
     <dt>مصفوفات</dt><dd>اختر رتبة A و B ثم املأ العناصر واضغط العملية: الجمع، الضرب، المحدّدة، المعكوس، المدوّرة.</dd>
     <dt>نهايات</dt><dd>اكتب الدالة والعدد الذي يقترب منه <kbd>x</kbd> (أو <kbd>∞</kbd> عبر <kbd>SHIFT</kbd> ثم <kbd>,</kbd>)، واختر الجهتين أو جهة واحدة.</dd>
     <dt>تكامل</dt><dd>تكامل محدد بين حدّين، أو قيمة المشتقة عند نقطة. الحساب بالراديان.</dd>
+    <dt>اشتقاق</dt><dd>اكتب أي دالة فتظهر مشتقتها الأولى أو الثانية أو الثالثة بالخطوات: قاعدة المجموع والضرب والقسمة والسلسلة، ومشتقات الدوال المثلثية والأسية واللوغاريتمية والجذور، مع قيمة المشتقة عند نقطة.</dd>
     <dt>مركبة</dt><dd>الأعداد المركبة: العمليات بالمفتاح <kbd>i</kbd> (مفتاح x في هذا الوضع)، والمرافق والمقياس والسعة، والصورة المثلثية والأسية، والتحويل من الصورة المثلثية، والقوى والجذور النونية بنظرية ديموافر، مع التمثيل في مستوى أرجاند.</dd>
     <dt>زوايا</dt><dd>تحويل قياس الزاوية بين الدرجات والقياس الستيني (° ′ ″) والراديان والغراد والدورات، مع موقع الزاوية في الوضع القياسي.</dd>
     <dt>مجسمات</dt><dd>زر <kbd>مجسمات</kbd> أعلى الحاسبة: مجسمات ثلاثية الأبعاد تدوّرها بإصبعك مع قوانين المساحة والحجم، وتمارين الهندسة الفضائية للحادي عشر علمي مع حلولها.</dd>
@@ -614,6 +625,7 @@ body.emb .brand b{font-size:25px}
     <dt>Matrices</dt><dd>Choose the sizes of A and B, fill the entries and press an operation: sum, product, determinant, inverse, transpose.</dd>
     <dt>Limits</dt><dd>Enter the function and the value x approaches (or <kbd>∞</kbd> with <kbd>SHIFT</kbd> then <kbd>,</kbd>), on both sides or one side.</dd>
     <dt>Calculus</dt><dd>Definite integrals and derivatives at a point (radians).</dd>
+    <dt>Derivative</dt><dd>Symbolic derivatives (1st–3rd) of any function with full steps: sum, product, quotient and chain rules.</dd>
     <dt>Complex</dt><dd>Complex numbers with the <kbd>i</kbd> key: operations, conjugate, modulus, argument, trig and exponential forms, powers and nth roots (De Moivre), Argand plane.</dd>
     <dt>Angles</dt><dd>Convert between degrees, DMS, radians, grads and turns.</dd>
     <dt>Solids</dt><dd>The <kbd>Solids</kbd> button: rotatable 3D solids with area and volume formulas, plus grade-11 space-geometry exercises with solutions.</dd>
@@ -1539,12 +1551,12 @@ const Sym = (() => {
   try { S.lang = localStorage.getItem('fcalc.lang') || 'ar'; } catch (e) { }
   const A = (ar, en) => S.lang === 'ar' ? ar : en;
   const TR = {
-    m_comp: ['حساب', 'Compute'], m_fact: ['تحليل', 'Factor'], m_eqn: ['معادلات', 'Equations'], m_mat: ['مصفوفات', 'Matrices'], m_lim: ['نهايات', 'Limits'], m_cal: ['تكامل', 'Calculus'], m_ineq: ['متباينات', 'Inequal.'], m_graph: ['رسم', 'Graph'], m_cplx: ['مركبة', 'Complex'], n_cplx: ['الأعداد المركبة', 'Complex numbers'], m_ang: ['زوايا', 'Angles'], n_ang: ['تحويل قياس الزوايا', 'Angle conversion'], cOp: ['عمليات وتحويل', 'Operations'], cPol: ['من المثلثية', 'From polar'], cRoot: ['قوى وجذور', 'Powers & roots'], czL: ['العدد المركب z (اضغط i من المفتاح x) :', 'Complex number z (key x types i):'], crL: ['المقياس r', 'Modulus r'], ctL: ['السعة θ', 'Argument θ'], cnL: ['n =', 'n ='], uDeg: ['درجات', 'Degrees'], uDms: ['ستيني', 'DMS'], uRad: ['راديان', 'Radians'], uGrad: ['غراد', 'Grads'], uTurn: ['دورات', 'Turns'], angL: ['قياس الزاوية :', 'Angle measure:'], rad: ['راديان', 'rad'], degW: ['درجات', 'deg'], solids: ['مجسمات', 'Solids'], n_graph: ['رسم الدوال', 'Graphing'], draw: ['ارسم', 'Draw'], ph_g2: ['اختياري: دالة ثانية للمقارنة', 'Optional: a second function'], n_ineq: ['المتباينات', 'Inequalities'], iqLbl: ['اكتب المتباينة، وأدخل إشارتها من الأزرار :', 'Type the inequality; enter its sign with the keys:'],
+    m_comp: ['حساب', 'Compute'], m_fact: ['تحليل', 'Factor'], m_eqn: ['معادلات', 'Equations'], m_mat: ['مصفوفات', 'Matrices'], m_lim: ['نهايات', 'Limits'], m_cal: ['تكامل', 'Calculus'], m_ineq: ['متباينات', 'Inequal.'], m_graph: ['رسم', 'Graph'], m_cplx: ['مركبة', 'Complex'], m_der: ['اشتقاق', 'Derivative'], n_der: ['الاشتقاق بالخطوات', 'Derivative with steps'], dO1: ['الأولى', '1st'], dO2: ['الثانية', '2nd'], dO3: ['الثالثة', '3rd'], derL: ['الدالة f(x) :', 'Function f(x):'], derAt: ['قيمتها عند x = (اختياري)', 'value at x = (optional)'], n_cplx: ['الأعداد المركبة', 'Complex numbers'], m_ang: ['زوايا', 'Angles'], n_ang: ['تحويل قياس الزوايا', 'Angle conversion'], cOp: ['عمليات وتحويل', 'Operations'], cPol: ['من المثلثية', 'From polar'], cRoot: ['قوى وجذور', 'Powers & roots'], czL: ['العدد المركب z (اضغط i من المفتاح x) :', 'Complex number z (key x types i):'], crL: ['المقياس r', 'Modulus r'], ctL: ['السعة θ', 'Argument θ'], cnL: ['n =', 'n ='], uDeg: ['درجات', 'Degrees'], uDms: ['ستيني', 'DMS'], uRad: ['راديان', 'Radians'], uGrad: ['غراد', 'Grads'], uTurn: ['دورات', 'Turns'], angL: ['قياس الزاوية :', 'Angle measure:'], rad: ['راديان', 'rad'], degW: ['درجات', 'deg'], solids: ['مجسمات', 'Solids'], n_graph: ['رسم الدوال', 'Graphing'], draw: ['ارسم', 'Draw'], ph_g2: ['اختياري: دالة ثانية للمقارنة', 'Optional: a second function'], n_ineq: ['المتباينات', 'Inequalities'], iqLbl: ['اكتب المتباينة، وأدخل إشارتها من الأزرار :', 'Type the inequality; enter its sign with the keys:'],
     n_comp: ['حساب', 'Compute'], n_fact: ['تحليل كثيرات الحدود', 'Polynomial factoring'], n_eqn: ['المعادلات', 'Equations'], n_mat: ['المصفوفات', 'Matrices'], n_lim: ['النهايات', 'Limits'], n_cal: ['التكامل والمشتقة', 'Integral & derivative'],
     ph_comp: ['اكتب العملية ثم اضغط =', 'Type an expression, then press ='], factLbl: ['حلّل كثيرة الحدود :', 'Factor the polynomial:'],
     sPoly: ['كثيرة حدود', 'Polynomial'], s2: ['نظام 2×2', '2×2 system'], s3: ['نظام 3×3', '3×3 system'], eqLbl: ['جذور المعادلة f(x) = 0 حيث :', 'Roots of f(x) = 0, where:'],
     fLbl: ['الدالة f(x) :', 'Function f(x):'], when: ['عندما x →', 'as x →'], both: ['الجهتين', 'Both sides'], right: ['يمين +', 'Right +'], left: ['يسار −', 'Left −'],
-    cInt: ['تكامل محدد', 'Definite integral'], cDer: ['مشتقة عند نقطة', 'Derivative at a point'], from: ['من', 'from'], to: ['إلى', 'to'], at: ['عند x =', 'at x ='],
+    cInt: ['تكامل محدد', 'Definite integral'], cIndef: ['غير محدد', 'Indefinite'], cDer: ['مشتقة عند نقطة', 'Derivative at a point'], from: ['من', 'from'], to: ['إلى', 'to'], at: ['عند x =', 'at x ='],
     steps: ['خطوات الحل', 'Solution steps'], full: ['ملء الشاشة', 'Full screen'], close: ['إغلاق', 'Close'], sub: ['الحاسبة العلمية', 'Scientific Calculator'], by: ['تصميم أ. فهيم اليوسفي', 'Designed by Mr. Fahim Al-Yousifi'],
     install: ['تحميل', 'Install'], th_navy: ['كحلي', 'Navy'], th_silver: ['فضي', 'Silver'], th_night: ['ليلي', 'Night'], th_rose: ['وردي', 'Rose'], th_emerald: ['زمردي', 'Emerald'], instT: ['حمّل حاسبة فهيم على جوالك', 'Install the FAHIM calculator'], instD: ['تعمل كتطبيق مستقل بأيقونة على الشاشة الرئيسية، وتفتح بملء الشاشة، وتعمل دون إنترنت بعد أول فتح.', 'It works as a standalone app with a home-screen icon, opens full screen, and works offline after the first launch.'], instNow: ['تثبيت الآن', 'Install now'],
     back: ['رجوع إلى الآلة الحاسبة', 'Back to the calculator'],
@@ -1562,7 +1574,7 @@ const Sym = (() => {
   const MULTI = ['FR(', 'FR|', 'FR)', 'sin⁻¹(', 'cos⁻¹(', 'tan⁻¹(', 'sin(', 'cos(', 'tan(', 'log(', 'ln(', 'abs(', '√(', '∛(', 'Ans', '⁻¹'];
   function units(str) { const u = []; let i = 0; while (i < str.length) { const m = MULTI.find(t => str.startsWith(t, i)); if (m) { u.push(m); i += m.length; } else { u.push(str[i]); i++; } } return u; }
   const F = {}; let CUR = 'f_comp';
-  const PV = { f_comp: 'pv_comp', f_fact: 'pv_fact', f_eqn: 'pv_eqn', f_lim: 'pv_lim', f_cal: 'pv_cal', f_ineq: 'pv_ineq', f_cz: 'pv_cz' };
+  const PV = { f_comp: 'pv_comp', f_fact: 'pv_fact', f_eqn: 'pv_eqn', f_lim: 'pv_lim', f_cal: 'pv_cal', f_ineq: 'pv_ineq', f_cz: 'pv_cz', f_der: 'pv_der' };
   function fld(id) { if (!F[id]) F[id] = { u: [], c: 0 }; return F[id]; }
   const raw = id => fld(id).u.join('');
   const txt = id => fld(id).u.map(u => u === 'FR(' ? '⟨' : u === 'FR|' ? '⟊' : u === 'FR)' ? '⟩' : u).join('');
@@ -1602,7 +1614,7 @@ const Sym = (() => {
     if (!s) { el.innerHTML = ''; return; }
     if (id === 'f_cz') { try { el.innerHTML = K('z=' + zTexOfNode(zOf('f_cz'))); } catch (e) { } return; }
     if (id === 'f_ineq') { try { const ps = s.replace(/<=/g, '≤').replace(/>=/g, '≥').split(/([<>≤≥])/); el.innerHTML = K(ps.map((p, i) => i % 2 ? ({ '<': '<', '≤': '\\le', '>': '>', '≥': '\\ge' })[p] : p.trim() ? C.tex(C.parse(autoClose(p))) : '\\square').join('')); } catch (e) { } return; }
-    try { const n = C.parse(autoClose(s)); let t = C.tex(n); if (id === 'f_eqn') t += '=0'; else if (id === 'f_lim' || id === 'f_cal') t = 'f(x)=' + t; el.innerHTML = K(t); } catch (e) { }
+    try { const n = C.parse(autoClose(s)); let t = C.tex(n); if (id === 'f_eqn') t += '=0'; else if (id === 'f_lim' || id === 'f_cal' || id === 'f_der') t = 'f(x)=' + t; el.innerHTML = K(t); } catch (e) { }
   }
   function focus(id) { document.querySelectorAll('.fld.foc').forEach(e => e.classList.remove('foc')); CUR = id; const el = $(id); if (el) { el.classList.add('foc'); draw(id); } }
   function ins(str) {
@@ -1620,7 +1632,7 @@ const Sym = (() => {
     if (u === 'FR(') { const x = fracCtx(f, f.c); if (x && x.sep === x.start + 1 && x.end === x.sep + 1) { f.u.splice(x.start, 3); f.c = x.start; } else f.c--; return draw(CUR); }
     f.u.splice(f.c - 1, 1); f.c--; draw(CUR);
   }
-  const RID = { comp: 'r_comp', fact: 'r_fact', eqn: 'r_eqn', mat: 'r_mat', lim: 'r_lim', cal: 'r_cal', ineq: 'r_ineq', graph: 'r_graph', cplx: 'r_cplx', ang: 'r_ang' };
+  const RID = { comp: 'r_comp', fact: 'r_fact', eqn: 'r_eqn', mat: 'r_mat', lim: 'r_lim', cal: 'r_cal', ineq: 'r_ineq', graph: 'r_graph', cplx: 'r_cplx', der: 'r_der', ang: 'r_ang' };
   function clearRes() { const r = $(RID[S.mode]); if (r) { r.innerHTML = ''; if (S.mode === 'comp') r.className = 'res'; } S.steps = null; stepBtn(); }
   function ac() { const f = fld(CUR); f.u = []; f.c = 0; draw(CUR); clearRes(); S.done = false; }
   function move(d) { const f = fld(CUR); f.c = Math.max(0, Math.min(f.u.length, f.c + d)); draw(CUR); }
@@ -1775,6 +1787,29 @@ const Sym = (() => {
     add(st, A(D.isZero() ? 'المميّز صفر: جذر مكرر.' : 'المميّز موجب: جذران حقيقيان مختلفان. بالقانون العام:', D.isZero() ? 'Δ = 0: a repeated root.' : 'Δ > 0: two distinct real roots. By the quadratic formula:'), `x=\\frac{-b\\pm\\sqrt{\\Delta}}{2a}=\\frac{${b.neg().tex()}\\pm\\sqrt{${D.tex()}}}{${a.mul(new Q(2n)).tex()}}`);
     return D;
   }
+  function patternSteps(st, cur) { // cur: low→high Q coefficients (primitive). returns true if fully explained
+    if (!cur.every(c => c.isInt())) return false;
+    const a = cur.map(c => c.n), deg = a.length - 1;
+    const isq = n => { if (n < 0n) return null; const r = BigInt(Math.round(Math.sqrt(Number(n)))); for (const t of [r - 1n, r, r + 1n]) if (t >= 0n && t * t === n) return t; return null; };
+    const icb = n => { const s = n < 0n ? -1n : 1n, m = s * n; const r = BigInt(Math.round(Math.cbrt(Number(m)))); for (const t of [r - 1n, r, r + 1n]) if (t >= 0n && t * t * t === m) return s * t; return null; };
+    const lt = (k, c) => `${k === 1n ? '' : k}x${c === 0n ? '' : (c > 0n ? '+' : '-') + (c < 0n ? -c : c)}`;
+    const ab = x => x < 0n ? -x : x;
+    if (deg === 2 && a[1] === 0n && a[0] < 0n && a[2] > 0n) { const p = isq(a[2]), q = isq(-a[0]); if (p && q) { add(st, A(`فرق بين مربعين: ${bdi('a² − b² = (a − b)(a + b)')}:`, 'Difference of two squares a² − b² = (a − b)(a + b):'), `${C.qpolyTex(cur)}=${p === 1n ? 'x' : '\\left(' + lt(p, 0n) + '\\right)'}^{2}-${q}^{2}=\\left(${lt(p, -q)}\\right)\\left(${lt(p, q)}\\right)`); return true; } }
+    if (deg === 3 && a[1] === 0n && a[2] === 0n && a[0] !== 0n) { const p = icb(a[3]), q = icb(a[0]); if (p && q) { const pos = q > 0n; const qq = ab(q); add(st, pos ? A(`مجموع مكعبين: ${bdi('a³ + b³ = (a + b)(a² − ab + b²)')}:`, 'Sum of cubes:') : A(`فرق بين مكعبين: ${bdi('a³ − b³ = (a − b)(a² + ab + b²)')}:`, 'Difference of cubes:'), `${C.qpolyTex(cur)}=${p === 1n ? 'x' : '\\left(' + lt(p, 0n) + '\\right)'}^{3}${pos ? '+' : '-'}${qq}^{3}=\\left(${lt(p, pos ? qq : -qq)}\\right)\\left(${C.ipolyTex([qq * qq, pos ? -p * qq : p * qq, p * p])}\\right)`); return true; } }
+    if (deg === 2 && a[1] !== 0n && a[0] !== 0n) {
+      const A2 = a[2], B = a[1], C0 = a[0], D = B * B - 4n * A2 * C0; const sd = isq(D); if (sd === null) return false;
+      if (D === 0n) { const p = isq(A2), q = isq(C0); if (p && q) { const s = B > 0n ? q : -q; add(st, A(`مربع كامل: ${bdi('a² ± 2ab + b² = (a ± b)²')}:`, 'Perfect square trinomial:'), `${C.qpolyTex(cur)}=\\left(${lt(p, s)}\\right)^{2}`); return true; } }
+      const ac = A2 * C0; let m = null, n = null; const lim = ab(ac); for (let d = 1n; d * d <= lim && d < 200000n; d++) { if (lim % d) continue; for (const [u, v] of [[d, ac / d], [-d, -(ac / d)], [ac / d, d], [-(ac / d), -d]]) if (u + v === B) { m = u; n = v; break; } if (m !== null) break; }
+      if (m === null) return false;
+      const g = (x, y) => { x = ab(x); y = ab(y); while (y) [x, y] = [y, x % y]; return x; };
+      const g1 = g(A2, m) * (A2 < 0n ? -1n : 1n), k1 = A2 / g1, c1 = m / g1; const g2 = n / k1;
+      add(st, A(`نبحث عن عددين حاصل ضربهما ${bdi('a·c = ' + ac)} ومجموعهما ${bdi('b = ' + B)}: هما ${bdi(m + ' ، ' + n)}`, `Find two numbers with product a·c = ${ac} and sum b = ${B}: ${m}, ${n}`), `${m}\\times${n < 0n ? '(' + n + ')' : n}=${ac},\\qquad ${m}${n < 0n ? '' : '+'}${n}=${B}`);
+      add(st, A('نجزّئ الحد الأوسط:', 'Split the middle term:'), `${C.qpolyTex(cur)}=${C.ipolyTex([0n, 0n, A2])}${m < 0n ? '-' : '+'}${ab(m) === 1n ? '' : ab(m)}x${n < 0n ? '-' : '+'}${ab(n) === 1n ? '' : ab(n)}x${C0 < 0n ? '-' : '+'}${ab(C0)}`);
+      add(st, A('نجمع كل حدين ونُخرج العامل المشترك من كل زوج:', 'Group and take out common factors:'), `=${g1 === 1n ? '' : g1 === -1n ? '-' : g1}x\\left(${lt(k1, c1)}\\right)${g2 < 0n ? '-' : '+'}${ab(g2) === 1n ? '' : ab(g2)}\\left(${lt(k1, c1)}\\right)=\\left(${lt(k1, c1)}\\right)\\left(${lt(g1, g2)}\\right)`);
+      return true;
+    }
+    return false;
+  }
   function factorSteps(P, Fc, forEq) {
     const st = St(forEq ? A('خطوات حل المعادلة', 'Equation steps') : A('خطوات التحليل', 'Factoring steps'));
     add(st, forEq ? A('المعادلة:', 'The equation:') : A('كثيرة الحدود:', 'The polynomial:'), C.qpolyTex(P) + (forEq ? '=0' : ''));
@@ -1783,7 +1818,8 @@ const Sym = (() => {
     if (cf.length && cur.length > 1) add(st, A('نُخرج العامل المشترك:', 'Take out the common factor:'), `${C.qpolyTex(P)}=${cf.join('')}\\left(${C.qpolyTex(cur)}\\right)`);
     if (Fc.xm && forEq) add(st, A(`العامل ${Fc.xm > 1 ? 'x^' + Fc.xm : 'x'} يعطي الجذر x = 0.`, `The factor ${Fc.xm > 1 ? 'x^' + Fc.xm : 'x'} gives the root x = 0.`));
     const deg = cur.length - 1;
-    if (deg === 2) {
+    if (!forEq && (deg === 2 || deg === 3) && patternSteps(st, cur)) { }
+    else if (deg === 2) {
       const D = quadFormulaSteps(st, cur);
       if (!forEq && D.sign() >= 0 && Fc.lin.length) add(st, A('فالتحليل بدلالة الجذرين: a(x − x₁)(x − x₂)', 'So factor as a(x − x₁)(x − x₂)'));
     } else if (deg >= 3) {
@@ -2074,6 +2110,37 @@ const Sym = (() => {
     add(st, A('ثم نعوّض مباشرة:', 'Then substitute directly:'), `${sub}=${numTex(val, 1e-9)}`);
     return true;
   }
+  function trigLim(st, top, aq) {
+    if (!aq.isZero()) return false; const L = strip(top.l), R = strip(top.r);
+    if (L.t !== 'fn' || !['sin', 'tan'].includes(L.n)) return false;
+    const pa = polyOf(L.args[0]), pr = polyOf(R); if (!pa || !pr) return false; const a1 = C.ptrim(pa), r1 = C.ptrim(pr);
+    if (a1.length !== 2 || r1.length !== 2 || !a1[0].isZero() || !r1[0].isZero()) return false;
+    const k = a1[1], m = r1[1], kt = C.qpolyTex(a1), v = k.div(m);
+    add(st, A('بالتعويض المباشر نحصل على الصيغة غير المعيّنة:', 'Direct substitution gives the indeterminate form:'), '\\frac{0}{0}');
+    add(st, A(`نستخدم النهاية الخاصة: ${bdi(`lim ${L.n} u ÷ u = 1`)} عندما ${bdi('u → 0')}:`, `Use the special limit lim ${L.n} u / u = 1 as u → 0:`), `\\lim_{u\\to 0}\\frac{\\${L.n} u}{u}=1`);
+    add(st, A(`نضرب ونقسم على ${bdi(k.isInt() ? String(k.n) : k.n + '/' + k.d)} ليصبح المقام مماثلًا لما داخل الدالة:`, 'Multiply and divide so the denominator matches the argument:'), `\\lim_{x\\to 0}\\frac{\\${L.n}\\left(${kt}\\right)}{${C.qpolyTex(r1)}}=\\frac{${qShow(k)}}{${qShow(m)}}\\lim_{x\\to 0}\\frac{\\${L.n}\\left(${kt}\\right)}{${kt}}=\\frac{${qShow(k)}}{${qShow(m)}}\\cdot 1=${qShow(v)}`);
+    return true;
+  }
+  function lhopital(st, top, a, want) {
+    if (!isFinite(a) || typeof DER === 'undefined') return false;
+    let n, d; try { n = DER.simp(DER.from(top.l)); d = DER.simp(DER.from(top.r)); } catch (e) { return false; }
+    const ev = (e) => { try { return DER.evalE(e, a); } catch (_) { return NaN; } };
+    if (!(Math.abs(ev(n)) < 1e-10 && Math.abs(ev(d)) < 1e-10)) return false;
+    const items = []; let k = 0;
+    while (k < 3) {
+      const n1 = DER.tidy(DER.rawD(n)), d1 = DER.tidy(DER.rawD(d)); k++;
+      items.push([n1, d1]); const vn = ev(n1), vd = ev(d1);
+      n = n1; d = d1;
+      if (isFinite(vn) && isFinite(vd) && Math.abs(vd) > 1e-10) { const v = vn / vd; if (Math.abs(v - want) > 1e-6 * Math.max(1, Math.abs(want))) return false;
+        add(st, A('بالتعويض المباشر نحصل على الصيغة غير المعيّنة:', 'Direct substitution gives the indeterminate form:'), '\\frac{0}{0}');
+        add(st, A(`نطبّق قاعدة لوبيتال: نشتق البسط والمقام كلًّا على حدة${k > 1 ? ' (تكررت الصيغة 0/0 فنكرر)' : ''}:`, `Apply L'Hôpital's rule: differentiate numerator and denominator separately${k > 1 ? ' (repeat while 0/0)' : ''}:`), items.map(([p, q], i) => `\\lim\\frac{${DER.tex(p)}}{${DER.tex(q)}}`).join('\\ \\to\\ '));
+        const at = C.fmtNum(a);
+        add(st, A('نعوّض مباشرة:', 'Substitute directly:'), `\\frac{${numTex(vn, 1e-9)}}{${numTex(vd, 1e-9)}}=${numTex(v, 1e-9)}`);
+        return true; }
+      if (!(Math.abs(vn) < 1e-10 && Math.abs(vd) < 1e-10)) return false;
+    }
+    return false;
+  }
   function limSteps(F_, A_, side, r, resTex) {
     const st = St(A('خطوات حساب النهاية', 'Limit steps'));
     const a = A_.v, at = C.tex(strip(A_.n));
@@ -2113,6 +2180,7 @@ const Sym = (() => {
       return st;
     }
     if (isFinite(a) && aq && top.t === 'bin' && (top.op === '/' || top.op === '÷') && r.res.kind === 'val') { const ok = conjSteps(st, top, aq, at, r.res.v); if (ok) return st; }
+    if (isFinite(a) && aq && top.t === 'bin' && (top.op === '/' || top.op === '÷') && r.res.kind === 'val') { if (trigLim(st, top, aq)) return st; if (lhopital(st, top, a, r.res.v)) return st; }
     if (isFinite(a)) {
       let fa; try { fa = F_.f(a); } catch (e) { fa = NaN; }
       let zz = false; if (top.t === 'bin' && (top.op === '/' || top.op === '÷')) { try { zz = Math.abs(C.evalF(top.l, { x: a, deg: false })) < 1e-12 && Math.abs(C.evalF(top.r, { x: a, deg: false })) < 1e-12; } catch (e) { } }
@@ -2163,6 +2231,18 @@ const Sym = (() => {
   function calEq() {
     const out = $('r_cal'); out.innerHTML = ''; out.className = '';
     const box = (rows, note) => `<div class="box">${rows.map(r => `<div class="row">${K(r)}</div>`).join('')}${note ? `<div class="note bad">${note}</div>` : ''}</div>`;
+    if (S.calv === 'indef') {
+      let F_; try { F_ = fnOf('f_cal'); } catch (e) { S.steps = null; return errOut(out, e.message === 'EMPTY' ? A('اكتب الدالة أولًا', 'Enter the function first') : e); }
+      let SI = null; try { SI = DER.integrate(F_.n); } catch (e) { SI = null; }
+      const ftop = strip(F_.n); const ftx = ftop.t === 'bin' && (ftop.op === '+' || ftop.op === '-') ? `\\left(${C.tex(ftop)}\\right)` : C.tex(F_.n); const lhs = `\\int ${ftx}\\,dx`;
+      if (!SI || !SI.F) { S.steps = null; return errOut(out, A('لم تُوجد دالة أصلية بالطرق المقرّرة (القوة، الجداول، التعويض، التجزيء، الكسور الجزئية). جرّب التكامل المحدد لحسابه عدديًا.', 'No antiderivative found with the standard methods; try the definite integral for a numerical value.')); }
+      const st = St(A('خطوات التكامل غير المحدد', 'Indefinite integral steps')); add(st, A('المطلوب:', 'Find:'), lhs);
+      SI.steps.forEach(s => add(st, s.t, s.tex));
+      const res = `${lhs}=${DER.tex(SI.F)}+C`;
+      add(st, A('الناتج (C ثابت التكامل):', 'Answer (C is the constant of integration):'), res);
+      add(st, A('للتحقق: نشتق الناتج فنحصل على الدالة المكامَلة.', 'Check: differentiating the result gives the integrand.'));
+      out.innerHTML = box([res]); S.steps = st; stepBtn(); return;
+    }
     if (S.calv === 'int') {
       let F_, A_, B_; try { F_ = fnOf('f_cal'); A_ = numOf('f_cala'); B_ = numOf('f_calb'); } catch (e) { S.steps = null; return errOut(out, e.message === 'EMPTY' ? A('اكتب الدالة وحدّي التكامل', 'Enter the function and both limits') : e); }
       if (!isFinite(A_.v) || !isFinite(B_.v)) { S.steps = null; return errOut(out, A('التكامل هنا لحدود حقيقية منتهية', 'Use finite real limits')); }
@@ -2170,6 +2250,17 @@ const Sym = (() => {
       const at = C.tex(strip(A_.n)), bt = C.tex(strip(B_.n)); const ftop = strip(F_.n); const ftx = ftop.t === 'bin' && (ftop.op === '+' || ftop.op === '-') ? `\\left(${C.tex(ftop)}\\right)` : C.tex(F_.n); const lhs = `\\int_{${at}}^{${bt}} ${ftx}\\,dx`;
       const st = St(A('خطوات التكامل', 'Integration steps')); add(st, A('المطلوب:', 'Find:'), lhs);
       if (!isFinite(r.v) || r.err > 1e-6 * Math.max(1, Math.abs(r.v))) { const m = A('لا يمكن حسابه: الدالة غير معرّفة أو غير محدودة على هذه الفترة.', 'Cannot be computed: the function is undefined or unbounded on this interval.'); out.innerHTML = box([lhs], m); add(st, m); S.steps = st; stepBtn(); return; }
+      { let SI = null; try { SI = DER.integrate(F_.n); } catch (e) { SI = null; }
+        if (SI && SI.F) { const Fb = SI.evalF(B_.v), Fa = SI.evalF(A_.v); const v = Fb - Fa;
+          if (isFinite(v) && Math.abs(v - r.v) <= 1e-7 * Math.max(1, Math.abs(r.v))) {
+            const Ft = DER.tex(SI.F); SI.steps.forEach(s => add(st, s.t, s.tex)); add(st, A('الدالة الأصلية:', 'Antiderivative:'), `F(x)=${Ft}`);
+            const sv = x => { const s = showNum(Math.abs(x) < 1e-12 ? 0 : x, 1e-9, { int: 1, maxDen: 1000 }); return s.tex; };
+            let val = sv(v), fbT = sv(Fb), faT = sv(Fa);
+            if (/^-?\d*\.\d{5,}/.test(val)) { try { const qa = C.evalQ(A_.n, {}), qb = C.evalQ(B_.n, {}); const X2 = SI.exact(qa, qb); const dv = DER.evalE(X2.D, 0); if (Math.abs(dv - v) < 1e-9 * Math.max(1, Math.abs(v))) { val = DER.tex(X2.D); fbT = DER.tex(X2.Fb); faT = DER.tex(X2.Fa); } } catch (e) { } }
+            add(st, A('نعوّض بحدّي التكامل: F(b) − F(a)', 'Evaluate F(b) − F(a):'), `\\left[${Ft}\\right]_{${at}}^{${bt}}=${fbT}-\\left(${faT}\\right)=${val}`);
+            add(st, A('الناتج:', 'Answer:'), lhs + '=' + val);
+            const dec = !/^-?\d+$/.test(val) && !/^-?\d*\.\d+$/.test(val) && !S.sd ? ['\\approx ' + C.fmtNum(v)] : [];
+            out.innerHTML = box([lhs + '=' + val].concat(dec)); S.steps = st; stepBtn(); return; } } }
       let T = Y.terms(F_.n);
       if (!T && ftop.t === 'bin' && (ftop.op === '/' || ftop.op === '÷')) { const sp = simpDiv(ftop); if (sp) { add(st, A('نبسّط الدالة بقسمة البسط على المقام (القسمة بلا باقٍ):', 'Simplify by dividing the numerator by the denominator (no remainder):'), `${C.tex(ftop)}=${C.qpolyTex(sp)}`); T = Y.terms(C.parse(qpolyPlain(sp))); } }
       const I = T && Y.integT(T);
@@ -2702,6 +2793,26 @@ const Sym = (() => {
     S.steps = st; stepBtn();
   }
 
+  // ---------- SYMBOLIC DERIVATIVE ----------
+  function derEq() {
+    const out = $('r_der'); out.innerHTML = ''; out.className = '';
+    const fail = m => { S.steps = null; errOut(out, m); };
+    let n; try { n = C.parse(autoClose(txt('f_der'))); } catch (e) { return fail(e.message === 'EMPTY' ? A('اكتب الدالة f(x) أولًا', 'Enter f(x) first') : e); }
+    const order = +(S.dord || 1);
+    let R; try { R = DER.run(n, order); } catch (e) { return fail(e.message === 'DERSYN' ? A('لا يمكن اشتقاق هذه الصيغة؛ استخدم: كثيرات الحدود، الجذور، القوى، sin، cos، tan، الدوال العكسية، ln، log، eˣ، القيمة المطلقة', 'This expression cannot be differentiated here') : e); }
+    const T = DER.tex; const name = k => k === 1 ? "f'(x)" : k === 2 ? "f''(x)" : k === 3 ? "f'''(x)" : `f^{(${k})}(x)`;
+    const st = St(A('خطوات الاشتقاق', 'Differentiation steps'));
+    add(st, A('المطلوب: أوجد مشتقة الدالة', 'Find the derivative of'), `f(x)=${T(R.f)}`);
+    R.steps.forEach(s => add(st, s.t, s.tex));
+    const rows = R.outs.map((d, i) => `${name(i + 1)}=${T(d)}`);
+    let ptRow = null;
+    const xs = txt('f_derx').trim();
+    if (xs) { try { const xn = C.parse(autoClose(xs)); const xv = C.evalF(xn, { deg: false }); const v = R.evalAt(xv); if (!isFinite(v)) { ptRow = A('المشتقة غير معرّفة عند هذه النقطة.', 'The derivative is undefined at this point.'); add(st, ptRow); } else { const vt = showNum(Math.abs(v) < 1e-12 ? 0 : v, 1e-9, { int: 1, maxDen: 1000 }); const t = `${name(order).replace('(x)', '(' + C.tex(xn) + ')')}=${vt.tex}${vt.dec ? '\\approx ' + vt.dec : ''}`; rows.push(t); add(st, A('نعوّض بقيمة x في المشتقة:', 'Substitute the value of x:'), t); } } catch (e) { } }
+    add(st, A('الناتج:', 'Answer:'), rows.join(',\\qquad '));
+    out.innerHTML = `<div class="box">${rows.map(r => `<div class="row">${K(r)}</div>`).join('')}${ptRow ? `<div class="note bad">${ptRow}</div>` : ''}</div>`;
+    S.steps = st; stepBtn();
+  }
+
   // ---------- COMPLEX NUMBERS ----------
   const ZI = [0, 1];
   const zadd = (a, b) => [a[0] + b[0], a[1] + b[1]], zsub = (a, b) => [a[0] - b[0], a[1] - b[1]];
@@ -2917,7 +3028,7 @@ const Sym = (() => {
       case 'comp': return compEq(); case 'fact': return factEq();
       case 'eqn': return S.eqv === 'poly' ? eqPoly() : eqSys(+S.eqv);
       case 'mat': return S.lastMat ? matOp(S.lastMat) : null;
-      case 'lim': return limEq(); case 'cal': return calEq(); case 'ineq': return ineqEq(); case 'graph': return graphEq(); case 'cplx': return cplxEq(); case 'ang': return angEq();
+      case 'lim': return limEq(); case 'cal': return calEq(); case 'ineq': return ineqEq(); case 'graph': return graphEq(); case 'cplx': return cplxEq(); case 'der': return derEq(); case 'ang': return angEq();
     }
   }
   function equals() {
@@ -2948,7 +3059,7 @@ const Sym = (() => {
     document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.dataset.p === m));
     $('mdName').textContent = L('n_' + m);
     { const xk = KF[1]; if (xk && xk.el) { xk.i = m === 'cplx' ? 'i' : 'x'; xk.el.innerHTML = m === 'cplx' ? '<i style="font-family:KaTeX_Main,serif">i</i>' : 'x'; } }
-    $('drg').textContent = (m === 'lim' || m === 'cal' || m === 'graph' || m === 'cplx') ? 'R' : (S.deg ? 'D' : 'R');
+    $('drg').textContent = (m === 'lim' || m === 'cal' || m === 'graph' || m === 'cplx' || m === 'der') ? 'R' : (S.deg ? 'D' : 'R');
     const Lf = paneFields(); if (Lf.length) focus(Lf[0]);
     S.steps = null; const r = $(RID[m]);
     if (r && r.innerHTML) { if (m === 'comp') { if (S.last && !/err/.test(r.className)) try { S.steps = compSteps(S.last.ast, r.dataset.t); } catch (e) { } } else equals0(); }
@@ -2959,10 +3070,11 @@ const Sym = (() => {
   function segInit(id, key, cb) { const sg = $(id); sg.querySelectorAll('button').forEach(b => b.onclick = () => { sg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); S[key] = b.dataset.v; cb && cb(b.dataset.v); }); }
   segInit('eqSeg', 'eqv', v => { $('eqPoly').hidden = v !== 'poly'; $('eqSys').hidden = v === 'poly'; if (v !== 'poly') buildSys(+v); $('r_eqn').innerHTML = ''; S.steps = null; stepBtn(); const Lf = paneFields(); if (Lf.length) focus(Lf[0]); });
   segInit('limSeg', 'limv', () => { if ($('r_lim').innerHTML) limEq(); });
-  segInit('calSeg', 'calv', v => { $('calAB').hidden = v !== 'int'; $('calX').hidden = v === 'int'; $('r_cal').innerHTML = ''; S.steps = null; stepBtn(); const Lf = paneFields(); if (Lf.length) focus(Lf[0]); });
+  segInit('calSeg', 'calv', v => { $('calAB').hidden = v !== 'int'; $('calX').hidden = v !== 'der'; $('r_cal').innerHTML = ''; S.steps = null; stepBtn(); const Lf = paneFields(); if (Lf.length) focus(Lf[0]); });
   ['aR', 'aC', 'bR', 'bC'].forEach(id => { const s = $(id); s.innerHTML = [1, 2, 3, 4].map(n => `<option ${n === 2 ? 'selected' : ''}>${n}</option>`).join(''); s.onchange = () => { buildMat(id[0]); $('r_mat').innerHTML = ''; S.steps = null; stepBtn(); }; });
   buildMat('a'); buildMat('b');
   $('drawB').onclick = () => equals();
+  segInit('dSeg', 'dord', () => { if ($('r_der').innerHTML) equals(); });
   segInit('cSeg', 'cv', v => { ['op', 'pol', 'root'].forEach(k => { $('c_' + k).hidden = k !== v; }); $('r_cplx').innerHTML = ''; S.steps = null; stepBtn(); const Lf = paneFields(); if (Lf.length) focus(Lf[0]); });
   segInit('cdSeg', 'cdg', v => { S.cdeg = v === 'deg'; if ($('r_cplx').innerHTML) equals(); });
   segInit('aSeg', 'au', v => { $('a_one').hidden = v === 'dms'; $('a_dms').hidden = v !== 'dms'; $('r_ang').innerHTML = ''; S.steps = null; stepBtn(); const Lf = paneFields(); if (Lf.length) focus(Lf[0]); });
@@ -3133,6 +3245,399 @@ const Sym = (() => {
       hot.ready(d => { if (!d || !d.f) return; if (d.m && d.m !== S.mode) setMode(d.m); for (const k in d.f) { if ($(k)) { fld(k).u = d.f[k]; fld(k).c = d.f[k].length; draw(k); } } });
     }
   } catch (e) { }
+})();
+
+// ===== Symbolic differentiation with steps =====
+const DER = (() => {
+  const Q = Core.Q, Q0 = Core.Q0, Q1 = Core.Q1, QN = new Q(-1n), QH = new Q(1n, 2n), QT = new Q(1n, 3n);
+  const N = q => ({ k: 'n', q: q instanceof Q ? q : new Q(BigInt(q)) });
+  const X = { k: 'x' };
+  const isN = e => e.k === 'n', isZ = e => isN(e) && e.q.isZero(), isO = e => isN(e) && e.q.eq(Q1);
+  const dep = e => e.k === 'x' ? true : e.k === 'n' || e.k === 'c' ? false : e.k === '+' || e.k === '*' ? e.a.some(dep) : e.k === '/' ? dep(e.n) || dep(e.d) : e.k === '^' ? dep(e.b) || dep(e.e) : e.k === 'f' ? dep(e.a) : false;
+  // ---------- light builders ----------
+  function add(...ts) { const o = []; let c = Q0; ts.forEach(t => { if (t.k === '+') t.a.forEach(u => o.push(u)); else o.push(t); }); const r = []; o.forEach(t => { if (isN(t)) c = c.add(t.q); else r.push(t); }); if (!c.isZero()) r.push(N(c)); return r.length === 0 ? N(Q0) : r.length === 1 ? r[0] : { k: '+', a: r }; }
+  function mul(...fs) { const o = []; let c = Q1; for (const f of fs) { if (f.k === '*') f.a.forEach(u => o.push(u)); else o.push(f); } const r = []; for (const f of o) { if (isN(f)) c = c.mul(f.q); else r.push(f); } if (c.isZero()) return N(Q0); if (!c.eq(Q1)) r.unshift(N(c)); return r.length === 0 ? N(Q1) : r.length === 1 ? r[0] : { k: '*', a: r }; }
+  function div(n, d) { if (isO(d)) return n; if (isZ(n)) return N(Q0); if (isN(n) && isN(d)) return N(n.q.div(d.q)); return { k: '/', n, d }; }
+  function pow(b, e) { if (isZ(e)) return N(Q1); if (isO(e)) return b; if (isN(b) && isN(e) && e.q.isInt() && e.q.n >= 0n && e.q.n < 50n) { let r = Q1; for (let i = 0n; i < e.q.n; i++) r = r.mul(b.q); return N(r); } if (isO(b)) return N(Q1); return { k: '^', b, e }; }
+  const neg = e => mul(N(QN), e), sub = (a, b) => add(a, neg(b));
+  const fn = (f, a) => ({ k: 'f', f, a });
+  // ---------- from parser AST ----------
+  const FN = { sin: 'sin', cos: 'cos', tan: 'tan', 'sin⁻¹': 'asin', 'cos⁻¹': 'acos', 'tan⁻¹': 'atan', ln: 'ln', log: 'log', abs: 'abs', '√': 'sqrt', '∛': 'cbrt' };
+  function from(n) {
+    switch (n.t) {
+      case 'num': return N(Q.parse(n.v)); case 'q': return N(n.q);
+      case 'x': return X; case 'pi': return { k: 'c', c: 'pi' }; case 'e': return { k: 'c', c: 'e' };
+      case 'par': return from(n.a); case 'neg': return neg(from(n.a));
+      case 'bin': { const l = from(n.l), r = from(n.r); if (n.op === '+') return add(l, r); if (n.op === '-') return sub(l, r); if (n.op === '×' || n.op === 'imp') return mul(l, r); if (n.op === '/' || n.op === '÷') return div(l, r); break; }
+      case 'pow': return pow(from(n.b), from(n.e));
+      case 'fn': { if (n.n === 'exp') return pow({ k: 'c', c: 'e' }, from(n.args[0])); const f = FN[n.n]; if (f) return fn(f, from(n.args[0])); break; }
+    }
+    throw new Error('DERSYN');
+  }
+  // ---------- canonical key ----------
+  const key = e => e.k === 'n' ? 'n' + e.q.n + '/' + e.q.d : e.k === 'x' ? 'x' : e.k === 'c' ? e.c : e.k === 'f' ? e.f + '(' + key(e.a) + ')' : e.k === '^' ? '(' + key(e.b) + ')^(' + key(e.e) + ')' : e.k === '/' ? '(' + key(e.n) + ')/(' + key(e.d) + ')' : e.k + '[' + e.a.map(key).join(',') + ']';
+  // split coefficient
+  function coef(e) { if (isN(e)) return [e.q, N(Q1)]; if (e.k === '*' && isN(e.a[0])) return [e.a[0].q, e.a.length === 2 ? e.a[1] : { k: '*', a: e.a.slice(1) }]; if (e.k === '/') { const [c, r] = coef(e.n); return [c, div(r, e.d)]; } return [Q1, e]; }
+  // ---------- full simplify ----------
+  function simp(e) {
+    switch (e.k) {
+      case 'n': case 'x': case 'c': return e;
+      case 'f': return simpF(e.f, simp(e.a));
+      case '^': return simpPow(simp(e.b), simp(e.e));
+      case '/': return simpDiv(simp(e.n), simp(e.d));
+      case '*': return simpMul(e.a.map(simp));
+      case '+': return simpAdd(e.a.map(simp));
+    }
+    return e;
+  }
+  function simpF(f, a) {
+    if (isN(a)) { if (f === 'sin' && a.q.isZero()) return N(Q0); if (f === 'cos' && a.q.isZero()) return N(Q1); if (f === 'ln' && a.q.eq(Q1)) return N(Q0); if (f === 'abs') return N(a.q.sign() < 0 ? a.q.neg() : a.q); if (f === 'sqrt' && a.q.sign() >= 0) { const r = sqrtQ(a.q); if (r) return N(r); } }
+    if (f === 'ln' && a.k === 'c' && a.c === 'e') return N(Q1);
+    return fn(f, a);
+  }
+  function sqrtQ(q) { const s = v => { if (v < 0n) return null; let r = BigInt(Math.round(Math.sqrt(Number(v)))); for (const t of [r - 1n, r, r + 1n]) if (t >= 0n && t * t === v) return t; return null; }; const a = s(q.n), b = s(q.d); return a !== null && b !== null ? new Q(a, b) : null; }
+  function simpPow(b, e) {
+    if (isZ(e)) return N(Q1); if (isO(e)) return b;
+    if (isN(b) && isN(e)) { if (e.q.isInt()) { const n = e.q.n; let r = Q1; const k = n < 0n ? -n : n; if (k < 60n) { for (let i = 0n; i < k; i++) r = r.mul(b.q); return N(n < 0n ? Q1.div(r) : r); } } if (e.q.eq(QH)) { const r = sqrtQ(b.q); if (r) return N(r); } }
+    if (isO(b)) return N(Q1);
+    if (b.k === '^' && isN(e) && e.q.isInt()) return simpPow(b.b, simpMul([b.e, e]));
+    if (b.k === '^' && isN(e) && isN(b.e) && b.e.q.isInt() && e.q.d % 2n === 1n) return simpPow(b.b, N(b.e.q.mul(e.q)));
+    if (b.k === 'f' && b.f === 'sqrt' && isN(e) && e.q.isInt() && e.q.n % 2n === 0n) return simpPow(b.a, N(new Q(e.q.n / 2n)));
+    if (b.k === '*' && isN(e) && e.q.isInt()) return simpMul(b.a.map(f => simpPow(f, e)));
+    if (b.k === '/' && isN(e) && e.q.isInt()) return simpDiv(simpPow(b.n, e), simpPow(b.d, e));
+    return { k: '^', b, e };
+  }
+  function baseExp(f) { if (f.k === '^' && isN(f.e)) return [f.b, f.e.q]; if (f.k === 'f' && f.f === 'sqrt') return [f.a, QH]; if (f.k === 'f' && f.f === 'cbrt') return baseExp2(f.a, QT); return [f, Q1]; }
+  function baseExp2(a, q) { if (a.k === '^' && isN(a.e) && a.e.q.isInt()) return [a.b, a.e.q.mul(q)]; return [a, q]; }
+  function simpMul(fs) {
+    let c = Q1; const nums = [], dens = [];
+    const flat = []; fs.forEach(f => { if (f.k === '*') f.a.forEach(g => flat.push(g)); else flat.push(f); });
+    for (const f of flat) { if (isN(f)) c = c.mul(f.q); else if (f.k === '/') { const [cn, rn] = coef(f.n); c = c.mul(cn); if (!isO(rn)) nums.push(rn); const [cd, rd] = coef(f.d); c = c.div(cd); if (!isO(rd)) dens.push(rd); } else nums.push(f); }
+    if (c.isZero()) return N(Q0);
+    // combine bases
+    const m = new Map(); const order = [];
+    const put = (f, sgn) => { const parts = f.k === '*' ? f.a : [f]; parts.forEach(g => { if (isN(g)) { c = sgn > 0 ? c.mul(g.q) : c.div(g.q); return; } const symP = g.k === '^' && !isN(g.e); const [b, ex] = symP ? [g.b, null] : baseExp(g); const kk = key(b); if (!m.has(kk)) { m.set(kk, { b, e: Q0, sym: null }); order.push(kk); } const it = m.get(kk); if (symP) { const se = sgn > 0 ? g.e : simpMul([N(QN), g.e]); it.sym = it.sym ? simpAdd([it.sym, se]) : se; } else it.e = sgn > 0 ? it.e.add(ex) : it.e.sub(ex); }); };
+    nums.forEach(f => put(f, 1)); dens.forEach(f => put(f, -1));
+    const up = [], down = [];
+    const rank = b => b.k === 'c' ? 0 : b.k === 'x' ? 1 : b.k === 'f' ? 3 : 2;
+    const rk = it => it.sym && it.b.k === 'c' ? 2.5 : rank(it.b); order.sort((a, b) => rk(m.get(a)) - rk(m.get(b)));
+    order.forEach(kk => { const { b, e, sym } = m.get(kk); if (sym) { const ee = e.isZero() ? sym : simpAdd([sym, N(e)]); up.push({ k: '^', b, e: ee }); return; } if (e.isZero()) return; if (e.sign() > 0) up.push(mkPow(b, e)); else down.push(mkPow(b, e.neg())); });
+    let num = up.length === 0 ? null : up.length === 1 ? up[0] : { k: '*', a: up };
+    const den = down.length === 0 ? null : down.length === 1 ? down[0] : { k: '*', a: down };
+    // numeric coefficient
+    if (den) { const cn = new Q(c.n), cd = new Q(c.d); const nn = num ? (cn.eq(Q1) ? num : cn.eq(QN) ? { k: '*', a: [N(QN)].concat(num.k === '*' ? num.a : [num]) } : { k: '*', a: [N(cn)].concat(num.k === '*' ? num.a : [num]) }) : N(cn); const dd = cd.eq(Q1) ? den : { k: '*', a: [N(cd)].concat(den.k === '*' ? den.a : [den]) }; return { k: '/', n: nn, d: dd }; }
+    if (!num) return N(c);
+    if (c.eq(Q1)) return num;
+    if (!c.isInt() && !num) return N(c);
+    return { k: '*', a: [N(c)].concat(num.k === '*' ? num.a : [num]) };
+  }
+  function mkPow(b, e) { if (e.eq(Q1)) return b; if (e.eq(QH)) return fn('sqrt', b); if (e.eq(QT)) return fn('cbrt', b); return { k: '^', b, e: N(e) }; }
+  function simpDiv(n, d) { if (isZ(n)) return N(Q0); if (isO(d)) return n; return simpMul([n, d.k === '/' ? { k: '/', n: d.d, d: d.n } : { k: '/', n: N(Q1), d }]); }
+  function simpAdd(ts) {
+    const flat = []; ts.forEach(t => { if (t.k === '+') t.a.forEach(u => flat.push(u)); else flat.push(t); });
+    let c = Q0; const m = new Map(), order = [];
+    flat.forEach(t => { if (isN(t)) { c = c.add(t.q); return; } const [q, r] = coef(t); const kk = key(r); if (!m.has(kk)) { m.set(kk, { r, q: Q0 }); order.push(kk); } m.get(kk).q = m.get(kk).q.add(q); });
+    const deg = r => r.k === 'x' ? 1 : r.k === '^' && r.b.k === 'x' && isN(r.e) ? r.e.q.toNumber() : null;
+    const terms = order.map(kk => m.get(kk)).filter(o => !o.q.isZero()).map(o => ({ e: o.q.eq(Q1) ? o.r : simpMul([N(o.q), o.r]), d: deg(o.r) }));
+    terms.forEach(t => { t.kk = key(t.e); }); terms.sort((a, b) => { const da = a.d === null ? -1e9 : a.d, db = b.d === null ? -1e9 : b.d; if (da !== db) return db - da; return a.d === null && b.d === null ? (a.kk < b.kk ? -1 : a.kk > b.kk ? 1 : 0) : 0; });
+    const out = terms.map(t => t.e); if (!c.isZero()) out.push(N(c));
+    if (out.length === 2 && isNeg(out[0]) && !isNeg(out[1])) out.reverse();
+    return out.length === 0 ? N(Q0) : out.length === 1 ? out[0] : { k: '+', a: out };
+  }
+  // ---------- polynomial expansion ----------
+  function poly(e) {
+    if (isN(e)) return [e.q]; if (e.k === 'x') return [Q0, Q1];
+    if (e.k === '+') { let r = [Q0]; for (const t of e.a) { const p = poly(t); if (!p) return null; r = padd(r, p); } return r; }
+    if (e.k === '*') { let r = [Q1]; for (const t of e.a) { const p = poly(t); if (!p) return null; r = pmul(r, p); } return r; }
+    if (e.k === '^' && isN(e.e) && e.e.q.isInt() && e.e.q.n >= 0n && e.e.q.n < 30n) { const p = poly(e.b); if (!p) return null; let r = [Q1]; for (let i = 0n; i < e.e.q.n; i++) r = pmul(r, p); return r; }
+    if (e.k === '/' && isN(e.d)) { const p = poly(e.n); return p && p.map(c => c.div(e.d.q)); }
+    return null;
+  }
+  const padd = (a, b) => Array.from({ length: Math.max(a.length, b.length) }, (_, i) => (a[i] || Q0).add(b[i] || Q0));
+  const pmul = (a, b) => { const r = Array(a.length + b.length - 1).fill(Q0); a.forEach((x, i) => b.forEach((y, j) => { r[i + j] = r[i + j].add(x.mul(y)); })); return r; };
+  const ptrim = p => { p = p.slice(); while (p.length > 1 && p[p.length - 1].isZero()) p.pop(); return p; };
+  function fromPoly(p) { p = ptrim(p); const t = []; for (let i = p.length - 1; i >= 0; i--) { if (p[i].isZero()) continue; t.push(i === 0 ? N(p[i]) : simpMul([N(p[i]), i === 1 ? X : { k: '^', b: X, e: N(new Q(BigInt(i))) }])); } return t.length ? simpAdd(t) : N(Q0); }
+  function denomsOf(t) { const o = []; const walk = f => { if (f.k === '/') o.push(f.d); }; if (t.k === '+') t.a.forEach(walk); return o; }
+  function combine(s) {
+    const go = num => { const ds = denomsOf(num); if (!ds.length) return null; const seen = new Map(); ds.forEach(d => { const parts = d.k === '*' ? d.a : [d]; parts.forEach(p => { if (isN(p)) return; const kk = key(p); if (!seen.has(kk)) seen.set(kk, p); }); }); const L = [...seen.values()]; if (!L.length) return null; const terms = num.a.map(t => simp({ k: '*', a: [t].concat(L) })); let nn = simp({ k: '+', a: terms }); const pp = poly(nn); if (pp) nn = fromPoly(pp); return { n: nn, L }; };
+    if (s.k === '/' && s.n.k === '+') { const r = go(s.n); if (r) { let n2 = r.n, d2 = { k: '*', a: [s.d].concat(r.L) }; const pp = poly(n2); if (pp) { let L = 1n; pp.forEach(c => { const g = (a, b) => { while (b) [a, b] = [b, a % b]; return a; }; L = L / g(L, c.d) * c.d; }); if (L > 1n) { n2 = fromPoly(pp.map(c => c.mul(new Q(L)))); d2 = { k: '*', a: [N(new Q(L))].concat(d2.a) }; } } return simp({ k: '/', n: n2, d: d2 }); } }
+    return s;
+  }
+  function expand(e) {
+    if (e.k === '+') return simp({ k: '+', a: e.a.map(expand) });
+    if (e.k === '*') { let acc = [N(Q1)]; for (const f0 of e.a) { const f = expand(f0); const fs = f.k === '+' ? f.a : [f]; const nx = []; acc.forEach(a => fs.forEach(b => nx.push(simp({ k: '*', a: [a, b] })))); acc = nx; if (acc.length > 40) return e; } return simp({ k: '+', a: acc }); }
+    if (e.k === '^' && e.b.k === '+' && isN(e.e) && e.e.q.isInt() && e.e.q.n > 0n && e.e.q.n <= 4n) { let r = N(Q1); for (let i = 0n; i < e.e.q.n; i++) r = expand({ k: '*', a: [r, e.b] }); return r; }
+    return e;
+  }
+  function pythag(e) { if (e.k !== '+') return e; const t = e.a.map(x => { const [c, r] = coef(x); return { c, r, k: key(r) }; }); for (const a of t) { if (a.r.k === '^' && a.r.b.k === 'f' && a.r.b.f === 'sin' && isN(a.r.e) && a.r.e.q.eq(new Q(2n))) { const ck = key({ k: '^', b: fn('cos', a.r.b.a), e: N(new Q(2n)) }); const b = t.find(x => x.k === ck && x.c.eq(a.c)); if (b) { const rest = t.filter(x => x !== a && x !== b).map(x => simpMul([N(x.c), x.r])); return simp({ k: '+', a: rest.concat([N(a.c)]) }); } } } return e; }
+  function trigTidy(s) { if (s.k !== '/' ) return s; const n2 = pythag(expand(s.n)); if (key(n2) === key(s.n)) return s; const c = simp({ k: '/', n: n2, d: s.d }); return tex(c).length < tex(s).length ? c : s; }
+  function tidy(e) { // expand polynomial numerators / sums
+    let s = simp(e); if (key(s).includes(')/(')) s = combine(s); if (key(s).includes('sin(') && key(s).includes('cos(')) s = trigTidy(s); const p = poly(s); if (p) return fromPoly(p);
+    if (s.k === '/') { const pn = poly(s.n); if (pn && s.n.k !== '+' || pn && s.n.k === '+') { const n2 = fromPoly(pn); return simp({ k: '/', n: n2, d: s.d }); } }
+    return s;
+  }
+  // ---------- LaTeX ----------
+  const TFN = { sin: '\\sin', cos: '\\cos', tan: '\\tan', sec: '\\sec', ln: '\\ln', log: '\\log', asin: '\\sin^{-1}', acos: '\\cos^{-1}', atan: '\\tan^{-1}' };
+  function isNeg(e) { return (isN(e) && e.q.sign() < 0) || (e.k === '*' && isN(e.a[0]) && e.a[0].q.sign() < 0) || (e.k === '/' && isNeg(e.n)); }
+  function absE(e) { if (isN(e)) return N(e.q.neg()); if (e.k === '*') { const c = e.a[0].q.neg(); return c.eq(Q1) ? (e.a.length === 2 ? e.a[1] : { k: '*', a: e.a.slice(1) }) : { k: '*', a: [N(c)].concat(e.a.slice(1)) }; } if (e.k === '/') return { k: '/', n: absE(e.n), d: e.d }; return e; }
+  const simpleArg = a => a.k === 'x' || a.k === 'c' || (isN(a) && a.q.sign() >= 0 && a.q.isInt());
+  function tex(e) {
+    switch (e.k) {
+      case 'n': return e.q.isInt() ? String(e.q.n) : (e.q.sign() < 0 ? '-' : '') + `\\frac{${(e.q.n < 0n ? -e.q.n : e.q.n)}}{${e.q.d}}`;
+      case 'x': return 'x'; case 'c': return e.c === 'pi' ? '\\pi' : 'e';
+      case '+': return e.a.map((t, i) => { if (i && isNeg(t)) return '-' + tex(absE(t)); return (i ? '+' : '') + tex(t); }).join('');
+      case '*': {
+        if (isN(e.a[0]) && !e.a[0].q.isInt() && e.a.length === 2 && e.a[1].k === '+') { const q = e.a[0].q, p = q.n < 0n ? -q.n : q.n; return (q.n < 0n ? '-' : '') + `\\frac{${p === 1n ? tex(e.a[1]) : p + '\\left(' + tex(e.a[1]) + '\\right)'}}{${q.d}}`; }
+        if (isN(e.a[0]) && !e.a[0].q.isInt() && e.a.length >= 2 && !e.a.slice(1).some(f => f.k === '+')) { const q = e.a[0].q, p = q.n < 0n ? -q.n : q.n; const rest = tex(e.a.length === 2 ? e.a[1] : { k: '*', a: e.a.slice(1) }); return (q.n < 0n ? '-' : '') + `\\frac{${p === 1n ? '' : p}${p !== 1n && /^[0-9]/.test(rest) ? '\\cdot ' : ''}${rest}}{${q.d}}`; }
+        let s = '', prev = null;
+        e.a.forEach((f, i) => {
+          if (i === 0 && isN(f)) { if (f.q.eq(QN)) { s += '-'; prev = 'sign'; return; } if (f.q.eq(Q1) && e.a.length > 1) return; s += tex(f); prev = 'num'; return; }
+          let t = f.k === '+' ? `\\left(${tex(f)}\\right)` : tex(f);
+          if (prev === 'num' && (/^[0-9\\]/.test(t) && !/^\\(left|sqrt|sin|cos|tan|sec|ln|log|pi|frac)/.test(t) || /^[0-9]/.test(t))) s += '\\cdot ';
+          else if (prev === 'fn') s += '\\,';
+          if (prev === 'c' && /^[a-zA-Z]/.test(t)) s += ' '; s += t; prev = f.k === 'f' || (f.k === '^' && f.b.k === 'f') ? 'fn' : f.k === 'c' ? 'c' : 'oth';
+        });
+        return s;
+      }
+      case '/': { if (isNeg(e.n)) return '-' + tex({ k: '/', n: absE(e.n), d: e.d }); return `\\frac{${tex(e.n)}}{${tex(e.d)}}`; }
+      case '^': {
+        const b = e.b, ex = e.e;
+        if (isN(ex) && ex.q.eq(QH)) return `\\sqrt{${tex(b)}}`;
+        if (isN(ex) && ex.q.eq(QT)) return `\\sqrt[3]{${tex(b)}}`;
+        const et = tex(ex);
+        if (b.k === 'f' && TFN[b.f] && !/\^/.test(TFN[b.f]) && isN(ex) && ex.q.isInt() && ex.q.sign() > 0) return `${TFN[b.f]}^{${et}}${argTex(b.a)}`;
+        const bt = b.k === 'x' || b.k === 'c' || (isN(b) && b.q.isInt() && b.q.sign() > 0) ? tex(b) : `\\left(${tex(b)}\\right)`;
+        return `${bt}^{${et}}`;
+      }
+      case 'f': {
+        if (e.f === 'abs') return `\\left|${tex(e.a)}\\right|`;
+        if (e.f === 'sqrt') return `\\sqrt{${tex(e.a)}}`;
+        if (e.f === 'cbrt') return `\\sqrt[3]{${tex(e.a)}}`;
+        if ((e.f === 'ln' || e.f === 'log') && e.a.k === 'f' && e.a.f === 'abs') return TFN[e.f] + tex(e.a);
+        return TFN[e.f] + argTex(e.a);
+      }
+    }
+    return '?';
+  }
+  const argTex = a => simpleArg(a) ? ' ' + tex(a) : `\\left(${tex(a)}\\right)`;
+  // ---------- differentiation with steps ----------
+  const T = (a, b) => (document.documentElement.lang !== 'en' ? a : b);
+  const bd = s => `\u2066${s}\u2069`;
+  const dd = s => `\\left(${s}\\right)'`;
+  function rawD(e) { // derivative without steps
+    if (!dep(e)) return N(Q0);
+    switch (e.k) {
+      case 'x': return N(Q1);
+      case '+': return add(...e.a.map(rawD));
+      case '*': { const c = e.a.filter(f => !dep(f)), v = e.a.filter(dep); if (c.length) return mul(...c, rawD(v.length === 1 ? v[0] : { k: '*', a: v })); if (v.length === 1) return rawD(v[0]); const u = v[0], w = v.length === 2 ? v[1] : { k: '*', a: v.slice(1) }; return add(mul(rawD(u), w), mul(u, rawD(w))); }
+      case '/': { if (!dep(e.d)) return div(rawD(e.n), e.d); if (!dep(e.n)) return div(mul(neg(e.n), rawD(e.d)), pow(e.d, N(new Q(2n)))); return div(sub(mul(rawD(e.n), e.d), mul(e.n, rawD(e.d))), pow(e.d, N(new Q(2n)))); }
+      case '^': { const b = e.b, x = e.e; if (!dep(x)) return mul(x, pow(b, add(x, N(QN))), rawD(b)); if (!dep(b)) return mul(e, lnOf(b), rawD(x)); return mul(e, add(mul(rawD(x), fn('ln', b)), div(mul(x, rawD(b)), b))); }
+      case 'f': return mul(fprime(e.f, e.a), rawD(e.a));
+    }
+    throw new Error('DERSYN');
+  }
+  const lnOf = b => b.k === 'c' && b.c === 'e' ? N(Q1) : fn('ln', b);
+  function fprime(f, u) {
+    switch (f) {
+      case 'sin': return fn('cos', u); case 'cos': return neg(fn('sin', u)); case 'tan': return pow(fn('sec', u), N(new Q(2n)));
+      case 'sec': return mul(fn('sec', u), fn('tan', u));
+      case 'asin': return div(N(Q1), fn('sqrt', sub(N(Q1), pow(u, N(new Q(2n))))));
+      case 'acos': return neg(div(N(Q1), fn('sqrt', sub(N(Q1), pow(u, N(new Q(2n)))))));
+      case 'atan': return div(N(Q1), add(N(Q1), pow(u, N(new Q(2n)))));
+      case 'ln': return div(N(Q1), u); case 'log': return div(N(Q1), mul(u, fn('ln', N(new Q(10n)))));
+      case 'sqrt': return div(N(Q1), mul(N(new Q(2n)), fn('sqrt', u)));
+      case 'cbrt': return div(N(Q1), mul(N(new Q(3n)), fn('cbrt', pow(u, N(new Q(2n))))));
+      case 'abs': return div(u, fn('abs', u));
+    }
+    throw new Error('DERSYN');
+  }
+  const RULE = {
+    sin: ['(\\sin u)\'=\\cos u\\cdot u\'', ''], cos: ['(\\cos u)\'=-\\sin u\\cdot u\'', ''], tan: ['(\\tan u)\'=\\sec^{2}u\\cdot u\'', ''],
+    asin: ['(\\sin^{-1}u)\'=\\frac{u\'}{\\sqrt{1-u^{2}}}', ''], acos: ['(\\cos^{-1}u)\'=\\frac{-u\'}{\\sqrt{1-u^{2}}}', ''], atan: ['(\\tan^{-1}u)\'=\\frac{u\'}{1+u^{2}}', ''],
+    ln: ['(\\ln u)\'=\\frac{u\'}{u}', ''], log: ['(\\log u)\'=\\frac{u\'}{u\\ln 10}', ''], sqrt: ['(\\sqrt{u})\'=\\frac{u\'}{2\\sqrt{u}}', ''], cbrt: ['(\\sqrt[3]{u})\'=\\frac{u\'}{3\\sqrt[3]{u^{2}}}', ''], abs: ['(|u|)\'=\\frac{u}{|u|}\\cdot u\'', '']
+  };
+  const FNAME = { sin: ['الجيب', 'sine'], cos: ['جيب التمام', 'cosine'], tan: ['الظل', 'tangent'], asin: ['الدالة العكسية للجيب', 'inverse sine'], acos: ['الدالة العكسية لجيب التمام', 'inverse cosine'], atan: ['الدالة العكسية للظل', 'inverse tangent'], ln: ['اللوغاريتم الطبيعي', 'natural log'], log: ['اللوغاريتم العشري', 'common log'], sqrt: ['الجذر التربيعي', 'square root'], cbrt: ['الجذر التكعيبي', 'cube root'], abs: ['القيمة المطلقة', 'absolute value'] };
+  const st = s => tex(simp(s));
+  // D with steps: push items {t, tex}
+  function D(e, S, lvl, name) {
+    const out = tidy(rawD(e));
+    if (!dep(e)) { if (lvl === 0) S.push({ t: T('الدالة ثابتة (لا تحتوي على x)، ومشتقة الثابت صفر.', 'A constant function: its derivative is 0.'), tex: `${name}'=0` }); return out; }
+    if (lvl > 2) return out;
+    const nm = name || 'f';
+    const lhs = lvl === 0 ? `f'(x)` : `${nm}'`;
+    switch (e.k) {
+      case 'x': return out;
+      case '+': {
+        if (lvl === 0) S.push({ t: T('مشتقة المجموع (أو الفرق) تساوي مجموع مشتقات الحدود، فنشتق كل حد على حدة:', 'The derivative of a sum is the sum of the derivatives; differentiate term by term:'), tex: `${lhs}=` + e.a.map((t, i) => (i && isNeg(t) ? '-' : i ? '+' : '') + dd(tex(i && isNeg(t) ? absE(t) : t))).join('') });
+        const parts = e.a.map(t => tidy(rawD(t)));
+        const hard = e.a.filter(t => isHard(t));
+        hard.forEach((t, i) => D(t, S, lvl + 1, 'u_{' + (i + 1) + '}'));
+        if (lvl === 0) S.push({ t: T('نشتق كل حد (قاعدة القوة: ' + bd('(xⁿ)′ = n xⁿ⁻¹') + '، ومشتقة الثابت صفر):', 'Differentiate each term (power rule (xⁿ)′ = n xⁿ⁻¹, constants → 0):'), tex: `${lhs}=` + parts.map((p, i) => (i && isNeg(p) ? '-' + tex(absE(p)) : (i ? '+' : '') + tex(p))).join('') });
+        return out;
+      }
+      case '*': {
+        const c = e.a.filter(f => !dep(f)), v = e.a.filter(dep);
+        if (c.length) { const inner = v.length === 1 ? v[0] : { k: '*', a: v }; const ct = tex(simp(c.length === 1 ? c[0] : { k: '*', a: c })); if (isHard(inner)) { S.push({ t: T('الثابت يخرج خارج المشتقة: ' + bd('(c·u)′ = c·u′') + ':', 'Constant multiple: (c·u)′ = c·u′:'), tex: `${lvl === 0 ? lhs : nm + "'"}=${ct}\\cdot ${dd(tex(inner))}` }); D(inner, S, lvl + 1, 'u'); } else if (lvl === 0) S.push({ t: T('الثابت يخرج خارج المشتقة، ونستخدم قاعدة القوة:', 'Constant multiple and the power rule:'), tex: `${lhs}=${ct}\\cdot ${dd(tex(inner))}=${tex(out)}` }); return out; }
+        const u = v[0], w = v.length === 2 ? v[1] : { k: '*', a: v.slice(1) };
+        const du = tidy(rawD(u)), dw = tidy(rawD(w));
+        S.push({ t: T(`قاعدة مشتقة حاصل الضرب: ${bd("(u·v)′ = u′·v + u·v′")} حيث:`, "Product rule (u·v)′ = u′v + uv′, where:"), tex: `u=${tex(u)},\\qquad v=${tex(w)}` });
+        if (isHard(u)) D(u, S, lvl + 1, 'u'); if (isHard(w)) D(w, S, lvl + 1, 'v');
+        S.push({ t: T('مشتقتا العاملين:', 'Derivatives of the factors:'), tex: `u'=${tex(du)},\\qquad v'=${tex(dw)}` });
+        S.push({ t: T('نعوّض في القاعدة:', 'Substitute into the rule:'), tex: `${lvl === 0 ? lhs : nm + "'"}=${par(du)}\\cdot ${par(w)}+${par(u)}\\cdot ${par(dw)}` });
+        if (lvl === 0) S.push({ t: T('نبسّط:', 'Simplify:'), tex: `${lhs}=${tex(out)}` });
+        return out;
+      }
+      case '/': {
+        if (!dep(e.d)) { S.push({ t: T('المقام ثابت، فنقسم مشتقة البسط عليه:', 'Constant denominator: divide the derivative of the numerator by it:'), tex: `${lvl === 0 ? lhs : nm + "'"}=\\frac{${dd(tex(e.n))}}{${tex(e.d)}}=${tex(out)}` }); if (isHard(e.n)) D(e.n, S, lvl + 1, 'u'); return out; }
+        const u = e.n, w = e.d, du = tidy(rawD(u)), dw = tidy(rawD(w));
+        S.push({ t: T(`قاعدة مشتقة القسمة: ${bd("(u ÷ v)′ = (u′·v − u·v′) ÷ v²")} حيث:`, "Quotient rule (u/v)′ = (u′v − uv′)/v², where:"), tex: `u=${tex(u)},\\qquad v=${tex(w)}` });
+        if (isHard(u)) D(u, S, lvl + 1, 'u'); if (isHard(w)) D(w, S, lvl + 1, 'v');
+        S.push({ t: T('مشتقتا البسط والمقام:', 'Derivatives of numerator and denominator:'), tex: `u'=${tex(du)},\\qquad v'=${tex(dw)}` });
+        S.push({ t: T('نعوّض في القاعدة:', 'Substitute into the rule:'), tex: `${lvl === 0 ? lhs : nm + "'"}=\\frac{${par(du)}\\cdot ${par(w)}-${par(u)}\\cdot ${par(dw)}}{${par(w)}^{2}}` });
+        if (lvl === 0) S.push({ t: T('نبسّط البسط:', 'Simplify the numerator:'), tex: `${lhs}=${tex(out)}` });
+        return out;
+      }
+      case '^': {
+        const b = e.b, x = e.e;
+        if (!dep(x)) {
+          const nt = tex(x);
+          if (b.k === 'x') { S.push({ t: T(`قاعدة القوة: ${bd('(xⁿ)′ = n·xⁿ⁻¹')}:`, 'Power rule (xⁿ)′ = n·xⁿ⁻¹:'), tex: `${lvl === 0 ? lhs : nm + "'"}=${tex(x)}\\cdot x^{${tex(simp(add(x, N(QN))))}}=${tex(out)}` }); return out; }
+          const du = tidy(rawD(b)); const vn = lvl === 0 ? 'u' : lvl === 1 ? 'w' : 't';
+          S.push({ t: T(`قاعدة السلسلة مع القوة: ${bd(vn === 'u' ? '(uⁿ)′ = n·uⁿ⁻¹·u′' : `(${vn}ⁿ)′ = n·${vn}ⁿ⁻¹·${vn}′`)} حيث:`, 'Chain rule with a power: (uⁿ)′ = n·uⁿ⁻¹·u′, where:'), tex: `${vn}=${tex(b)},\\qquad n=${nt}` });
+          if (isHard(b)) D(b, S, lvl + 1, vn);
+          S.push({ t: T(`مشتقة ${vn}:`, `${vn}′:`), tex: `${vn}'=${tex(du)}` });
+          S.push({ t: T('نعوّض:', 'Substitute:'), tex: `${lvl === 0 ? lhs : nm + "'"}=${nt}\\left(${tex(b)}\\right)^{${tex(simp(add(x, N(QN))))}}\\cdot ${par(du)}=${tex(out)}` });
+          return out;
+        }
+        if (!dep(b)) {
+          const du = tidy(rawD(x)); const isE = b.k === 'c' && b.c === 'e'; const vn = lvl === 0 ? 'u' : lvl === 1 ? 'w' : 't';
+          S.push({ t: isE ? T(`مشتقة الدالة الأسية الطبيعية: ${bd(vn === 'u' ? '(eᵘ)′ = eᵘ·u′' : `(e^${vn})′ = e^${vn}·${vn}′`)} حيث:`, 'Natural exponential: (eᵘ)′ = eᵘ·u′, where:') : T(`مشتقة الدالة الأسية: ${bd(vn === 'u' ? '(aᵘ)′ = aᵘ·ln a·u′' : `(a^${vn})′ = a^${vn}·ln a·${vn}′`)} حيث:`, 'Exponential: (aᵘ)′ = aᵘ·ln a·u′, where:'), tex: `${vn}=${tex(x)},\\qquad ${vn}'=${tex(du)}` });
+          if (isHard(x)) D(x, S, lvl + 1, vn);
+          S.push({ t: T('نعوّض:', 'Substitute:'), tex: `${lvl === 0 ? lhs : nm + "'"}=${tex(e)}${isE ? '' : '\\cdot\\ln ' + tex(b)}\\cdot ${par(du)}=${tex(out)}` });
+          return out;
+        }
+        S.push({ t: T('الأساس والأس يحتويان على x، فنستخدم الاشتقاق اللوغاريتمي: نأخذ ln للطرفين ثم نشتق:', 'Both base and exponent contain x: use logarithmic differentiation:'), tex: `\\ln y=${par(x)}\\ln${argTex(b)}\\ \\Rightarrow\\ \\frac{y'}{y}=${tex(tidy(rawD({ k: '*', a: [x, fn('ln', b)] })))}` });
+        S.push({ t: T('نضرب في y:', 'Multiply by y:'), tex: `${lhs}=${tex(out)}` });
+        return out;
+      }
+      case 'f': {
+        const u = e.a, du = tidy(rawD(u)), R = RULE[e.f]; const vn = lvl === 0 ? 'u' : lvl === 1 ? 'w' : 't'; const Rr = R[0].replace(/u/g, vn);
+        if (u.k === 'x') { S.push({ t: T(`مشتقة ${FNAME[e.f][0]}:`, `Derivative of ${FNAME[e.f][1]}:`), tex: `${lvl === 0 ? lhs : nm + "'"}=${tex(out)}` }); return out; }
+        S.push({ t: T(`قاعدة السلسلة: ${R ? '' : ''}نشتق الدالة الخارجية ثم نضرب في مشتقة الداخلية، حيث:`, 'Chain rule: derivative of the outer function times the derivative of the inner one, where:'), tex: `${Rr},\\qquad ${vn}=${tex(u)}` });
+        if (isHard(u)) D(u, S, lvl + 1, vn);
+        S.push({ t: T('مشتقة الداخلية:', 'Inner derivative:'), tex: `${vn}'=${tex(du)}` });
+        S.push({ t: T('نعوّض:', 'Substitute:'), tex: `${lvl === 0 ? lhs : nm + "'"}=${tex(simp(fprime(e.f, u)))}\\cdot ${par(du)}=${tex(out)}` });
+        return out;
+      }
+    }
+    return out;
+  }
+  const par = e => { const t = tex(e); return e.k === '+' || isNeg(e) ? `\\left(${t}\\right)` : t; };
+  function isHard(e) { if (!dep(e)) return false; if (e.k === 'x') return false; if (e.k === '^' && e.b.k === 'x' && !dep(e.e)) return false; if (e.k === '*' && e.a.filter(dep).length === 1) return isHard(e.a.find(dep)); if (e.k === '+') return e.a.some(isHard); if (e.k === 'f' && e.a.k === 'x') return false; return true; }
+  function run(ast, order) {
+    const e = simp(from(ast)); const S = [];
+    let d = D(e, S, 0, 'f'); const outs = [d];
+    for (let k = 2; k <= order; k++) { const nd = tidy(rawD(d)); S.push({ t: T(`المشتقة ${k === 2 ? 'الثانية' : k === 3 ? 'الثالثة' : 'رقم ' + k}: نشتق المشتقة السابقة:`, `Derivative of order ${k}:`), tex: `f^{(${k})}(x)=${dd(tex(d))}=${tex(nd)}` }); d = nd; outs.push(d); }
+    return { f: e, steps: S, d, outs, tex, evalAt: (x) => evalE(d, x) };
+  }
+  function evalE(e, x) {
+    switch (e.k) {
+      case 'n': return e.q.toNumber(); case 'x': return x; case 'c': return e.c === 'pi' ? Math.PI : Math.E;
+      case '+': return e.a.reduce((s, t) => s + evalE(t, x), 0); case '*': return e.a.reduce((s, t) => s * evalE(t, x), 1);
+      case '/': return evalE(e.n, x) / evalE(e.d, x); case '^': return Math.pow(evalE(e.b, x), evalE(e.e, x));
+      case 'f': { const a = evalE(e.a, x); return { sin: Math.sin, cos: Math.cos, tan: Math.tan, sec: v => 1 / Math.cos(v), asin: Math.asin, acos: Math.acos, atan: Math.atan, ln: Math.log, log: Math.log10, sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs }[e.f](a); }
+    }
+    return NaN;
+  }
+  // ================= INTEGRATION =================
+  const C2 = N(new Q(2n));
+  function linOf(u) { const p = poly(u); if (!p) return null; const q = ptrim(p); return q.length === 2 ? q : null; } // [b, a]
+  function replaceKey(e, kk, rep) { if (key(e) === kk) return rep; switch (e.k) { case '+': case '*': return { k: e.k, a: e.a.map(t => replaceKey(t, kk, rep)) }; case '/': return { k: '/', n: replaceKey(e.n, kk, rep), d: replaceKey(e.d, kk, rep) }; case '^': return { k: '^', b: replaceKey(e.b, kk, rep), e: replaceKey(e.e, kk, rep) }; case 'f': return { k: 'f', f: e.f, a: replaceKey(e.a, kk, rep) }; } return e; }
+  const U = { k: 'c', c: 'U' };
+  const swapXU = (e, toU) => toU ? replaceKey(e, 'x', U) : replaceKey(e, 'U', X);
+  const depU = e => key(e).includes('U');
+  const LN = a => fn('ln', fn('abs', a));
+  function verify(e, F) { try { const d = rawD(F); let ok = 0, tot = 0; for (const x of [0.37, 0.81, 1.27, 1.93, 2.61, -0.53, -1.41]) { const a = evalE(e, x), b = evalE(d, x); if (!isFinite(a) || !isFinite(b)) continue; tot++; if (Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a))) ok++; } return tot >= 3 && ok === tot; } catch (_) { return false; } }
+  function I(e, S, lvl) {
+    const push = (t, x) => { if (lvl === 0 && S) S.push({ t, tex: x }); };
+    const intT = (g) => `\\int ${par(g)}\\,dx`;
+    if (!dep(e)) { const F = mul(e, X); push(T('تكامل الثابت: ' + bd('∫k dx = kx'), 'Integral of a constant: ∫k dx = kx'), `${intT(e)}=${tex(simp(F))}`); return F; }
+    // polynomial shortcut
+    const mono = t => isN(t) || t.k === 'x' || (t.k === '^' && t.b.k === 'x' && isN(t.e)) || (t.k === '*' && t.a.every(mono)) || (t.k === '/' && mono(t.n) && isN(t.d));
+    const P = (mono(e) || (e.k === '+' && e.a.every(mono))) ? poly(e) : null;
+    if (P && e.k !== 'x') { const F = fromPoly([Q0].concat(ptrim(P).map((c, i) => c.div(new Q(BigInt(i + 1)))))); if (e.k === '+') push(T('تكامل المجموع = مجموع التكاملات، ونكامل كل حد بقاعدة القوة ' + bd('∫xⁿ dx = xⁿ⁺¹ ÷ (n+1)') + ':', 'Integrate term by term with the power rule:'), `\\int\\left(${tex(e)}\\right)dx=` + e.a.map((t, i) => (i ? '+' : '') + `\\int ${par(t)}\\,dx`).join('').replace(/\+\\int \\left\(-/g, '-\\int \\left(')); push(T('بقاعدة القوة:', 'By the power rule:'), `=${tex(simp(F))}`); return F; }
+    if (e.k === 'x') { const F = div(pow(X, C2), C2); push(T('قاعدة القوة:', 'Power rule:'), `\\int x\\,dx=\\frac{x^{2}}{2}`); return F; }
+    if (e.k === '+') {
+      push(T('تكامل المجموع يساوي مجموع التكاملات، فنكامل كل حد:', 'The integral of a sum is the sum of the integrals:'), `\\int\\left(${tex(e)}\\right)dx=` + e.a.map((t, i) => (i && isNeg(t) ? '-' : i ? '+' : '') + `\\int ${par(i && isNeg(t) ? absE(t) : t)}\\,dx`).join(''));
+      const parts = []; for (const t of e.a) { const sub = []; const F = I(t, sub, 1); if (!F) return null; parts.push([t, F]); }
+      if (S && lvl === 0) parts.forEach(([t, F]) => S.push({ t: '', tex: `\\int ${par(t)}\\,dx=${tex(tidy(F))}` }));
+      return add(...parts.map(p => p[1]));
+    }
+    if (e.k === '*') { const c = e.a.filter(f => !dep(f)), v = e.a.filter(dep); if (c.length && v.length) { const inner = v.length === 1 ? v[0] : { k: '*', a: v }; const ct = tex(simp(c.length === 1 ? c[0] : { k: '*', a: c })); push(T('نُخرج الثابت خارج التكامل:', 'Take the constant outside:'), `\\int ${tex(e)}\\,dx=${ct}\\int ${par(inner)}\\,dx`); const F = I(inner, S, lvl); return F && mul(...c, F); } }
+    if (e.k === '/' && !dep(e.d)) { push(T('نُخرج المقام الثابت خارج التكامل:', 'Take the constant denominator outside:'), `\\int ${tex(e)}\\,dx=\\frac{1}{${tex(e.d)}}\\int ${par(e.n)}\\,dx`); const F = I(e.n, S, lvl); return F && div(F, e.d); }
+    if (e.k === '/' && !dep(e.n)) { const r = I(simp({ k: '^', b: e.d, e: N(QN) }), null, 1); if (r) { const F = mul(e.n, r); const base = e.d; const ln = base.k === 'x' || linOf(base); if (base.k === 'x') push(T(`تكامل ${bd('1 ÷ x')} هو ${bd('ln|x|')}:`, '∫1/x dx = ln|x|:'), `\\int ${tex(e)}\\,dx=${tex(simp(F))}`); else push(ln ? T('المقام خطي (ax + b)، فنستخدم ' + bd('∫ 1 ÷ (ax+b) dx = (1/a) ln|ax+b|') + ' أو قاعدة القوة:', 'Linear denominator:') : T('نكتب المقام بأس سالب ونكامل بقاعدة القوة:', 'Write with a negative exponent and use the power rule:'), `\\int ${tex(e)}\\,dx=${tex(simp(F))}`); return F; } }
+    // powers
+    if (e.k === '^' || (e.k === 'f' && (e.f === 'sqrt' || e.f === 'cbrt'))) {
+      const b = e.k === '^' ? e.b : e.a, n = e.k === '^' ? e.e : N(e.f === 'sqrt' ? QH : QT);
+      if (!dep(n)) { const L = b.k === 'x' ? [Q0, Q1] : linOf(b); if (L) { const a = N(L[1]); if (isN(n) && n.q.eq(QN)) { const F = div(LN(b), a); push(T('قاعدة اللوغاريتم:', 'Logarithm rule:'), `\\int ${tex(e)}\\,dx=${tex(simp(F))}`); return F; } const n1 = add(n, N(Q1)); const F = div(pow(b, n1), mul(a, n1)); push(b.k === 'x' ? T('قاعدة القوة ' + bd('∫xⁿ dx = xⁿ⁺¹ ÷ (n+1)') + ':', 'Power rule:') : T('القاعدة ' + bd('∫(ax+b)ⁿ dx = (ax+b)ⁿ⁺¹ ÷ (a(n+1))') + ':', 'Rule ∫(ax+b)ⁿ dx = (ax+b)ⁿ⁺¹/(a(n+1)):'), `\\int ${tex(e)}\\,dx=\\frac{${tex(b.k === 'x' ? simp(pow(b, n1)) : simp(pow(b, n1)))}}{${tex(simp(mul(a, n1)))}}`); return F; } }
+      if (b.k === 'c' && dep(n)) { const L = linOf(n); if (L) { const a = N(L[1]); const isE = b.c === 'e'; const F = isE ? div(e, a) : div(e, mul(a, fn('ln', b))); push(isE ? T('القاعدة ' + bd('∫e^(ax+b) dx = (1/a) e^(ax+b)') + ':', 'Rule ∫e^(ax+b) dx = e^(ax+b)/a:') : T('القاعدة ' + bd('∫aˣ dx = aˣ ÷ ln a') + ':', 'Rule ∫aˣ dx = aˣ/ln a:'), `\\int ${tex(e)}\\,dx=${tex(simp(F))}`); return F; } }
+      if (isN(b) && dep(n)) { const L = linOf(n); if (L) { const F = div(e, mul(N(L[1]), fn('ln', b))); push(T('القاعدة ' + bd('∫aˣ dx = aˣ ÷ ln a') + ':', 'Rule ∫aˣ dx = aˣ/ln a:'), `\\int ${tex(e)}\\,dx=${tex(simp(F))}`); return F; } }
+      // trig squares
+      if (b.k === 'f' && isN(n) && n.q.eq(new Q(2n))) { const L = b.a.k === 'x' ? [Q0, Q1] : linOf(b.a); if (L) { const a = N(L[1]), u = b.a, u2 = simp(mul(C2, u)); let F = null, id = ''; if (b.f === 'sin') { F = sub(div(X, C2), div(fn('sin', u2), mul(N(new Q(4n)), a))); id = `\\sin^{2}u=\\frac{1-\\cos 2u}{2}`; } if (b.f === 'cos') { F = add(div(X, C2), div(fn('sin', u2), mul(N(new Q(4n)), a))); id = `\\cos^{2}u=\\frac{1+\\cos 2u}{2}`; } if (b.f === 'sec') { F = div(fn('tan', u), a); id = `\\int\\sec^{2}u\\,du=\\tan u`; } if (b.f === 'tan') { F = sub(div(fn('tan', u), a), X); id = `\\tan^{2}u=\\sec^{2}u-1`; } if (F) { push(T('نستخدم المتطابقة:', 'Use the identity:'), id); push(T('ثم نكامل:', 'Then integrate:'), `\\int ${tex(e)}\\,dx=${tex(simp(F))}`); return F; } } }
+    }
+    if (e.k === 'f') { const L = e.a.k === 'x' ? [Q0, Q1] : linOf(e.a); if (L) { const a = N(L[1]), u = e.a; const tbl = { sin: [neg(fn('cos', u)), '\\int\\sin u\\,du=-\\cos u'], cos: [fn('sin', u), '\\int\\cos u\\,du=\\sin u'], tan: [neg(LN(fn('cos', u))), '\\int\\tan u\\,du=-\\ln\\left|\\cos u\\right|'], ln: [sub(mul(u, fn('ln', u)), u), '\\int\\ln u\\,du=u\\ln u-u'] }; const r = tbl[e.f]; if (r) { const F = div(r[0], a); push(e.f === 'ln' ? T('تكامل ' + bd('ln x') + ' بالتجزيء (u = ln x ، dv = dx):', '∫ln x dx by parts:') : T('من جدول التكاملات الأساسية:', 'From the table of basic integrals:'), r[1]); push(T('فيكون:', 'So:'), `\\int ${tex(e)}\\,dx=${tex(simp(F))}`); return F; } } }
+    // rational functions
+    if (e.k === '/') { const pn = poly(e.n), pd = poly(e.d); if (pn && pd) { const R = ratInt(ptrim(pn), ptrim(pd), S, lvl); if (R) return R; } }
+    // substitution
+    const cands = []; const seen = new Set(); const walk = g => { if (g.k === 'f') { cands.push(g); cands.push(g.a); walk(g.a); } else if (g.k === '^') { if (dep(g.b) && g.b.k !== 'x') cands.push(g.b); if (dep(g.e)) cands.push(g.e); walk(g.b); walk(g.e); } else if (g.k === '/') { if (dep(g.d) && g.d.k !== 'x') cands.push(g.d); walk(g.n); walk(g.d); } else if (g.k === '+' || g.k === '*') g.a.forEach(walk); }; walk(e);
+    if (e.k === 'f' && !['sqrt', 'cbrt'].includes(e.f)) cands.push(e);
+    for (const u of cands) { const kk = key(u); if (seen.has(kk) || u.k === 'x' || linOf(u)) continue; seen.add(kk); const du = tidy(rawD(u)); if (isZ(du)) continue; const q = simp(div(e, du)); const qU = simp(replaceKey(q, kk, U)); if (key(qU).includes('x')) continue; const G = I(simp(swapXU(qU, false)), null, 1); if (!G) continue; const F = replaceKey(G, 'x', u); if (lvl === 0 && S) { S.push({ t: T('نستخدم التعويض:', 'Use the substitution:'), tex: `u=${tex(u)}\\ \\Rightarrow\\ du=${tex(du)}\\,dx` }); S.push({ t: T('فيصبح التكامل بدلالة u:', 'The integral becomes:'), tex: `\\int ${tex(simp(replaceKey(qU, 'U', { k: 'c', c: 'u' })))}\\,du=${tex(simp(replaceKey(G, 'x', { k: 'c', c: 'u' })))}` }); S.push({ t: T('نعيد التعويض عن u:', 'Substitute back for u:'), tex: `=${tex(tidy(F))}` }); } return F; }
+    // integration by parts: polynomial × (exp | sin | cos) of linear, and polynomial × ln x
+    if (e.k === '*') { const R = parts(e, S, lvl); if (R) return R; }
+    return null;
+  }
+  function parts(e, S, lvl) {
+    const fs = e.a; const pIdx = fs.findIndex(f => poly(f) && dep(f)); if (pIdx < 0) return null;
+    const rest = fs.filter((_, i) => i !== pIdx); if (rest.length !== 1) return null; const g = rest[0]; const Pf = fs[pIdx];
+    const isLn = g.k === 'f' && g.f === 'ln' && g.a.k === 'x';
+    if (isLn) { const Ip = I(Pf, null, 1); if (!Ip) return null; const F = sub(mul(Ip, g), I(simp(div(Ip, X)), null, 1)); if (lvl === 0 && S) { S.push({ t: T('التكامل بالتجزيء ' + bd('∫u dv = uv − ∫v du') + ' (نختار u = ln x):', 'Integration by parts ∫u dv = uv − ∫v du, u = ln x:'), tex: `u=\\ln x,\\quad dv=${tex(Pf)}\\,dx\\ \\Rightarrow\\ du=\\frac{1}{x}dx,\\quad v=${tex(simp(Ip))}` }); S.push({ t: T('نعوّض في القاعدة:', 'Substitute:'), tex: `${tex(simp(Ip))}\\ln x-\\int ${par(simp(div(Ip, X)))}\\,dx=${tex(tidy(F))}` }); } return F; }
+    const P = ptrim(poly(Pf)); const ints = []; let G = g; for (let k = 0; k < P.length; k++) { const Gi = I(G, null, 1); if (!Gi) return null; ints.push(simp(Gi)); G = simp(Gi); }
+    let F = N(Q0), D = Pf; const terms = [];
+    for (let k = 0; k < P.length; k++) { const t = mul(N(k % 2 ? QN : Q1), D, ints[k]); terms.push(t); F = add(F, t); D = tidy(rawD(D)); if (isZ(D)) break; }
+    if (lvl === 0 && S) { S.push({ t: T('التكامل بالتجزيء ' + bd('∫u dv = uv − ∫v du') + ' حيث u كثيرة الحدود (تُشتق حتى تصبح صفرًا):', 'Integration by parts with u the polynomial:'), tex: `u=${tex(Pf)},\\quad dv=${tex(g)}\\,dx\\ \\Rightarrow\\ du=${tex(tidy(rawD(Pf)))}\\,dx,\\quad v=${tex(ints[0])}` }); if (P.length > 2) S.push({ t: T('نكرّر التجزيء (طريقة الجدول) حتى تصبح مشتقة u صفرًا:', 'Repeat (tabular method) until u′ becomes 0:'), tex: terms.map((t, i) => (i ? (i % 2 ? '-' : '+') : '') + `\\left(${tex(simp(i % 2 ? neg(t) : t))}\\right)`).join('') }); S.push({ t: T('فيكون:', 'So:'), tex: `\\int ${tex(e)}\\,dx=${tex(tidy(F))}` }); }
+    return F;
+  }
+  function ratInt(pn, pd, S, lvl) {
+    if (pd.length < 2) return null;
+    const push = (t, x) => { if (lvl === 0 && S) S.push({ t, tex: x }); };
+    let q = [Q0], r = pn.slice();
+    if (pn.length >= pd.length) { const lead = pd[pd.length - 1]; q = Array(pn.length - pd.length + 1).fill(Q0); r = pn.slice(); for (let k = pn.length - pd.length; k >= 0; k--) { const c = r[k + pd.length - 1].div(lead); q[k] = c; for (let j = 0; j < pd.length; j++) r[k + j] = r[k + j].sub(c.mul(pd[j])); } r = ptrim(r.slice(0, pd.length - 1).length ? r.slice(0, pd.length - 1) : [Q0]); }
+    const Fd = Core.factorQ(pd); const dTex = tex(fromPoly(pd));
+    if (pn.length >= pd.length) push(T('درجة البسط ≥ درجة المقام، فنقسم قسمة مطوّلة أولًا:', 'Numerator degree ≥ denominator degree: divide first:'), `\\frac{${tex(fromPoly(pn))}}{${dTex}}=${tex(fromPoly(q))}${r.every(c => c.isZero()) ? '' : '+\\frac{' + tex(fromPoly(r)) + '}{' + dTex + '}'}`);
+    let F = fromPoly([Q0].concat(ptrim(q).map((c, i) => c.div(new Q(BigInt(i + 1))))));
+    if (r.every(c => c.isZero())) return F;
+    const deg = pd.length - 1;
+    const roots = []; Fd.lin.forEach(l => roots.push({ r: new Q(l.p, l.q), m: l.m })); if (Fd.xm) roots.push({ r: Q0, m: Fd.xm });
+    const allLin = roots.reduce((s, o) => s + o.m, 0) === deg && roots.every(o => o.m === 1);
+    const ev = (p, x) => p.reduceRight((s, c) => s.mul(x).add(c), Q0);
+    if (allLin) { const dp = pd.slice(1).map((c, i) => c.mul(new Q(BigInt(i + 1)))); const terms = roots.map(o => ({ A: ev(r, o.r).div(ev(dp, o.r)), r: o.r })); const lf = o => fromPoly([o.r.neg(), Q1]); push(T('نوجد ثابت كل كسر بالتعويض بجذر عامله في البسط مقسومًا على مشتقة المقام (طريقة الإخفاء):', 'Find each constant by the cover-up method: A = N(r)/D′(r):'), terms.map((o, i) => `A_{${i + 1}}=\\frac{${tex(N(ev(r, o.r)))}}{${tex(N(ev(dp, o.r)))}}=${tex(N(o.A))}`).join(',\\quad ')); push(T('نحلّل المقام ونجزّئ الكسر إلى كسور جزئية:', 'Factor the denominator and decompose into partial fractions:'), `\\frac{${tex(fromPoly(r))}}{${tex(simp({ k: '*', a: roots.map(lf) }))}${Fd.content.eq(Q1) ? '' : ''}}=` + terms.map((o, i) => (i && o.A.sign() < 0 ? '-' : i ? '+' : '') + `\\frac{${tex(N(o.A.sign() < 0 && i ? o.A.neg() : o.A))}}{${tex(lf(o))}}`).join('')); const G = add(...terms.map(o => mul(N(o.A), LN(lf(o))))); push(T('نكامل كل كسر: ' + bd('∫ A ÷ (x − r) dx = A ln|x − r|') + ':', 'Integrate each: ∫A/(x − r) dx = A ln|x − r|:'), `=${tex(tidy(add(F, G)))}`); return add(F, G); }
+    if (deg === 2 && !roots.length) { const [c, b, a] = pd; const h = b.div(a.mul(new Q(2n))), k = c.div(a).sub(h.mul(h)); if (k.sign() <= 0) return null; const p = r[1] || Q0, q0 = r[0] || Q0; const sk = Math.sqrt(k.toNumber()); const skE = simp(fn('sqrt', N(k))); const t1 = isZ(N(p)) ? N(Q0) : mul(N(p.div(a.mul(new Q(2n)))), LN(fromPoly(pd))); const coefAt = q0.sub(p.mul(h)).div(a); const t2 = coefAt.isZero() ? N(Q0) : mul(N(coefAt), div(fn('atan', div(fromPoly([h, Q1]), skE)), skE)); push(T('المقام لا يتحلّل، فنُكمل المربع:', 'The denominator does not factor; complete the square:'), `${dTex}=${a.eq(Q1) ? '' : tex(N(a))}\\left(\\left(${tex(fromPoly([h, Q1]))}\\right)^{2}+${tex(N(k))}\\right)`); push(T('نستخدم ' + bd('∫ du ÷ (u² + a²) = (1/a) tan⁻¹(u/a)') + ' و ' + bd('∫ u′ ÷ u = ln|u|') + ':', 'Use ∫du/(u²+a²) = (1/a)tan⁻¹(u/a) and ∫u′/u = ln|u|:'), `=${tex(tidy(add(F, t1, t2)))}`); return add(F, t1, t2); }
+    return null;
+  }
+  function lnExpand(e) {
+    switch (e.k) { case '+': case '*': return { k: e.k, a: e.a.map(lnExpand) }; case '/': return { k: '/', n: lnExpand(e.n), d: lnExpand(e.d) }; case '^': return { k: '^', b: lnExpand(e.b), e: lnExpand(e.e) }; }
+    if (e.k === 'f' && e.f === 'ln' && isN(e.a) && e.a.q.sign() > 0) { const fac = n => { const o = new Map(); let m = n; for (let p = 2n; p * p <= m && p < 100000n; p++) while (m % p === 0n) { o.set(p, (o.get(p) || 0n) + 1n); m /= p; } if (m > 1n) o.set(m, (o.get(m) || 0n) + 1n); return o; }; const t = []; for (const [p, k] of fac(e.a.q.n)) t.push(mul(N(new Q(k)), fn('ln', N(new Q(p))))); for (const [p, k] of fac(e.a.q.d)) t.push(mul(N(new Q(-k)), fn('ln', N(new Q(p))))); return t.length ? add(...t) : N(Q0); }
+    if (e.k === 'f') return { k: 'f', f: e.f, a: lnExpand(e.a) };
+    return e;
+  }
+  function atExact(F, q) { return simp(lnExpand(simp(replaceKey(F, 'x', N(q))))); }
+  function integrate(ast) {
+    const e = simp(from(ast)); const S = [];
+    let F = I(e, S, 0);
+    if (F) { F = simp(F); if (!verify(e, F)) { F = null; } }
+    return { f: e, F, steps: S, tex, evalF: x => F ? evalE(F, x) : NaN, exact: (a, b) => { const Fb = atExact(F, b), Fa = atExact(F, a); return { Fb, Fa, D: simp(lnExpand(simp(sub(Fb, Fa)))) }; } };
+  }
+  return { run, tex, simp, from, evalE, rawD, tidy, integrate };
 })();
 
 // ===== 3D scenes for the space-geometry exercise figures =====
