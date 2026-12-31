@@ -273,6 +273,12 @@ footer .w{padding-block:26px 16px;display:grid;grid-template-columns:minmax(0,1.
 .vtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:none;max-width:52%}
 .vtabs::-webkit-scrollbar{display:none}
 @media(max-width:760px){.vtabs{flex-wrap:wrap;overflow:visible;gap:4px}.vtabs a{font-size:13px;padding:5px 9px;min-height:34px}}
+.calcb{display:flex;align-items:center;gap:14px;margin:14px 0 0;padding:14px 16px;border-radius:20px;text-decoration:none;color:#fff;background:radial-gradient(120% 140% at 85% 0%,#33436a,#1a2540 70%);border:2px solid #d8ad3a;box-shadow:0 14px 30px -20px #0b1730}
+.calcb .ci{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(216,173,58,.5)}.calcb .ci svg{width:34px;height:34px}
+.calcb .ct{flex:1;min-width:0}.calcb .ct b{display:block;font:800 18px Tajawal;color:#f5cf6b;word-spacing:.1em}.calcb .ct small{display:block;font:600 13px/1.6 Tajawal;color:#d3dbef}
+.calcb .cg{flex:none;font:800 14px Tajawal;color:#1a2540;background:linear-gradient(180deg,#f3cf5a,#cf9f27);border-radius:999px;padding:9px 16px;box-shadow:0 3px 0 #8a6615}
+.calcb:hover .cg{filter:brightness(1.06)}
+@media(max-width:560px){.calcb{flex-wrap:wrap}.calcb .cg{width:100%;text-align:center}}
 .night{margin:14px 0 0;padding:16px;border-radius:22px;background:linear-gradient(135deg,#0b1730,#1b2d6b);color:#fff;box-shadow:0 16px 34px -22px #0b1730}
 .night .nbt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 4px 12px}.night .nbt b{font:800 21px Tajawal;color:#f5cf6b}.night .nbt span{font:700 14px Tajawal;color:#c9d1ea}
 .night .nbb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -392,6 +398,7 @@ body.ishome header.nav,body.ishome footer{display:none!important}
 <main id="grade"><div class="w">
  <nav class="crumb" aria-label="مسار التنقل"><a href="#">الرئيسية</a><span aria-hidden="true">‹</span><span id="crG" aria-current="page"></span></nav>
  <section class="night" id="night" hidden aria-label="ليلة الاختبار"></section>
+ <a class="calcb" id="calcB" hidden href="#"><span class="ci" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="2" width="22" height="28" rx="5" fill="#e6b33d"/><rect x="8" y="5" width="16" height="7" rx="1.5" fill="#d9ebe2"/><g fill="#1b2a4a"><circle cx="11" cy="16.5" r="1.8"/><circle cx="16" cy="16.5" r="1.8"/><circle cx="21" cy="16.5" r="1.8"/><circle cx="11" cy="21.5" r="1.8"/><circle cx="16" cy="21.5" r="1.8"/><circle cx="21" cy="21.5" r="1.8"/><circle cx="11" cy="26" r="1.8"/><circle cx="16" cy="26" r="1.8"/></g><rect x="19.2" y="24.3" width="3.6" height="3.4" rx="1" fill="#22b8a7"/></svg></span><span class="ct"><b>حاسبة فهيم العلمية</b><small>احسب، حلّل، حل المعادلات، المصفوفات، النهايات والتكامل… مع خطوات الحل</small></span><span class="cg">افتح الآلة الحاسبة</span></a>
  <section class="gh" id="gh"></section>
  <p class="flow" id="flow" aria-label="الترتيب المقترح"><b>الترتيب المقترح:</b></p>
  <div class="secs" id="secs"></div>
@@ -438,7 +445,7 @@ const SI={
  tbl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16M15 9v11M3 14.5h18"/></svg>'
 };
 
-const SEC={eps:'الحلقات التعليمية',rev:'المراجعات',exam:'الاختبارات',ans:'نماذج الإجابة',mcq:'البنود الموضوعية',tbl:'الجداول والقوانين'};
+const SEC={eps:'الحلقات التعليمية',rev:'المراجعات',exam:'الاختبارات',ans:'نماذج الإجابة',mcq:'البنود الموضوعية',tbl:'الجداول والقوانين',calc:'الآلة الحاسبة'};
 const G=[
  {id:'g10',n:'10',name:'الصف العاشر',trk:'مشترك',c:'var(--g10)',hex:'#f59e0b',d:'أربع حلقات للوحدات (حلقات ليلة الاختبار)، ومراجعة تفاعلية، وستة نماذج تجريبية.',
   units:['الجبر وحل المعادلات','الهندسة المستوية','حساب المثلثات','المنطق والإحصاء'],
@@ -529,6 +536,7 @@ const NB={
  l12:{err:['نتيجتي وأخطائي','l12/review.html#res','راجع أخطاءك','أعد البنود التي أخطأت فيها'],sim:['امتحان الليلة 20 دقيقة','l12/index.html#night','اختبر نفسك','محاكاة سريعة 20 دقيقة'],pr:['البنود الموضوعية بلا مؤقّت','l12/review.html#obj','تدرّب بلا مؤقّت','البنود الموضوعية والمقالية']}};
 {const g=G.find(x=>x.id==='g10');if(g){const rv=g.s.find(x=>x.k==='rev');VK['g10-full']={g,s:rv,a:['full','المحاكاة الشاملة 60 دقيقة','e10/review/index.html#sim']};}}
 Object.keys(NB).forEach(id=>{const g=G.find(x=>x.id===id);if(!g)return;const rv=g.s.find(x=>x.k==='rev'),c=NB[id];if(c.err)VK[id+'-err']={g,s:rv,a:['err',c.err[0],c.err[1]]};if(c.sim)VK[id+'-sim']={g,s:rv,a:['sim',c.sim[0],c.sim[1]]};if(c.pr)VK[id+'-pr']={g,s:rv,a:['pr',c.pr[0],c.pr[1]]};});
+G.forEach(g=>{VK[g.id+'-calc']={g,s:{k:'calc',t:'حاسبة فهيم العلمية'},a:['calc','حاسبة فهيم العلمية','calc/?embed=2']};});
 /* exam-night bar: same three buttons in every grade */
 const nightOn=id=>!!NB[id]; /* shown for every grade, no date until one is given */
 /* terms: 11 Science is split into semester 1 (all current content) and semester 2 (same sections, no files yet) */
@@ -551,6 +559,7 @@ const li=k=>`<svg viewBox="0 0 48 48" aria-hidden="true">${LI[k]}</svg>`;
 const cineCard=(g,s,i,its)=>`<article class="sc cine" style="--c:${g.hex}"><div class="hd"><span class="ix" aria-hidden="true">${SI[s.k]}</span><div><span class="lb">${i+1} · ${SEC[s.k]}</span><h3>${s.t}</h3></div></div><div class="cg">${its.map(x=>`<a class="ce" href="#${x.key}" style="--ac:${x.ac}"><span class="cn">${x.t.split(':')[0].replace('حلقة ','')}</span><b>${x.n}</b><span class="ci">${x.L.map(l=>`<i title="${l[1]}">${li(l[0])}</i>`).join('')}</span><span class="cl">${x.L.map(l=>l[1]).join('، ')}</span><span class="cf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/></svg>${x.m} دقيقة</span></a>`).join('')}</div></article>`;
 Object.keys(T2).forEach(id=>{const g=G.find(x=>x.id===id);if(!g)return;T2[id].forEach(it=>{const sec=g.s.find(x=>x.k===it.k);VK[it.key]={g,s:Object.assign({},sec,{t:it.t}),a:[it.key.slice(id.length+1),it.t,it.u],t2:1};});});
 function renderGrade(g,term){try{window.__hitGrade&&__hitGrade(g.id)}catch(e){}
+ {const cb=$('calcB');cb.href='#'+g.id+'-calc';cb.hidden=false;}
  if(TERMS[g.id]&&!term){renderTerms(g);return}
  $('crG').innerHTML=TERMS[g.id]?`<a href="#${g.id}">${g.name}</a> ‹ ${TERMS[g.id][term-1]}`:g.name;
  if(term===2){renderEmptyTerm(g);return}

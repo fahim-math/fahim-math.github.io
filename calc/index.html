@@ -2000,9 +2000,9 @@ const Sym = (() => {
   applyLang(false); setMode(TR['n_' + m0] ? m0 : 'comp');
 
   // ---------- embedded demo (site): press keys in front of the student ----------
-  const EMB = /[?&]embed=1/.test(location.search);
+  const EMB = /[?&]embed=[12]/.test(location.search);
   if (EMB) {
-    document.body.classList.add('emb'); $('xBtn').hidden = false;
+    document.body.classList.add('emb'); $('xBtn').hidden = !/[?&]embed=1/.test(location.search);
     $('xBtn').onclick = () => { try { parent.postMessage({ fcalc: 'close' }, location.origin); } catch (e) { } };
     const fit = () => { const c = $('calc'); c.style.zoom = 1; const h = c.offsetHeight + 56; c.style.zoom = Math.max(0.6, Math.min(1, innerHeight / h)); };
     addEventListener('resize', fit); fit(); setTimeout(fit, 300); document.fonts && document.fonts.ready.then(fit);
