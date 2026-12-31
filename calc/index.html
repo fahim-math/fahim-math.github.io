@@ -251,6 +251,21 @@ html[dir=rtl] .iqs>span{margin-left:auto;margin-right:0}
 #solX .pg i{display:block;height:100%;background:linear-gradient(90deg,#0f9d76,#35c79b);transition:width .3s}
 #solX .pgt{font:700 12px Tajawal;color:#6b7b96;margin:4px 2px 8px}
 #solX img{display:block;width:100%;height:auto;cursor:zoom-in}
+#solX .qw{position:relative}
+#solX .f3{position:absolute;background:#fbede4;border-radius:10px;overflow:hidden}
+#solX .f3.nb{position:relative;height:240px;margin:0 auto;background:#fbede4}
+#solX .f3 canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#solX .f3x{position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:9px;border:1px solid #e0b9a3;background:rgba(255,255,255,.9);font:700 16px/1 'KaTeX_Main',serif;color:#8a3d14;cursor:pointer;z-index:2;padding:0}
+#solX .f3h{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:rgba(196,86,31,.9);color:#fff;border-radius:999px;padding:2px 9px;font:700 10.5px Tajawal;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+#solX .f3.used .f3h{opacity:0}
+#solX .ncl{position:relative;height:0;overflow:hidden}#solX .ncl .cv{position:absolute;background:#fbede4}#solX .ncl img{position:absolute;top:0;left:0}
+#zm3{position:fixed;inset:0;z-index:72;background:#fbf4ee;display:flex;flex-direction:column}
+#zm3 .z3h{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:#1a2540;color:#fff;font:800 16px Tajawal}
+#zm3 .z3h b{flex:1}#zm3 .zc{border:1.5px solid rgba(216,173,58,.7);background:transparent;color:#f2cf6b;border-radius:999px;padding:6px 14px;font:800 13px Tajawal}
+#zm3 .z3c{position:relative;flex:1;min-height:0}#zm3 canvas{position:absolute;inset:0;width:100%;height:100%}
+#zm3 .z3b{display:flex;gap:8px;justify-content:center;padding:8px}
+#zm3 .z3b button{min-width:46px;height:40px;border-radius:12px;border:1.5px solid #e0b9a3;background:#fff;font:700 16px Tajawal;color:#8a3d14}
+#zm3 p{margin:0 0 calc(env(safe-area-inset-bottom,0px) + 10px);text-align:center;font:600 13px Tajawal;color:#6b5446;padding:0 12px}
 #zm{position:fixed;inset:0;z-index:70;background:rgba(8,12,24,.92);overflow:auto;-webkit-overflow-scrolling:touch}
 #zm img{display:block;width:max(100%,1000px);height:auto;margin:60px auto 40px;background:#fff}
 #zm button{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:2;border:0;border-radius:999px;padding:8px 16px;font:800 14px Tajawal;background:linear-gradient(180deg,#f3cf5a,#cf9f27);color:#1a2540}
@@ -2861,6 +2876,194 @@ const Sym = (() => {
   } catch (e) { }
 })();
 
+// ===== 3D scenes for the space-geometry exercise figures =====
+const SCN = (() => {
+  const mid = (a, b) => a.map((v, i) => (v + b[i]) / 2);
+  const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const cubeF = 'ABCD EFGH ABFE BCGF CDHG DAEH';
+  // book cube: top ABCD (A front-left), bottom EFGH
+  const cBook = () => ({ A: [-1, 1, 1], B: [1, 1, 1], C: [1, 1, -1], D: [-1, 1, -1], E: [-1, -1, 1], F: [1, -1, 1], G: [1, -1, -1], H: [-1, -1, -1] });
+  // bank cube: bottom ABCD (A front-left), top EFGH
+  const cBank = () => ({ A: [-1, -1, 1], B: [1, -1, 1], C: [1, -1, -1], D: [-1, -1, -1], E: [-1, 1, 1], F: [1, 1, 1], G: [1, 1, -1], H: [-1, 1, -1] });
+  const cube = (P, x = {}) => Object.assign({ P, solid: cubeF, E: 'AB BC CD DA EF FG GH HE AE BF CG DH' }, x);
+  const plane = (c, w, d, lab, x = {}) => Object.assign({ pts: [[c[0] - w / 2 - d * .35, c[1], c[2] + d / 2], [c[0] + w / 2 - d * .35, c[1], c[2] + d / 2], [c[0] + w / 2 + d * .35, c[1], c[2] - d / 2], [c[0] - w / 2 + d * .35, c[1], c[2] - d / 2]], lab }, x);
+  const hplane = (y, lab, x = {}) => Object.assign({ pts: [[-2.2, y, 1.4], [1.8, y, 1.4], [2.2, y, -1.4], [-1.8, y, -1.4]], lab }, x);
+  const tet = (top, l, f, r) => ({ [top]: [0, 1.9, -0.1], [l]: [-1.5, 0, -0.35], [f]: [-0.15, 0, 1.05], [r]: [1.5, 0, -0.35] });
+  const tetF = (t, l, f, r) => `${t}${l}${f} ${t}${f}${r} ${t}${r}${l} ${l}${r}${f}`;
+  const tetE = (t, l, f, r) => `${t}${l} ${t}${f} ${t}${r} ${l}${f} ${f}${r} ${l}${r}`;
+  const S = {};
+  // ---------- book 10-1 ----------
+  S.o001n = cube(cBook());
+  S.o002q = cube(cBook(), { bold: 'AB HG', sh: [['ABGH']] });
+  S.o003q = cube(cBook(), { bold: 'BF DH', sh: [['BDHF']] });
+  S.o004q = cube(cBook(), { bold: 'AB CG', sh: [['ABGC']] });
+  S.o005q = cube(cBook(), { bold: 'GC EF', sh: [['EFCG']] });
+  S.o006q = cube(cBook(), { bold: 'AB BC', sh: [['ABCD']] });
+  S.o008q = { P: tet('A', 'B', 'C', 'D'), solid: tetF('A', 'B', 'C', 'D'), E: tetE('A', 'B', 'C', 'D'), pts: 'BCD' };
+  S.o009q = (() => { const P = {}; const F = []; const top = [], bot = []; for (let i = 0; i < 5; i++) { const t = Math.PI / 2 + 2 * Math.PI * i / 5; P['_t' + i] = [Math.cos(t) * 1.2, 1.4, Math.sin(t) * 1.2]; P['_b' + i] = [Math.cos(t) * 1.2, -1.4, Math.sin(t) * 1.2]; top.push('_t' + i); bot.push('_b' + i); }
+    const solid = [top.slice().reverse(), bot]; const E = []; for (let i = 0; i < 5; i++) { const j = (i + 1) % 5; solid.push(['_b' + i, '_b' + j, '_t' + j, '_t' + i].reverse()); E.push(`_t${i}_t${j}`, `_b${i}_b${j}`, `_t${i}_b${i}`); }
+    return { P, solid, E: E.map(e => e.match(/_[tb]\d/g)), sh: [[top], [bot]], nolab: 1 }; })();
+  // ---------- book 10-2 ----------
+  S.o011q = { P: { A: [-0.6, 1.1, 0.6], B: [-0.6, -1.1, 0.6] }, planes: [{ pts: [[-0.6, 1.1, 0.6], [-0.6, -1.1, 0.6], [1.6, -1.1, -0.3], [1.6, 1.1, -0.3]], lab: 'π_1' }, { pts: [[-0.6, 1.1, 0.6], [-0.6, -1.1, 0.6], [1.2, -1.1, 1.6], [1.2, 1.1, 1.6]], lab: 'π_2', shade: 1 }], E: 'AB', bold: 'AB' };
+  S.o012q = { P: {}, planes: [hplane(-0.4, 'π')], lines: [{ a: [-1.6, 0.6, 0.2], b: [1.6, 0.6, 0.2], lab: 'l' }] };
+  S.o013q = { P: {}, planes: [hplane(-0.3, 'π')], lines: [{ a: [-1.8, 0.9, 0], b: [1.4, 0.9, 0], lab: 'l' }, { a: [-1.3, -0.3, 0.8], b: [1.1, -0.3, 0.8] }, { a: [-1.3, -0.3, 0], b: [1.3, -0.3, 0] }, { a: [-1.1, -0.3, -0.8], b: [1.5, -0.3, -0.8] }] };
+  S.o014q = { P: {}, planes: [hplane(-0.6, 'π')], lines: [{ a: [-1.2, 0.5, -0.7], b: [1.0, 0.5, 0.8], lab: 'l' }, { a: [-1.2, 0.5, 0.6], b: [1.4, 0.5, -0.5], lab: 'm' }] };
+  S.o015q = { P: { A: [0, 1.2, 0.6], B: [0, -1.2, 0.6] }, planes: [{ pts: [[0, 1.2, 0.6], [0, -1.2, 0.6], [-1.4, -1.2, -0.3], [-1.4, 1.2, -0.3]], lab: '', shade: 1 }, { pts: [[0, 1.2, 0.6], [0, -1.2, 0.6], [1.4, -1.2, -0.3], [1.4, 1.2, -0.3]], lab: '', shade: 1 }], lines: [{ a: [0, 1.7, 0.6], b: [0, -1.7, 0.6] }, { a: [-0.7, 0.9, 0.15], b: [-0.7, -0.9, 0.15], lab: 'l' }, { a: [0.7, 0.9, 0.15], b: [0.7, -0.9, 0.15], lab: 'm' }] };
+  S.o017q = { P: { A: [-0.9, 0.8, 0.2], B: [0.9, 0.8, 0.2], C: [-0.9, -0.8, 0.2], D: [0.9, -0.8, 0.2] }, planes: [hplane(0.8, 'π_1'), hplane(-0.8, 'π_2'), { pts: [[-1.2, 1.8, 0.2], [1.2, 1.8, 0.2], [1.2, -1.8, 0.2], [-1.2, -1.8, 0.2]], lab: '', shade: 1 }], E: 'AB CD', bold: 'AB CD' };
+  S.o018q = { P: {}, planes: [hplane(0.8, 'π_1'), hplane(-0.8, 'π_2', { shade: 1 })], lines: [{ a: [-1.1, 0.8, 0.5], b: [1.1, 0.8, -0.4], lab: 'l' }, { a: [-1.1, -0.8, 0.4], b: [1.1, -0.8, -0.3], lab: 'm' }] };
+  S.o019q = cube(cBank(), { bold: 'BD EG' });
+  // ---------- book 10-3 ----------
+  const c21 = () => { const P = { A: [-1, 1, -1], B: [1, 1, -1], C: [1, 1, 1], D: [-1, 1, 1], E: [-1, -1, -1], H: [1, -1, -1], G: [1, -1, 1], F: [-1, -1, 1] }; P.M = mid(P.A, P.B); P.I = mid(P.E, P.H); return P; };
+  const f21 = 'ABCD EHGF ADFE BCGH DCGF ABHE', e21 = 'AB BC CD DA EH HG GF FE AE BH CG DF';
+  S.o020n = { P: c21(), solid: f21, E: e21, pts: 'MI' };
+  S.o021q = { P: c21(), solid: f21, E: e21 + ' MI DM IF', bold: 'MI', sh: [['DMIF']], pts: 'MI' };
+  S.o022q = { P: c21(), solid: f21, E: e21 + ' MD', bold: 'MD', sh: [['BCGH']], pts: 'MI' };
+  S.o023q = (() => { const P = tet('A', 'B', 'C', 'D'); P.E = mid(P.C, P.D); return { P, solid: tetF('A', 'B', 'C', 'D'), E: tetE('A', 'B', 'C', 'D') + ' AE BE', sh: [['ABE']], pts: 'E' }; })();
+  S.o024q = { P: { _o: [0, -0.2, 0] }, planes: [hplane(-0.2, 'π_2', { shade: 1 })], lines: [{ a: [-1.3, -0.2, 0.7], b: [1.0, -0.2, -0.5], lab: 'm' }, { a: [0.3, 1.6, 0.2], b: [-0.3, -1.9, -0.2], lab: 'l' }] };
+  S.o025q = { P: {}, planes: [hplane(0, '', { shade: 1 })], lines: [{ a: [-1.2, -0.0, 0.6], b: [0.9, 0, -0.4], lab: 'm' }, { a: [-0.9, 1.6, 0.1], b: [-1.2, -1.7, 0.1], lab: 'l' }, { a: [0.6, 1.6, -0.2], b: [0.3, -1.7, -0.2], lab: 'n' }] };
+  S.o026q = { P: {}, planes: [hplane(0, '', { shade: 1 }), { pts: [[-0.95, 0.9, 0.1], [0.55, 0.9, -0.2], [0.42, -0.5, -0.2], [-1.08, -0.5, 0.1]], lab: '' }], lines: [{ a: [-1.2, 0, 0.6], b: [0.9, 0, -0.4], lab: 'm' }, { a: [-0.9, 1.6, 0.1], b: [-1.2, -1.7, 0.1], lab: 'l' }, { a: [0.6, 1.6, -0.2], b: [0.3, -1.7, -0.2], lab: 'n' }] };
+  S.o028q = { P: { A: [-0.9, 0, 0], B: [0.9, 0, 0], M: [0, 0, -0.9], D: [0, 1.6, -0.9] }, planes: [{ pts: [[-1.8, 0, 1.3], [1.4, 0, 1.3], [1.8, 0, -1.4], [-1.4, 0, -1.4]], lab: 'π' }], circ: [{ c: [0, 0, 0], r: 0.9, lab: '(C)' }], lines: [{ a: [0, 2.0, -0.9], b: [0, -1.4, -0.9], lab: 'l' }], E: 'AB AM MB DM DB', sh: [['DMB', '#7d8796']], ra: [['A', 'M', 'B']] };
+  S.o029q = { P: { S: [-1, 1.8, 0.3], A: [-1, 0, 0.3], B: [-0.3, 0, 1.2], C: [1.3, 0, 0.2] }, solid: 'SAB SBC SCA ACB', E: 'SA SB SC AB BC AC', ra: [['S', 'A', 'C'], ['A', 'B', 'C']] };
+  S.o030q = cube(cBank(), { P: Object.assign(cBank(), { M: [-1, 1, 0.1] }), E: 'AB BC CD DA EF FG GH HE AE BF CG DH AG', bold: 'AG', pts: 'M' });
+  // ---------- book 10-4 ----------
+  const t31 = () => { const P = tet('A', 'B', 'C', 'D'); P.M = mid(P.C, P.D); return P; };
+  S.o031n = { P: t31(), solid: tetF('A', 'B', 'C', 'D'), E: tetE('A', 'B', 'C', 'D') + ' AM BM', pts: 'M' };
+  S.o033q = { P: t31(), solid: tetF('A', 'B', 'C', 'D'), E: tetE('A', 'B', 'C', 'D') + ' AM BM', sh: [['AMD']], bold: 'AM', pts: 'M' };
+  S.o034n = { P: { D: [-0.9, 2, -0.4], C: [0.9, 2, -0.4], A: [-0.9, 0.2, -0.4], B: [0.9, 0.2, -0.4], M: [0, -0.15, 0.6] }, E: 'AB BC CD DA AM MB DM CM', ra: [['A', 'M', 'B']] };
+  S.o037n = (() => { const P = tet('A', 'B', 'D', 'C'); P.M = mid(P.B, P.C); return { P, solid: tetF('A', 'B', 'D', 'C'), E: tetE('A', 'B', 'D', 'C') + ' AM DM', pts: 'M' }; })();
+  S.o041n = { P: { O: [-0.9, 0, -0.2], A: [-0.3, 0, 0.9], B: [1.4, 0, -0.2], C: [-0.9, 1.8, -0.2] }, solid: 'OAB OCA ACB OBC', E: 'OA OB AB OC AC BC', ra: [['C', 'O', 'A'], ['C', 'O', 'B']] };
+  S.o044q = { P: { D: [-1.3, 0, 0.2], B: [0, 0, -0.5], C: [1.4, 0, 1.0], A: [0, 1.7, -0.5] }, E: 'DB BC DC AB AD AC', solid: 'ADB ABC ACD DBC', ra: [['D', 'B', 'C'], ['A', 'B', 'D']] };
+  S.o045n = (() => { const P = { D: [0, 1.9, -0.1], A: [-1.5, 0, -0.35], B: [-0.15, 0, 1.05], C: [1.5, 0, -0.35] }; P.M = mid(P.B, P.C); return { P, solid: tetF('D', 'A', 'B', 'C'), E: tetE('D', 'A', 'B', 'C') + ' AM DM', pts: 'M' }; })();
+  S.o049q = (() => { const P = { D: [-0.2, 2, -0.1], A: [-1.5, 0, -0.1], B: [-0.2, 0, 1.0], C: [1.5, 0, -0.1] }; P.D = [P.A[0], 2, P.A[2]]; P.M = mid(P.B, P.C); return { P, solid: tetF('D', 'A', 'B', 'C'), E: tetE('D', 'A', 'B', 'C') + ' AM DM', sh: [['DAM'], ['DMC']], ra: [['D', 'A', 'M']], pts: 'M' }; })();
+  // ---------- book 10-5 ----------
+  S.o051q = { P: {}, planes: [hplane(-1, '', { shade: 1 }), { pts: [[-0.2, 1.3, 1.1], [-0.2, -1, 1.1], [-0.2, -1, -1.1], [-0.2, 1.3, -1.1]], lab: '', shade: 1 }, { pts: [[-1.2, 1.3, 0.6], [-1.2, -1, 0.6], [0.8, -1, -0.6], [0.8, 1.3, -0.6]], lab: '', shade: 1 }] };
+  const c52 = () => { const P = cBank(); P.O = [0, -1, 0]; P["O'"] = [0, 1, 0]; return P; };
+  S.o052n = cube(c52(), { E: 'AB BC CD DA EF FG GH HE AE BF CG DH AC BD EG FH', pts: "OO'" });
+  S.o055n = cube(c52(), { E: 'AB BC CD DA EF FG GH HE AE BF CG DH AC BD EG FH', pts: "OO'" });
+  S.o058q = { P: { S: [0, 2, 0], A: [-1, 0, 1], B: [1, 0, 1], C: [1, 0, -1], D: [-1, 0, -1], O: [0, 0, 0] }, solid: 'SAB SBC SCD SDA ADCB', E: 'SA SB SC SD AB BC CD DA AC BD SO', bold: 'SO', pts: 'O', ra: [['S', 'O', 'B']] };
+  // ---------- bank 10-1 ----------
+  S.b003q = cube(cBank(), { sh: [['ABGH']], E: 'AB BC CD DA EF FG GH HE AE BF CG DH AH BG' });
+  S.b005q = cube(cBank()); S.b009q = cube(cBank());
+  S.b006q = S.o008q;
+  S.b008q = { P: tet('A', 'D', 'C', 'B'), solid: tetF('A', 'D', 'C', 'B'), E: tetE('A', 'D', 'C', 'B') };
+  // ---------- bank 10-2 ----------
+  S.b010q = (() => { const F = [0.15, 2.0, 0], A = [-0.62, 0.8, 0.15]; const at = y => { const t = (F[1] - y) / (F[1] - A[1]); return [F[0] + (A[0] - F[0]) * t, y, F[2] + (A[2] - F[2]) * t]; }; const P = { F, A, B: [0.15, 0.8, 0], C: at(-0.8), D: [0.15, -0.8, 0] }; return { P, planes: [hplane(0.8, 'π_1'), hplane(-0.8, 'π_2')], lines: [{ a: F, b: at(-1.9), lab: 'l', one: 1 }, { a: F, b: [0.15, -1.9, 0], lab: 'm', one: 1 }], E: 'AB CD' }; })();
+  S.b011q = { P: { A: [-0.9, 0, 0.4], B: [0.9, 0, 0.4], D: [-0.9, 1.6, -0.5], C: [0.9, 1.6, -0.5] }, planes: [hplane(0, 'π'), { pts: [[-0.9, 1.6, -0.5], [0.9, 1.6, -0.5], [0.9, -1.2, 1.1], [-0.9, -1.2, 1.1]], lab: '' }], E: 'AB DC AD BC', bold: 'AB' };
+  S.b012q = (() => { const r = 1.3, P = { D: [-r * .8, 0, -r * .6], A: [r * .8, 0, -r * .6], B: [-r * .8, 0, r * .6], C: [r * .8, 0, r * .6], H: [0, 2, -0.1] }; P.G = [0, 1.4, -0.1]; return { P, planes: [{ pts: [[-1.9, 0, 1.2], [1.6, 0, 1.2], [1.9, 0, -1.2], [-1.6, 0, -1.2]], lab: 'π', hide: 1 }], circ: [{ c: [0, 0, 0], r }], E: 'DA BC DB AC DC BA HD HB HA HC', sh: [['HDB', '#cfe9d3'], ['HAC', '#cfe0f5']], lines: [{ a: [0, 2.0, -0.1], b: [0, 2.6, -0.1] }, { a: [0, 1.4, -0.1], b: [0, 1.0, -0.1] }], pts: 'G' }; })();
+  S.b014q = { P: { M: [0, 0, 0], C: [-0.7, 0.9, 0.2], A: [0.7, 0.9, 0.2], B: [-0.7, -0.9, -0.2], D: [0.7, -0.9, -0.2] }, planes: [hplane(0.9, 'π_1'), hplane(-0.9, 'π_2')], lines: [{ a: [-1.25, 1.6, 0.35], b: [1.25, -1.6, -0.35] }, { a: [1.25, 1.6, 0.35], b: [-1.25, -1.6, -0.35] }], E: 'CA BD' };
+  S.b015q = (() => { const P = { A: [-0.4, -1.6, 0.5], B: [1.0, 1.6, -0.3], C: [-0.6, 1.6, -0.3] }; P.M = mid(P.A, P.B); P.N = mid(P.A, P.C); return { P, planes: [hplane(P.M[1], 'π')], E: 'AB AC CB NM', pts: 'MN' }; })();
+  const t16 = () => { const P = { A: [0, 2, -0.1], D: [-1.6, 0, -0.3], B: [1.6, 0, -0.3], C: [0, 0, 1.0] }; P.G = lerp(P.A, P.D, 0.25); P.E = lerp(P.A, P.B, 0.25); P.F = lerp(P.A, P.C, 0.25); return P; };
+  S.b016q = { P: t16(), solid: 'ADC ACB ABD DBC', E: 'AD AB AC DB BC CD GE EF FG', sh: [['GEF']] };
+  S.b017q = S.b016q;
+  S.b018q = { P: { A: [-0.7, 1.4, -0.6], B: [0.7, 1.4, -0.6], M: [-1.0, 0, 0], N: [0.6, 0, 0], C: [-0.8, -1.4, 0.7], D: [0.6, -1.4, 0.7] }, planes: [{ pts: [[-1.2, 1.4, -0.6], [1.2, 1.4, -0.6], [1.2, 0, 0], [-1.2, 0, 0]], lab: 'π_1' }, { pts: [[-1.2, 0, 0], [1.2, 0, 0], [1.2, -1.4, 0.7], [-1.2, -1.4, 0.7]], lab: 'π_2' }], lines: [{ a: [-1.5, 1.4, -0.6], b: [1.5, 1.4, -0.6] }, { a: [-1.6, 0, 0], b: [1.6, 0, 0] }, { a: [-1.5, -1.4, 0.7], b: [1.5, -1.4, 0.7] }] };
+  S.b019q = (() => { const P = { S: [0, 2.1, 0], A: [-1.4, 0, 1], B: [0.6, 0, 1], C: [1.3, 0, -0.6], D: [-0.7, 0, -0.6] }; P.M = lerp(P.S, P.C, 0.4); P.N = lerp(P.S, P.D, 0.4); return { P, solid: 'SAB SBC SCD SDA ADCB', E: 'SA SB SC SD AB BC CD DA NM AN BM', sh: [['ABMN']], pts: 'MN' }; })();
+  // ---------- bank 10-3 ----------
+  S.b027q = (() => { const P = { A: [0, 2, -0.1], B: [-1.5, 0, -0.35], C: [-0.1, 0, 1.0], D: [1.5, 0, -0.35] }; P.E = mid(P.A, P.B); P.F = mid(P.A, P.D); P.G = mid(P.A, P.C); return { P, solid: tetF('A', 'B', 'C', 'D'), E: tetE('A', 'B', 'C', 'D') + ' EF FG GE', sh: [['EGF']], ra: [['A', 'C', 'D']] }; })();
+  S.b027q.P.A = [-0.1, 2, 1.0]; S.b027q.P.E = mid(S.b027q.P.A, S.b027q.P.B); S.b027q.P.F = mid(S.b027q.P.A, S.b027q.P.D); S.b027q.P.G = mid(S.b027q.P.A, S.b027q.P.C);
+  S.b028q = { P: { A: [-0.8, 0.9, 0], B: [-0.8, -0.9, 0], C: [0.9, -0.9, 0.3], D: [0.2, 0.0, 0.18] }, planes: [hplane(0.9, 'π_1'), hplane(-0.9, 'π_2')], E: 'AB AC BD BC', ra: [['B', 'D', 'C'], ['A', 'B', 'C']] };
+  S.b028q.P.D = lerp(S.b028q.P.A, S.b028q.P.C, 0.82);
+  S.b029q = { P: { A: [-0.7, 0.9, 0], B: [0.7, 0.9, 0], D: [-0.7, -0.9, 0], C: [0.7, -0.9, 0] }, planes: [hplane(0.9, 'π_1'), hplane(-0.9, 'π_2')], E: 'AB BC CD DA', ra: [['A', 'D', 'C'], ['B', 'C', 'D']] };
+  S.b030q = (() => { const P = { C: [-1.6, 0, 0], B: [1.2, 0, 0], A: [1.2, 1.6, 0], D: [0.6, 0, 1.4] }; P.E = lerp(P.C, P.A, 1 / 3); P.F = [P.E[0], 0, 0]; return { P, E: 'CA AB CB CD DB EF', sh: [['CAB', '#dbe8fa'], ['CBD', '#dff0e3']], ra: [['A', 'B', 'C'], ['E', 'F', 'C']] }; })();
+  S.b034q = { P: { S: [-1, 1.8, 0.3], A: [-1, 0, 0.3], B: [-0.3, 0, 1.2], C: [1.3, 0, 0.2] }, solid: 'SAB SBC SCA ACB', E: 'SA SB SC AB BC AC', sh: [['SBC', '#dbe8fa']], ra: [['S', 'A', 'B'], ['A', 'B', 'C']] };
+  S.b035q = { P: { A: [-0.9, 0, 0], B: [0.9, 0, 0], M: [0, 0, -0.9], D: [0, 1.7, -0.9] }, planes: [{ pts: [[-1.8, 0, 1.3], [1.4, 0, 1.3], [1.8, 0, -1.4], [-1.4, 0, -1.4]], lab: 'π' }], circ: [{ c: [0, 0, 0], r: 0.9 }], lines: [{ a: [0, 2.1, -0.9], b: [0, -1.4, -0.9], lab: 'l' }], E: 'AB AM MB DM DB' };
+  S.b036q = cube(cBank(), { E: 'AB BC CD DA EF FG GH HE AE BF CG DH HB', bold: 'HB' });
+  // ---------- bank 10-4 ----------
+  S.b037q = (() => { const P = tet('A', 'B', 'C', 'D'); P.M = mid(P.C, P.D); return { P, solid: tetF('A', 'B', 'C', 'D'), E: tetE('A', 'B', 'C', 'D') + ' AM BM', sh: [['ABM', '#dbe8fa']], pts: 'M' }; })();
+  const p38 = () => { const P = { A: [-1.6, 0, 0.2], C: [0.9, 0, 1.4], B: [0.5, 0, -0.6] }; const t = ((P.B[0] - P.A[0]) * (P.C[0] - P.A[0]) + (P.B[2] - P.A[2]) * (P.C[2] - P.A[2])) / ((P.C[0] - P.A[0]) ** 2 + (P.C[2] - P.A[2]) ** 2); P.E = lerp(P.A, P.C, t); P.D = [P.B[0], 1.8, P.B[2]]; return P; };
+  S.b038q = { P: p38(), solid: 'ABD BCD CAD ACB', E: 'AB BC CA DA DB DC BE DE', sh: [['ADC', '#dbe8fa']], ra: [['D', 'B', 'A'], ['B', 'E', 'C'], ['D', 'E', 'C']] };
+  S.b040q = S.b038q;
+  S.b039q = (() => { const P = { A: [-0.9, 0, -0.8], D: [1.3, 0, -0.8], B: [-1.5, 0, 0.8], C: [0.7, 0, 0.8] }; P.M = mid(P.A, P.C); P.N = [P.M[0], 1.8, P.M[2]]; P.E = mid(P.C, P.D); return { P, E: 'AB BC CD DA AC BD NM NC ND NE ME', sh: [['NCD', '#dbe8fa']], ra: [['N', 'M', 'E']] }; })();
+  S.b041q = S.o044q;
+  S.b042q = { P: { O: [-0.9, 0, -0.2], A: [-0.3, 0, 0.9], B: [1.4, 0, -0.2], C: [-0.9, 1.8, -0.2] }, solid: 'OAB OCA ACB OBC', E: 'OA OB AB OC AC BC', sh: [['COA', '#dbe8fa']], ra: [['C', 'O', 'A']] };
+  S.b043q = { P: { A: [-1.1, 0, 0], B: [0, 0, 1.0], C: [1.4, 0, -0.4], D: [-1.1, 1.8, 0] }, solid: 'DAB DBC DCA ACB', E: 'AB BC CA DA DB DC', sh: [['DAB', '#dbe8fa']], ra: [['D', 'A', 'B']] };
+  ['o017q', 'o018q', 'b010q', 'b014q', 'b028q', 'b029q'].forEach(k => { S[k].view = [-0.3, 0.3]; });
+  ['o028q', 'b035q'].forEach(k => { S[k].view = [-0.25, 0.42]; });
+  return S;
+})();
+
+// ===== generic 3D figure renderer for exercises =====
+const FIG3D = (() => {
+  const TOK = /[A-Z]'?|_[a-z]+\d*/g;
+  const toks = s => Array.isArray(s) ? s : (String(s).match(TOK) || []);
+  const faces = s => !s ? [] : Array.isArray(s) ? s.map(f => Array.isArray(f) ? f : toks(f)) : s.split(/\s+/).filter(Boolean).map(toks);
+  const edges = s => { if (!s) return []; if (Array.isArray(s)) return s.map(e => Array.isArray(e) ? e : toks(e)); return s.split(/\s+/).filter(Boolean).map(toks); };
+  const INK = '#13305a', HID = 'rgba(19,48,90,.62)', BOLD = '#c4561f', PL = 'rgba(120,170,220,', LAB = '#0d1f3d';
+  function make(canvas, sc, opt = {}) {
+    const dv = sc.view || (sc.planes && sc.planes.length ? [-0.35, 0.62] : [-0.5, 0.38]); const st = { yaw: dv[0], pitch: dv[1], s: 1, sc };
+    const P = sc.P || {};
+    const Fs = faces(sc.solid).map(f => f.map(n => P[n]).filter(Boolean)).filter(f => f.length >= 3);
+    const planes = (sc.planes || []);
+    const occ = Fs.map(f => ({ pts: f, solid: 1 })).concat(planes.filter(p => !p.hide).map(p => ({ pts: p.pts })));
+    const segs = [];
+    edges(sc.E).forEach(([a, b]) => { if (P[a] && P[b]) segs.push({ a: P[a], b: P[b], bold: false, key: [a, b].sort().join('') }); });
+    const boldSet = new Set(edges(sc.bold).map(e => e.slice().sort().join('')));
+    segs.forEach(s => { if (boldSet.has(s.key)) s.bold = true; });
+    edges(sc.bold).forEach(([a, b]) => { const k = [a, b].sort().join(''); if (!segs.some(s => s.key === k) && P[a] && P[b]) segs.push({ a: P[a], b: P[b], bold: true, key: k }); });
+    (sc.lines || []).forEach(l => segs.push({ a: l.a, b: l.b, line: 1, lab: l.lab, one: l.one }));
+    const circ = (sc.circ || []).map(c => { const pts = []; for (let i = 0; i <= 72; i++) { const t = 2 * Math.PI * i / 72; pts.push([c.c[0] + c.r * Math.cos(t), c.c[1], c.c[2] + c.r * Math.sin(t)]); } return { pts, lab: c.lab, c }; });
+    const shades = (sc.sh || []).map(([f, col]) => ({ pts: (Array.isArray(f) ? f : toks(f)).map(n => P[n]).filter(Boolean), col }));
+    // bounds
+    const all = [...Object.values(P), ...planes.flatMap(p => p.pts), ...segs.flatMap(s => [s.a, s.b]), ...circ.flatMap(c => c.pts)];
+    const ctr = all.length ? [0, 1, 2].map(i => (Math.min(...all.map(v => v[i])) + Math.max(...all.map(v => v[i]))) / 2) : [0, 0, 0];
+    let R = 0.5; all.forEach(v => { R = Math.max(R, Math.hypot(v[0] - ctr[0], v[1] - ctr[1], v[2] - ctr[2])); });
+    const rot = v => { const x = v[0] - ctr[0], y = v[1] - ctr[1], z = v[2] - ctr[2]; const cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), cp = Math.cos(st.pitch), sp = Math.sin(st.pitch); const x1 = x * cy + z * sy, z1 = -x * sy + z * cy; return [x1, y * cp - z1 * sp, y * sp + z1 * cp]; };
+    function draw() {
+      const r = canvas.getBoundingClientRect(); if (r.width < 20 || r.height < 20) return;
+      const dpr = devicePixelRatio || 1, W = r.width, H = r.height;
+      if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
+      const c = canvas.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+      const k = Math.min(W, H) * 0.44 / R * st.s, cx = W / 2, cy = H / 2;
+      const pr = v => { const q = rot(v); return [cx + q[0] * k, cy - q[1] * k, q[2]]; };
+      const lw = Math.max(1.3, Math.min(2.4, Math.min(W, H) / 110));
+      const fs = Math.max(11, Math.min(16, Math.min(W, H) / 13));
+      const occR = occ.map(o => { const q = o.pts.map(rot); const a = q[0], b = q[1], d = q[2]; const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [d[0] - a[0], d[1] - a[1], d[2] - a[2]]; const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; return { q, n, nl: Math.hypot(...n) || 1 }; });
+      const hidden = v => { const p = rot(v); for (const o of occR) { const a = o.q[0]; const dist = (o.n[0] * (p[0] - a[0]) + o.n[1] * (p[1] - a[1]) + o.n[2] * (p[2] - a[2])) / o.nl; if (Math.abs(dist) < 2e-3 * R) continue; if (Math.abs(o.n[2]) < 1e-9) continue; let ins = false; const q = o.q; for (let i = 0, j = q.length - 1; i < q.length; j = i++) { if (((q[i][1] > p[1]) !== (q[j][1] > p[1])) && (p[0] < (q[j][0] - q[i][0]) * (p[1] - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0])) ins = !ins; } if (!ins) continue; const z = a[2] - (o.n[0] * (p[0] - a[0]) + o.n[1] * (p[1] - a[1])) / o.n[2]; if (z > p[2] + 1e-3 * R) return true; } return false; };
+      const poly = (pts, fill) => { c.beginPath(); pts.forEach((v, i) => { const p = pr(v); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.closePath(); c.fillStyle = fill; c.fill(); };
+      // planes
+      planes.forEach(pl => { poly(pl.pts, pl.shade ? 'rgba(140,150,165,.32)' : PL + '.16)'); c.strokeStyle = 'rgba(90,130,175,.9)'; c.lineWidth = 1.2; c.setLineDash([]); c.beginPath(); pl.pts.forEach((v, i) => { const p = pr(v); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.closePath(); c.stroke(); });
+      // solid faces (light)
+      Fs.forEach(f => poly(f, 'rgba(150,200,240,.13)'));
+      shades.forEach(s => poly(s.pts, s.col ? hexA(s.col, .55) : 'rgba(120,135,160,.38)'));
+      // segment drawing with occlusion
+      const segDraw = (a, b, col, w, arrows) => {
+        const N = 40; let prev = null, start = a;
+        const pts = []; for (let i = 0; i <= N; i++) { const t = i / N; pts.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]); }
+        const hid = []; for (let i = 0; i < N; i++) hid.push(hidden([(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2, (pts[i][2] + pts[i + 1][2]) / 2]));
+        let i = 0; while (i < N) { let j = i; while (j + 1 < N && hid[j + 1] === hid[i]) j++; const p0 = pr(pts[i]), p1 = pr(pts[j + 1]); c.setLineDash(hid[i] ? [5, 4] : []); c.strokeStyle = hid[i] ? (col === INK ? HID : col) : col; c.lineWidth = hid[i] ? w * 0.7 : w; c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke(); i = j + 1; }
+        c.setLineDash([]);
+        if (arrows) { const ends = arrows === 1 ? [[b, a]] : [[b, a], [a, b]]; ends.forEach(([tip, from]) => { const p = pr(tip), q = pr(from); const ang = Math.atan2(p[1] - q[1], p[0] - q[0]); c.fillStyle = col; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0] - 9 * Math.cos(ang - 0.4), p[1] - 9 * Math.sin(ang - 0.4)); c.lineTo(p[0] - 9 * Math.cos(ang + 0.4), p[1] - 9 * Math.sin(ang + 0.4)); c.fill(); }); }
+      };
+      circ.forEach(ci => { for (let i = 0; i < ci.pts.length - 1; i++) segDraw(ci.pts[i], ci.pts[i + 1], INK, lw, 0); });
+      segs.forEach(s => segDraw(s.a, s.b, s.bold ? BOLD : INK, s.bold ? lw * 1.55 : lw, s.line ? (s.one ? 1 : 2) : 0));
+      // right angles
+      (sc.ra || []).forEach(([a, v, b]) => { if (!P[a] || !P[v] || !P[b]) return; const V = P[v], u1 = norm(sub(P[a], V)), u2 = norm(sub(P[b], V)), s = R * 0.09; const p1 = pr(add(V, mul(u1, s))), p2 = pr(add(add(V, mul(u1, s)), mul(u2, s))), p3 = pr(add(V, mul(u2, s))); c.strokeStyle = '#c0392b'; c.lineWidth = 1.3; c.setLineDash([]); c.beginPath(); c.moveTo(p1[0], p1[1]); c.lineTo(p2[0], p2[1]); c.lineTo(p3[0], p3[1]); c.stroke(); });
+      // labels
+      const names = Object.keys(P).filter(n => n[0] !== '_');
+      const sp = names.map(n => pr(P[n])); const mc = sp.length ? [sp.reduce((s, p) => s + p[0], 0) / sp.length, sp.reduce((s, p) => s + p[1], 0) / sp.length] : [cx, cy];
+      c.font = `italic 700 ${fs}px "KaTeX_Main",serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+      const txt = (t, x, y, col) => { c.lineWidth = 3.5; c.strokeStyle = 'rgba(253,244,238,.92)'; c.strokeText(t, x, y); c.fillStyle = col || LAB; c.fillText(t, x, y); };
+      const ptsSet = new Set(toks(sc.pts || ''));
+      if (!sc.nolab) names.forEach((n, i) => { const p = sp[i]; let dx = p[0] - mc[0], dy = p[1] - mc[1]; const d = Math.hypot(dx, dy) || 1; if (ptsSet.has(n) || sc.dots) { c.fillStyle = INK; c.beginPath(); c.arc(p[0], p[1], 2.6, 0, 7); c.fill(); } txt(n.replace("'", '′'), p[0] + dx / d * fs * 0.9, p[1] + dy / d * fs * 0.9); });
+      segs.filter(s => s.lab).forEach(s => { const p = pr(s.b), q = pr(s.a); const d = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1; txt(s.lab, p[0] + (p[1] - q[1]) / d * fs * 0.9 - (p[0] - q[0]) / d * 4, p[1] - (p[0] - q[0]) / d * fs * 0.9 - (p[1] - q[1]) / d * 4, '#c0392b'); });
+      planes.filter(p => p.lab).forEach(pl => { const q = pl.pts.map(pr); const cm = [q.reduce((s, v) => s + v[0], 0) / q.length, q.reduce((s, v) => s + v[1], 0) / q.length]; const k2 = pl.lc != null ? pl.lc : 2; const p = q[k2]; txt(pl.lab.replace('_1', '₁').replace('_2', '₂'), p[0] + (cm[0] - p[0]) * 0.16, p[1] + (cm[1] - p[1]) * 0.3, '#3c6c9f'); });
+      circ.filter(ci => ci.lab).forEach(ci => { const p = pr([ci.c.c[0], ci.c.c[1], ci.c.c[2] + ci.c.r]); txt(ci.lab, p[0] + fs * 1.4, p[1] + fs * 0.4); });
+    }
+    function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+    const sub = (a, b) => a.map((v, i) => v - b[i]), add = (a, b) => a.map((v, i) => v + b[i]), mul = (a, s) => a.map(v => v * s), norm = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
+    // interaction
+    const pts = new Map(); let pinch = null; const full = !!opt.full;
+    canvas.style.touchAction = full ? 'none' : 'pan-y';
+    canvas.addEventListener('pointerdown', e => { try { canvas.setPointerCapture(e.pointerId); } catch (_) { } pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (opt.onTouch) opt.onTouch(); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: st.s }; } });
+    canvas.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const p = pts.get(e.pointerId); if (pts.size === 1) { st.yaw += (e.clientX - p.x) * 0.012; if (full || e.pointerType === 'mouse') st.pitch = Math.max(-1.5, Math.min(1.5, st.pitch + (e.clientY - p.y) * 0.012)); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); draw(); } else if (pinch) { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const [a, b] = [...pts.values()]; st.s = Math.max(.5, Math.min(3, pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d)); draw(); } });
+    const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; }; canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+    if (full) canvas.addEventListener('wheel', e => { e.preventDefault(); st.s = Math.max(.5, Math.min(3, st.s * (e.deltaY > 0 ? .9 : 1.1))); draw(); }, { passive: false });
+    if (window.ResizeObserver) new ResizeObserver(() => draw()).observe(canvas);
+    requestAnimationFrame(draw);
+    return { draw, st, reset() { st.yaw = dv[0]; st.pitch = dv[1]; st.s = 1; draw(); }, spin(d) { st.yaw += d; draw(); }, tilt(d) { st.pitch = Math.max(-1.5, Math.min(1.5, st.pitch + d)); draw(); } };
+  }
+  return { make };
+})();
+
 // ===== Solids lab & space-geometry exercises =====
 (() => {
   const $ = id => document.getElementById(id);
@@ -3028,13 +3231,13 @@ const Sym = (() => {
     }); Object.assign(St, { lab: save.lab, ht: save.ht, dg: save.dg });
   }
   // ---------- exercises ----------
-  let EX = null; const TT = { 1: ['المستقيمات والمستويات في الفضاء', 'Lines and planes in space'], 2: ['المستقيمات والمستويات المتوازية في الفضاء', 'Parallel lines and planes'], 3: ['تعامد مستقيم مع مستوٍ', 'Line perpendicular to a plane'], 4: ['الزاوية الزوجية', 'The dihedral angle'], 5: ['المستويات المتعامدة', 'Perpendicular planes'] };
+  let EX = null, FIGB = {}; const TT = { 1: ['المستقيمات والمستويات في الفضاء', 'Lines and planes in space'], 2: ['المستقيمات والمستويات المتوازية في الفضاء', 'Parallel lines and planes'], 3: ['تعامد مستقيم مع مستوٍ', 'Line perpendicular to a plane'], 4: ['الزاوية الزوجية', 'The dihedral angle'], 5: ['المستويات المتعامدة', 'Perpendicular planes'] };
   const ExS = { book: 1, bank: 1 };
   const got = n => { try { return localStorage.getItem('fcalc.sp.' + n) === '1'; } catch (e) { return false; } };
   const setGot = (n, v) => { try { v ? localStorage.setItem('fcalc.sp.' + n, '1') : localStorage.removeItem('fcalc.sp.' + n); } catch (e) { } };
   async function exTab(which) {
     const box = $('solX'); box.innerHTML = `<p class="ld">${A('جارٍ التحميل…', 'Loading…')}</p>`;
-    if (!EX) { try { EX = await (await fetch('space/ex.json', { cache: 'no-cache' })).json(); } catch (e) { box.innerHTML = `<p class="ld">${A('تعذّر تحميل التمارين؛ تأكد من الاتصال بالإنترنت ثم أعد المحاولة.', 'Could not load the exercises; check your connection and try again.')}</p>`; return; } }
+    if (!EX) { try { EX = await (await fetch('space/ex.json', { cache: 'no-cache' })).json(); try { FIGB = await (await fetch('space/fig.json', { cache: 'no-cache' })).json(); } catch (e) { FIGB = {}; } } catch (e) { box.innerHTML = `<p class="ld">${A('تعذّر تحميل التمارين؛ تأكد من الاتصال بالإنترنت ثم أعد المحاولة.', 'Could not load the exercises; check your connection and try again.')}</p>`; return; } }
     const D = EX[which]; const ls = Object.keys(D).map(Number).sort();
     const cur = ExS[which];
     const items = D[cur] || []; const qs = items.filter(i => i.t === 'q');
@@ -3042,19 +3245,25 @@ const Sym = (() => {
     let h = `<div class="ls">${ls.map(l => { const q = D[l].filter(i => i.t === 'q'); const d = q.filter(i => got(i.q)).length; return `<button type="button" data-l="${l}" class="${l === cur ? 'on' : ''}"><b>10-${l}</b><small>${d}/${q.length}</small></button>`; }).join('')}</div>`;
     h += `<h4 class="lt"><span>10-${cur}</span>${A(TT[cur][0], TT[cur][1])}</h4><div class="pg"><i style="width:${qs.length ? done / qs.length * 100 : 0}%"></i></div><p class="pgt">${A(`أتقنت ${done} من ${qs.length}`, `Mastered ${done} of ${qs.length}`)}</p>`;
     items.forEach(it => {
-      if (it.t === 'n') { h += `<figure class="xn"><img src="space/${it.i}.webp" alt="" loading="lazy" decoding="async"></figure>`; return; }
+      if (it.t === 'n') { const b = FIGB[it.i]; if (b && SCN[it.i]) { h += `<figure class="xn"><div class="ncl" style="padding-top:${(b[1] * b[4] * 100).toFixed(2)}%"><img src="space/${it.i}.webp" alt="" loading="lazy" decoding="async"></div>${f3(it.i, null)}</figure>`; } else h += `<figure class="xn"><img src="space/${it.i}.webp" alt="" loading="lazy" decoding="async"></figure>`; return; }
       const g = got(it.q);
-      h += `<article class="xq${g ? ' ok' : ''}" data-n="${it.q}"><img src="space/${it.q}.webp" alt="" loading="lazy" decoding="async"><div class="xa" hidden><img data-src="space/${it.a}.webp" alt=""></div><div class="xb"><button type="button" class="shw">${A('اعرض الإجابة والحل', 'Show answer & solution')}</button><button type="button" class="mk">${g ? '✓ ' + A('أتقنتها', 'Mastered') : A('أتقنتها', 'Mastered')}</button></div></article>`;
+      h += `<article class="xq${g ? ' ok' : ''}" data-n="${it.q}">${SCN[it.q] && FIGB[it.q] ? qFig(it.q, FIGB[it.q]) : `<img src="space/${it.q}.webp" alt="" loading="lazy" decoding="async">`}<div class="xa" hidden><img data-src="space/${it.a}.webp" alt=""></div><div class="xb"><button type="button" class="shw">${A('اعرض الإجابة والحل', 'Show answer & solution')}</button><button type="button" class="mk">${g ? '✓ ' + A('أتقنتها', 'Mastered') : A('أتقنتها', 'Mastered')}</button></div></article>`;
     });
     box.innerHTML = h;
     box.querySelectorAll('.ls button').forEach(b => b.onclick = () => { ExS[which] = +b.dataset.l; exTab(which).then(() => { $('solBody').scrollTop = 0; }); });
     box.querySelectorAll('img').forEach(im => im.onclick = () => zoomImg(im.currentSrc || im.src));
+    const io = window.IntersectionObserver ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { mount3(e.target); io.unobserve(e.target); } }), { rootMargin: '200px' }) : null;
+    box.querySelectorAll('.f3').forEach(f => io ? io.observe(f) : mount3(f));
     box.querySelectorAll('.xq').forEach(ar => {
       const sh = ar.querySelector('.shw'), xa = ar.querySelector('.xa'), mk = ar.querySelector('.mk');
       sh.onclick = () => { const im = xa.querySelector('img'); if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } xa.hidden = !xa.hidden; sh.textContent = xa.hidden ? A('اعرض الإجابة والحل', 'Show answer & solution') : A('أخفِ الإجابة', 'Hide answer'); };
       mk.onclick = () => { const n = ar.dataset.n, v = !got(n); setGot(n, v); ar.classList.toggle('ok', v); mk.textContent = (v ? '✓ ' : '') + A('أتقنتها', 'Mastered'); const D2 = EX[which][ExS[which]].filter(i => i.t === 'q'); const d = D2.filter(i => got(i.q)).length; box.querySelector('.pg i').style.width = d / D2.length * 100 + '%'; box.querySelector('.pgt').textContent = A(`أتقنت ${d} من ${D2.length}`, `Mastered ${d} of ${D2.length}`); box.querySelector(`.ls button[data-l="${ExS[which]}"] small`).textContent = `${d}/${D2.length}`; };
     });
   }
+  function qFig(n, b) { const tb = b[6] || b[3]; const cover = `left:${b[0] * 100}%;top:${b[1] / tb * 100}%;width:${(b[2] - b[0]) * 100}%;height:${(Math.min(b[3], tb) - b[1]) / tb * 100}%`; return `<div class="ncl" style="padding-top:${(tb * b[5] * 100).toFixed(2)}%"><img src="space/${n}.webp" alt="" loading="lazy" decoding="async"><i class="cv" style="${cover}"></i></div>${f3(n, null)}`; }
+  function f3(n, b) { const st = b ? `left:${b[0] * 100}%;top:${b[1] * 100}%;width:${(b[2] - b[0]) * 100}%;height:${(b[3] - b[1]) * 100}%` : ''; return `<div class="f3${b ? '' : ' nb'}" data-s="${n}" style="${st}"><canvas></canvas><button type="button" class="f3x" aria-label="full">⤢</button><span class="f3h">${A('↔ اسحب لتدوير الشكل', '↔ drag to rotate')}</span></div>`; }
+  function mount3(f) { if (f._m) return; const sc = SCN[f.dataset.s]; if (!sc) return; f._m = FIG3D.make(f.querySelector('canvas'), sc, { onTouch: () => f.classList.add('used') }); f.querySelector('.f3x').onclick = e => { e.stopPropagation(); full3(sc); }; }
+  function full3(sc) { const z = document.createElement('div'); z.id = 'zm3'; z.innerHTML = `<div class="z3h"><b>${A('الشكل ثلاثي الأبعاد', '3D figure')}</b><button type="button" class="zc">${A('إغلاق', 'Close')}</button></div><div class="z3c"><canvas></canvas></div><div class="z3b"><button type="button" data-a="l">⟲</button><button type="button" data-a="r">⟳</button><button type="button" data-a="u">▲</button><button type="button" data-a="d">▼</button><button type="button" data-a="0">${A('الوضع الأصلي', 'Reset')}</button></div><p>${A('اسحب بإصبعك في أي اتجاه لتدوير الشكل، وكبّره بإصبعين. الخطوط المخفية تظهر منقّطة.', 'Drag in any direction to rotate; pinch to zoom. Hidden lines are dashed.')}</p>`; document.body.appendChild(z); const m = FIG3D.make(z.querySelector('canvas'), sc, { full: 1 }); z.querySelector('.zc').onclick = () => z.remove(); z.querySelectorAll('.z3b button').forEach(b => b.onclick = () => { const a = b.dataset.a; if (a === 'l') m.spin(-0.3); else if (a === 'r') m.spin(0.3); else if (a === 'u') m.tilt(-0.2); else if (a === 'd') m.tilt(0.2); else m.reset(); }); }
   function zoomImg(src) { if (!src) return; const z = document.createElement('div'); z.id = 'zm'; z.innerHTML = `<button type="button">${A('إغلاق التكبير', 'Close zoom')}</button><img src="${src}" alt="">`; document.body.appendChild(z); z.querySelector('button').onclick = () => z.remove(); z.onclick = e => { if (e.target === z) z.remove(); }; }
   // ---------- tabs / open / close ----------
   let tab = 'sol';
@@ -3095,7 +3304,7 @@ const Sym = (() => {
     if (!$('sol')) return; bindCv();
     $('solB').onclick = open; $('solX2').onclick = close; $('solBack').onclick = close;
     document.querySelectorAll('#solTabs button').forEach(b => b.onclick = () => setTab(b.dataset.t));
-    document.addEventListener('keydown', e => { if (!$('sol').hidden && e.key === 'Escape') { e.stopPropagation(); const z = $('zm'); if (z) z.remove(); else close(); } }, true);
+    document.addEventListener('keydown', e => { if (!$('sol').hidden && e.key === 'Escape') { e.stopPropagation(); const z = $('zm') || $('zm3'); if (z) z.remove(); else close(); } }, true);
     new MutationObserver(() => { if (!$('sol').hidden) { texts(); chips(); panel(); if (tab !== 'sol') exTab(tab); else draw(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     if (/[?&]solids=1/.test(location.search) || location.hash === '#solids') setTimeout(open, 300);
   }
