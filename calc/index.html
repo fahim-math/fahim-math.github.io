@@ -197,6 +197,76 @@ html[dir=rtl] .iqs>span{margin-left:auto;margin-right:0}
 @media(max-width:600px){.gbox{height:240px}.modes{gap:3px}.modes button{font-size:9.5px!important;letter-spacing:-.2px}}
 .calc[data-th=night] .glg .gl{filter:brightness(1.6)}
 .calc[data-th=night] .gk{background:rgba(255,255,255,.92)}
+/* solids lab */
+.tb .solb{display:flex;align-items:center;justify-content:center;gap:5px}
+.tb .inst:not([hidden]){grid-column:auto}.tb .inst[hidden]~.solb{grid-column:1/-1}
+@media(max-width:440px){.tb .lng.inst,.tb .lng.solb{padding:5px 7px;font-size:11.5px;gap:3px}}
+#sol{position:fixed;inset:0;z-index:55;background:rgba(10,16,32,.55);backdrop-filter:blur(4px);display:flex;justify-content:center;opacity:0;transition:opacity .18s}
+#sol.in{opacity:1}
+#sol .sh{width:100%;max-width:980px;background:linear-gradient(180deg,#eef4f8,#e3edf3);display:flex;flex-direction:column;box-shadow:0 0 60px rgba(0,0,0,.4)}
+#sol header{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;background:radial-gradient(120% 140% at 50% 0%,#33436a,#1a2540);border-bottom:3px solid #c99a26}
+#sol header h3{margin:0;flex:1;font:800 19px Tajawal;color:#fff}
+#sol header button{border:1.5px solid rgba(216,173,58,.7);background:transparent;color:#f2cf6b;border-radius:999px;padding:6px 14px;font:800 13px Tajawal;cursor:pointer}
+#solTabs{display:flex;gap:6px;padding:10px 12px 0;background:#1a2540}
+#solTabs button{flex:1;border:0;border-radius:12px 12px 0 0;padding:10px 6px;font:800 14px Tajawal;color:#c9d5ef;background:rgba(255,255,255,.08);cursor:pointer}
+#solTabs button.on{background:#eef4f8;color:#1a2540}
+#solBody{flex:1;overflow:auto;padding:12px 14px 20px;-webkit-overflow-scrolling:touch}
+#solK{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+#solK button{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:78px;padding:6px 6px 5px;border-radius:14px;border:1.5px solid #c9d6e3;background:#fff;font:700 11.5px/1.25 Tajawal;color:#22304f;cursor:pointer;white-space:normal;max-width:96px;text-align:center}
+#solK button.on{border-color:#0987c8;background:#e2f2fb;box-shadow:0 0 0 2px rgba(9,135,200,.2)}
+.sv{position:relative;height:min(46vh,380px);min-height:250px;border-radius:18px;background:radial-gradient(120% 100% at 50% 0%,#ffffff,#e8f1f7);border:1px solid #cfdbe6;margin-top:6px;overflow:hidden;box-shadow:inset 0 2px 10px rgba(20,50,90,.08)}
+#solCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#solRs{position:absolute;top:10px;left:10px;width:36px;height:36px;border-radius:11px;border:1px solid #c9d6e3;background:#fff;font:700 19px 'KaTeX_Main',serif;color:#1a2540;cursor:pointer}
+#solTg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px 8px 0}
+#solTg button{border:1.5px solid #9fb3c8;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 12px;font:700 12.5px Tajawal;color:#3b4f74;cursor:pointer}
+#solTg button.on{background:#17325c;border-color:#17325c;color:#fff}
+#solHint{font:600 12.5px Tajawal;color:#5a6b88;margin:6px 4px 0;text-align:center}
+.si{background:#fff;border:1px solid #d6e1ea;border-radius:18px;padding:14px 16px;margin-top:10px}
+.si h4{margin:0 0 4px;font:800 19px Tajawal;color:#0b5f93}
+.si p{margin:0 0 8px;font:500 14.5px/1.8 Tajawal;color:#2a3a5c}
+#solFev{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+#solFev>span{display:flex;align-items:baseline;gap:5px;background:#eef6fb;border-radius:10px;padding:4px 10px;font:700 13px Tajawal;color:#3b4f74}
+#solFev>span>b{font:800 18px 'KaTeX_Main',serif;color:#0b5f93}
+#solFev>em{font-style:normal;font-size:15px;color:#3b4f74;direction:ltr}
+#solIn{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:6px 0 12px}
+#solIn label{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f5f9fc;border:1px solid #dbe6ef;border-radius:12px;padding:6px 8px 6px 10px;font:700 13.5px Tajawal;color:#22304f}
+.stp{display:flex;align-items:center;gap:4px;direction:ltr}
+.stp button{width:30px;height:30px;border-radius:9px;border:1px solid #b9cadb;background:#fff;font:700 18px/1 'KaTeX_Main',serif;color:#17325c;cursor:pointer}
+.stp input{width:58px;height:30px;border:1px solid #b9cadb;border-radius:9px;text-align:center;font:700 16px 'KaTeX_Main',serif;color:#0d1f3d;background:#fff;-moz-appearance:textfield}
+.stp input::-webkit-inner-spin-button{display:none}
+.si h5{margin:4px 0 6px;font:800 14px Tajawal;color:#9a7414}
+#solF .fr{border-top:1px dashed #d6e1ea;padding:8px 0}
+#solF .fr b{font:800 14px Tajawal;color:#22304f}
+#solF .mx{direction:ltr;text-align:left;overflow-x:auto;overflow-y:hidden;font-size:17px;padding:4px 0}
+#solF .bad{color:#b3262c;font-weight:800}
+#solX .ld{text-align:center;font:700 15px Tajawal;color:#3b4f74;margin-top:40px}
+#solX .ls{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+#solX .ls button{flex:1;min-width:64px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #c9d6e3;background:#fff;border-radius:12px;padding:6px;cursor:pointer;color:#22304f}
+#solX .ls button b{font:800 15px 'KaTeX_Main',serif;direction:ltr}
+#solX .ls button small{font:700 11px Tajawal;color:#6b7b96}
+#solX .ls button.on{border-color:#c4561f;background:#fdf0e8}
+#solX .lt{display:flex;align-items:center;gap:8px;margin:10px 2px 6px;font:800 17px Tajawal;color:#c4561f}
+#solX .lt span{flex:none;white-space:nowrap;background:#c4561f;color:#fff;border-radius:999px;padding:2px 10px;font:800 13px 'KaTeX_Main',serif;direction:ltr}
+#solX .pg{height:8px;border-radius:999px;background:#e5d8cf;overflow:hidden}
+#solX .pg i{display:block;height:100%;background:linear-gradient(90deg,#0f9d76,#35c79b);transition:width .3s}
+#solX .pgt{font:700 12px Tajawal;color:#6b7b96;margin:4px 2px 8px}
+#solX img{display:block;width:100%;height:auto;cursor:zoom-in}
+#zm{position:fixed;inset:0;z-index:70;background:rgba(8,12,24,.92);overflow:auto;-webkit-overflow-scrolling:touch}
+#zm img{display:block;width:max(100%,1000px);height:auto;margin:60px auto 40px;background:#fff}
+#zm button{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:2;border:0;border-radius:999px;padding:8px 16px;font:800 14px Tajawal;background:linear-gradient(180deg,#f3cf5a,#cf9f27);color:#1a2540}
+#solX .xn{margin:10px 0;border-radius:14px;overflow:hidden;border:1px solid #eac4b0}
+#solX .xq{margin:12px 0;border-radius:16px;overflow:hidden;border:1.5px solid #eac4b0;background:#fff;box-shadow:0 2px 8px rgba(80,40,20,.06)}
+#solX .xq.ok{border-color:#35c79b;box-shadow:0 0 0 2px rgba(53,199,155,.25)}
+#solX .xa{border-top:1px dashed #eac4b0}
+#solX .xb{display:flex;gap:8px;padding:8px;background:#fdf7f3;border-top:1px solid #f1e0d6}
+#solX .xb button{border-radius:999px;padding:7px 14px;font:800 13.5px Tajawal;cursor:pointer}
+#solX .xb .shw{flex:1;border:0;background:linear-gradient(180deg,#f3cf5a,#cf9f27);color:#1a2540;box-shadow:0 2px 0 #8a6615}
+#solX .xb .mk{border:1.5px solid #35c79b;background:#fff;color:#0f7d5e}
+#solX .xq.ok .xb .mk{background:#0f9d76;color:#fff;border-color:#0f9d76}
+#sol .ovf{padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 10px);background:#e3edf3;border-top:1px solid #d0dce6}
+#solBack{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px;font:800 16px Tajawal;color:#1a2540;background:linear-gradient(180deg,#f3cf5a,#cf9f27);box-shadow:0 3px 0 #8a6615;cursor:pointer}
+@media(max-width:600px){#solBody{padding:10px 10px 16px}.sv{height:300px;min-height:0}#solTabs button{font-size:12.5px;padding:9px 4px}.si{padding:12px}#solF .mx{font-size:15px}}
+body.emb #sol .sh{max-width:none}
 /* side guide (desktop) */
 .guide{display:none;max-width:420px;flex:1;background:#fff;border-radius:24px;padding:22px 24px;box-shadow:0 10px 30px rgba(17,26,48,.1);border:1px solid #e1e5ef}
 .guide h2{font:800 22px Tajawal;margin:0 0 6px;color:#1a2540;word-spacing:.1em}
@@ -340,7 +410,7 @@ body.emb .brand b{font-size:25px}
     <div class="brand"><div class="pill">
       <span data-lang="ar"><b>حاسبة فهيم</b></span><span data-lang="en" hidden><span class="lt">FAHIM</span></span>
       <small><span data-t="sub">الحاسبة العلمية</span><br><span class="mdl">FY-27 PRO</span></small></div></div>
-    <div class="tb"><button class="lng" id="lng" type="button">EN</button><button class="lng" id="thB" type="button" aria-label="Theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 21 9.9C21 6.1 17 3 12 3Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="11" r="1.4" fill="currentColor"/><circle cx="10" cy="7" r="1.4" fill="currentColor"/><circle cx="14.5" cy="7" r="1.4" fill="currentColor"/></svg></button><button class="lng inst" id="inst" type="button" hidden><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="install">تحميل</span></button><button class="lng xb" id="xBtn" type="button" hidden>✕</button></div>
+    <div class="tb"><button class="lng" id="lng" type="button">EN</button><button class="lng" id="thB" type="button" aria-label="Theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 21 9.9C21 6.1 17 3 12 3Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="11" r="1.4" fill="currentColor"/><circle cx="10" cy="7" r="1.4" fill="currentColor"/><circle cx="14.5" cy="7" r="1.4" fill="currentColor"/></svg></button><button class="lng inst" id="inst" type="button" hidden><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="install">تحميل</span></button><button class="lng xb" id="xBtn" type="button" hidden>✕</button><button class="lng solb" id="solB" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4L12 21.2 4 16.7V7.3Z M4 7.3l8 4.5 8-4.5 M12 11.8v9.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span data-t="solids">مجسمات</span></button></div>
   </div>
   <div class="frame"><div class="lcd" id="lcd">
     <div class="stat"><span class="md" id="mdName">حساب</span><button class="fs" id="fsBtn" type="button" title="Full screen"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-t="steps">خطوات الحل</span></button><span class="sh" id="shInd">S</span><span id="drg">D</span><span id="sdInd">Math</span></div>
@@ -454,6 +524,14 @@ body.emb .brand b{font-size:25px}
   <ol id="instSteps"></ol>
   <button class="ic" id="instX" type="button" data-t="close">إغلاق</button>
 </div></div>
+<div id="sol" hidden><div class="sh"><header><h3 id="solTitle"></h3><button id="solX2" type="button"></button></header>
+<nav id="solTabs"><button type="button" data-t="sol" class="on"></button><button type="button" data-t="book"></button><button type="button" data-t="bank"></button></nav>
+<div id="solBody"><section id="solLab"><div id="solK"></div>
+<div class="sv"><canvas id="solCv"></canvas><button id="solRs" type="button" aria-label="reset">⟲</button></div><div id="solTg"></div>
+<p id="solHint"></p>
+<div class="si"><h4 id="solName"></h4><p id="solDesc"></p><div id="solFev"></div><div id="solIn"></div><h5 id="solFT"></h5><div id="solF"></div></div>
+</section><section id="solX" hidden></section></div>
+<div class="ovf"><button id="solBack" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="solBackT"></span></button></div></div></div>
 <div id="ov" hidden><div class="sh"><header><h3 id="ovT"></h3><small data-t="sub"></small><button id="ovL" type="button">EN / ع</button><button id="ovX" type="button" data-t="close"></button></header><div id="ovB"></div><div class="ovf"><button id="ovBack" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back">رجوع إلى الآلة الحاسبة</span></button></div></div></div>
 <aside class="guide"><div data-lang="ar">
   <h2>دليل حاسبة فهيم</h2>
@@ -465,6 +543,7 @@ body.emb .brand b{font-size:25px}
     <dt>مصفوفات</dt><dd>اختر رتبة A و B ثم املأ العناصر واضغط العملية: الجمع، الضرب، المحدّدة، المعكوس، المدوّرة.</dd>
     <dt>نهايات</dt><dd>اكتب الدالة والعدد الذي يقترب منه <kbd>x</kbd> (أو <kbd>∞</kbd> عبر <kbd>SHIFT</kbd> ثم <kbd>,</kbd>)، واختر الجهتين أو جهة واحدة.</dd>
     <dt>تكامل</dt><dd>تكامل محدد بين حدّين، أو قيمة المشتقة عند نقطة. الحساب بالراديان.</dd>
+    <dt>مجسمات</dt><dd>زر <kbd>مجسمات</kbd> أعلى الحاسبة: مجسمات ثلاثية الأبعاد تدوّرها بإصبعك مع قوانين المساحة والحجم، وتمارين الهندسة الفضائية للحادي عشر علمي مع حلولها.</dd>
     <dt>رسم</dt><dd>اكتب الدالة (خطية، تربيعية، جذرية، كسرية، أو غيرها) ثم اضغط <kbd>ارسم</kbd>. يمكن إضافة دالة ثانية للمقارنة ونقاط التقاطع. اسحب الرسم وكبّره، والمس المنحنى لقراءة الإحداثيات.</dd>
     <dt>متباينات</dt><dd>اكتب المتباينة وأدخل إشارتها من أزرار <kbd>&lt;</kbd> <kbd>≤</kbd> <kbd>&gt;</kbd> <kbd>≥</kbd>: كثيرة حدود، أو كسرية، أو بقيمة مطلقة، أو مزدوجة. يظهر الحل على خط أعداد ملوّن مع جدول الإشارة.</dd>
     <dt>خطوات الحل</dt><dd>بعد كل ناتج اضغط زر <kbd>خطوات الحل</kbd> لعرضها بملء الشاشة خطوةً خطوة.</dd>
@@ -480,6 +559,7 @@ body.emb .brand b{font-size:25px}
     <dt>Matrices</dt><dd>Choose the sizes of A and B, fill the entries and press an operation: sum, product, determinant, inverse, transpose.</dd>
     <dt>Limits</dt><dd>Enter the function and the value x approaches (or <kbd>∞</kbd> with <kbd>SHIFT</kbd> then <kbd>,</kbd>), on both sides or one side.</dd>
     <dt>Calculus</dt><dd>Definite integrals and derivatives at a point (radians).</dd>
+    <dt>Solids</dt><dd>The <kbd>Solids</kbd> button: rotatable 3D solids with area and volume formulas, plus grade-11 space-geometry exercises with solutions.</dd>
     <dt>Graph</dt><dd>Type a function (linear, quadratic, square root, rational and more) and press <kbd>Draw</kbd>. Add a second function to compare and find intersections. Drag, zoom, and tap to read coordinates.</dd>
     <dt>Inequalities</dt><dd>Type the inequality and enter its sign with the <kbd>&lt;</kbd> <kbd>≤</kbd> <kbd>&gt;</kbd> <kbd>≥</kbd> keys: polynomial, rational, absolute value or double. The solution appears on a colored number line with a sign table.</dd>
     <dt>Solution steps</dt><dd>After every result press <kbd>Solution steps</kbd> to open them full screen.</dd>
@@ -1402,7 +1482,7 @@ const Sym = (() => {
   try { S.lang = localStorage.getItem('fcalc.lang') || 'ar'; } catch (e) { }
   const A = (ar, en) => S.lang === 'ar' ? ar : en;
   const TR = {
-    m_comp: ['حساب', 'Compute'], m_fact: ['تحليل', 'Factor'], m_eqn: ['معادلات', 'Equations'], m_mat: ['مصفوفات', 'Matrices'], m_lim: ['نهايات', 'Limits'], m_cal: ['تكامل', 'Calculus'], m_ineq: ['متباينات', 'Inequal.'], m_graph: ['رسم', 'Graph'], n_graph: ['رسم الدوال', 'Graphing'], draw: ['ارسم', 'Draw'], ph_g2: ['اختياري: دالة ثانية للمقارنة', 'Optional: a second function'], n_ineq: ['المتباينات', 'Inequalities'], iqLbl: ['اكتب المتباينة، وأدخل إشارتها من الأزرار :', 'Type the inequality; enter its sign with the keys:'],
+    m_comp: ['حساب', 'Compute'], m_fact: ['تحليل', 'Factor'], m_eqn: ['معادلات', 'Equations'], m_mat: ['مصفوفات', 'Matrices'], m_lim: ['نهايات', 'Limits'], m_cal: ['تكامل', 'Calculus'], m_ineq: ['متباينات', 'Inequal.'], m_graph: ['رسم', 'Graph'], solids: ['مجسمات', 'Solids'], n_graph: ['رسم الدوال', 'Graphing'], draw: ['ارسم', 'Draw'], ph_g2: ['اختياري: دالة ثانية للمقارنة', 'Optional: a second function'], n_ineq: ['المتباينات', 'Inequalities'], iqLbl: ['اكتب المتباينة، وأدخل إشارتها من الأزرار :', 'Type the inequality; enter its sign with the keys:'],
     n_comp: ['حساب', 'Compute'], n_fact: ['تحليل كثيرات الحدود', 'Polynomial factoring'], n_eqn: ['المعادلات', 'Equations'], n_mat: ['المصفوفات', 'Matrices'], n_lim: ['النهايات', 'Limits'], n_cal: ['التكامل والمشتقة', 'Integral & derivative'],
     ph_comp: ['اكتب العملية ثم اضغط =', 'Type an expression, then press ='], factLbl: ['حلّل كثيرة الحدود :', 'Factor the polynomial:'],
     sPoly: ['كثيرة حدود', 'Polynomial'], s2: ['نظام 2×2', '2×2 system'], s3: ['نظام 3×3', '3×3 system'], eqLbl: ['جذور المعادلة f(x) = 0 حيث :', 'Roots of f(x) = 0, where:'],
@@ -2779,6 +2859,247 @@ const Sym = (() => {
       hot.ready(d => { if (!d || !d.f) return; if (d.m && d.m !== S.mode) setMode(d.m); for (const k in d.f) { if ($(k)) { fld(k).u = d.f[k]; fld(k).c = d.f[k].length; draw(k); } } });
     }
   } catch (e) { }
+})();
+
+// ===== Solids lab & space-geometry exercises =====
+(() => {
+  const $ = id => document.getElementById(id);
+  const AR = () => document.documentElement.lang !== 'en';
+  const A = (a, e) => AR() ? a : e;
+  const K = (t, d) => { try { return window.katex ? katex.renderToString(t, { throwOnError: false, displayMode: !!d }) : t; } catch (e) { return t; } };
+  const SQ3 = Math.sqrt(3);
+  // ---------- number display ----------
+  function nTex(v) { if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v)); const r = Core.recognize(v, 1e-9, { int: 1, maxDen: 200 }); return r || Core.fmtNum(+v.toPrecision(6)); }
+  function piTex(k) { if (Math.abs(k) < 1e-12) return '0'; const t = nTex(k); return (t === '1' ? '' : /[+\-]/.test(t.slice(1)) ? `\\left(${t}\\right)` : t) + '\\pi'; }
+  const approx = v => Core.fmtNum(+v.toPrecision(5));
+  // ---------- geometry builders ----------
+  const mk = o => Object.defineProperty(o, 'with', { value(x) { return Object.assign(this, x); } });
+  // coordinates: x right, y up, z toward viewer. Faces CCW seen from outside.
+  function prism(base, h, labels) { // base: [[x,z],...] CCW seen from above (y up)
+    const n = base.length, V = [];
+    base.forEach(([x, z]) => V.push([x, -h / 2, z])); base.forEach(([x, z]) => V.push([x, h / 2, z]));
+    const F = [base.map((_, i) => n - 1 - i), base.map((_, i) => n + i)];
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n; F.push([i, j, n + j, n + i]); }
+    return mk({ V, F, L: labels });
+  }
+  function pyramid(base, h, labels, top) { // top: optional base for frustum
+    const n = base.length, V = [];
+    base.forEach(([x, z]) => V.push([x, -h / 2, z]));
+    if (top) { top.forEach(([x, z]) => V.push([x, h / 2, z])); const F = [base.map((_, i) => n - 1 - i), top.map((_, i) => n + i)]; for (let i = 0; i < n; i++) { const j = (i + 1) % n; F.push([i, j, n + j, n + i]); } return mk({ V, F, L: labels }); }
+    V.push([0, h / 2, 0]); const F = [base.map((_, i) => n - 1 - i)];
+    for (let i = 0; i < n; i++) F.push([i, (i + 1) % n, n]);
+    return mk({ V, F, L: labels });
+  }
+  const ngon = (n, r, ph = 0) => Array.from({ length: n }, (_, i) => { const t = ph - 2 * Math.PI * i / n; return [r * Math.cos(t), r * Math.sin(t)]; });
+  function revolve(r0, r1, h, N = 56) { // frustum/cylinder/cone mesh: bottom radius r0, top r1
+    const V = [], F = []; const b = ngon(N, r0, Math.PI / 2), t = ngon(N, Math.max(r1, 0), Math.PI / 2);
+    b.forEach(([x, z]) => V.push([x, -h / 2, z]));
+    if (r1 > 0) { t.forEach(([x, z]) => V.push([x, h / 2, z])); F.push(b.map((_, i) => N - 1 - i)); F.push(t.map((_, i) => N + i)); for (let i = 0; i < N; i++) { const j = (i + 1) % N; F.push([i, j, N + j, N + i]); } }
+    else { V.push([0, h / 2, 0]); F.push(b.map((_, i) => N - 1 - i)); for (let i = 0; i < N; i++) F.push([i, (i + 1) % N, N]); }
+    return mk({ V, F, smooth: true, N });
+  }
+  // ---------- catalogue ----------
+  const S = {
+    cube: { n: ['المكعب', 'Cube'], p: [['a', 'طول الحرف', 'edge', 4]],
+      g: ({ a }) => prism([[-a / 2, a / 2], [a / 2, a / 2], [a / 2, -a / 2], [-a / 2, -a / 2]], a, ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']).with({ diag: [0, 6], h: null }),
+      fev: [6, 12, 8], d: ['ستة أوجه مربعة متطابقة، وكل حرفين متقابلين متوازيان. في المكعب ABCDEFGH: الأحرف الرأسية متوازية، والحرفان AB و HG متوازيان، و AB و HF متخالفان.', 'Six congruent square faces.'],
+      f: ({ a }) => [['المساحة الجانبية', 'Lateral area', '4a^2', `4\\left(${a}\\right)^2`, 4 * a * a, 0], ['المساحة الكلية', 'Total area', '6a^2', `6\\left(${a}\\right)^2`, 6 * a * a, 0], ['الحجم', 'Volume', 'a^3', `\\left(${a}\\right)^3`, a ** 3, 0], ['طول قطر المكعب', 'Space diagonal', 'a\\sqrt{3}', `${a}\\sqrt{3}`, a * SQ3, 0], ['طول قطر الوجه', 'Face diagonal', 'a\\sqrt{2}', `${a}\\sqrt{2}`, a * Math.SQRT2, 0]] },
+    cuboid: { n: ['متوازي المستطيلات', 'Cuboid'], p: [['a', 'الطول', 'length', 5], ['b', 'العرض', 'width', 3], ['c', 'الارتفاع', 'height', 4]],
+      g: ({ a, b, c }) => prism([[-a / 2, b / 2], [a / 2, b / 2], [a / 2, -b / 2], [-a / 2, -b / 2]], c, ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']).with({ diag: [0, 6] }),
+      fev: [6, 12, 8], d: ['ستة أوجه مستطيلة، كل وجهين متقابلين متطابقان ومتوازيان.', 'Six rectangular faces; opposite faces are congruent and parallel.'],
+      f: ({ a, b, c }) => [['المساحة الجانبية', 'Lateral area', '2(a+b)\\,c', `2\\left(${a}+${b}\\right)\\cdot ${c}`, 2 * (a + b) * c, 0], ['المساحة الكلية', 'Total area', '2(ab+bc+ac)', `2\\left(${a}\\cdot${b}+${b}\\cdot${c}+${a}\\cdot${c}\\right)`, 2 * (a * b + b * c + a * c), 0], ['الحجم', 'Volume', 'a\\,b\\,c', `${a}\\cdot${b}\\cdot${c}`, a * b * c, 0], ['طول القطر', 'Diagonal', '\\sqrt{a^2+b^2+c^2}', `\\sqrt{${a}^2+${b}^2+${c}^2}`, Math.hypot(a, b, c), 0]] },
+    tprism: { n: ['المنشور الثلاثي', 'Triangular prism'], p: [['a', 'طول ضلع القاعدة', 'base edge', 4], ['h', 'الارتفاع', 'height', 5]],
+      g: ({ a, h }) => prism(ngon(3, a / SQ3, Math.PI / 2 + 0.25), h, ['A', 'B', 'C', 'D', 'E', 'F']),
+      fev: [5, 9, 6], d: ['قاعدتان مثلثتان متطابقتان ومتوازيتان (متساويتا الأضلاع هنا)، وثلاثة أوجه جانبية مستطيلة.', 'Two parallel congruent triangular bases and three rectangular lateral faces.'],
+      f: ({ a, h }) => { const B = SQ3 / 4 * a * a; return [['مساحة القاعدة', 'Base area', '\\frac{\\sqrt{3}}{4}a^2', `\\frac{\\sqrt{3}}{4}\\left(${a}\\right)^2`, B, 0], ['المساحة الجانبية', 'Lateral area', '3a\\,h', `3\\cdot${a}\\cdot${h}`, 3 * a * h, 0], ['المساحة الكلية', 'Total area', '3ah+2B', `${nTex(3 * a * h)}+2\\cdot${nTex(B)}`, 3 * a * h + 2 * B, 0], ['الحجم', 'Volume', 'B\\,h', `${nTex(B)}\\cdot${h}`, B * h, 0]]; } },
+    trap: { n: ['منشور قاعدته شبه منحرف', 'Trapezoidal prism'], p: [['a', 'القاعدة الكبرى', 'long base', 6], ['b', 'القاعدة الصغرى', 'short base', 3], ['t', 'ارتفاع شبه المنحرف', 'trapezoid height', 3], ['h', 'طول المنشور', 'prism length', 5]],
+      g: ({ a, b, t, h }) => { const m = prism([[-b / 2, t / 2], [b / 2, t / 2], [a / 2, -t / 2], [-a / 2, -t / 2]], h, ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']); m.V = m.V.map(([x, y, z]) => [x, z, -y]); return m; },
+      fev: [6, 12, 8], d: ['قاعدتاه شبها منحرف متطابقان ومتوازيان (متساويا الساقين هنا)، وأوجهه الجانبية الأربعة مستطيلات.', 'Two parallel congruent trapezoid bases and four rectangular lateral faces.'],
+      f: ({ a, b, t, h }) => { const l = Math.hypot(t, (a - b) / 2), B = (a + b) / 2 * t, P = a + b + 2 * l; return [['طول الساق', 'Leg', '\\sqrt{t^2+\\left(\\frac{a-b}{2}\\right)^2}', `\\sqrt{${t}^2+\\left(\\frac{${a}-${b}}{2}\\right)^2}`, l, 0], ['مساحة القاعدة', 'Base area', '\\frac{a+b}{2}\\,t', `\\frac{${a}+${b}}{2}\\cdot${t}`, B, 0], ['المساحة الجانبية', 'Lateral area', 'P\\,h', `\\left(${nTex(P)}\\right)\\cdot${h}`, P * h, 0], ['المساحة الكلية', 'Total area', 'Ph+2B', `${nTex(P * h)}+2\\cdot${nTex(B)}`, P * h + 2 * B, 0], ['الحجم', 'Volume', 'B\\,h', `${nTex(B)}\\cdot${h}`, B * h, 0]]; } },
+    spyr: { n: ['الهرم الرباعي المنتظم', 'Square pyramid'], p: [['a', 'طول ضلع القاعدة', 'base edge', 4], ['h', 'الارتفاع', 'height', 4]],
+      g: ({ a, h }) => pyramid([[-a / 2, a / 2], [a / 2, a / 2], [a / 2, -a / 2], [-a / 2, -a / 2]], h, ['A', 'B', 'C', 'D', 'M']).with({ ht: [4, 'base'] }),
+      fev: [5, 8, 5], d: ['قاعدته مربع، وأوجهه الجانبية أربعة مثلثات متطابقة متساوية الساقين تلتقي في الرأس M، والعمود النازل من الرأس يمر بمركز القاعدة.', 'A square base and four congruent isosceles triangles meeting at the apex.'],
+      f: ({ a, h }) => { const l = Math.hypot(h, a / 2); return [['الارتفاع الجانبي', 'Slant height', '\\ell=\\sqrt{h^2+\\left(\\frac{a}{2}\\right)^2}', `\\sqrt{${h}^2+\\left(\\frac{${a}}{2}\\right)^2}`, l, 0], ['المساحة الجانبية', 'Lateral area', '2a\\,\\ell', `2\\cdot${a}\\cdot${nTex(l)}`, 2 * a * l, 0], ['المساحة الكلية', 'Total area', '2a\\ell+a^2', `${nTex(2 * a * l)}+${a}^2`, 2 * a * l + a * a, 0], ['الحجم', 'Volume', '\\frac{1}{3}a^2h', `\\frac{1}{3}\\cdot${a}^2\\cdot${h}`, a * a * h / 3, 0]]; } },
+    tpyr: { n: ['الهرم الثلاثي (رباعي الأوجه)', 'Triangular pyramid'], p: [['a', 'طول ضلع القاعدة', 'base edge', 4], ['h', 'الارتفاع', 'height', 4]],
+      g: ({ a, h }) => pyramid(ngon(3, a / SQ3, Math.PI / 2 + Math.PI / 3), h, ['B', 'C', 'D', 'A']).with({ ht: [3, 'base'] }),
+      fev: [4, 6, 4], d: ['أربعة أوجه مثلثة، قاعدته مثلث متساوي الأضلاع هنا. أي ثلاثة رؤوس منه لا تقع على استقامة واحدة، فتعيّن مستويًا واحدًا.', 'Four triangular faces; any three vertices determine a plane.'],
+      f: ({ a, h }) => { const r = a / (2 * SQ3), l = Math.hypot(h, r), B = SQ3 / 4 * a * a; return [['مساحة القاعدة', 'Base area', '\\frac{\\sqrt{3}}{4}a^2', `\\frac{\\sqrt{3}}{4}\\cdot${a}^2`, B, 0], ['الارتفاع الجانبي', 'Slant height', '\\ell=\\sqrt{h^2+\\left(\\frac{a}{2\\sqrt{3}}\\right)^2}', `\\sqrt{${h}^2+\\left(\\frac{${a}}{2\\sqrt{3}}\\right)^2}`, l, 0], ['المساحة الجانبية', 'Lateral area', '\\frac{3}{2}a\\,\\ell', `\\frac{3}{2}\\cdot${a}\\cdot${nTex(l)}`, 1.5 * a * l, 0], ['الحجم', 'Volume', '\\frac{1}{3}B\\,h', `\\frac{1}{3}\\cdot${nTex(B)}\\cdot${h}`, B * h / 3, 0]]; } },
+    fpyr: { n: ['الهرم الناقص', 'Square frustum'], p: [['a', 'ضلع القاعدة الكبرى', 'lower edge', 6], ['b', 'ضلع القاعدة الصغرى', 'upper edge', 3], ['h', 'الارتفاع', 'height', 4]],
+      g: ({ a, b, h }) => pyramid([[-a / 2, a / 2], [a / 2, a / 2], [a / 2, -a / 2], [-a / 2, -a / 2]], h, ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'], [[-b / 2, b / 2], [b / 2, b / 2], [b / 2, -b / 2], [-b / 2, -b / 2]]),
+      fev: [6, 12, 8], d: ['ينتج من قطع هرم بمستوٍ يوازي قاعدته؛ قاعدتاه مربعان متوازيان، وأوجهه الجانبية أشباه منحرف متطابقة.', 'A pyramid cut by a plane parallel to its base.'],
+      f: ({ a, b, h }) => { const l = Math.hypot(h, (a - b) / 2); return [['الارتفاع الجانبي', 'Slant height', '\\ell=\\sqrt{h^2+\\left(\\frac{a-b}{2}\\right)^2}', `\\sqrt{${h}^2+\\left(\\frac{${a}-${b}}{2}\\right)^2}`, l, 0], ['المساحة الجانبية', 'Lateral area', '2(a+b)\\,\\ell', `2\\left(${a}+${b}\\right)\\cdot${nTex(l)}`, 2 * (a + b) * l, 0], ['المساحة الكلية', 'Total area', '2(a+b)\\ell+a^2+b^2', `${nTex(2 * (a + b) * l)}+${a}^2+${b}^2`, 2 * (a + b) * l + a * a + b * b, 0], ['الحجم', 'Volume', '\\frac{h}{3}\\left(a^2+ab+b^2\\right)', `\\frac{${h}}{3}\\left(${a}^2+${a}\\cdot${b}+${b}^2\\right)`, h / 3 * (a * a + a * b + b * b), 0]]; } },
+    cyl: { n: ['الأسطوانة', 'Cylinder'], p: [['r', 'نصف القطر', 'radius', 2], ['h', 'الارتفاع', 'height', 5]],
+      g: ({ r, h }) => revolve(r, r, h).with({ axis: 1, rad: 1 }),
+      fev: null, d: ['قاعدتان دائريتان متطابقتان ومتوازيتان، وسطح جانبي منحنٍ يُفرد إلى مستطيل طوله محيط القاعدة.', 'Two parallel congruent circular bases and a curved lateral surface.'],
+      f: ({ r, h }) => [['المساحة الجانبية', 'Lateral area', '2\\pi r h', `2\\pi\\cdot${r}\\cdot${h}`, 2 * r * h, 1], ['المساحة الكلية', 'Total area', '2\\pi r(r+h)', `2\\pi\\cdot${r}\\left(${r}+${h}\\right)`, 2 * r * (r + h), 1], ['الحجم', 'Volume', '\\pi r^2 h', `\\pi\\cdot${r}^2\\cdot${h}`, r * r * h, 1]] },
+    cone: { n: ['المخروط', 'Cone'], p: [['r', 'نصف القطر', 'radius', 3], ['h', 'الارتفاع', 'height', 4]],
+      g: ({ r, h }) => revolve(r, 0, h).with({ axis: 1, rad: 1 }),
+      fev: null, d: ['قاعدة دائرية ورأس، والعمود النازل من الرأس يمر بمركز القاعدة (مخروط دائري قائم). الراسم ℓ يصل الرأس بنقطة على محيط القاعدة.', 'A circular base and an apex; the slant height joins the apex to the rim.'],
+      f: ({ r, h }) => { const l = Math.hypot(r, h); return [['طول الراسم', 'Slant height', '\\ell=\\sqrt{r^2+h^2}', `\\sqrt{${r}^2+${h}^2}`, l, 0], ['المساحة الجانبية', 'Lateral area', '\\pi r\\ell', `\\pi\\cdot${r}\\cdot${nTex(l)}`, r * l, 1], ['المساحة الكلية', 'Total area', '\\pi r(r+\\ell)', `\\pi\\cdot${r}\\left(${r}+${nTex(l)}\\right)`, r * (r + l), 1], ['الحجم', 'Volume', '\\frac{1}{3}\\pi r^2h', `\\frac{1}{3}\\pi\\cdot${r}^2\\cdot${h}`, r * r * h / 3, 1]]; } },
+    fcone: { n: ['المخروط الناقص', 'Conical frustum'], p: [['R', 'نصف قطر القاعدة الكبرى', 'lower radius', 3], ['r', 'نصف قطر القاعدة الصغرى', 'upper radius', 1.5], ['h', 'الارتفاع', 'height', 4]],
+      g: ({ R, r, h }) => revolve(R, r, h).with({ axis: 1, rad: 1 }),
+      fev: null, d: ['ينتج من قطع مخروط بمستوٍ يوازي قاعدته؛ له قاعدتان دائريتان متوازيتان غير متطابقتين.', 'A cone cut by a plane parallel to its base.'],
+      f: ({ R, r, h }) => { const l = Math.hypot(h, R - r); return [['طول الراسم', 'Slant height', '\\ell=\\sqrt{h^2+(R-r)^2}', `\\sqrt{${h}^2+\\left(${R}-${r}\\right)^2}`, l, 0], ['المساحة الجانبية', 'Lateral area', '\\pi(R+r)\\ell', `\\pi\\left(${R}+${r}\\right)\\cdot${nTex(l)}`, (R + r) * l, 1], ['المساحة الكلية', 'Total area', '\\pi(R+r)\\ell+\\pi R^2+\\pi r^2', `${piTex((R + r) * l)}+\\pi\\cdot${R}^2+\\pi\\cdot${r}^2`, (R + r) * l + R * R + r * r, 1], ['الحجم', 'Volume', '\\frac{\\pi h}{3}\\left(R^2+Rr+r^2\\right)', `\\frac{\\pi\\cdot${h}}{3}\\left(${R}^2+${R}\\cdot${r}+${r}^2\\right)`, h / 3 * (R * R + R * r + r * r), 1]]; } },
+    sph: { n: ['الكرة', 'Sphere'], p: [['r', 'نصف القطر', 'radius', 3]],
+      g: ({ r }) => ({ sphere: r, V: [], F: [] }),
+      fev: null, d: ['جميع نقاط سطحها على بعد ثابت (نصف القطر) من نقطة ثابتة هي المركز O. أي مستوٍ يقطعها يكون المقطع دائرة.', 'All surface points are at distance r from the centre O.'],
+      f: ({ r }) => [['مساحة السطح', 'Surface area', '4\\pi r^2', `4\\pi\\cdot${r}^2`, 4 * r * r, 1], ['الحجم', 'Volume', '\\frac{4}{3}\\pi r^3', `\\frac{4}{3}\\pi\\cdot${r}^3`, 4 / 3 * r ** 3, 1]] }
+  };
+  const ORDER = ['cube', 'cuboid', 'tprism', 'trap', 'spyr', 'tpyr', 'fpyr', 'cyl', 'cone', 'fcone', 'sph'];
+  // ---------- 3D viewer ----------
+  const St = { k: 'cube', P: {}, yaw: -0.62, pitch: 0.42, auto: true, lab: true, ht: true, dg: false, m: null, scale: 1 };
+  ORDER.forEach(k => { St.P[k] = {}; S[k].p.forEach(p => St.P[k][p[0]] = p[3]); });
+  const rot = ([x, y, z]) => { const cy = Math.cos(St.yaw), sy = Math.sin(St.yaw), cp = Math.cos(St.pitch), sp = Math.sin(St.pitch); const x1 = x * cy + z * sy, z1 = -x * sy + z * cy; return [x1, y * cp - z1 * sp, y * sp + z1 * cp]; };
+  function draw() {
+    const cv = $('solCv'); if (!cv || !$('sol') || $('sol').hidden) return; const r = cv.getBoundingClientRect(); if (r.width < 50) return;
+    const dpr = devicePixelRatio || 1, W = r.width, H = r.height; if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+    const m = St.m; const D = S[St.k];
+    // bounds for scale
+    let R = 1; if (m.sphere) R = m.sphere; else m.V.forEach(v => R = Math.max(R, Math.hypot(...v)));
+    const sc = Math.min(W, H) * 0.4 / R * St.scale, cx = W / 2, cy = H / 2 + 6;
+    const P = v => { const q = rot(v); return [cx + q[0] * sc, cy - q[1] * sc, q[2]]; };
+    const ink = '#17325c', hid = 'rgba(23,50,92,.55)';
+    if (m.sphere) {
+      const rr = m.sphere * sc; const g = c.createRadialGradient(cx - rr * .35, cy - rr * .4, rr * .1, cx, cy, rr); g.addColorStop(0, 'rgba(150,215,255,.95)'); g.addColorStop(1, 'rgba(40,120,200,.75)');
+      c.fillStyle = g; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.fill(); c.strokeStyle = ink; c.lineWidth = 2.2; c.stroke();
+      // equator (ellipse) front solid, back dashed
+      const pts = []; for (let i = 0; i <= 96; i++) { const t = 2 * Math.PI * i / 96; pts.push(P([m.sphere * Math.cos(t), 0, m.sphere * Math.sin(t)])); }
+      for (let i = 0; i < 96; i++) { const a = pts[i], b = pts[i + 1]; c.setLineDash(a[2] + b[2] < 0 ? [5, 5] : []); c.strokeStyle = a[2] + b[2] < 0 ? hid : ink; c.lineWidth = 1.6; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+      c.setLineDash([]); const o = P([0, 0, 0]), e = P([m.sphere, 0, 0]);
+      c.strokeStyle = '#c0392b'; c.lineWidth = 2; c.beginPath(); c.moveTo(o[0], o[1]); c.lineTo(e[0], e[1]); c.stroke();
+      dot(c, o, '#c0392b'); lab(c, 'O', o[0] - 14, o[1] + 4); lab(c, 'r', (o[0] + e[0]) / 2, (o[1] + e[1]) / 2 - 10, '#c0392b');
+      return;
+    }
+    const PV = m.V.map(P);
+    const nz = f => { const a = rot(m.V[f[0]]), b = rot(m.V[f[1]]), d = rot(m.V[f[2]]); const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]]; return [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; };
+    const faces = m.F.map((f, i) => { const n = nz(f), len = Math.hypot(...n) || 1; const front = n[2] / len > 1e-6; const depth = f.reduce((s, k) => s + PV[k][2], 0) / f.length; return { f, i, front, depth, sh: n[1] / len * 0.35 + n[2] / len * 0.5 }; });
+    const fill = (fc, alpha) => { c.beginPath(); fc.f.forEach((k, j) => j ? c.lineTo(PV[k][0], PV[k][1]) : c.moveTo(PV[k][0], PV[k][1])); c.closePath(); const L = Math.round(62 + fc.sh * 22); c.fillStyle = `hsla(204,72%,${L}%,${alpha})`; c.fill(); };
+    faces.filter(x => !x.front).sort((a, b) => a.depth - b.depth).forEach(x => fill(x, .22));
+    // edges
+    const E = new Map(); m.F.forEach((f, i) => f.forEach((a, j) => { const b = f[(j + 1) % f.length]; const key = a < b ? a + '_' + b : b + '_' + a; if (!E.has(key)) E.set(key, { a, b, fs: [] }); E.get(key).fs.push(i); }));
+    const isCap = i => m.smooth && i < (St.k === 'cone' ? 1 : 2);
+    const seg = (a, b, vis, col, w) => { c.setLineDash(vis ? [] : [6, 5]); c.strokeStyle = col || (vis ? ink : hid); c.lineWidth = w || (vis ? 2.2 : 1.5); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); };
+    const edges = [...E.values()];
+    edges.forEach(e => { const fr = e.fs.map(i => faces[i].front); const vis = fr.some(Boolean); if (m.smooth) { const caps = e.fs.filter(isCap); if (!caps.length && fr.every(x => x === fr[0])) return; } if (!vis) seg(PV[e.a], PV[e.b], false); });
+    faces.filter(x => x.front).sort((a, b) => a.depth - b.depth).forEach(x => fill(x, .42));
+    edges.forEach(e => { const fr = e.fs.map(i => faces[i].front); const vis = fr.some(Boolean); if (m.smooth) { const caps = e.fs.filter(isCap); if (!caps.length && fr.every(x => x === fr[0])) return; } if (vis) seg(PV[e.a], PV[e.b], true); });
+    c.setLineDash([]);
+    // extras: height, diagonal, radius
+    const red = '#c0392b';
+    if (St.ht && m.ht) { const top = m.V[m.ht[0]], foot = [top[0], m.V[0][1], top[2]]; const a = P(top), b = P(foot); seg(a, b, false, red, 2); dot(c, b, red); lab(c, 'h', (a[0] + b[0]) / 2 + 9, (a[1] + b[1]) / 2, red); right(c, P, foot); }
+    if (St.ht && m.axis) { const hh = m.V.reduce((s, v) => Math.max(s, v[1]), -1e9), top = [0, hh, 0], foot = [0, -hh, 0]; const a = P(top), b = P(foot); seg(a, b, false, red, 2); dot(c, b, red); lab(c, 'h', (a[0] + b[0]) / 2 + 10, (a[1] + b[1]) / 2, red); const rr = St.P[St.k].R || St.P[St.k].r; const e = P([rr, -hh, 0]); seg(b, e, true, '#d48a12', 2); lab(c, St.k === 'fcone' ? 'R' : 'r', (b[0] + e[0]) / 2, (b[1] + e[1]) / 2 + 14, '#d48a12'); if (St.k === 'cone') { const ap = P(top); seg(ap, e, true, '#0f9d76', 2.4); lab(c, 'ℓ', (ap[0] + e[0]) / 2 + 10, (ap[1] + e[1]) / 2, '#0f9d76'); } }
+    if (St.dg && m.diag) { const a = PV[m.diag[0]], b = PV[m.diag[1]]; seg(a, b, true, '#7856d4', 2.4); }
+    if (St.lab && m.L) m.L.forEach((t, i) => { if (!PV[i]) return; const p = PV[i]; const ctr = PV.reduce((s, q) => [s[0] + q[0] / PV.length, s[1] + q[1] / PV.length], [0, 0]); let dx = p[0] - ctr[0], dy = p[1] - ctr[1]; const d = Math.hypot(dx, dy) || 1; lab(c, t, p[0] + dx / d * 14, p[1] + dy / d * 14 + 5); dot(c, p, ink, 2.6); });
+  }
+  function dot(c, p, col, r = 3.5) { c.fillStyle = col; c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.fill(); }
+  function lab(c, t, x, y, col) { c.font = 'italic 700 16px "KaTeX_Main",serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.85)'; c.strokeText(t, x, y); c.fillStyle = col || '#0d1f3d'; c.fillText(t, x, y); }
+  function right(c, P, foot) { const s = 0.35, a = P([foot[0] + s, foot[1], foot[2]]), b = P([foot[0] + s, foot[1] + s, foot[2]]), d = P([foot[0], foot[1] + s, foot[2]]); c.setLineDash([]); c.strokeStyle = '#c0392b'; c.lineWidth = 1.3; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.stroke(); }
+  function build() { const D = S[St.k]; St.m = D.g(St.P[St.k]); }
+  // ---------- panel ----------
+  function panel() {
+    const D = S[St.k], P = St.P[St.k];
+    $('solName').textContent = A(D.n[0], D.n[1]);
+    $('solDesc').textContent = A(D.d[0], D.d[1]);
+    $('solFev').innerHTML = D.fev ? `<span><b>${D.fev[0]}</b>${A('أوجه', 'faces')}</span><span><b>${D.fev[1]}</b>${A('أحرف', 'edges')}</span><span><b>${D.fev[2]}</b>${A('رؤوس', 'vertices')}</span><em>${K('F+V-E=2')}</em>` : '';
+    $('solIn').innerHTML = D.p.map(([k, ar, en]) => `<label><span>${A(ar, en)} ${K(k)}</span><span class="stp"><button type="button" data-k="${k}" data-d="-1">−</button><input type="number" inputmode="decimal" min="0.5" max="50" step="0.5" data-k="${k}" value="${P[k]}"><button type="button" data-k="${k}" data-d="1">+</button></span></label>`).join('');
+    $('solIn').querySelectorAll('input').forEach(i => i.oninput = () => { const v = parseFloat(i.value); if (v > 0 && v <= 50) { P[i.dataset.k] = v; upd(); } });
+    $('solIn').querySelectorAll('button').forEach(b => b.onclick = () => { const k = b.dataset.k; let v = Math.round((P[k] + (+b.dataset.d) * (P[k] < 2 ? 0.5 : 1)) * 2) / 2; v = Math.max(0.5, Math.min(50, v)); P[k] = v; $('solIn').querySelector(`input[data-k="${k}"]`).value = v; upd(); });
+    $('solTg').innerHTML = [['lab', A('تسمية الرؤوس', 'Labels'), !!S[St.k].g(P).L], ['ht', A('الارتفاع', 'Height'), !!(S[St.k].g(P).ht || S[St.k].g(P).axis)], ['dg', A('القطر', 'Diagonal'), !!S[St.k].g(P).diag]].filter(x => x[2]).map(([k, t]) => `<button type="button" class="${St[k] ? 'on' : ''}" data-k="${k}">${t}</button>`).join('');
+    $('solTg').querySelectorAll('button').forEach(b => b.onclick = () => { St[b.dataset.k] = !St[b.dataset.k]; b.classList.toggle('on', St[b.dataset.k]); draw(); });
+    formulas();
+  }
+  function formulas() {
+    const D = S[St.k], P = St.P[St.k];
+    const bad = (St.k === 'trap' && P.b >= P.a) || (St.k === 'fpyr' && P.b >= P.a) || (St.k === 'fcone' && P.r >= P.R);
+    if (bad) { $('solF').innerHTML = `<p class="bad">${A('يجب أن تكون القاعدة الصغرى أصغر من الكبرى.', 'The smaller base must be smaller than the larger one.')}</p>`; return; }
+    $('solF').innerHTML = D.f(P).map(([ar, en, gen, sub, v, isPi]) => { const ex = isPi ? piTex(v) : nTex(v); const ap = isPi ? approx(v * Math.PI) : approx(v); const showAp = ap !== ex; return `<div class="fr"><b>${A(ar, en)}</b><div class="mx">${K(gen + '=' + sub + '=' + ex + (showAp ? '\\approx ' + ap : ''))}</div></div>`; }).join('');
+  }
+  function upd() { build(); formulas(); draw(); }
+  function chips() { $('solK').innerHTML = ORDER.map(k => `<button type="button" data-k="${k}" class="${k === St.k ? 'on' : ''}"><canvas width="44" height="36" data-ic="${k}"></canvas><span>${A(S[k].n[0], S[k].n[1])}</span></button>`).join(''); $('solK').querySelectorAll('button').forEach(b => b.onclick = () => { St.k = b.dataset.k; St.auto = true; St.scale = 1; $('solK').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); build(); panel(); draw(); }); icons(); }
+  function icons() { // tiny static renders
+    const save = { ...St }; St.lab = false; St.ht = false; St.dg = false;
+    document.querySelectorAll('#solK canvas[data-ic]').forEach(ic => { const k = ic.dataset.ic; const m = S[k].g(St.P[k]); const c = ic.getContext('2d'); const dpr = devicePixelRatio || 1; ic.width = 44 * dpr; ic.height = 36 * dpr; ic.style.width = '44px'; ic.style.height = '36px'; c.setTransform(dpr, 0, 0, dpr, 0, 0); const yaw = -0.62, pitch = 0.42;
+      const rr = ([x, y, z]) => { const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch); const x1 = x * cy + z * sy, z1 = -x * sy + z * cy; return [x1, y * cp - z1 * sp, y * sp + z1 * cp]; };
+      if (m.sphere) { c.fillStyle = '#5fb4ea'; c.strokeStyle = '#17325c'; c.lineWidth = 1.4; c.beginPath(); c.arc(22, 18, 14, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(22, 18, 14, 4, 0, 0, 7); c.stroke(); return; }
+      let R = 1; m.V.forEach(v => R = Math.max(R, Math.hypot(...v))); const s = 15 / R; const P = m.V.map(v => { const q = rr(v); return [22 + q[0] * s, 19 - q[1] * s, q[2]]; });
+      m.F.forEach(f => { const a = rr(m.V[f[0]]), b = rr(m.V[f[1]]), d = rr(m.V[f[2]]); const nz = (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]); if (nz <= 0) return; c.beginPath(); f.forEach((k, j) => j ? c.lineTo(P[k][0], P[k][1]) : c.moveTo(P[k][0], P[k][1])); c.closePath(); c.fillStyle = 'rgba(95,180,234,.55)'; c.fill(); if (!m.smooth) { c.strokeStyle = '#17325c'; c.lineWidth = 1.1; c.stroke(); } });
+      if (m.smooth) { c.strokeStyle = '#17325c'; c.lineWidth = 1.2; const xs = P.map(p => p[0]), ys = P.map(p => p[1]); c.strokeRect; c.beginPath(); c.ellipse(22, Math.max(...ys) - 3.2, (Math.max(...xs) - Math.min(...xs)) / 2, 3.2, 0, 0, 7); c.stroke(); }
+    }); Object.assign(St, { lab: save.lab, ht: save.ht, dg: save.dg });
+  }
+  // ---------- exercises ----------
+  let EX = null; const TT = { 1: ['المستقيمات والمستويات في الفضاء', 'Lines and planes in space'], 2: ['المستقيمات والمستويات المتوازية في الفضاء', 'Parallel lines and planes'], 3: ['تعامد مستقيم مع مستوٍ', 'Line perpendicular to a plane'], 4: ['الزاوية الزوجية', 'The dihedral angle'], 5: ['المستويات المتعامدة', 'Perpendicular planes'] };
+  const ExS = { book: 1, bank: 1 };
+  const got = n => { try { return localStorage.getItem('fcalc.sp.' + n) === '1'; } catch (e) { return false; } };
+  const setGot = (n, v) => { try { v ? localStorage.setItem('fcalc.sp.' + n, '1') : localStorage.removeItem('fcalc.sp.' + n); } catch (e) { } };
+  async function exTab(which) {
+    const box = $('solX'); box.innerHTML = `<p class="ld">${A('جارٍ التحميل…', 'Loading…')}</p>`;
+    if (!EX) { try { EX = await (await fetch('space/ex.json', { cache: 'no-cache' })).json(); } catch (e) { box.innerHTML = `<p class="ld">${A('تعذّر تحميل التمارين؛ تأكد من الاتصال بالإنترنت ثم أعد المحاولة.', 'Could not load the exercises; check your connection and try again.')}</p>`; return; } }
+    const D = EX[which]; const ls = Object.keys(D).map(Number).sort();
+    const cur = ExS[which];
+    const items = D[cur] || []; const qs = items.filter(i => i.t === 'q');
+    const done = qs.filter(i => got(i.q)).length;
+    let h = `<div class="ls">${ls.map(l => { const q = D[l].filter(i => i.t === 'q'); const d = q.filter(i => got(i.q)).length; return `<button type="button" data-l="${l}" class="${l === cur ? 'on' : ''}"><b>10-${l}</b><small>${d}/${q.length}</small></button>`; }).join('')}</div>`;
+    h += `<h4 class="lt"><span>10-${cur}</span>${A(TT[cur][0], TT[cur][1])}</h4><div class="pg"><i style="width:${qs.length ? done / qs.length * 100 : 0}%"></i></div><p class="pgt">${A(`أتقنت ${done} من ${qs.length}`, `Mastered ${done} of ${qs.length}`)}</p>`;
+    items.forEach(it => {
+      if (it.t === 'n') { h += `<figure class="xn"><img src="space/${it.i}.webp" alt="" loading="lazy" decoding="async"></figure>`; return; }
+      const g = got(it.q);
+      h += `<article class="xq${g ? ' ok' : ''}" data-n="${it.q}"><img src="space/${it.q}.webp" alt="" loading="lazy" decoding="async"><div class="xa" hidden><img data-src="space/${it.a}.webp" alt=""></div><div class="xb"><button type="button" class="shw">${A('اعرض الإجابة والحل', 'Show answer & solution')}</button><button type="button" class="mk">${g ? '✓ ' + A('أتقنتها', 'Mastered') : A('أتقنتها', 'Mastered')}</button></div></article>`;
+    });
+    box.innerHTML = h;
+    box.querySelectorAll('.ls button').forEach(b => b.onclick = () => { ExS[which] = +b.dataset.l; exTab(which).then(() => { $('solBody').scrollTop = 0; }); });
+    box.querySelectorAll('img').forEach(im => im.onclick = () => zoomImg(im.currentSrc || im.src));
+    box.querySelectorAll('.xq').forEach(ar => {
+      const sh = ar.querySelector('.shw'), xa = ar.querySelector('.xa'), mk = ar.querySelector('.mk');
+      sh.onclick = () => { const im = xa.querySelector('img'); if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } xa.hidden = !xa.hidden; sh.textContent = xa.hidden ? A('اعرض الإجابة والحل', 'Show answer & solution') : A('أخفِ الإجابة', 'Hide answer'); };
+      mk.onclick = () => { const n = ar.dataset.n, v = !got(n); setGot(n, v); ar.classList.toggle('ok', v); mk.textContent = (v ? '✓ ' : '') + A('أتقنتها', 'Mastered'); const D2 = EX[which][ExS[which]].filter(i => i.t === 'q'); const d = D2.filter(i => got(i.q)).length; box.querySelector('.pg i').style.width = d / D2.length * 100 + '%'; box.querySelector('.pgt').textContent = A(`أتقنت ${d} من ${D2.length}`, `Mastered ${d} of ${D2.length}`); box.querySelector(`.ls button[data-l="${ExS[which]}"] small`).textContent = `${d}/${D2.length}`; };
+    });
+  }
+  function zoomImg(src) { if (!src) return; const z = document.createElement('div'); z.id = 'zm'; z.innerHTML = `<button type="button">${A('إغلاق التكبير', 'Close zoom')}</button><img src="${src}" alt="">`; document.body.appendChild(z); z.querySelector('button').onclick = () => z.remove(); z.onclick = e => { if (e.target === z) z.remove(); }; }
+  // ---------- tabs / open / close ----------
+  let tab = 'sol';
+  function setTab(t) {
+    tab = t; document.querySelectorAll('#solTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    $('solLab').hidden = t !== 'sol'; $('solX').hidden = t === 'sol';
+    if (t === 'sol') { requestAnimationFrame(draw); } else exTab(t);
+    $('solBody').scrollTop = 0;
+  }
+  function texts() {
+    $('solTitle').textContent = A('المجسمات والهندسة الفضائية', 'Solids & space geometry');
+    const tb = $('solTabs').children; tb[0].textContent = A('المجسمات', 'Solids'); tb[1].textContent = A('تمارين الكتاب', 'Book exercises'); tb[2].textContent = A('أسئلة الاختبارات', 'Exam questions');
+    $('solBackT').textContent = A('رجوع إلى الآلة الحاسبة', 'Back to the calculator'); $('solX2').textContent = A('إغلاق', 'Close');
+    $('solHint').textContent = A('اسحب المجسم لتدويره، وكبّره بإصبعين أو بعجلة الفأرة. الأحرف المخفية تظهر منقّطة.', 'Drag to rotate, pinch or scroll to zoom. Hidden edges are dashed.');
+    $('solFT').textContent = A('القوانين (تتغير مع الأبعاد)', 'Formulas (update with the dimensions)');
+  }
+  function open() {
+    const o = $('sol'); texts(); if (!$('solK').children.length) chips(); else icons(); build(); panel();
+    const was = !o.hidden; o.hidden = false; document.body.classList.add('ovon'); if (!was) { try { history.pushState({ fcsol: 1 }, ''); } catch (e) { } }
+    requestAnimationFrame(() => { o.classList.add('in'); setTab(tab); });
+    loop();
+  }
+  function hide() { const o = $('sol'); if (o.hidden) return; o.classList.remove('in'); document.body.classList.remove('ovon'); setTimeout(() => { o.hidden = true; }, 200); }
+  function close() { if ($('sol').hidden) return; if (history.state && history.state.fcsol) { try { history.back(); return; } catch (e) { } } hide(); }
+  addEventListener('popstate', () => hide());
+  let raf = 0; function loop() { cancelAnimationFrame(raf); const step = () => { if ($('sol').hidden) return; if (St.auto && tab === 'sol') { St.yaw += 0.0045; draw(); } raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); }
+  // interactions
+  function bindCv() {
+    const cv = $('solCv'); const P = new Map(); let pinch = null;
+    cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch (_) { } P.set(e.pointerId, { x: e.clientX, y: e.clientY }); St.auto = false; if (P.size === 2) { const [a, b] = [...P.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: St.scale }; } });
+    cv.addEventListener('pointermove', e => { if (!P.has(e.pointerId)) return; const p = P.get(e.pointerId); if (P.size === 1) { St.yaw += (e.clientX - p.x) * 0.01; St.pitch = Math.max(-1.45, Math.min(1.45, St.pitch + (e.clientY - p.y) * 0.01)); P.set(e.pointerId, { x: e.clientX, y: e.clientY }); draw(); } else if (pinch) { P.set(e.pointerId, { x: e.clientX, y: e.clientY }); const [a, b] = [...P.values()]; St.scale = Math.max(.4, Math.min(3, pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d)); draw(); } });
+    const up = e => { P.delete(e.pointerId); if (P.size < 2) pinch = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    cv.addEventListener('wheel', e => { e.preventDefault(); St.scale = Math.max(.4, Math.min(3, St.scale * (e.deltaY > 0 ? .9 : 1.1))); draw(); }, { passive: false });
+    $('solRs').onclick = () => { St.yaw = -0.62; St.pitch = 0.42; St.scale = 1; St.auto = true; draw(); };
+    if (window.ResizeObserver) new ResizeObserver(() => draw()).observe(cv);
+  }
+  function init() {
+    if (!$('sol')) return; bindCv();
+    $('solB').onclick = open; $('solX2').onclick = close; $('solBack').onclick = close;
+    document.querySelectorAll('#solTabs button').forEach(b => b.onclick = () => setTab(b.dataset.t));
+    document.addEventListener('keydown', e => { if (!$('sol').hidden && e.key === 'Escape') { e.stopPropagation(); const z = $('zm'); if (z) z.remove(); else close(); } }, true);
+    new MutationObserver(() => { if (!$('sol').hidden) { texts(); chips(); panel(); if (tab !== 'sol') exTab(tab); else draw(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    if (/[?&]solids=1/.test(location.search) || location.hash === '#solids') setTimeout(open, 300);
+  }
+  init();
 })();
 
 </script>
