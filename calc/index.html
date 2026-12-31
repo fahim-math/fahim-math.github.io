@@ -155,7 +155,7 @@ body.shift .cell .s{color:#ffe08a;text-shadow:0 0 8px rgba(255,224,138,.6)}
 #ov{position:fixed;inset:0;z-index:50;background:rgba(10,16,32,.55);backdrop-filter:blur(4px);display:flex;align-items:stretch;justify-content:center;opacity:0;transition:opacity .18s}
 #ov.in{opacity:1}
 #ov .sh{width:100%;max-width:980px;margin:0 auto;background:linear-gradient(180deg,#eef4f0,#e2ece6);display:flex;flex-direction:column;box-shadow:0 0 60px rgba(0,0,0,.4)}
-#ov header{display:flex;align-items:center;gap:10px;padding:14px 18px;background:radial-gradient(120% 140% at 50% 0%,#33436a,#1a2540);color:#f2cf6b;border-bottom:3px solid #c99a26}
+#ov header{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 14px;background:radial-gradient(120% 140% at 50% 0%,#33436a,#1a2540);color:#f2cf6b;border-bottom:3px solid #c99a26}
 #ov header h3{margin:0;flex:1;font:800 20px Tajawal;color:#fff;word-spacing:.1em}
 #ov header small{font:700 12px Tajawal;color:#c9d5ef}
 #ov header button{border:1.5px solid rgba(216,173,58,.7);background:transparent;color:#f2cf6b;border-radius:999px;padding:6px 14px;font:800 13px Tajawal;cursor:pointer}
@@ -169,9 +169,11 @@ body.shift .cell .s{color:#ffe08a;text-shadow:0 0 8px rgba(255,224,138,.6)}
 #ovB .mx{direction:ltr;overflow-x:auto;overflow-y:hidden;font-size:21px;padding:2px 0}
 #ovB .mx .katex-display{margin:.3em 0;text-align:left}
 #ovB .dec{font:600 15px/1.8 Tajawal;color:#3b4f74;margin:4px 0 0}
+#ov .ovf{padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 10px);background:linear-gradient(180deg,rgba(226,236,230,0),#e2ece6 30%);border-top:1px solid #d4ddd8}
+#ovBack{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px;font:800 16px Tajawal;color:#1a2540;background:linear-gradient(180deg,#f3cf5a,#cf9f27);box-shadow:0 3px 0 #8a6615;cursor:pointer}
 #ovB .none{font:600 17px Tajawal;color:#3b4f74;text-align:center;margin-top:40px}
 body.ovon{overflow:hidden}
-@media(max-width:600px){#ovB{padding:12px 10px 40px}#ovB li{padding:12px 10px;gap:10px}#ovB .mx{font-size:15.5px}#ovB p{font-size:15px}#ov header{padding:12px}#ov header h3{font-size:16px}#ov header small{display:none}#ovB li>b{width:28px;height:28px;font-size:14px}}
+@media(max-width:600px){#ovB{padding:12px 10px 20px}#ov header{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}#ovB li{padding:12px 10px;gap:10px}#ovB .mx{font-size:15.5px}#ovB p{font-size:15px}#ov header{padding:12px}#ov header h3{font-size:16px}#ov header small{display:none}#ovB li>b{width:28px;height:28px;font-size:14px}}
 
 /* ---- themes ---- */
 .calc[data-th=silver]{--b0:#f4f6fa;--b1:#dfe3ea;--b2:#c3c9d4;--rim:linear-gradient(145deg,#ffffff,#b9c0cc 35%,#8b93a3 60%,#eef1f5);--f1:#3a4766;--f2:#1f2940;--fg:rgba(31,41,64,.25);--mt:#2b3757;--a1:#2b3757;--a2:#17203a;--at:#fff;--k1:#3d4a68;--k2:#2c3753;--ks:#151c2e;--gold:#a7740c;--n1:#ffffff;--n2:#eceef3;--ns:#a9afbd}
@@ -361,7 +363,7 @@ body.emb .brand b{font-size:25px}
   <ol id="instSteps"></ol>
   <button class="ic" id="instX" type="button" data-t="close">إغلاق</button>
 </div></div>
-<div id="ov" hidden><div class="sh"><header><h3 id="ovT"></h3><small data-t="sub"></small><button id="ovL" type="button">EN / ع</button><button id="ovX" type="button" data-t="close"></button></header><div id="ovB"></div></div></div>
+<div id="ov" hidden><div class="sh"><header><h3 id="ovT"></h3><small data-t="sub"></small><button id="ovL" type="button">EN / ع</button><button id="ovX" type="button" data-t="close"></button></header><div id="ovB"></div><div class="ovf"><button id="ovBack" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back">رجوع إلى الآلة الحاسبة</span></button></div></div></div>
 <aside class="guide"><div data-lang="ar">
   <h2>دليل حاسبة فهيم</h2>
   <p>حاسبة علمية للطالب: تحسب بدقة كسرية، وتحلّل كثيرات الحدود، وتحل المعادلات والأنظمة، وتجري عمليات المصفوفات، وتحسب النهايات والتكاملات والمشتقات.</p>
@@ -1313,6 +1315,7 @@ const Sym = (() => {
     cInt: ['تكامل محدد', 'Definite integral'], cDer: ['مشتقة عند نقطة', 'Derivative at a point'], from: ['من', 'from'], to: ['إلى', 'to'], at: ['عند x =', 'at x ='],
     steps: ['خطوات الحل', 'Solution steps'], full: ['ملء الشاشة', 'Full screen'], close: ['إغلاق', 'Close'], sub: ['الحاسبة العلمية', 'Scientific Calculator'], by: ['تصميم أ. فهيم اليوسفي', 'Designed by Mr. Fahim Al-Yousifi'],
     install: ['تحميل', 'Install'], th_navy: ['كحلي', 'Navy'], th_silver: ['فضي', 'Silver'], th_night: ['ليلي', 'Night'], th_rose: ['وردي', 'Rose'], th_emerald: ['زمردي', 'Emerald'], instT: ['حمّل حاسبة فهيم على جوالك', 'Install the FAHIM calculator'], instD: ['تعمل كتطبيق مستقل بأيقونة على الشاشة الرئيسية، وتفتح بملء الشاشة، وتعمل دون إنترنت بعد أول فتح.', 'It works as a standalone app with a home-screen icon, opens full screen, and works offline after the first launch.'], instNow: ['تثبيت الآن', 'Install now'],
+    back: ['رجوع إلى الآلة الحاسبة', 'Back to the calculator'],
     stepsNone: ['لا توجد خطوات بعد: احسب أولًا ثم افتح الخطوات.', 'No steps yet: calculate first, then open the steps.'], ph_lima: ['2 أو ∞', '2 or ∞'], xvar: ['المتغير x', 'variable x']
   };
   const L = k => (TR[k] || [k, k])[S.lang === 'ar' ? 0 : 1];
@@ -1423,10 +1426,14 @@ const Sym = (() => {
     const ov = $('ov'); const st = S.steps;
     $('ovT').textContent = st ? st.title : L('steps');
     $('ovB').innerHTML = !st ? `<p class="none">${L('stepsNone')}</p>` : '<ol>' + st.items.map((it, i) => `<li style="--d:${i * 70}ms"><b>${i + 1}</b><div>${it.t ? `<p>${it.t}</p>` : ''}${it.tex ? `<div class="mx">${K(it.tex, true)}</div>` : ''}${it.extra || ''}</div></li>`).join('') + '</ol>';
-    ov.hidden = false; document.body.classList.add('ovon');
+    const was = !ov.hidden;
+    ov.hidden = false; document.body.classList.add('ovon'); $('ovB').scrollTop = 0;
+    if (!was) { try { history.pushState({ fcov: 1 }, ''); } catch (e) { } }
     requestAnimationFrame(() => ov.classList.add('in'));
   }
-  function closeSteps() { const ov = $('ov'); ov.classList.remove('in'); document.body.classList.remove('ovon'); setTimeout(() => { ov.hidden = true; }, 200); }
+  function hideOv() { const ov = $('ov'); if (ov.hidden) return; ov.classList.remove('in'); document.body.classList.remove('ovon'); setTimeout(() => { ov.hidden = true; }, 200); }
+  function closeSteps() { if ($('ov').hidden) return; if (history.state && history.state.fcov) { try { history.back(); return; } catch (e) { } } hideOv(); }
+  addEventListener('popstate', () => hideOv());
 
   // ---------- COMP ----------
   const isLeaf = n => n.t === 'num' || n.t === 'q' || n.t === 'fv';
@@ -1907,6 +1914,14 @@ const Sym = (() => {
     stepBtn();
   }
 
+  function simpDiv(top) { // exact polynomial division P/Q -> quotient (low→high Q) or null
+    const P = polyOf(top.l), Qd = polyOf(top.r); if (!P || !Qd) return null;
+    const p = C.ptrim(P), q = C.ptrim(Qd); if (q.length < 2 || p.length < q.length) return null;
+    let r = p.slice(); const out = Array(p.length - q.length + 1).fill(C.Q0); const lq = q[q.length - 1];
+    for (let k = p.length - q.length; k >= 0; k--) { const c = r[k + q.length - 1].div(lq); out[k] = c; for (let j = 0; j < q.length; j++) r[k + j] = r[k + j].sub(c.mul(q[j])); }
+    return r.every(c => c.isZero()) ? C.ptrim(out) : null;
+  }
+  const qpolyPlain = P => P.map((c, i) => `(${c.n}/${c.d})*x^${i}`).join('+');
   // ---------- CALCULUS ----------
   function calEq() {
     const out = $('r_cal'); out.innerHTML = ''; out.className = '';
@@ -1918,16 +1933,19 @@ const Sym = (() => {
       const at = C.tex(strip(A_.n)), bt = C.tex(strip(B_.n)); const ftop = strip(F_.n); const ftx = ftop.t === 'bin' && (ftop.op === '+' || ftop.op === '-') ? `\\left(${C.tex(ftop)}\\right)` : C.tex(F_.n); const lhs = `\\int_{${at}}^{${bt}} ${ftx}\\,dx`;
       const st = St(A('خطوات التكامل', 'Integration steps')); add(st, A('المطلوب:', 'Find:'), lhs);
       if (!isFinite(r.v) || r.err > 1e-6 * Math.max(1, Math.abs(r.v))) { const m = A('لا يمكن حسابه: الدالة غير معرّفة أو غير محدودة على هذه الفترة.', 'Cannot be computed: the function is undefined or unbounded on this interval.'); out.innerHTML = box([lhs], m); add(st, m); S.steps = st; stepBtn(); return; }
-      const T = Y.terms(F_.n), I = T && Y.integT(T);
+      let T = Y.terms(F_.n);
+      if (!T && ftop.t === 'bin' && (ftop.op === '/' || ftop.op === '÷')) { const sp = simpDiv(ftop); if (sp) { add(st, A('نبسّط الدالة بقسمة البسط على المقام (القسمة بلا باقٍ):', 'Simplify by dividing the numerator by the denominator (no remainder):'), `${C.tex(ftop)}=${C.qpolyTex(sp)}`); T = Y.terms(C.parse(qpolyPlain(sp))); } }
+      const I = T && Y.integT(T);
       let val = numTex(r.v, 1e-9), exactQ = null;
       if (I) {
-        add(st, A('نوجد دالة أصلية بقواعد التكامل:', 'Find an antiderivative using the integration rules:'), '\\int x^{n}dx=\\frac{x^{n+1}}{n+1},\\ \\int\\sin x\\,dx=-\\cos x,\\ \\int\\cos x\\,dx=\\sin x,\\ \\int e^{x}dx=e^{x}');
+        { const ks = new Set(T.map(t => t.b.k === 'p' && t.b.r.eq(new Q(-1n)) ? 'inv' : t.b.k)); const R = []; if (ks.has('p')) R.push('\\int x^{n}dx=\\frac{x^{n+1}}{n+1}'); if (ks.has('inv')) R.push('\\int\\frac{1}{x}dx=\\ln\\left|x\\right|'); if (ks.has('sin')) R.push('\\int\\sin x\\,dx=-\\cos x'); if (ks.has('cos')) R.push('\\int\\cos x\\,dx=\\sin x'); if (ks.has('exp')) R.push('\\int e^{x}dx=e^{x}');
+          add(st, A('نوجد دالة أصلية بقاعدة التكامل:', 'Find an antiderivative using the rule:'), R.join(',\\quad ')); }
         add(st, '', `F(x)=${Y.termsTex(I)}`);
         let qa = null, qb = null; try { qa = C.evalQ(A_.n, {}); qb = C.evalQ(B_.n, {}); } catch (e) { }
         const Fb = qb && Y.evalTQ(I, qb), Fa = qa && Y.evalTQ(I, qa);
         if (Fb && Fa) { exactQ = Fb.sub(Fa); val = qShow(exactQ); add(st, A('نعوّض بحدّي التكامل: F(b) − F(a)', 'Evaluate F(b) − F(a):'), `\\left[${Y.termsTex(I)}\\right]_{${at}}^{${bt}}=${qShow(Fb)}-${qp(Fa)}=${val}`); }
         else add(st, A('نعوّض بحدّي التكامل: F(b) − F(a)', 'Evaluate F(b) − F(a):'), `\\left[${Y.termsTex(I)}\\right]_{${at}}^{${bt}}=${numTex(Y.evalTF(I, B_.v) - Y.evalTF(I, A_.v), 1e-9)}`);
-      } else add(st, A('حُسب التكامل عدديًا بطريقة غاوس–كرونرود التكيّفية بدقة تقارب 10⁻¹¹.', 'Computed numerically with adaptive Gauss–Kronrod quadrature (≈10⁻¹¹ accuracy).'));
+      } else add(st, A(`حُسب التكامل عدديًا بطريقة غاوس–كرونرود التكيّفية بدقة تقارب ${bdi('10⁻¹¹')}.`, 'Computed numerically with adaptive Gauss–Kronrod quadrature (≈10⁻¹¹ accuracy).'));
       add(st, A('الناتج:', 'Answer:'), lhs + '=' + val);
       const s = exactQ ? null : showNum(r.v, 1e-9, { int: 1 });
       out.innerHTML = box([lhs + '=' + val].concat(s && s.dec ? ['\\approx ' + s.dec] : exactQ && !exactQ.isInt() && !S.sd ? ['\\approx ' + C.fmtNum(exactQ.toNumber())] : []));
@@ -1944,10 +1962,12 @@ const Sym = (() => {
         out.innerHTML = box([lhs], m) + `<div class="note">${A('المشتقة من اليمين', 'Right derivative')} ${a ? `<span class="mk">${K(a)}</span>` : A('غير موجودة', 'does not exist')}${A('، ومن اليسار ', ', left derivative ')}${b ? `<span class="mk">${K(b)}</span>` : A('غير موجودة', 'does not exist')}.</div>`;
         add(st, A('نقارن المشتقة من اليمين بالمشتقة من اليسار:', 'Compare the right and left derivatives:'), `f'_{+}(${xt})=${a || '?'},\\quad f'_{-}(${xt})=${b || '?'}`); add(st, m); S.steps = st; stepBtn(); return;
       }
-      const T = Y.terms(F_.n), D = T && Y.derivT(T);
+      let T = Y.terms(F_.n); { const ft = strip(F_.n); if (!T && ft.t === 'bin' && (ft.op === '/' || ft.op === '÷')) { const sp = simpDiv(ft); if (sp) { add(st, A('نبسّط الدالة بقسمة البسط على المقام (القسمة بلا باقٍ):', 'Simplify by dividing the numerator by the denominator (no remainder):'), `${C.tex(ft)}=${C.qpolyTex(sp)}`); T = Y.terms(C.parse(qpolyPlain(sp))); } } }
+      const D = T && Y.derivT(T);
       let val = numTex(r.v, 1e-8);
       if (D) {
-        add(st, A('نشتق حدًّا حدًّا بقواعد الاشتقاق:', 'Differentiate term by term:'), "\\left(x^{n}\\right)'=nx^{n-1},\\ (\\sin x)'=\\cos x,\\ (\\cos x)'=-\\sin x,\\ \\left(e^{x}\\right)'=e^{x},\\ (\\ln x)'=\\frac{1}{x}");
+        { const ks = new Set(T.map(t => t.b.k)); const R = []; if (ks.has('p')) R.push("\\left(x^{n}\\right)'=nx^{n-1}"); if (ks.has('sin')) R.push("(\\sin x)'=\\cos x"); if (ks.has('cos')) R.push("(\\cos x)'=-\\sin x"); if (ks.has('exp')) R.push("\\left(e^{x}\\right)'=e^{x}"); if (ks.has('ln')) R.push("(\\ln x)'=\\frac{1}{x}");
+          add(st, A('نشتق حدًّا حدًّا بقاعدة الاشتقاق:', 'Differentiate term by term using:'), R.join(',\\quad ')); }
         add(st, '', `f'(x)=${Y.termsTex(D)}`);
         let qx = null; try { qx = C.evalQ(X_.n, {}); } catch (e) { }
         const ex = qx && Y.evalTQ(D, qx); if (ex) val = qShow(ex);
@@ -2021,7 +2041,7 @@ const Sym = (() => {
     else if (u) { const r = u.getBoundingClientRect(); const i = +u.dataset.i; st.c = (e.clientX > r.left + r.width / 2) ? i + 1 : i; } else st.c = st.u.length;
     draw(f.id);
   });
-  $('ovX').onclick = closeSteps; $('ov').addEventListener('click', e => { if (e.target.id === 'ov') closeSteps(); });
+  $('ovX').onclick = closeSteps; $('ovBack').onclick = closeSteps; $('ov').addEventListener('click', e => { if (e.target.id === 'ov') closeSteps(); });
   $('fsBtn').onclick = openSteps;
   $('ovL').onclick = () => { S.lang = S.lang === 'ar' ? 'en' : 'ar'; applyLang(); };
 
