@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة فهيم العلمية</title>
+<meta name="claude:search" content="A bilingual Arabic/English scientific calculator styled like a gold-rimmed navy handheld with a wide LCD screen. Students compute exact fractions, factor polynomials, solve equations and linear systems, run matrix operations, and evaluate limits, definite integrals and derivatives. Every result opens full-screen solution steps such as synthetic division, Cramer's rule and the conjugate method.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/aref-ruqaa@5/700.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+:root{color-scheme:light;
+  --pg:#e9ecf4;--b1:#2a3858;--b2:#1a2540;--gold:#d8ad3a;--gold2:#f3d27a;--teal:#22b8a7;
+  --lcd:#e5eee8;--lcd2:#d9e5de;--ink:#16223b;--k1:#5a6684;--k2:#465270;--ks:#262f48;
+  --n1:#f6f2e8;--n2:#e5ddcb;--ns:#b3a98f;--red:#e0464b;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#f7f8fc,var(--pg));min-height:100%;font-family:Tajawal,system-ui,sans-serif;color:var(--ink)}
+body{padding:14px 10px 28px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:1180px;display:flex;gap:34px;justify-content:center;align-items:flex-start}
+.calc{position:relative;width:100%;max-width:560px;border-radius:46px;padding:7px;
+  background:linear-gradient(145deg,#f6dc8c,#c99a26 30%,#8c6512 55%,#e7c25e 80%,#b8891f);
+  box-shadow:0 28px 60px rgba(17,26,48,.35),0 6px 14px rgba(17,26,48,.25)}
+.shell{border-radius:40px;padding:18px 16px 0;background:radial-gradient(120% 70% at 50% 0%,#33436a 0%,var(--b1) 38%,var(--b2) 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -8px 24px rgba(0,0,0,.35);overflow:hidden}
+.brand{display:flex;justify-content:center;margin:2px 0 14px}
+.brand .pill{border:2px solid rgba(216,173,58,.75);border-radius:999px;padding:2px 22px 6px;display:flex;align-items:center;gap:10px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.06)}
+.brand .lt{font:700 26px/1.25 'KaTeX_Main',Georgia,serif;letter-spacing:.16em;background:linear-gradient(180deg,#ffe7a0,#d9a93a 55%,#b2821c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .mdl{font:700 10.5px Tajawal;color:#1a2540;background:linear-gradient(180deg,#f2cd58,#c39321);border-radius:6px;padding:1px 6px;letter-spacing:.06em;direction:ltr}
+.brand b{white-space:nowrap;font:700 29px/1.3 'Aref Ruqaa',serif;background:linear-gradient(180deg,#ffe7a0,#d9a93a 55%,#b2821c);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:0;word-spacing:.18em}
+.brand small{white-space:nowrap;font:700 11px Tajawal;color:#9fb0d4;border-inline-start:1px solid rgba(216,173,58,.45);padding-inline-start:10px;line-height:1.3}
+/* LCD */
+.frame{border-radius:20px;padding:5px;background:linear-gradient(180deg,#2ad0bd,#14917f);box-shadow:0 0 0 2px #0f1a30,0 0 18px rgba(34,184,167,.25)}
+.lcd{background:linear-gradient(180deg,var(--lcd),var(--lcd2));border-radius:15px;min-height:290px;max-height:min(560px,64vh);overflow:auto;position:relative;
+  box-shadow:inset 0 3px 10px rgba(0,0,0,.18);scrollbar-width:thin}
+.stat{position:sticky;top:0;z-index:3;display:flex;gap:12px;align-items:center;justify-content:flex-end;direction:ltr;padding:5px 14px 4px;
+  font:700 13px 'KaTeX_Main',Georgia,serif;color:#24365e;background:linear-gradient(180deg,#e8f0eb,#dde8e2);border-bottom:1px solid #b9c9c0}
+.stat .sh{color:#b07d12;opacity:0}.stat .sh.on{opacity:1}
+.stat>*{white-space:nowrap}.stat .md{overflow:hidden;text-overflow:ellipsis;margin-inline-end:auto;font:800 12px Tajawal;color:#3c5a86;direction:rtl}
+.pane{display:none;padding:10px 14px 14px}.pane.on{display:block}
+.lbl{font:700 13px Tajawal;color:#3b4f74;margin:2px 0 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fld{direction:ltr;text-align:left;min-height:38px;border-radius:10px;padding:6px 10px;font:500 21px/1.35 'KaTeX_Main',Georgia,serif;color:var(--ink);
+  background:rgba(255,255,255,.35);border:1.5px solid rgba(36,54,94,.18);white-space:pre-wrap;word-break:break-all;cursor:text;position:relative}
+.fld.foc{border-color:#2a8f83;background:rgba(255,255,255,.55);box-shadow:0 0 0 3px rgba(34,184,167,.18)}
+.fld.sm{font-size:18px;min-height:34px;padding:4px 8px}
+.fld .u{display:inline}
+.fld .car{display:inline-block;width:2px;height:1.15em;background:#16223b;vertical-align:-.18em;margin:0 -1px;animation:bl 1s steps(1) infinite}
+.fld:not(.foc) .car{display:none}
+.fld:empty::before,.fld.emp::after{content:attr(data-ph);color:#8a9bb5;font:500 15px Tajawal;direction:rtl;position:absolute;right:10px;top:9px}
+@keyframes bl{50%{opacity:0}}
+.pv{direction:ltr;text-align:left;min-height:30px;padding:6px 4px 2px;font-size:19px;color:#2a3a5c;overflow-x:auto;overflow-y:hidden}
+.res{direction:ltr;text-align:right;font-size:27px;padding:6px 4px 2px;min-height:44px;color:#0f1a30;overflow-x:auto;overflow-y:hidden}
+.res.err{font:800 18px Tajawal;color:#b3262c;direction:rtl;text-align:right}
+.note{font:500 13.5px/1.7 Tajawal;color:#3b4f74;margin-top:4px}
+.note .mk{direction:ltr;display:inline-block;unicode-bidi:isolate}
+.box .row.wr{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;overflow:visible;direction:ltr}.kw{display:inline-block;white-space:nowrap;margin:2px 0}
+.fld .u.c{font-family:Tajawal,sans-serif;font-weight:700;font-size:.85em}
+.box{background:rgba(255,255,255,.45);border:1px solid rgba(36,54,94,.15);border-radius:12px;padding:8px 10px;margin-top:8px}
+.box .row{direction:ltr;text-align:left;font-size:19px;padding:3px 0;overflow-x:auto}
+.seg{display:inline-flex;border:1.5px solid #2e4570;border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;font:700 12.5px Tajawal;color:#2e4570;padding:4px 11px;cursor:pointer}
+.seg button.on{background:#2e4570;color:#eaf2ee}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px dashed #6e86ad;background:transparent;border-radius:999px;padding:3px 10px;font:600 13px Tajawal,sans-serif;color:#2e4570;cursor:pointer;direction:ltr}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ops button{border:1.5px solid #2e4570;background:rgba(255,255,255,.4);border-radius:9px;padding:6px 0;font:700 14px 'KaTeX_Main',serif;color:#1f3158;cursor:pointer}
+.ops button:active{background:#2e4570;color:#fff}
+.grid{display:grid;gap:5px;direction:ltr;margin:4px 0 6px}
+.grid .fld{min-height:32px;font-size:17px;padding:3px 6px;text-align:center}
+.mt{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.mt .m{flex:1 1 150px}
+.mt .m .h{display:flex;align-items:center;gap:6px;font:800 14px 'KaTeX_Main',serif;color:#1f3158;direction:ltr}
+.mt select{font:700 12px Tajawal;border:1.5px solid #2e4570;border-radius:7px;background:rgba(255,255,255,.5);color:#1f3158;padding:1px 2px}
+.sys{direction:ltr;display:grid;gap:5px;align-items:center}
+.sys .fld{min-height:32px;font-size:17px;padding:3px 6px;text-align:center}
+.sys span{font:500 18px 'KaTeX_Main',serif;color:#1f3158;text-align:center;white-space:nowrap}
+/* modes */
+.modes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0 6px}
+.modes button{border:1.5px solid rgba(216,173,58,.45);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.12));color:#e9d7a0;border-radius:12px;padding:6px 0 5px;
+  font:700 11.5px Tajawal;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2}
+.modes button i{font:700 15px 'KaTeX_Main',serif;font-style:normal;color:#f2cf6b;direction:ltr;unicode-bidi:isolate}
+.modes button.on{background:linear-gradient(180deg,#f0cc5c,#c99a26);color:#1a2540;border-color:#f5d98a;box-shadow:0 0 12px rgba(240,204,92,.35)}
+.modes button.on i{color:#1a2540}
+/* keys */
+.keys{direction:ltr;margin-top:8px}
+.fn{display:grid;grid-template-columns:repeat(6,1fr);column-gap:8px;row-gap:4px}
+.cell{display:flex;flex-direction:column;align-items:stretch}
+.cell .s{height:18px;font:700 11.5px 'KaTeX_Main',Georgia,serif;color:var(--gold);text-align:center;white-space:nowrap;overflow:visible;transition:.15s}
+.k{position:relative;border:0;border-radius:13px;height:44px;cursor:pointer;color:#fff;font:500 20px 'KaTeX_Main',Georgia,serif;touch-action:manipulation;user-select:none;
+  background:linear-gradient(180deg,var(--k1),var(--k2));box-shadow:0 4px 0 var(--ks),0 7px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .06s,box-shadow .06s}
+.k:active,.k.pr{transform:translateY(3px);box-shadow:0 1px 0 var(--ks),0 2px 4px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.k sup{font-size:.62em}.k small{font-size:.62em}
+.k.t{font:800 15px Tajawal}
+.k.pillg{border-radius:999px;background:linear-gradient(180deg,#f2cd58,#c39321);color:#2a2207;font:800 14px Tajawal;box-shadow:0 4px 0 #7f5f12,0 7px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.k.pillt{border-radius:999px;background:linear-gradient(180deg,#38d3c1,#169a89);color:#06201c;font:800 20px 'KaTeX_Main',serif;font-style:italic;box-shadow:0 4px 0 #0b5f54,0 7px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+body.shift .k.pillg{box-shadow:0 0 0 3px #fff3c4,0 4px 0 #7f5f12,0 0 18px rgba(242,205,88,.7)}
+body.shift .cell .s{color:#ffe08a;text-shadow:0 0 8px rgba(255,224,138,.6)}
+.dpad{grid-column:3/5;grid-row:1/3;position:relative;height:100%;min-height:96px}
+.dpad .k{position:absolute;width:31%;height:40%;border-radius:12px;font-size:15px;color:#f2cf6b}
+.dpad .up{left:34.5%;top:0}.dpad .dn{left:34.5%;bottom:0}.dpad .lf{left:0;top:30%}.dpad .rt{right:0;top:30%}
+.num{display:grid;grid-template-columns:repeat(5,1fr);column-gap:9px;row-gap:4px;margin-top:10px;padding-bottom:12px}
+.num .k{height:52px;font-size:27px;color:#17223c;background:linear-gradient(180deg,var(--n1),var(--n2));box-shadow:0 4px 0 var(--ns),0 7px 10px rgba(0,0,0,.35),inset 0 1px 0 #fff}
+.num .k:active,.num .k.pr{box-shadow:0 1px 0 var(--ns),0 2px 4px rgba(0,0,0,.3)}
+.num .k.op{font-size:28px}
+.num .k.del{background:linear-gradient(180deg,#56627f,#465270);color:#fff;font:800 19px Tajawal;box-shadow:0 0 0 2.5px var(--red),0 4px 0 var(--ks),0 7px 10px rgba(0,0,0,.35)}
+.num .k.del:active{box-shadow:0 0 0 2.5px var(--red),0 1px 0 var(--ks)}
+.num .k.eq{background:linear-gradient(180deg,#f3cf5a,#cf9f27);color:#1a2540;font-size:30px;box-shadow:0 4px 0 #8a6615,0 7px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.num .k.ans{font-size:22px}
+.num .cell .s{color:#e9c86a}
+.foot{margin:6px -16px 0;background:linear-gradient(180deg,#e3bb4b,#c39321);text-align:center;padding:5px 0 7px;font:800 12.5px Tajawal;color:#1a2540;letter-spacing:.2px;
+  border-radius:0 0 34px 34px;width:86%;margin-inline:auto;white-space:nowrap;font-size:12px}
+/* side guide (desktop) */
+.guide{display:none;max-width:420px;flex:1;background:#fff;border-radius:24px;padding:22px 24px;box-shadow:0 10px 30px rgba(17,26,48,.1);border:1px solid #e1e5ef}
+.guide h2{font:800 22px Tajawal;margin:0 0 6px;color:#1a2540;word-spacing:.1em}
+.guide p{font:500 15px/1.8 Tajawal;color:#3a4766;margin:0 0 10px}
+.guide dl{margin:0}.guide dt{font:800 15px Tajawal;color:#9a7414;margin-top:12px}.guide dd{margin:2px 0 0;font:500 14.5px/1.75 Tajawal;color:#3a4766}
+.guide kbd{font:700 12px 'KaTeX_Main',serif;background:#eef1f7;border:1px solid #d6dbe7;border-radius:6px;padding:0 6px;direction:ltr;display:inline-block}
+@media(min-width:1100px){.guide{display:block}.calc{max-width:720px}.shell{padding:22px 22px 0}.k{height:52px;font-size:23px}.k.t{font-size:17px}.k.pillg{font-size:16px}.num .k{height:62px;font-size:31px}.num .k.del{font-size:21px}.cell .s{font-size:13px;height:20px}.modes button{font-size:13.5px;padding:8px 0 7px}.modes button i{font-size:17px}.brand b{font-size:38px}.brand .lt{font-size:32px}.brand small{font-size:12.5px}.lcd{min-height:380px}.stat{font-size:15px}.stat .md,.stat .fs{font-size:13.5px}.dpad{min-height:112px}.foot{font-size:13px}}
+@media(min-width:700px){.lcd{min-height:330px}.res{font-size:32px}.fld{font-size:23px}.pv{font-size:21px}.box .row{font-size:21px}}
+@media(max-width:440px){.stat .fs span{display:none}}
+@media(max-width:380px){.shell{padding:14px 11px 0}.k{height:41px;font-size:18px}.num .k{height:48px;font-size:24px}.modes button{font-size:10.5px}.brand b{font-size:26px}.fn{column-gap:6px}.num{column-gap:7px}}
+.katex{font-size:1em}
+.res .katex{font-size:1.02em}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 4px 14px}
+.top .brand{margin:0;flex:1;justify-content:center}
+.lng{border:1.5px solid rgba(216,173,58,.6);background:rgba(0,0,0,.15);color:#f2cf6b;border-radius:999px;font:800 12px Tajawal;padding:5px 11px;cursor:pointer;min-width:52px}
+.lng:active{background:rgba(216,173,58,.25)}
+.stat .fs{border:0;background:transparent;color:#24365e;cursor:pointer;padding:0 2px;display:flex;align-items:center;gap:4px;font:800 11.5px Tajawal;opacity:.45}
+.stat .fs.has{opacity:1;color:#0f7f72}
+.stb{display:flex;align-items:center;gap:8px;margin:10px auto 2px;border:0;cursor:pointer;border-radius:999px;padding:8px 18px 8px 14px;
+  background:linear-gradient(180deg,#1f9c8c,#137366);color:#fff;font:800 14px Tajawal;box-shadow:0 3px 0 #0b4e45,0 6px 14px rgba(19,115,102,.35)}
+.stb em{font-style:normal;background:#fff;color:#137366;border-radius:999px;min-width:22px;padding:0 6px;font:800 12px Tajawal}
+.stb:active{transform:translateY(2px);box-shadow:0 1px 0 #0b4e45}
+.pane[data-p="comp"] .stb{margin-inline-start:auto;margin-inline-end:0}
+.row.sub{font-size:16px!important;color:#3b4f74}
+.note.bad{font-weight:800;color:#8a1f24}
+/* steps overlay */
+#ov{position:fixed;inset:0;z-index:50;background:rgba(10,16,32,.55);backdrop-filter:blur(4px);display:flex;align-items:stretch;justify-content:center;opacity:0;transition:opacity .18s}
+#ov.in{opacity:1}
+#ov .sh{width:100%;max-width:980px;margin:0 auto;background:linear-gradient(180deg,#eef4f0,#e2ece6);display:flex;flex-direction:column;box-shadow:0 0 60px rgba(0,0,0,.4)}
+#ov header{display:flex;align-items:center;gap:10px;padding:14px 18px;background:radial-gradient(120% 140% at 50% 0%,#33436a,#1a2540);color:#f2cf6b;border-bottom:3px solid #c99a26}
+#ov header h3{margin:0;flex:1;font:800 20px Tajawal;color:#fff;word-spacing:.1em}
+#ov header small{font:700 12px Tajawal;color:#c9d5ef}
+#ov header button{border:1.5px solid rgba(216,173,58,.7);background:transparent;color:#f2cf6b;border-radius:999px;padding:6px 14px;font:800 13px Tajawal;cursor:pointer}
+#ovB{flex:1;overflow:auto;padding:18px 18px 40px}
+#ovB ol{list-style:none;margin:0;padding:0;counter-reset:s}
+#ovB li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #d4ddd8;border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 6px rgba(20,40,60,.06);animation:up .35s both;animation-delay:var(--d)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#ovB li>b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f2cd58,#c39321);color:#1a2540;font:800 16px Tajawal}
+#ovB li>div{flex:1;min-width:0}
+#ovB p{margin:4px 0 6px;font:600 16.5px/1.85 Tajawal;color:#22304f}
+#ovB .mx{direction:ltr;overflow-x:auto;overflow-y:hidden;font-size:21px;padding:2px 0}
+#ovB .mx .katex-display{margin:.3em 0;text-align:left}
+#ovB .dec{font:600 15px/1.8 Tajawal;color:#3b4f74;margin:4px 0 0}
+#ovB .none{font:600 17px Tajawal;color:#3b4f74;text-align:center;margin-top:40px}
+body.ovon{overflow:hidden}
+@media(max-width:600px){#ovB{padding:12px 10px 40px}#ovB li{padding:12px 10px;gap:10px}#ovB .mx{font-size:15.5px}#ovB p{font-size:15px}#ov header{padding:12px}#ov header h3{font-size:16px}#ov header small{display:none}#ovB li>b{width:28px;height:28px;font-size:14px}}
+[hidden]{display:none!important}
+.demo{display:none;direction:rtl;text-align:center;margin:8px 0 2px;padding:7px 10px;border-radius:10px;background:rgba(36,54,94,.08);font:800 14px Tajawal;color:#2e4570}
+.demo.on{display:block}.demo.ok{background:rgba(31,156,140,.14);color:#0f6e62}
+body.emb{padding:4px 2px 10px;background:transparent}
+body.emb .guide{display:none!important}
+.tb{display:flex;flex-direction:column;gap:6px}.xb{min-width:52px}
+body.emb{display:flex;justify-content:center;align-items:flex-start}
+html:has(body.emb){background:transparent}
+body.emb .calc{max-width:560px}
+body.emb .top{margin-bottom:8px}
+body.emb .shell{padding-top:12px}
+body.emb .lcd{min-height:150px;max-height:34vh}
+body.emb .k{height:40px}
+body.emb .num .k{height:46px;font-size:24px}
+body.emb .num{padding-bottom:8px}
+body.emb .modes{margin:10px 0 4px}
+body.emb .brand b{font-size:25px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="calc" id="calc">
+ <div class="shell">
+  <div class="top">
+    <div class="brand"><div class="pill">
+      <span data-lang="ar"><b>حاسبة فهيم</b></span><span data-lang="en" hidden><span class="lt">FAHIM</span></span>
+      <small><span data-t="sub">الحاسبة العلمية</span><br><span class="mdl">FY-27 PRO</span></small></div></div>
+    <div class="tb"><button class="lng" id="lng" type="button">EN</button><button class="lng xb" id="xBtn" type="button" hidden>✕</button></div>
+  </div>
+  <div class="frame"><div class="lcd" id="lcd">
+    <div class="stat"><span class="md" id="mdName">حساب</span><button class="fs" id="fsBtn" type="button" title="Full screen"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-t="steps">خطوات الحل</span></button><span class="sh" id="shInd">S</span><span id="drg">D</span><span id="sdInd">Math</span></div>
+
+    <!-- COMP -->
+    <div class="pane on" data-p="comp">
+      <div class="fld" id="f_comp" data-tph="ph_comp"></div>
+      <div class="pv" id="pv_comp"></div>
+      <div class="res" id="r_comp"></div>
+      <div class="demo" id="demo"></div>
+    </div>
+    <!-- FACTOR -->
+    <div class="pane" data-p="fact">
+      <div class="lbl" data-t="factLbl">حلّل كثيرة الحدود :</div>
+      <div class="fld" id="f_fact" data-ph="مثال: x^3-6x^2+11x-6"></div>
+      <div class="pv" id="pv_fact"></div>
+      <div id="r_fact"></div>
+      <div class="chips" data-for="f_fact"><button class="chip">x^2-5x+6</button><button class="chip">2x^2-x-1</button><button class="chip">x^3-27</button><button class="chip">x^4-16</button><button class="chip">6x^3+x^2-2x</button></div>
+    </div>
+    <!-- EQUATIONS -->
+    <div class="pane" data-p="eqn">
+      <div class="lbl"><div class="seg" id="eqSeg"><button class="on" data-v="poly" data-t="sPoly"></button><button data-v="2" data-t="s2"></button><button data-v="3" data-t="s3"></button></div></div>
+      <div id="eqPoly">
+        <div class="lbl" data-t="eqLbl"></div>
+        <div class="fld" id="f_eqn" data-ph="مثال: x^2-4x+1"></div>
+        <div class="pv" id="pv_eqn"></div>
+        <div class="chips" data-for="f_eqn"><button class="chip">x^2-4x+1</button><button class="chip">x^2+2x+5</button><button class="chip">2x^3-3x^2-11x+6</button><button class="chip">x^4-5x^2+4</button></div>
+      </div>
+      <div id="eqSys" hidden><div class="sys" id="sysGrid"></div></div>
+      <div id="r_eqn"></div>
+    </div>
+    <!-- MATRIX -->
+    <div class="pane" data-p="mat">
+      <div class="mt">
+        <div class="m"><div class="h">A <select id="aR"></select>×<select id="aC"></select></div><div class="grid" id="gA"></div></div>
+        <div class="m"><div class="h">B <select id="bR"></select>×<select id="bC"></select></div><div class="grid" id="gB"></div></div>
+      </div>
+      <div class="ops" id="mOps">
+        <button data-o="add">A+B</button><button data-o="sub">A−B</button><button data-o="mul">A×B</button><button data-o="mulBA">B×A</button>
+        <button data-o="detA">det A</button><button data-o="invA">A⁻¹</button><button data-o="trA">Aᵀ</button><button data-o="sqA">A²</button>
+        <button data-o="detB">det B</button><button data-o="invB">B⁻¹</button><button data-o="trB">Bᵀ</button><button data-o="invAB">A⁻¹B</button>
+      </div>
+      <div id="r_mat"></div>
+    </div>
+    <!-- LIMIT -->
+    <div class="pane" data-p="lim">
+      <div class="lbl" data-t="fLbl"></div>
+      <div class="fld" id="f_lim" data-ph="مثال: (x^2-4)/(x-2)"></div>
+      <div class="lbl" style="margin-top:8px"><span data-t="when"></span>
+        <div class="fld sm" id="f_lima" style="flex:1;min-width:90px" data-tph="ph_lima"></div>
+        <div class="seg" id="limSeg"><button class="on" data-v="both" data-t="both"></button><button data-v="right" data-t="right"></button><button data-v="left" data-t="left"></button></div>
+      </div>
+      <div class="pv" id="pv_lim"></div>
+      <div id="r_lim"></div>
+      <div class="chips" data-for="f_lim"><button class="chip" data-a="5">(√(9-x)-2)/(x-5)</button><button class="chip" data-a="0">sin(x)/x</button><button class="chip" data-a="∞">(3x^2+1)/(x^2-5)</button><button class="chip" data-a="∞">√(x^2+x)-x</button><button class="chip" data-a="0">abs(x)/x</button></div>
+    </div>
+    <!-- CALCULUS -->
+    <div class="pane" data-p="cal">
+      <div class="lbl"><div class="seg" id="calSeg"><button class="on" data-v="int" data-t="cInt"></button><button data-v="der" data-t="cDer"></button></div></div>
+      <div class="lbl" data-t="fLbl"></div>
+      <div class="fld" id="f_cal" data-ph="مثال: x^2+1"></div>
+      <div class="lbl" style="margin-top:8px" id="calAB"><span data-t="from"></span> <div class="fld sm" id="f_cala" style="flex:1;min-width:70px" data-ph="a"></div> <span data-t="to"></span> <div class="fld sm" id="f_calb" style="flex:1;min-width:70px" data-ph="b"></div></div>
+      <div class="lbl" style="margin-top:8px" id="calX" hidden><span data-t="at"></span> <div class="fld sm" id="f_calx" style="flex:1;min-width:70px" data-ph="a"></div></div>
+      <div class="pv" id="pv_cal"></div>
+      <div id="r_cal"></div>
+      <div class="chips" data-for="f_cal"><button class="chip" data-a="0" data-b="3">x^2</button><button class="chip" data-a="0" data-b="π">sin(x)</button><button class="chip" data-a="1" data-b="e">1/x</button><button class="chip" data-a="0" data-b="1">x√(1-x^2)</button></div>
+    </div>
+  </div></div>
+
+  <div class="modes" id="modes">
+    <button class="on" data-m="comp"><i>1+2</i><span data-t="m_comp"></span></button>
+    <button data-m="fact"><i>( )( )</i><span data-t="m_fact"></span></button>
+    <button data-m="eqn"><i>x=?</i><span data-t="m_eqn"></span></button>
+    <button data-m="mat"><i>[ ]</i><span data-t="m_mat"></span></button>
+    <button data-m="lim"><i>lim</i><span data-t="m_lim"></span></button>
+    <button data-m="cal"><i>∫</i><span data-t="m_cal"></span></button>
+  </div>
+
+  <div class="keys" id="keys">
+    <div class="fn" id="fn"></div>
+    <div class="num" id="num"></div>
+  </div>
+  <div class="foot"><span data-t="by"></span> · fahim-math.com</div>
+ </div>
+</div>
+
+<div id="ov" hidden><div class="sh"><header><h3 id="ovT"></h3><small data-t="sub"></small><button id="ovL" type="button">EN / ع</button><button id="ovX" type="button" data-t="close"></button></header><div id="ovB"></div></div></div>
+<aside class="guide"><div data-lang="ar">
+  <h2>دليل حاسبة فهيم</h2>
+  <p>حاسبة علمية للطالب: تحسب بدقة كسرية، وتحلّل كثيرات الحدود، وتحل المعادلات والأنظمة، وتجري عمليات المصفوفات، وتحسب النهايات والتكاملات والمشتقات.</p>
+  <dl>
+    <dt>حساب</dt><dd>اكتب العملية ثم اضغط <kbd>=</kbd>. يظهر الناتج كسرًا أو جذرًا متى أمكن، و<kbd>S⇔D</kbd> يحوّله إلى عدد عشري. <kbd>DRG</kbd> يبدّل بين الدرجات والراديان.</dd>
+    <dt>تحليل</dt><dd>اكتب كثيرة الحدود بالمتغير <kbd>x</kbd> فتظهر عواملها على الأعداد النسبية، مع التحليل على الأعداد الحقيقية عند وجود جذور غير نسبية.</dd>
+    <dt>معادلات</dt><dd>جذور معادلة كثيرة حدود (حقيقية ومركبة، بصيغة دقيقة)، أو حل نظام معادلات خطية 2×2 و3×3.</dd>
+    <dt>مصفوفات</dt><dd>اختر رتبة A و B ثم املأ العناصر واضغط العملية: الجمع، الضرب، المحدّدة، المعكوس، المدوّرة.</dd>
+    <dt>نهايات</dt><dd>اكتب الدالة والعدد الذي يقترب منه <kbd>x</kbd> (أو <kbd>∞</kbd> عبر <kbd>SHIFT</kbd> ثم <kbd>,</kbd>)، واختر الجهتين أو جهة واحدة.</dd>
+    <dt>تكامل</dt><dd>تكامل محدد بين حدّين، أو قيمة المشتقة عند نقطة. الحساب بالراديان.</dd>
+    <dt>خطوات الحل</dt><dd>بعد كل ناتج اضغط زر <kbd>خطوات الحل</kbd> لعرضها بملء الشاشة خطوةً خطوة.</dd>
+    <dt>من لوحة المفاتيح</dt><dd>يمكن الكتابة مباشرة: الأرقام و<kbd>+ - * / ^ ( )</kbd> و<kbd>x</kbd>، و<kbd>Enter</kbd> للناتج و<kbd>Backspace</kbd> للحذف و<kbd>Esc</kbd> للمسح.</dd>
+  </dl>
+</div><div data-lang="en" hidden>
+  <h2>FAHIM calculator guide</h2>
+  <p>A student scientific calculator: exact fractions, polynomial factoring, equations and systems, matrix operations, limits, integrals and derivatives — each with full solution steps.</p>
+  <dl>
+    <dt>Compute</dt><dd>Type an expression and press <kbd>=</kbd>. Results stay exact (fractions, roots, π) when possible; <kbd>S⇔D</kbd> converts to a decimal and <kbd>DRG</kbd> switches degrees/radians.</dd>
+    <dt>Factor</dt><dd>Enter a polynomial in <kbd>x</kbd>: factors over the rationals, plus the factorization over the reals when irrational roots exist.</dd>
+    <dt>Equations</dt><dd>Exact real and complex roots of polynomial equations, or 2×2 and 3×3 linear systems by Cramer's rule.</dd>
+    <dt>Matrices</dt><dd>Choose the sizes of A and B, fill the entries and press an operation: sum, product, determinant, inverse, transpose.</dd>
+    <dt>Limits</dt><dd>Enter the function and the value x approaches (or <kbd>∞</kbd> with <kbd>SHIFT</kbd> then <kbd>,</kbd>), on both sides or one side.</dd>
+    <dt>Calculus</dt><dd>Definite integrals and derivatives at a point (radians).</dd>
+    <dt>Solution steps</dt><dd>After every result press <kbd>Solution steps</kbd> to open them full screen.</dd>
+  </dl>
+</div></aside>
+</div>
+<script>
+// ===== Math core: rationals, parser, evaluators, polynomials, recognition =====
+const Core = (() => {
+  // ---------- BigInt rationals ----------
+  const babs = a => a < 0n ? -a : a;
+  const bgcd = (a, b) => { a = babs(a); b = babs(b); while (b) { [a, b] = [b, a % b]; } return a; };
+  class Q {
+    constructor(n, d = 1n) {
+      if (d === 0n) throw new Error('DIV0');
+      if (d < 0n) { n = -n; d = -d; }
+      const g = bgcd(n, d) || 1n; this.n = n / g; this.d = d / g;
+    }
+    static of(x) { return x instanceof Q ? x : new Q(BigInt(x)); }
+    static parse(s) { // decimal string
+      s = String(s);
+      let m = s.match(/^(\d*)\.?(\d*)$/); if (!m) throw new Error('NUM');
+      const ip = m[1] || '0', fp = m[2] || '';
+      return new Q(BigInt(ip + fp), 10n ** BigInt(fp.length));
+    }
+    add(o) { return new Q(this.n * o.d + o.n * this.d, this.d * o.d); }
+    sub(o) { return new Q(this.n * o.d - o.n * this.d, this.d * o.d); }
+    mul(o) { return new Q(this.n * o.n, this.d * o.d); }
+    div(o) { if (o.n === 0n) throw new Error('DIV0'); return new Q(this.n * o.d, this.d * o.n); }
+    neg() { return new Q(-this.n, this.d); }
+    pow(k) { // k BigInt integer
+      if (k === 0n) return new Q(1n);
+      if (k < 0n) { if (this.n === 0n) throw new Error('DIV0'); return new Q(this.d ** -k, this.n ** -k); }
+      if (k > 4000n) throw new Error('BIG');
+      return new Q(this.n ** k, this.d ** k);
+    }
+    isZero() { return this.n === 0n; }
+    isInt() { return this.d === 1n; }
+    sign() { return this.n > 0n ? 1 : this.n < 0n ? -1 : 0; }
+    eq(o) { return this.n === o.n && this.d === o.d; }
+    toNumber() {
+      const n = this.n, d = this.d;
+      const r = Number(n) / Number(d);
+      if (isFinite(r) && Math.abs(Number(n)) < 1e300) return r;
+      // big: scale
+      const sh = BigInt(Math.max(0, n.toString().length - d.toString().length - 15));
+      return Number(n / (10n ** sh) ) / Number(d) * Math.pow(10, Number(sh));
+    }
+    tex() {
+      if (this.d === 1n) return this.n.toString();
+      const s = this.n < 0n ? '-' : '';
+      return `${s}\\frac{${babs(this.n)}}{${this.d}}`;
+    }
+  }
+  const Q0 = new Q(0n), Q1 = new Q(1n);
+
+  // ---------- tokenizer ----------
+  const NAMES = ['sin⁻¹', 'cos⁻¹', 'tan⁻¹', 'sin', 'cos', 'tan', 'ln', 'log', 'abs', 'Ans', 'asin', 'acos', 'atan', 'sqrt', 'cbrt', 'pi', 'exp'];
+  function tokenize(s) {
+    const T = []; let i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (c === ' ') { i++; continue; }
+      if (/[0-9.]/.test(c)) {
+        let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++;
+        const v = s.slice(i, j); if ((v.match(/\./g) || []).length > 1 || v === '.') throw new Error('SYN');
+        T.push({ k: 'num', v }); i = j; continue;
+      }
+      let nm = NAMES.find(n => s.startsWith(n, i));
+      if (nm) {
+        const map = { asin: 'sin⁻¹', acos: 'cos⁻¹', atan: 'tan⁻¹', sqrt: '√', cbrt: '∛', pi: 'π', exp: 'exp' };
+        const n2 = map[nm] || nm;
+        if (n2 === 'π') T.push({ k: 'pi' });
+        else if (n2 === 'Ans') T.push({ k: 'ans' });
+        else T.push({ k: 'fn', v: n2 });
+        i += nm.length; continue;
+      }
+      if (c === 'x' || c === 'X') { T.push({ k: 'x' }); i++; continue; }
+      if (c === 'π') { T.push({ k: 'pi' }); i++; continue; }
+      if (c === 'e') { T.push({ k: 'e' }); i++; continue; }
+      if (c === '∞') { T.push({ k: 'inf' }); i++; continue; }
+      if (c === '√' || c === '∛') { T.push({ k: 'fn', v: c }); i++; continue; }
+      if (c === '⁻' && s[i + 1] === '¹') { T.push({ k: 'post', v: 'inv' }); i += 2; continue; }
+      if (c === '²' || c === '³') { T.push({ k: 'post', v: c }); i++; continue; }
+      if (c === '!') { T.push({ k: 'post', v: '!' }); i++; continue; }
+      if ('+-−×*÷/^(),CP'.includes(c)) {
+        const m = { '−': '-', '*': '×' };
+        T.push({ k: 'op', v: m[c] || c }); i++; continue;
+      }
+      throw new Error('SYN');
+    }
+    return T;
+  }
+
+  // ---------- parser ----------
+  function parse(s) {
+    const T = tokenize(s); let p = 0;
+    const peek = () => T[p], next = () => T[p++];
+    const isOp = (v) => peek() && peek().k === 'op' && peek().v === v;
+    const startsPrimary = t => t && (t.k === 'num' || t.k === 'x' || t.k === 'pi' || t.k === 'e' || t.k === 'ans' || t.k === 'fn' || t.k === 'inf' || (t.k === 'op' && t.v === '('));
+    function expr() {
+      let l = term();
+      while (peek() && peek().k === 'op' && (peek().v === '+' || peek().v === '-')) {
+        const op = next().v; const r = term(); l = { t: 'bin', op, l, r };
+      }
+      return l;
+    }
+    function term() {
+      let l = unary();
+      for (;;) {
+        const t = peek();
+        if (t && t.k === 'op' && '×÷/CP'.includes(t.v)) { next(); const r = unary(); l = { t: 'bin', op: t.v, l, r }; }
+        else if (startsPrimary(t)) { const r = power(); l = { t: 'bin', op: 'imp', l, r }; }
+        else break;
+      }
+      return l;
+    }
+    function unary() {
+      if (isOp('-')) { next(); return { t: 'neg', a: unary() }; }
+      if (isOp('+')) { next(); return unary(); }
+      return power();
+    }
+    function power() {
+      const b = postfix();
+      if (isOp('^')) { next(); const e = unary(); return { t: 'pow', b, e }; }
+      return b;
+    }
+    function postfix() {
+      let a = primary();
+      while (peek() && peek().k === 'post') {
+        const v = next().v;
+        if (v === '!') a = { t: 'fact', a };
+        else if (v === 'inv') a = { t: 'pow', b: a, e: { t: 'num', v: '-1' }, inv: 1 };
+        else a = { t: 'pow', b: a, e: { t: 'num', v: v === '²' ? '2' : '3' }, sq: 1 };
+      }
+      return a;
+    }
+    function primary() {
+      const t = next();
+      if (!t) throw new Error('SYN');
+      if (t.k === 'num') return { t: 'num', v: t.v };
+      if (t.k === 'x') return { t: 'x' };
+      if (t.k === 'pi') return { t: 'pi' };
+      if (t.k === 'e') return { t: 'e' };
+      if (t.k === 'ans') return { t: 'ans' };
+      if (t.k === 'inf') return { t: 'inf' };
+      if (t.k === 'op' && t.v === '(') {
+        const a = expr();
+        if (peek() && peek().k === 'op' && peek().v === ')') next(); else if (peek()) throw new Error('SYN');
+        return { t: 'par', a };
+      }
+      if (t.k === 'fn') {
+        if (isOp('(')) {
+          next(); const args = [expr()];
+          while (isOp(',')) { next(); args.push(expr()); }
+          if (isOp(')')) next(); else if (peek()) throw new Error('SYN');
+          return { t: 'fn', n: t.v, args };
+        }
+        // no paren: √2, sin30 → bind to a power-level operand
+        const a = power();
+        return { t: 'fn', n: t.v, args: [a] };
+      }
+      throw new Error('SYN');
+    }
+    if (!T.length) throw new Error('EMPTY');
+    const r = expr();
+    if (p < T.length) throw new Error('SYN');
+    return r;
+  }
+
+  const hasX = n => !n ? false : n.t === 'x' ? true : ['a', 'l', 'r', 'b', 'e'].some(k => n[k] && typeof n[k] === 'object' && hasX(n[k])) || (n.args || []).some(hasX);
+  const hasNonRat = n => !n ? false : (n.t === 'pi' || n.t === 'e' || n.t === 'fn') ? true :
+    ['a', 'l', 'r', 'b', 'e'].some(k => n[k] && typeof n[k] === 'object' && hasNonRat(n[k])) || (n.args || []).some(hasNonRat) || (n.t === 'pow' && !isIntConst(n.e));
+  function isIntConst(n) { try { const q = evalQ(n, {}); return q.isInt(); } catch (e) { return false; } }
+
+  // ---------- exact evaluation ----------
+  function bfact(n) { let r = 1n; for (let i = 2n; i <= n; i++) r *= i; return r; }
+  function evalQ(n, env) {
+    switch (n.t) {
+      case 'q': return n.q;
+      case 'num': return Q.parse(n.v.replace(/^-/, '')).mul(n.v.startsWith('-') ? new Q(-1n) : Q1);
+      case 'par': return evalQ(n.a, env);
+      case 'neg': return evalQ(n.a, env).neg();
+      case 'ans': if (env.ansQ) return env.ansQ; throw new Error('NR');
+      case 'x': if (env.xQ) return env.xQ; throw new Error('NR');
+      case 'bin': {
+        const a = evalQ(n.l, env), b = evalQ(n.r, env);
+        switch (n.op) {
+          case '+': return a.add(b); case '-': return a.sub(b);
+          case '×': case 'imp': return a.mul(b);
+          case '÷': case '/': return a.div(b);
+          case 'C': case 'P': {
+            if (!a.isInt() || !b.isInt() || a.n < 0n || b.n < 0n || b.n > a.n) throw new Error('MATH');
+            if (a.n > 2000n) throw new Error('BIG');
+            let r = 1n; for (let i = 0n; i < b.n; i++) r *= (a.n - i);
+            return n.op === 'P' ? new Q(r) : new Q(r / bfact(b.n));
+          }
+        }
+        break;
+      }
+      case 'pow': {
+        const b = evalQ(n.b, env), e = evalQ(n.e, env);
+        if (!e.isInt()) {
+          // perfect roots: b^(p/q) rational?
+          const q = e.d, pnum = e.n;
+          if (q <= 12n && b.sign() >= 0) {
+            const rn = iroot(b.n, q), rd = iroot(b.d, q);
+            if (rn !== null && rd !== null) return new Q(rn, rd).pow(pnum);
+          }
+          throw new Error('NR');
+        }
+        return b.pow(e.n);
+      }
+      case 'fact': {
+        const a = evalQ(n.a, env);
+        if (!a.isInt() || a.n < 0n) throw new Error('MATH');
+        if (a.n > 1000n) throw new Error('BIG');
+        return new Q(bfact(a.n));
+      }
+      case 'fn': {
+        if (n.n === '√' || n.n === '∛') {
+          const a = evalQ(n.args[0], env); const k = n.n === '√' ? 2n : 3n;
+          if (k === 2n && a.sign() < 0) throw new Error('MATH');
+          const s = a.sign() < 0 ? -1n : 1n;
+          const rn = iroot(babs(a.n), k), rd = iroot(a.d, k);
+          if (rn !== null && rd !== null) return new Q(s * rn, rd);
+          throw new Error('NR');
+        }
+        if (n.n === 'abs') { const a = evalQ(n.args[0], env); return a.sign() < 0 ? a.neg() : a; }
+        throw new Error('NR');
+      }
+    }
+    throw new Error('NR');
+  }
+  function iroot(a, k) { // exact integer k-th root of a >= 0 or null
+    if (a < 0n) return null; if (a < 2n) return a;
+    let x = BigInt(Math.round(Math.pow(Number(a), 1 / Number(k))));
+    for (let d = -2n; d <= 2n; d++) { const y = x + d; if (y >= 0n && y ** k === a) return y; }
+    return null;
+  }
+
+  // ---------- float evaluation ----------
+  function factF(x) {
+    if (x < 0 || Math.abs(x - Math.round(x)) > 1e-12) return gammaF(x + 1);
+    x = Math.round(x); if (x > 170) return Infinity; let r = 1; for (let i = 2; i <= x; i++) r *= i; return r;
+  }
+  function gammaF(z) { // Lanczos
+    if (z < 0.5) return Math.PI / (Math.sin(Math.PI * z) * gammaF(1 - z));
+    z -= 1; const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    let x = c[0]; for (let i = 1; i < g + 2; i++) x += c[i] / (z + i);
+    const t = z + g + 0.5; return Math.sqrt(2 * Math.PI) * Math.pow(t, z + 0.5) * Math.exp(-t) * x;
+  }
+  function evalF(n, env) {
+    const D = env.deg ? Math.PI / 180 : 1;
+    switch (n.t) {
+      case 'num': return parseFloat(n.v);
+      case 'q': return n.q.toNumber();
+      case 'fv': return n.v;
+      case 'par': return evalF(n.a, env);
+      case 'neg': return -evalF(n.a, env);
+      case 'x': if (env.x === undefined) throw new Error('VAR'); return env.x;
+      case 'pi': return Math.PI;
+      case 'e': return Math.E;
+      case 'inf': return Infinity;
+      case 'ans': return env.ans ?? 0;
+      case 'bin': {
+        const a = evalF(n.l, env), b = evalF(n.r, env);
+        switch (n.op) {
+          case '+': return a + b; case '-': return a - b;
+          case '×': case 'imp': return a * b;
+          case '÷': case '/': return a / b;
+          case 'C': return Math.round(factF(a) / (factF(b) * factF(a - b)));
+          case 'P': return Math.round(factF(a) / factF(a - b));
+        }
+        break;
+      }
+      case 'pow': {
+        const b = evalF(n.b, env), e = evalF(n.e, env);
+        if (b < 0 && Math.abs(e - Math.round(e)) > 1e-12) {
+          // odd root of negative: e = p/q with q odd
+          const f = fracApprox(e, 50); if (f && f[1] % 2 === 1) return (f[0] % 2 === 0 ? 1 : -1) * Math.pow(-b, e);
+          return NaN;
+        }
+        return Math.pow(b, e);
+      }
+      case 'fact': return factF(evalF(n.a, env));
+      case 'fn': {
+        const A = n.args.map(a => evalF(a, env)); const a = A[0];
+        const snap = v => Math.abs(v) < 1e-14 ? 0 : v;
+        switch (n.n) {
+          case 'sin': return env.deg && isMul(a, 180) ? 0 : snap(Math.sin(a * D));
+          case 'cos': return env.deg && isMul(a - 90, 180) ? 0 : snap(Math.cos(a * D));
+          case 'tan': { if (env.deg && isMul(a - 90, 180)) return NaN; if (env.deg && isMul(a, 180)) return 0; return snap(Math.tan(a * D)); }
+          case 'sin⁻¹': return Math.asin(a) / D;
+          case 'cos⁻¹': return Math.acos(a) / D;
+          case 'tan⁻¹': return Math.atan(a) / D;
+          case 'ln': return Math.log(a);
+          case 'log': return A.length > 1 ? Math.log(A[1]) / Math.log(A[0]) : Math.log10(a);
+          case 'exp': return Math.exp(a);
+          case '√': return Math.sqrt(a);
+          case '∛': return Math.cbrt(a);
+          case 'abs': return Math.abs(a);
+        }
+      }
+    }
+    throw new Error('SYN');
+  }
+  const isMul = (a, m) => Math.abs(a / m - Math.round(a / m)) < 1e-12;
+
+  // ---------- polynomials over Q (arrays of Q, index = power) ----------
+  const ptrim = p => { p = p.slice(); while (p.length > 1 && p[p.length - 1].isZero()) p.pop(); return p; };
+  const padd = (a, b) => ptrim(Array.from({ length: Math.max(a.length, b.length) }, (_, i) => (a[i] || Q0).add(b[i] || Q0)));
+  const pneg = a => a.map(c => c.neg());
+  const pmul = (a, b) => { const r = Array(a.length + b.length - 1).fill(Q0); a.forEach((x, i) => b.forEach((y, j) => { r[i + j] = r[i + j].add(x.mul(y)); })); return ptrim(r); };
+  function evalP(n) {
+    switch (n.t) {
+      case 'num': return [Q.parse(n.v)];
+      case 'x': return [Q0, Q1];
+      case 'par': return evalP(n.a);
+      case 'neg': return pneg(evalP(n.a));
+      case 'bin': {
+        const a = evalP(n.l), b = evalP(n.r);
+        if (n.op === '+') return padd(a, b);
+        if (n.op === '-') return padd(a, pneg(b));
+        if (n.op === '×' || n.op === 'imp') return pmul(a, b);
+        if (n.op === '÷' || n.op === '/') { if (b.length !== 1) throw new Error('NOTPOLY'); const inv = Q1.div(b[0]); return ptrim(a.map(c => c.mul(inv))); }
+        throw new Error('NOTPOLY');
+      }
+      case 'pow': {
+        const b = evalP(n.b); let e;
+        try { e = evalQ(n.e, {}); } catch (_) { throw new Error('NOTPOLY'); }
+        if (!e.isInt() || e.n < 0n || e.n > 60n) throw new Error('NOTPOLY');
+        let r = [Q1]; for (let i = 0n; i < e.n; i++) r = pmul(r, b); return r;
+      }
+      default: {
+        // constant subexpression that is rational
+        try { return [evalQ(n, {})]; } catch (_) { throw new Error('NOTPOLY'); }
+      }
+    }
+  }
+
+  // integer helpers
+  const blcm = (a, b) => a / bgcd(a, b) * b;
+  function divisors(n) {
+    n = babs(n); const r = [];
+    if (n === 0n) return r;
+    if (n > 10n ** 14n) return [1n, n];
+    for (let i = 1n; i * i <= n; i++) if (n % i === 0n) { r.push(i); if (i * i !== n) r.push(n / i); }
+    return r.sort((a, b) => (a < b ? -1 : 1));
+  }
+  // integer poly ops (BigInt arrays)
+  function idivLin(f, q, p) { // divide f by (q x - p) exactly, returns quotient or null
+    // synthetic with rational root p/q, f integer coeffs, high to low
+    const n = f.length - 1; const res = []; let carry = 0n;
+    // use rational: b_{k} = f_k + r*b_{k+1}; work with numerators scaled
+    let acc = new Q(0n);
+    const r = new Q(p, q); const out = [];
+    for (let i = n; i >= 0; i--) { acc = acc.mul(r).add(new Q(f[i])); out.push(acc); }
+    const rem = out.pop(); if (!rem.isZero()) return null;
+    // quotient (monic-ish) coefficients high→low: out; dividing by (x - r); then by q to get (qx - p)
+    const qq = out.reverse().map(c => c.div(new Q(q)));
+    if (!qq.every(c => c.isInt())) return null;
+    return qq.map(c => c.n);
+  }
+  function ievalAt(f, p, q) { // q^n f(p/q)
+    const n = f.length - 1; let s = 0n;
+    for (let i = 0; i <= n; i++) s += f[i] * p ** BigInt(i) * q ** BigInt(n - i);
+    return s;
+  }
+  function idivPoly(f, g) { // exact division of integer polys (low→high), return quotient or null
+    let r = f.slice(); const dg = g.length - 1, lg = g[dg]; const qd = r.length - 1 - dg;
+    if (qd < 0) return null; const qt = Array(qd + 1).fill(0n);
+    for (let k = qd; k >= 0; k--) {
+      const c = r[k + dg]; if (c % lg !== 0n) return null; const t = c / lg; qt[k] = t;
+      for (let j = 0; j <= dg; j++) r[k + j] -= t * g[j];
+    }
+    if (r.some(c => c !== 0n)) return null; return qt;
+  }
+
+  // complex numeric roots (Durand–Kerner) of float poly low→high
+  function croots(c) {
+    let a = c.slice(); while (a.length > 1 && a[a.length - 1] === 0) a.pop();
+    const n = a.length - 1; if (n < 1) return [];
+    const lead = a[n]; a = a.map(v => v / lead);
+    const R = 1 + Math.max(...a.slice(0, n).map(Math.abs));
+    let z = Array.from({ length: n }, (_, k) => { const t = 2 * Math.PI * k / n + 0.4; return [R * 0.9 * Math.cos(t), R * 0.9 * Math.sin(t)]; });
+    const ev = (x) => { let re = 0, im = 0; for (let i = n; i >= 0; i--) { const nr = re * x[0] - im * x[1] + a[i]; im = re * x[1] + im * x[0]; re = nr; } return [re, im]; };
+    for (let it = 0; it < 2000; it++) {
+      let mx = 0;
+      z = z.map((zi, i) => {
+        let num = ev(zi), den = [1, 0];
+        z.forEach((zj, j) => { if (i !== j) { const d = [zi[0] - zj[0], zi[1] - zj[1]]; den = [den[0] * d[0] - den[1] * d[1], den[0] * d[1] + den[1] * d[0]]; } });
+        const dd = den[0] * den[0] + den[1] * den[1] || 1e-300;
+        const q = [(num[0] * den[0] + num[1] * den[1]) / dd, (num[1] * den[0] - num[0] * den[1]) / dd];
+        mx = Math.max(mx, Math.hypot(q[0], q[1]));
+        return [zi[0] - q[0], zi[1] - q[1]];
+      });
+      if (mx < 1e-15) break;
+    }
+    return z;
+  }
+
+  // ---------- factorization over Q ----------
+  function factorQ(P) {
+    P = ptrim(P); const deg = P.length - 1;
+    if (deg < 1) return { deg, content: P[0], xm: 0, lin: [], other: [] };
+    // integer primitive
+    let L = 1n; P.forEach(c => { L = blcm(L, c.d); });
+    let f = P.map(c => c.n * (L / c.d));
+    let g = 0n; f.forEach(c => { g = bgcd(g, c); });
+    if (f[f.length - 1] < 0n) g = -g;
+    f = f.map(c => c / g);
+    const content = new Q(g, L);
+    let xm = 0; while (f.length > 1 && f[0] === 0n) { f.shift(); xm++; }
+    const lin = []; // {p,q,mult}
+    let changed = true;
+    while (f.length > 2 && changed) {
+      changed = false;
+      const a0 = f[0], an = f[f.length - 1];
+      const P_ = divisors(a0), Qd = divisors(an);
+      const cands = [];
+      for (const q of Qd) for (const p of P_) { if (bgcd(p, q) === 1n) { cands.push([p, q], [-p, q]); } }
+      cands.sort((u, v) => Math.abs(Number(u[0]) / Number(u[1])) - Math.abs(Number(v[0]) / Number(v[1])));
+      for (const [p, q] of cands) {
+        if (ievalAt(f, p, q) === 0n) {
+          // divide (high→low representation for idivLin)
+          let m = 0;
+          for (;;) {
+            const qt = idivLin(f, q, p); if (!qt) break;
+            f = qt; m++;
+            if (f.length < 2) break;
+            if (ievalAt(f, p, q) !== 0n) break;
+          }
+          lin.push({ p, q, m }); changed = true; break;
+        }
+      }
+    }
+    if (f.length === 2) { // remaining linear
+      const q = f[1], p = -f[0]; // q x + f0 = q x - p
+      const s = q < 0n ? -1n : 1n; const ex = lin.find(l => l.p === p * s && l.q === q * s);
+      if (ex) ex.m++; else lin.push({ p: p * s, q: q * s, m: 1 });
+      if (s < 0n) { /* sign absorbed */ }
+      f = [s];
+    }
+    // f now integer poly with no rational roots (deg 0 or >=2); content sign fix if f is constant -1
+    let other = [];
+    if (f.length === 1) { if (f[0] !== 1n) { content.n *= f[0]; } }
+    else other = splitQuad(f);
+    lin.sort((u, v) => Number(u.p) / Number(u.q) - Number(v.p) / Number(v.q));
+    return { deg, content: new Q(content.n, content.d), xm, lin, other };
+  }
+  function splitQuad(f) { // try to split integer poly (deg>=4) into quadratic factors over Z; returns list of {f, m}
+    const out = [];
+    const push = (g) => { const k = out.find(o => o.f.length === g.length && o.f.every((c, i) => c === g[i])); if (k) k.m++; else out.push({ f: g, m: 1 }); };
+    const rec = (h) => {
+      if (h.length - 1 < 4) { push(h); return; }
+      const r = croots(h.map(Number)); const lead = h[h.length - 1];
+      const LD = divisors(lead);
+      for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) {
+        const s = [r[i][0] + r[j][0], r[i][1] + r[j][1]];
+        const pr = [r[i][0] * r[j][0] - r[i][1] * r[j][1], r[i][0] * r[j][1] + r[i][1] * r[j][0]];
+        if (Math.abs(s[1]) > 1e-6 || Math.abs(pr[1]) > 1e-6) continue;
+        for (const a of LD) {
+          const A = Number(a), B = -s[0] * A, C = pr[0] * A;
+          if (Math.abs(B - Math.round(B)) < 1e-6 && Math.abs(C - Math.round(C)) < 1e-6) {
+            const g = [BigInt(Math.round(C)), BigInt(Math.round(B)), a];
+            const qt = idivPoly(h, g);
+            if (qt) { push(g); rec(qt); return; }
+          }
+        }
+      }
+      push(h);
+    };
+    rec(f);
+    return out;
+  }
+
+  // ---------- formatting & recognition ----------
+  function fracApprox(x, maxDen) {
+    if (!isFinite(x)) return null;
+    let s = Math.sign(x) || 1; x = Math.abs(x);
+    let h1 = 1, h0 = 0, k1 = 0, k0 = 1, b = x;
+    for (let i = 0; i < 40; i++) {
+      const a = Math.floor(b);
+      const h2 = a * h1 + h0, k2 = a * k1 + k0;
+      if (k2 > maxDen) break;
+      h0 = h1; h1 = h2; k0 = k1; k1 = k2;
+      if (Math.abs(x - h1 / k1) < 1e-15 * Math.max(1, x)) break;
+      b = 1 / (b - a); if (!isFinite(b)) break;
+    }
+    if (k1 === 0) return null;
+    return [s * h1, k1];
+  }
+  const close = (a, b, tol) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(a));
+  const SQF = []; for (let n = 2; n <= 200; n++) { let ok = true; for (let k = 2; k * k <= n; k++) if (n % (k * k) === 0) ok = false; if (ok) SQF.push(n); }
+  function rtex(p, q, extra = '') { // p/q * extra
+    const s = p < 0 ? '-' : ''; p = Math.abs(p);
+    if (extra) {
+      if (q === 1) return s + (p === 1 ? '' : p) + extra;
+      return `${s}\\frac{${p === 1 ? '' : p}${extra}}{${q}}`;
+    }
+    return q === 1 ? s + p : `${s}\\frac{${p}}{${q}}`;
+  }
+  function recognize(v, tol = 1e-11, opts = {}) {
+    if (!isFinite(v)) return null;
+    if (Math.abs(v) < 1e-13) return '0';
+    let f = fracApprox(v, opts.maxDen || 10000);
+    if (f && close(v, f[0] / f[1], tol) && Math.abs(f[0]) < 1e12) return f[1] === 1 ? (opts.int ? String(f[0]) : null) : rtex(f[0], f[1]);
+    for (const n of SQF) {
+      const w = v / Math.sqrt(n); f = fracApprox(w, 100);
+      if (f && Math.abs(f[0]) <= 2000 && close(w, f[0] / f[1], tol)) return rtex(f[0], f[1], `\\sqrt{${n}}`);
+    }
+    f = fracApprox(v / Math.PI, 100);
+    if (f && Math.abs(f[0]) <= 1000 && close(v / Math.PI, f[0] / f[1], tol)) return rtex(f[0], f[1], '\\pi');
+    for (const n of SQF.slice(0, 30)) for (let c = 1; c <= 30; c++) for (let b = -20; b <= 20; b++) {
+      if (!b) continue; const a = c * v - b * Math.sqrt(n);
+      if (Math.abs(a - Math.round(a)) < tol * Math.max(1, Math.abs(c * v)) * 10 && Math.abs(Math.round(a)) <= 200 && Math.round(a) !== 0) {
+        const A = Math.round(a); let g = gcdN(gcdN(Math.abs(A), Math.abs(b)), c); const A2 = A / g, B2 = b / g, C2 = c / g;
+        const bs = `${Math.abs(B2) === 1 ? '' : Math.abs(B2)}\\sqrt{${n}}`;
+        const num = `${A2}${B2 < 0 ? '-' : '+'}${bs}`;
+        return C2 === 1 ? num : `\\frac{${num}}{${C2}}`;
+      }
+    }
+    for (let c = 1; c <= 12; c++) for (let b = -12; b <= 12; b++) {
+      if (!b) continue; const a = c * v - b * Math.E;
+      if (Math.abs(a - Math.round(a)) < tol * Math.max(1, Math.abs(c * v)) * 10 && Math.abs(Math.round(a)) <= 50) {
+        const A = Math.round(a); const g = gcdN(gcdN(Math.abs(A), Math.abs(b)), c); const A2 = A / g, B2 = b / g, C2 = c / g;
+        const bs = `${Math.abs(B2) === 1 ? (B2 < 0 ? '-' : '') : B2}e`;
+        const num = A2 === 0 ? bs : `${bs}${A2 < 0 ? '-' : '+'}${Math.abs(A2)}`;
+        return C2 === 1 ? num : `\\frac{${num}}{${C2}}`;
+      }
+    }
+    for (let n = 2; n <= 20; n++) {
+      if ([4, 8, 9, 16].includes(n)) continue;
+      const w = v / Math.log(n); f = fracApprox(w, 30);
+      if (f && Math.abs(f[0]) <= 100 && close(w, f[0] / f[1], tol)) return rtex(f[0], f[1], `\\ln ${n}`);
+    }
+    return null;
+  }
+  const gcdN = (a, b) => { while (b) [a, b] = [b, a % b]; return a || 1; };
+  function fmtNum(x) { // decimal display LaTeX
+    if (Number.isNaN(x)) return null;
+    if (x === Infinity) return '\\infty'; if (x === -Infinity) return '-\\infty';
+    if (Math.abs(x) < 1e-13) return '0';
+    const ax = Math.abs(x);
+    if (ax >= 1e10 || ax < 1e-6) {
+      const e = Math.floor(Math.log10(ax)); let m = x / Math.pow(10, e);
+      m = Number(m.toPrecision(10)); if (Math.abs(m) >= 10) { m /= 10; }
+      return `${m}\\times10^{${e}}`;
+    }
+    return String(Number(x.toPrecision(10)));
+  }
+  function qDec(q) { return fmtNum(q.toNumber()); }
+
+  // ---------- AST → LaTeX ----------
+  function tex(n) {
+    const T = tex;
+    switch (n.t) {
+      case 'num': return n.v;
+      case 'q': { const s = n.q.tex(); return n.q.sign() < 0 ? `\\left(${s}\\right)` : s; }
+      case 'fv': return n.tx;
+      case 'x': return 'x';
+      case 'pi': return '\\pi';
+      case 'e': return 'e';
+      case 'inf': return '\\infty';
+      case 'ans': return '\\mathrm{Ans}';
+      case 'par': return `\\left(${T(n.a)}\\right)`;
+      case 'neg': return '-' + (n.a.t === 'bin' && (n.a.op === '+' || n.a.op === '-') ? `\\left(${T(n.a)}\\right)` : T(n.a));
+      case 'bin': {
+        const strip = a => a.t === 'par' ? a.a : a;
+        if (n.op === '/') return `\\frac{${T(strip(n.l))}}{${T(strip(n.r))}}`;
+        if (n.op === 'C' || n.op === 'P') return `{}_{${T(n.l)}}${n.op}_{${T(n.r)}}`;
+        const o = { '+': '+', '-': '-', '×': '\\times ', '÷': '\\div ', 'imp': '' }[n.op];
+        let r = T(n.r);
+        if (n.op === 'imp' && /^[0-9.]/.test(r) ) r = '\\cdot ' + r;
+        return T(n.l) + o + r;
+      }
+      case 'pow': {
+        let b = T(n.b);
+        if (['bin', 'neg', 'fn', 'pow', 'fact'].includes(n.b.t) || (n.b.t === 'num' && n.b.v.startsWith('-'))) b = `\\left(${b}\\right)`;
+        if (n.b.t === 'fn' && ['sin', 'cos', 'tan'].includes(n.b.n) && n.sq) return T(n.b).replace(/^\\(sin|cos|tan)/, `\\$1^{${T(n.e)}}`);
+        return `{${b}}^{${T(n.e)}}`;
+      }
+      case 'fact': return (['bin', 'neg', 'pow'].includes(n.a.t) ? `\\left(${T(n.a)}\\right)` : T(n.a)) + '!';
+      case 'fn': {
+        const a = n.args.map(a => a.t === 'par' ? a.a : a).map(T);
+        switch (n.n) {
+          case '√': return `\\sqrt{${a[0]}}`;
+          case '∛': return `\\sqrt[3]{${a[0]}}`;
+          case 'abs': return `\\left|${a[0]}\\right|`;
+          case 'log': return n.args.length > 1 ? `\\log_{${a[0]}}\\left(${a[1]}\\right)` : `\\log\\left(${a[0]}\\right)`;
+          case 'exp': return `e^{${a[0]}}`;
+          default: {
+            const nm = { 'sin⁻¹': '\\sin^{-1}', 'cos⁻¹': '\\cos^{-1}', 'tan⁻¹': '\\tan^{-1}', sin: '\\sin', cos: '\\cos', tan: '\\tan', ln: '\\ln' }[n.n] || n.n;
+            return `${nm}\\left(${a.join(',')}\\right)`;
+          }
+        }
+      }
+    }
+    return '';
+  }
+
+  // ---------- polynomial / factor LaTeX ----------
+  function ipolyTex(f, v = 'x') { // integer poly low→high
+    let s = '';
+    for (let i = f.length - 1; i >= 0; i--) {
+      const c = f[i]; if (c === 0n) continue;
+      const a = babs(c); const sg = c < 0n ? '-' : (s ? '+' : '');
+      const mon = i === 0 ? '' : i === 1 ? v : `${v}^{${i}}`;
+      s += sg + (a === 1n && i > 0 ? '' : a.toString()) + mon;
+    }
+    return s || '0';
+  }
+  function qpolyTex(P) {
+    let s = '';
+    for (let i = P.length - 1; i >= 0; i--) {
+      const c = P[i]; if (c.isZero()) continue;
+      const neg = c.sign() < 0; const a = neg ? c.neg() : c;
+      const mon = i === 0 ? '' : i === 1 ? 'x' : `x^{${i}}`;
+      let coef = (a.eq(Q1) && i > 0) ? '' : a.tex();
+      s += (neg ? '-' : (s ? '+' : '')) + coef + mon;
+    }
+    return s || '0';
+  }
+  function linTex(l) { // q x - p
+    const q = l.q, p = l.p;
+    const xs = q === 1n ? 'x' : `${q}x`;
+    if (p === 0n) return xs;
+    return `${xs}${p > 0n ? '-' : '+'}${babs(p)}`;
+  }
+  function factorTex(F) {
+    const parts = [];
+    const c = F.content;
+    let pre = '';
+    if (c.eq(new Q(-1n))) pre = '-'; else if (!c.eq(Q1)) pre = c.tex();
+    if (F.xm) parts.push(F.xm === 1 ? 'x' : `x^{${F.xm}}`);
+    F.lin.forEach(l => { const t = linTex(l); parts.push(`\\left(${t}\\right)` + (l.m > 1 ? `^{${l.m}}` : '')); });
+    F.other.forEach(o => { const t = ipolyTex(o.f); parts.push((parts.length || pre || F.lin.length ? `\\left(${t}\\right)` : `\\left(${t}\\right)`) + (o.m > 1 ? `^{${o.m}}` : '')); });
+    if (parts.length === 1 && !pre && F.other.length === 1 && F.lin.length === 0 && !F.xm) return ipolyTex(F.other[0].f);
+    // single bare x^m or single factor without content: drop parens of lone linear? keep
+    return pre + parts.join('');
+  }
+  // exact quadratic roots of integer a x^2 + b x + c
+  function quadRoots(a, b, c) { // BigInt
+    const D = b * b - 4n * a * c;
+    const aD = babs(D);
+    // extract square
+    let s = 1n, t = aD;
+    for (let k = 2n; k * k <= t; k++) while (t % (k * k) === 0n) { t /= k * k; s *= k; }
+    if (aD === 0n) return [{ tex: new Q(-b, 2n * a).tex(), re: Number(-b) / Number(2n * a), im: 0, m: 2 }];
+    if (t === 1n && D > 0n) {
+      return [new Q(-b - s, 2n * a), new Q(-b + s, 2n * a)].sort((u, v) => u.toNumber() - v.toNumber()).map(q => ({ tex: q.tex(), re: q.toNumber(), im: 0, m: 1 }));
+    }
+    const den = 2n * a; let g = bgcd(bgcd(b, s), den); if (den < 0n) g = -g;
+    const B = -b / g, S = s / g, Dn = den / g;
+    const rad = D > 0n ? (t === 1n ? '' : `\\sqrt{${t}}`) : (t === 1n ? 'i' : `\\sqrt{${t}}\\,i`);
+    const Ss = (S === 1n ? '' : S.toString()) + rad;
+    const mk = (sg) => {
+      const num = (B === 0n ? (sg < 0 ? '-' : '') : `${B}${sg < 0 ? '-' : '+'}`) + Ss;
+      return Dn === 1n ? num : `\\frac{${num}}{${Dn}}`;
+    };
+    const sq = Math.sqrt(Number(t)) * Number(S) / Number(Dn), re = Number(B) / Number(Dn);
+    if (D > 0n) return [{ tex: mk(-1), re: re - sq, im: 0, m: 1 }, { tex: mk(1), re: re + sq, im: 0, m: 1 }];
+    return [{ tex: mk(1), re, im: sq, m: 1 }, { tex: mk(-1), re, im: -sq, m: 1 }];
+  }
+
+  return { Q, Q0, Q1, parse, tokenize, evalQ, evalF, evalP, hasX, hasNonRat, factorQ, factorTex, quadRoots, ipolyTex, qpolyTex, linTex, croots, recognize, fmtNum, qDec, tex, fracApprox, ptrim };
+})();
+
+
+// ===== numeric analysis: limits, integrals, derivatives, linear algebra =====
+const Num = (() => {
+  function neville(xs, ys, x0 = 0) {
+    const n = xs.length, p = ys.slice();
+    for (let k = 1; k < n; k++) for (let i = 0; i < n - k; i++) p[i] = ((x0 - xs[i + k]) * p[i] + (xs[i] - x0) * p[i + 1]) / (xs[i] - xs[i + k]);
+    return p[0];
+  }
+  function extrap(hs, vs, m = 6) {
+    // sliding windows, variables h and sqrt(h); pick smallest error estimate
+    const n = vs.length; if (n < m + 2) return null;
+    let best = null;
+    for (const tr of [h => h, h => Math.sqrt(h)]) {
+      const X = hs.map(tr);
+      for (let s = 0; s + m + 1 <= n; s++) {
+        const a = neville(X.slice(s, s + m), vs.slice(s, s + m));
+        const b = neville(X.slice(s + 1, s + m + 1), vs.slice(s + 1, s + m + 1));
+        const c = neville(X.slice(s, s + m - 1), vs.slice(s, s + m - 1));
+        const err = Math.max(Math.abs(a - b), Math.abs(a - c));
+        if (!best || err < best.err) best = { v: a, err };
+      }
+    }
+    return best;
+  }
+  function side(f, a, dir) { // dir +1 right, -1 left; a may be ±Infinity
+    const hs = [], vs = []; let nan = 0;
+    for (let i = 0; i < 17; i++) {
+      const h = 0.1 / Math.pow(2, i);
+      const x = isFinite(a) ? a + dir * h : (a > 0 ? 1 / h : -1 / h);
+      let y; try { y = f(x); } catch (e) { y = NaN; }
+      if (!isFinite(y) && !(y === Infinity || y === -Infinity)) { nan++; continue; }
+      hs.push(h); vs.push(y);
+    }
+    if (vs.length < 8) return { kind: 'undef' };
+    const L = vs.slice(-6);
+    const big = L.every(v => Math.abs(v) > 1e4) && L.every((v, i) => i === 0 || Math.abs(v) >= Math.abs(L[i - 1]) * 1.05) && L.every(v => Math.sign(v) === Math.sign(L[0]));
+    if (big || L.some(v => !isFinite(v))) return { kind: 'inf', sign: Math.sign(L[L.length - 1]) };
+    const r = extrap(hs, vs);
+    if (!r) return { kind: 'undef' };
+    const tol = 1e-6 * Math.max(1, Math.abs(r.v));
+    if (r.err > tol * 50) {
+      // maybe slow log-type growth or oscillation
+      const spread = Math.max(...L) - Math.min(...L);
+      if (spread > 1e-3 * Math.max(1, Math.abs(r.v))) return { kind: 'osc' };
+    }
+    return { kind: 'val', v: Math.abs(r.v) < 1e-9 ? 0 : r.v, err: r.err };
+  }
+  function limit(f, a, which = 'both') {
+    const R = which !== 'left' ? side(f, a, 1) : null;
+    const Lf = which !== 'right' ? side(f, a, -1) : null;
+    if (!isFinite(a)) return { res: a > 0 ? Lf || R : R || Lf, one: true }; // at ∞ only one side
+    if (which === 'right') return { res: R, one: true };
+    if (which === 'left') return { res: Lf, one: true };
+    const same = (p, q) => p.kind === q.kind && (p.kind === 'val' ? Math.abs(p.v - q.v) <= 1e-6 * Math.max(1, Math.abs(p.v)) : p.kind === 'inf' ? p.sign === q.sign : false);
+    if (R.kind === 'undef' && Lf.kind !== 'undef') return { res: Lf, one: true, onlyLeft: true, R, L: Lf };
+    if (Lf.kind === 'undef' && R.kind !== 'undef') return { res: R, one: true, onlyRight: true, R, L: Lf };
+    if (same(R, Lf)) return { res: R.kind === 'val' ? { kind: 'val', v: (R.v + Lf.v) / 2 } : R, R, L: Lf };
+    return { res: { kind: 'dne' }, R, L: Lf };
+  }
+  // Gauss–Kronrod 7-15 adaptive
+  const XK = [0.991455371120812639, 0.949107912342758525, 0.864864423359769073, 0.741531185599394440, 0.586087235467691130, 0.405845151377397167, 0.207784955007898468, 0];
+  const WK = [0.022935322010529225, 0.063092092629978553, 0.104790010322250184, 0.140653259715525919, 0.169004726639267903, 0.190350578064785410, 0.204432940075298892, 0.209482141084727828];
+  const WG = [0.129484966168869693, 0.279705391489276668, 0.381830050505118945, 0.417959183673469388];
+  function gk(f, a, b) {
+    const c = (a + b) / 2, h = (b - a) / 2; let k = WK[7] * f(c), g = WG[3] * f(c);
+    for (let i = 0; i < 7; i++) {
+      const dx = h * XK[i]; const s = f(c - dx) + f(c + dx);
+      k += WK[i] * s; if (i % 2 === 1) g += WG[(i - 1) / 2] * s;
+    }
+    return [k * h, Math.abs((k - g) * h)];
+  }
+  function integrate(f, a, b) {
+    if (a === b) return { v: 0, err: 0 };
+    let sign = 1; if (a > b) { [a, b] = [b, a]; sign = -1; }
+    let stack = [[a, b, 0]], tot = 0, err = 0, n = 0;
+    const tol = 1e-11;
+    while (stack.length) {
+      const [x, y, d] = stack.pop(); const [v, e] = gk(f, x, y); n++;
+      if (!isFinite(v)) return { v: NaN };
+      if (e <= Math.max(tol * Math.abs(v), 1e-14) * Math.max(1, (y - x) / (b - a)) * 10 || d > 40 || n > 20000) { tot += v; err += e; }
+      else { const m = (x + y) / 2; stack.push([x, m, d + 1], [m, y, d + 1]); }
+    }
+    return { v: sign * tot, err };
+  }
+  function deriv(f, a) {
+    let fa; try { fa = f(a); } catch (e) { fa = NaN; }
+    if (!isFinite(fa)) return { kind: 'undef' };
+    const hs = [], vs = [], hr = [], vr = [], vl = [];
+    for (let i = 0; i < 12; i++) {
+      const h = 0.1 / Math.pow(2, i);
+      const fp = f(a + h), fm = f(a - h);
+      hs.push(h * h); vs.push((fp - fm) / (2 * h));
+      hr.push(h); vr.push((fp - fa) / h); vl.push((fa - fm) / h);
+    }
+    const r = side(x => (f(a + x) - fa) / x, 0, 1), l = side(x => (f(a + x) - fa) / x, 0, -1);
+    if (r.kind !== 'val' || l.kind !== 'val' || Math.abs(r.v - l.v) > 1e-5 * Math.max(1, Math.abs(r.v))) return { kind: 'nd', r, l };
+    const c = extrap(hs, vs, 5);
+    return { kind: 'val', v: Math.abs(c.err) < 1e-6 ? c.v : (r.v + l.v) / 2 };
+  }
+  return { limit, integrate, deriv, side };
+})();
+
+
+// ===== light symbolic layer: term sums, rational-function limits, step builders =====
+const Sym = (() => {
+  const C = Core, Q = C.Q, Q0 = C.Q0, Q1 = C.Q1;
+  const keyOf = b => b.k === 'p' ? 'p' + b.r.n + '/' + b.r.d : b.k;
+  function combine(L) {
+    const m = new Map();
+    L.forEach(t => { const k = keyOf(t.b); if (m.has(k)) m.get(k).c = m.get(k).c.add(t.c); else m.set(k, { c: t.c, b: t.b }); });
+    return [...m.values()].filter(t => !t.c.isZero());
+  }
+  const isConstT = L => L.length === 0 || (L.length === 1 && L[0].b.k === 'p' && L[0].b.r.isZero());
+  const constOf = L => L.length ? L[0].c : Q0;
+  const P = r => ({ k: 'p', r });
+  function mulT(A, B) {
+    const out = [];
+    for (const a of A) for (const b of B) {
+      if (a.b.k === 'p' && b.b.k === 'p') out.push({ c: a.c.mul(b.c), b: P(a.b.r.add(b.b.r)) });
+      else if (a.b.k === 'p' && a.b.r.isZero()) out.push({ c: a.c.mul(b.c), b: b.b });
+      else if (b.b.k === 'p' && b.b.r.isZero()) out.push({ c: a.c.mul(b.c), b: a.b });
+      else throw new Error('NS');
+    }
+    return combine(out);
+  }
+  function qroot(c, k) { try { return C.evalQ(C.parse(`(${c.n})^(1/${k})`), {}).div(C.evalQ(C.parse(`(${c.d})^(1/${k})`), {})); } catch (e) { return null; } }
+  function terms(n) {
+    switch (n.t) {
+      case 'num': { const q = Q.parse(n.v); return q.isZero() ? [] : [{ c: q, b: P(Q0) }]; }
+      case 'x': return [{ c: Q1, b: P(Q1) }];
+      case 'par': return terms(n.a);
+      case 'neg': return terms(n.a).map(t => ({ c: t.c.neg(), b: t.b }));
+      case 'bin': {
+        const A = terms(n.l), B = terms(n.r);
+        if (n.op === '+') return combine([...A, ...B]);
+        if (n.op === '-') return combine([...A, ...B.map(t => ({ c: t.c.neg(), b: t.b }))]);
+        if (n.op === '×' || n.op === 'imp') return mulT(A, B);
+        if (n.op === '/' || n.op === '÷') {
+          if (B.length !== 1 || B[0].b.k !== 'p') throw new Error('NS');
+          return mulT(A, [{ c: Q1.div(B[0].c), b: P(B[0].b.r.neg()) }]);
+        }
+        throw new Error('NS');
+      }
+      case 'pow': {
+        if (n.b.t === 'e' && n.e.t === 'x') return [{ c: Q1, b: { k: 'exp' } }];
+        let k; try { k = C.evalQ(n.e, {}); } catch (e) { throw new Error('NS'); }
+        const B = terms(n.b);
+        if (B.length === 1 && B[0].b.k === 'p') {
+          let c = B[0].c;
+          if (!k.isInt()) { if (!c.eq(Q1)) { const r = qroot(c, k.d); if (!r) throw new Error('NS'); c = r.pow(k.n); } }
+          else c = c.pow(k.n);
+          return [{ c, b: P(B[0].b.r.mul(k)) }];
+        }
+        if (isConstT(B) && k.isInt()) return B.length ? [{ c: constOf(B).pow(k.n), b: P(Q0) }] : [];
+        if (k.isInt() && k.n >= 0n && k.n <= 12n) { let r = [{ c: Q1, b: P(Q0) }]; for (let i = 0n; i < k.n; i++) r = mulT(r, B); return r; }
+        throw new Error('NS');
+      }
+      case 'fn': {
+        const a = n.args[0]; const isX = a.t === 'x' || (a.t === 'par' && a.a.t === 'x');
+        if (n.args.length > 1) throw new Error('NS');
+        if ((n.n === 'sin' || n.n === 'cos' || n.n === 'ln' || n.n === 'exp') && isX) return [{ c: Q1, b: { k: n.n === 'exp' ? 'exp' : n.n } }];
+        if (n.n === '√' || n.n === '∛') return terms({ t: 'pow', b: a, e: C.parse(n.n === '√' ? '1/2' : '1/3') });
+        throw new Error('NS');
+      }
+      default: {
+        try { const q = C.evalQ(n, {}); return q.isZero() ? [] : [{ c: q, b: P(Q0) }]; } catch (e) { throw new Error('NS'); }
+      }
+    }
+  }
+  function tryTerms(n) { try { return terms(n); } catch (e) { return null; } }
+  // LaTeX for a term list
+  function basisTex(b) {
+    if (b.k === 'p') { const r = b.r; if (r.isZero()) return ''; if (r.eq(Q1)) return 'x'; if (r.isInt()) return `x^{${r.n}}`; if (r.d === 2n && r.n === 1n) return '\\sqrt{x}'; return `x^{${r.tex()}}`; }
+    return { sin: '\\sin x', cos: '\\cos x', exp: 'e^{x}', ln: '\\ln x', lnabs: '\\ln\\left|x\\right|' }[b.k];
+  }
+  function sortT(L) { return L.slice().sort((a, b) => { const v = t => t.b.k === 'p' ? Number(t.b.r.n) / Number(t.b.r.d) : -100 - ['sin', 'cos', 'exp', 'ln', 'lnabs'].indexOf(t.b.k); return v(b) - v(a); }); }
+  function termsTex(L) {
+    if (!L.length) return '0'; let s = '';
+    sortT(L).forEach(t => {
+      const neg = t.c.sign() < 0, a = neg ? t.c.neg() : t.c, bt = basisTex(t.b);
+      let co;
+      if (!bt) co = a.tex();
+      else if (a.eq(Q1)) co = '';
+      else if (a.isInt()) co = a.tex();
+      else co = `\\frac{${a.n}}{${a.d}}`;
+      if (bt && t.b.k === 'p' && t.b.r.sign() < 0 && t.b.r.isInt()) { // c/x^n form
+        const e = t.b.r.neg(); const den = e.eq(Q1) ? 'x' : `x^{${e.n}}`;
+        const num = a.n.toString(); const dd = a.d === 1n ? den : `${a.d}${den}`;
+        s += (neg ? '-' : (s ? '+' : '')) + `\\frac{${num}}{${dd}}`; return;
+      }
+      s += (neg ? '-' : (s ? '+' : '')) + co + bt;
+    });
+    return s;
+  }
+  function derivT(L) {
+    const out = [];
+    L.forEach(t => {
+      const b = t.b;
+      if (b.k === 'p') { if (!b.r.isZero()) out.push({ c: t.c.mul(b.r), b: P(b.r.sub(Q1)) }); }
+      else if (b.k === 'sin') out.push({ c: t.c, b: { k: 'cos' } });
+      else if (b.k === 'cos') out.push({ c: t.c.neg(), b: { k: 'sin' } });
+      else if (b.k === 'exp') out.push({ c: t.c, b: { k: 'exp' } });
+      else if (b.k === 'ln') out.push({ c: t.c, b: P(new Q(-1n)) });
+    });
+    return combine(out);
+  }
+  function integT(L) {
+    const out = [];
+    for (const t of L) {
+      const b = t.b;
+      if (b.k === 'p') { if (b.r.eq(new Q(-1n))) out.push({ c: t.c, b: { k: 'lnabs' } }); else { const r1 = b.r.add(Q1); out.push({ c: t.c.div(r1), b: P(r1) }); } }
+      else if (b.k === 'sin') out.push({ c: t.c.neg(), b: { k: 'cos' } });
+      else if (b.k === 'cos') out.push({ c: t.c, b: { k: 'sin' } });
+      else if (b.k === 'exp') out.push({ c: t.c, b: { k: 'exp' } });
+      else return null;
+    }
+    return combine(out);
+  }
+  function evalTF(L, x) { return L.reduce((s, t) => s + t.c.toNumber() * ({ p: () => Math.pow(x, t.b.r.toNumber()), sin: () => Math.sin(x), cos: () => Math.cos(x), exp: () => Math.exp(x), ln: () => Math.log(x), lnabs: () => Math.log(Math.abs(x)) }[t.b.k]()), 0); }
+  function evalTQ(L, q) { // exact if all p with integer r
+    let s = Q0;
+    for (const t of L) { if (t.b.k !== 'p' || !t.b.r.isInt()) return null; if (q.isZero() && t.b.r.sign() < 0) return null; s = s.add(t.c.mul(q.pow(t.b.r.n))); }
+    return s;
+  }
+  // ---- synthetic division table ----
+  function synth(coefHigh, r) { // coefHigh: Q[] high→low; r: Q
+    const mids = [null], bottom = []; let acc = Q0;
+    coefHigh.forEach((c, i) => { if (i === 0) { acc = c; } else { const m = acc.mul(r); mids.push(m); acc = c.add(m); } bottom.push(acc); });
+    const cols = coefHigh.length;
+    const row1 = coefHigh.map(c => c.tex()).join('&'), row2 = mids.map(m => m === null ? '' : m.tex()).join('&'), row3 = bottom.map(b => b.tex()).join('&');
+    const tex = `\\begin{array}{r|${'r'.repeat(cols)}}${r.tex()}&${row1}\\\\&${row2}\\\\\\hline&${row3}\\end{array}`;
+    return { tex, quot: bottom.slice(0, -1), rem: bottom[bottom.length - 1] };
+  }
+  const qpolyHigh = arr => C.qpolyTex(arr.slice().reverse());
+  return { terms: tryTerms, termsTex, derivT, integT, evalTF, evalTQ, synth, qpolyHigh, combine };
+})();
+
+// ===== UI (bilingual, steps) =====
+(() => {
+  const $ = id => document.getElementById(id);
+  const C = Core, N = Num, Y = Sym, Q = C.Q;
+  const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const K = (t, disp) => { try { return window.katex ? katex.renderToString(t, { throwOnError: false, displayMode: !!disp, strict: false }) : esc(t); } catch (e) { return esc(t); } };
+  const S = { mode: 'comp', deg: true, sd: false, shift: false, ans: 0, ansQ: null, hist: [], hi: -1, done: false, last: null, eqv: 'poly', limv: 'both', calv: 'int', lang: 'ar', steps: null };
+  try { S.lang = localStorage.getItem('fcalc.lang') || 'ar'; } catch (e) { }
+  const A = (ar, en) => S.lang === 'ar' ? ar : en;
+  const TR = {
+    m_comp: ['حساب', 'Compute'], m_fact: ['تحليل', 'Factor'], m_eqn: ['معادلات', 'Equations'], m_mat: ['مصفوفات', 'Matrices'], m_lim: ['نهايات', 'Limits'], m_cal: ['تكامل', 'Calculus'],
+    n_comp: ['حساب', 'Compute'], n_fact: ['تحليل كثيرات الحدود', 'Polynomial factoring'], n_eqn: ['المعادلات', 'Equations'], n_mat: ['المصفوفات', 'Matrices'], n_lim: ['النهايات', 'Limits'], n_cal: ['التكامل والمشتقة', 'Integral & derivative'],
+    ph_comp: ['اكتب العملية ثم اضغط =', 'Type an expression, then press ='], factLbl: ['حلّل كثيرة الحدود :', 'Factor the polynomial:'],
+    sPoly: ['كثيرة حدود', 'Polynomial'], s2: ['نظام 2×2', '2×2 system'], s3: ['نظام 3×3', '3×3 system'], eqLbl: ['جذور المعادلة f(x) = 0 حيث :', 'Roots of f(x) = 0, where:'],
+    fLbl: ['الدالة f(x) :', 'Function f(x):'], when: ['عندما x →', 'as x →'], both: ['الجهتين', 'Both sides'], right: ['يمين +', 'Right +'], left: ['يسار −', 'Left −'],
+    cInt: ['تكامل محدد', 'Definite integral'], cDer: ['مشتقة عند نقطة', 'Derivative at a point'], from: ['من', 'from'], to: ['إلى', 'to'], at: ['عند x =', 'at x ='],
+    steps: ['خطوات الحل', 'Solution steps'], full: ['ملء الشاشة', 'Full screen'], close: ['إغلاق', 'Close'], sub: ['الحاسبة العلمية', 'Scientific Calculator'], by: ['تصميم أ. فهيم اليوسفي', 'Designed by Mr. Fahim Al-Yousifi'],
+    stepsNone: ['لا توجد خطوات بعد: احسب أولًا ثم افتح الخطوات.', 'No steps yet: calculate first, then open the steps.'], ph_lima: ['2 أو ∞', '2 or ∞']
+  };
+  const L = k => (TR[k] || [k, k])[S.lang === 'ar' ? 0 : 1];
+  const ERR = {
+    SYN: ['خطأ في الصياغة', 'Syntax error'], EMPTY: ['اكتب العملية أولًا', 'Enter an expression first'], MATH: ['خطأ رياضي', 'Math error'], DIV0: ['خطأ رياضي: قسمة على صفر', 'Math error: division by zero'],
+    BIG: ['العدد كبير جدًا', 'Number too large'], VAR: ['المتغير x يُستخدم في أوضاع التحليل والمعادلات والنهايات والتكامل', 'The variable x is used in the Factor, Equations, Limits and Calculus modes'],
+    NOTPOLY: ['اكتب كثيرة حدود بالمتغير x بمعاملات نسبية (بلا جذور أو دوال على x)', 'Enter a polynomial in x with rational coefficients (no roots or functions of x)'], NR: ['خطأ رياضي', 'Math error']
+  };
+  const emsg = e => { const m = ERR[e && e.message]; return m ? m[S.lang === 'ar' ? 0 : 1] : A('خطأ رياضي', 'Math error'); };
+
+  // ---------- fields ----------
+  const MULTI = ['sin⁻¹(', 'cos⁻¹(', 'tan⁻¹(', 'sin(', 'cos(', 'tan(', 'log(', 'ln(', 'abs(', '√(', '∛(', 'Ans', '⁻¹'];
+  function units(str) { const u = []; let i = 0; while (i < str.length) { const m = MULTI.find(t => str.startsWith(t, i)); if (m) { u.push(m); i += m.length; } else { u.push(str[i]); i++; } } return u; }
+  const F = {}; let CUR = 'f_comp';
+  const PV = { f_comp: 'pv_comp', f_fact: 'pv_fact', f_eqn: 'pv_eqn', f_lim: 'pv_lim', f_cal: 'pv_cal' };
+  function fld(id) { if (!F[id]) F[id] = { u: [], c: 0 }; return F[id]; }
+  const txt = id => fld(id).u.join('');
+  function setTxt(id, s) { const f = fld(id); f.u = units(s); f.c = f.u.length; draw(id); }
+  function draw(id) {
+    const el = $(id); if (!el) return; const f = fld(id);
+    const disp = u => u === 'abs(' ? 'Abs(' : u === '-' ? '−' : u === '*' ? '×' : u;
+    let h = ''; f.u.forEach((u, i) => { if (i === f.c) h += '<span class="car"></span>'; h += `<span class="u${u === '^' ? ' c' : ''}" data-i="${i}">${esc(disp(u))}</span>`; });
+    if (f.c >= f.u.length) h += '<span class="car"></span>';
+    el.innerHTML = h; el.classList.toggle('emp', !f.u.length);
+    if (PV[id]) preview(id);
+  }
+  function autoClose(s) { let d = 0; for (const ch of s) { if (ch === '(') d++; else if (ch === ')') d--; } return s + ')'.repeat(Math.max(0, d)); }
+  function preview(id) {
+    const el = $(PV[id]); const s = txt(id);
+    if (!s) { el.innerHTML = ''; return; }
+    try { const n = C.parse(autoClose(s)); let t = C.tex(n); if (id === 'f_eqn') t += '=0'; else if (id === 'f_lim' || id === 'f_cal') t = 'f(x)=' + t; el.innerHTML = K(t); } catch (e) { }
+  }
+  function focus(id) { document.querySelectorAll('.fld.foc').forEach(e => e.classList.remove('foc')); CUR = id; const el = $(id); if (el) { el.classList.add('foc'); draw(id); } }
+  function ins(str) {
+    if (S.mode === 'comp' && CUR === 'f_comp' && S.done) {
+      const f = fld('f_comp');
+      if (/^[+−×÷/^²³!⁻CP]/.test(str)) { f.u = ['Ans']; f.c = 1; } else { f.u = []; f.c = 0; }
+      S.done = false; clearRes();
+    }
+    const f = fld(CUR), u = units(str); f.u.splice(f.c, 0, ...u); f.c += u.length; draw(CUR);
+  }
+  function del() { const f = fld(CUR); S.done = false; if (f.c > 0) { f.u.splice(f.c - 1, 1); f.c--; } draw(CUR); }
+  const RID = { comp: 'r_comp', fact: 'r_fact', eqn: 'r_eqn', mat: 'r_mat', lim: 'r_lim', cal: 'r_cal' };
+  function clearRes() { const r = $(RID[S.mode]); if (r) { r.innerHTML = ''; if (S.mode === 'comp') r.className = 'res'; } S.steps = null; stepBtn(); }
+  function ac() { const f = fld(CUR); f.u = []; f.c = 0; draw(CUR); clearRes(); S.done = false; }
+  function move(d) { const f = fld(CUR); f.c = Math.max(0, Math.min(f.u.length, f.c + d)); draw(CUR); }
+  function paneFields() { return [...document.querySelectorAll(`.pane[data-p="${S.mode}"] .fld`)].filter(e => e.offsetParent !== null).map(e => e.id); }
+  function vert(d) {
+    if (S.mode === 'comp') { if (!S.hist.length) return; S.hi = Math.max(0, Math.min(S.hist.length - 1, (S.hi < 0 ? S.hist.length : S.hi) + (d < 0 ? -1 : 1))); setTxt('f_comp', S.hist[S.hi]); S.done = false; return; }
+    const Lf = paneFields(); const i = Lf.indexOf(CUR); const j = Math.max(0, Math.min(Lf.length - 1, i + d)); if (Lf[j]) focus(Lf[j]);
+  }
+  function errOut(el, e) { el.className = (el.id === 'r_comp' ? 'res ' : '') + 'res err'; el.textContent = typeof e === 'string' ? e : emsg(e); stepBtn(); }
+
+  // ---------- numbers ----------
+  function showNum(v, tol, opts = {}) {
+    if (v === Infinity) return { tex: '\\infty' }; if (v === -Infinity) return { tex: '-\\infty' };
+    const f = C.fmtNum(v); if (S.sd) return { tex: f };
+    const r = C.recognize(v, tol, opts);
+    if (r !== null && r !== undefined) return { tex: r, dec: r !== f && !/^-?\d+$/.test(r) ? f : null };
+    return { tex: f, approx: opts.approx && !/^-?\d+$/.test(f) };
+  }
+  const qShow = q => S.sd ? C.fmtNum(q.toNumber()) : q.tex();
+  const numTex = (v, tol = 1e-10) => { const s = showNum(v, tol, { int: 1, approx: 1 }); return (s.approx ? '\\approx ' : '') + s.tex; };
+  const qp = q => q.sign() < 0 ? `\\left(${qShow(q)}\\right)` : qShow(q);
+
+  // ---------- steps model ----------
+  function St(title) { return { title, items: [] }; }
+  function add(st, t, tex, extra) { st.items.push({ t, tex, extra }); }
+  function stepBtn() {
+    document.querySelectorAll('.stb').forEach(b => b.remove());
+    const pane = document.querySelector('.pane.on'); const r = pane && pane.querySelector('[id^="r_"]');
+    $('fsBtn').classList.toggle('has', !!(S.steps && S.steps.items.length));
+    if (!S.steps || !S.steps.items.length || !pane || !r || /err/.test(r.className) && !S.steps.keep) return;
+    const b = document.createElement('button'); b.className = 'stb'; b.type = 'button';
+    b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>${L('steps')}</span><em>${S.steps.items.length}</em>`;
+    b.onclick = openSteps; r.insertAdjacentElement('afterend', b);
+  }
+  function openSteps() {
+    const ov = $('ov'); const st = S.steps;
+    $('ovT').textContent = st ? st.title : L('steps');
+    $('ovB').innerHTML = !st ? `<p class="none">${L('stepsNone')}</p>` : '<ol>' + st.items.map((it, i) => `<li style="--d:${i * 70}ms"><b>${i + 1}</b><div>${it.t ? `<p>${it.t}</p>` : ''}${it.tex ? `<div class="mx">${K(it.tex, true)}</div>` : ''}${it.extra || ''}</div></li>`).join('') + '</ol>';
+    ov.hidden = false; document.body.classList.add('ovon');
+    requestAnimationFrame(() => ov.classList.add('in'));
+  }
+  function closeSteps() { const ov = $('ov'); ov.classList.remove('in'); document.body.classList.remove('ovon'); setTimeout(() => { ov.hidden = true; }, 200); }
+
+  // ---------- COMP ----------
+  const isLeaf = n => n.t === 'num' || n.t === 'q' || n.t === 'fv';
+  const leafQ = n => n.t === 'num' ? Q.parse(n.v) : n.t === 'q' ? n.q : null;
+  function reduceOnce(n, env) {
+    if (isLeaf(n)) return [n, false];
+    if (n.t === 'pi') return [{ t: 'fv', v: Math.PI, tx: '\\pi' }, false];
+    if (n.t === 'e') return [{ t: 'fv', v: Math.E, tx: 'e' }, false];
+    if (n.t === 'ans') return [S.ansQ ? { t: 'q', q: S.ansQ } : { t: 'fv', v: S.ans, tx: C.fmtNum(S.ans) }, true];
+    const kids = ['a', 'l', 'r', 'b', 'e'].filter(k => n[k] && typeof n[k] === 'object');
+    for (const k of kids) if (!isLeaf(n[k])) { const [m, ch] = reduceOnce(n[k], env); return [{ ...n, [k]: m }, ch]; }
+    if (n.args) for (let i = 0; i < n.args.length; i++) if (!isLeaf(n.args[i])) { const [m, ch] = reduceOnce(n.args[i], env); const args = n.args.slice(); args[i] = m; return [{ ...n, args }, ch]; }
+    if (n.t === 'par') return [n.a, false];
+    let q = null; try { q = C.evalQ(n, env); } catch (e) { if (['DIV0', 'MATH', 'BIG'].includes(e.message)) throw e; }
+    if (q) return [{ t: 'q', q }, n.t !== 'neg'];
+    const v = C.evalF(n, { deg: S.deg, ans: S.ans }); if (!isFinite(v)) throw new Error('MATH');
+    const r = C.recognize(v, 1e-11, { int: 1 });
+    if (r && /^-?\d+$/.test(r)) return [{ t: 'q', q: new Q(BigInt(r)) }, true];
+    const fq = C.fracApprox(v, 10000);
+    if (r && fq && /^-?\\frac\{\d+\}\{\d+\}$/.test(r)) return [{ t: 'q', q: new Q(BigInt(fq[0]), BigInt(fq[1])) }, true];
+    return [{ t: 'fv', v, tx: r || C.fmtNum(v) }, true];
+  }
+  function nextNode(n) {
+    let cur = n;
+    for (;;) {
+      if (isLeaf(cur)) return null;
+      const kids = ['a', 'l', 'r', 'b', 'e'].filter(k => cur[k] && typeof cur[k] === 'object');
+      const nl = kids.find(k => !isLeaf(cur[k])); if (nl) { cur = cur[nl]; continue; }
+      if (cur.args) { const a = cur.args.find(x => !isLeaf(x)); if (a) { cur = a; continue; } }
+      return cur;
+    }
+  }
+  function fracHint(n) {
+    const cur = nextNode(n);
+    if (cur && cur.t === 'bin' && (cur.op === '+' || cur.op === '-')) {
+      const a = leafQ(cur.l), b = leafQ(cur.r);
+      if (a && b && (!a.isInt() || !b.isInt()) && a.d !== b.d) {
+        let x = a.d, y = b.d; while (y) [x, y] = [y, x % y];
+        const Ld = a.d / x * b.d; const f = q => `\\frac{${q.n * (Ld / q.d)}}{${Ld}}`;
+        return { L: Ld.toString(), tex: `${f(a)}${cur.op}${b.sign() < 0 ? `\\left(${f(b)}\\right)` : f(b)}` };
+      }
+    }
+    return null;
+  }
+  function compSteps(ast, final) {
+    const st = St(A('خطوات الحساب', 'Calculation steps'));
+    add(st, A('العملية:', 'Expression:'), C.tex(ast));
+    if (/"(sin|cos|tan)"/.test(JSON.stringify(ast))) add(st, A(S.deg ? 'الزوايا بالدرجات (D).' : 'الزوايا بالراديان (R).', S.deg ? 'Angles are in degrees (D).' : 'Angles are in radians (R).'));
+    let n = ast, g = 0, prev = C.tex(ast);
+    const env = { ansQ: S.ansQ };
+    while (!isLeaf(n) && g++ < 40) {
+      const fr = fracHint(n); let ch; [n, ch] = reduceOnce(n, env);
+      const t = C.tex(n);
+      if (ch && t !== prev) { if (fr) add(st, A(`نوحّد المقامات (المقام المشترك ${fr.L}):`, `Use a common denominator (${fr.L}):`), fr.tex); add(st, '', '=' + t); prev = t; }
+    }
+    add(st, A('النتيجة:', 'Result:'), final, S.last && S.last.q && !S.last.q.isInt() ? `<p class="dec">${A('بالصورة العشرية', 'As a decimal')}: <bdi>${C.fmtNum(S.last.v)}</bdi></p>` : '');
+    return st;
+  }
+  function compEq() {
+    const s = txt('f_comp'); const out = $('r_comp'); out.className = 'res';
+    if (!s.trim()) return;
+    let n; try { n = C.parse(autoClose(s)); } catch (e) { S.steps = null; return errOut(out, e); }
+    if (C.hasX(n)) { S.steps = null; return errOut(out, { message: 'VAR' }); }
+    let q = null, v;
+    try { q = C.evalQ(n, { ansQ: S.ansQ }); } catch (e) { if (['DIV0', 'MATH', 'BIG'].includes(e.message)) { S.steps = null; return errOut(out, e); } }
+    try { v = q ? q.toNumber() : C.evalF(n, { deg: S.deg, ans: S.ans }); } catch (e) { S.steps = null; return errOut(out, e); }
+    if (!q && (Number.isNaN(v) || !isFinite(v))) { S.steps = null; return errOut(out, { message: 'MATH' }); }
+    S.last = { q, v, nonrat: C.hasNonRat(n), ast: n };
+    if (S.hist[S.hist.length - 1] !== s) S.hist.push(s); S.hi = -1;
+    S.done = true; renderComp();
+    try { S.steps = compSteps(n, out.dataset.t); } catch (e) { S.steps = null; }
+    S.ans = v; S.ansQ = q; stepBtn();
+  }
+  function renderComp() {
+    const Lr = S.last; if (!Lr) return; const out = $('r_comp'); out.className = 'res';
+    let t;
+    if (Lr.q) t = S.sd ? C.fmtNum(Lr.v) : Lr.q.tex();
+    else { const r = !S.sd && Lr.nonrat ? C.recognize(Lr.v, 1e-11) : null; t = r || C.fmtNum(Lr.v); }
+    out.dataset.t = t; out.innerHTML = K(t);
+  }
+
+  // ---------- FACTOR ----------
+  const KW = (pre, parts) => `<span class="kw">${K(pre)}</span> ` + parts.map(t => `<span class="kw">${K(t)}</span>`).join(' ');
+  function xMinus(t) { if (/^-/.test(t) && !/[+\-]/.test(t.slice(1))) return 'x+' + t.slice(1); if (!/[+\-]/.test(t)) return 'x-' + t; return `x-\\left(${t}\\right)`; }
+  function realParts(Fc) {
+    const quads = Fc.other.filter(o => o.f.length === 3 && (o.f[1] * o.f[1] - 4n * o.f[2] * o.f[0]) > 0n);
+    if (!quads.length) return null;
+    const parts = []; let pre = Fc.content;
+    if (Fc.xm) parts.push(Fc.xm === 1 ? 'x' : `x^{${Fc.xm}}`);
+    Fc.lin.forEach(l => parts.push(`\\left(${C.linTex(l)}\\right)` + (l.m > 1 ? `^{${l.m}}` : '')));
+    Fc.other.forEach(o => {
+      if (quads.includes(o)) { pre = pre.mul(new Q(o.f[2])); C.quadRoots(o.f[2], o.f[1], o.f[0]).forEach(r => parts.push(`\\left(${xMinus(r.tex)}\\right)` + (o.m > 1 ? `^{${o.m}}` : ''))); }
+      else parts.push(`\\left(${C.ipolyTex(o.f)}\\right)` + (o.m > 1 ? `^{${o.m}}` : ''));
+    });
+    return { p: pre.eq(C.Q1) ? '' : pre.eq(new Q(-1n)) ? '-' : pre.tex(), parts };
+  }
+  const bdi = s => `\u2066${s}\u2069`;
+  function quadFormulaSteps(st, cur) {
+    const [c, b, a] = cur; const D = b.mul(b).sub(new Q(4n).mul(a).mul(c));
+    add(st, A(`المعاملات: a = ${bdi(a.toNumber())}، b = ${bdi(b.toNumber())}، c = ${bdi(c.toNumber())}. نحسب المميّز:`, `Coefficients a = ${a.toNumber()}, b = ${b.toNumber()}, c = ${c.toNumber()}. The discriminant:`), `\\Delta=b^2-4ac=${qp(b)}^2-4\\cdot${qp(a)}\\cdot${qp(c)}=${D.tex()}`);
+    if (D.sign() < 0) { add(st, A('المميّز سالب: لا جذور حقيقية، والجذران مركّبان:', 'Δ < 0: no real roots; the roots are complex:'), `x=\\frac{-b\\pm\\sqrt{\\Delta}}{2a}=\\frac{${b.neg().tex()}\\pm\\sqrt{${D.tex()}}}{${a.mul(new Q(2n)).tex()}}`); return D; }
+    add(st, A(D.isZero() ? 'المميّز صفر: جذر مكرر.' : 'المميّز موجب: جذران حقيقيان مختلفان. بالقانون العام:', D.isZero() ? 'Δ = 0: a repeated root.' : 'Δ > 0: two distinct real roots. By the quadratic formula:'), `x=\\frac{-b\\pm\\sqrt{\\Delta}}{2a}=\\frac{${b.neg().tex()}\\pm\\sqrt{${D.tex()}}}{${a.mul(new Q(2n)).tex()}}`);
+    return D;
+  }
+  function factorSteps(P, Fc, forEq) {
+    const st = St(forEq ? A('خطوات حل المعادلة', 'Equation steps') : A('خطوات التحليل', 'Factoring steps'));
+    add(st, forEq ? A('المعادلة:', 'The equation:') : A('كثيرة الحدود:', 'The polynomial:'), C.qpolyTex(P) + (forEq ? '=0' : ''));
+    const cf = []; if (!Fc.content.eq(C.Q1)) cf.push(Fc.content.tex()); if (Fc.xm) cf.push(Fc.xm === 1 ? 'x' : `x^{${Fc.xm}}`);
+    const cur = P.slice(Fc.xm).map(c => c.div(Fc.content));
+    if (cf.length && cur.length > 1) add(st, A('نُخرج العامل المشترك:', 'Take out the common factor:'), `${C.qpolyTex(P)}=${cf.join('')}\\left(${C.qpolyTex(cur)}\\right)`);
+    if (Fc.xm && forEq) add(st, A(`العامل ${Fc.xm > 1 ? 'x^' + Fc.xm : 'x'} يعطي الجذر x = 0.`, `The factor ${Fc.xm > 1 ? 'x^' + Fc.xm : 'x'} gives the root x = 0.`));
+    const deg = cur.length - 1;
+    if (deg === 2) {
+      const D = quadFormulaSteps(st, cur);
+      if (!forEq && D.sign() >= 0 && Fc.lin.length) add(st, A('فالتحليل بدلالة الجذرين: a(x − x₁)(x − x₂)', 'So factor as a(x − x₁)(x − x₂)'));
+    } else if (deg >= 3) {
+      let Lc = 1n; const g = (x, y) => { while (y) [x, y] = [y, x % y]; return x; }; cur.forEach(c => { Lc = Lc / g(Lc, c.d) * c.d; });
+      const ic = cur.map(c => c.n * (Lc / c.d)); const ab = x => x < 0n ? -x : x;
+      const a0 = ab(ic[0]), an = ab(ic[ic.length - 1]);
+      const dv = n => { const r = []; for (let i = 1n; i * i <= n && i < 100000n; i++) if (n % i === 0n) { r.push(i); if (i * i !== n) r.push(n / i); } return r.sort((x, y) => x < y ? -1 : 1); };
+      const cand = []; dv(a0).forEach(p => dv(an).forEach(q => { const t = new Q(p, q).tex(); if (!cand.includes(t)) cand.push(t); }));
+      if (cand.length) add(st, A(`نبحث عن جذور نسبية p/q حيث p يقسم الحد الثابت (${bdi(a0)}) و q يقسم المعامل الرئيس (${bdi(an)}). القيم المحتملة:`, `Look for rational roots p/q: p divides the constant term (${a0}), q divides the leading coefficient (${an}). Candidates:`), '\\pm\\left\\{' + cand.slice(0, 16).join(',\\ ') + (cand.length > 16 ? ',\\ \\dots' : '') + '\\right\\}');
+      let high = cur.slice().reverse();
+      Fc.lin.forEach(l => {
+        const r = new Q(l.p, l.q); const rs = r.isInt() ? String(r.n) : r.n + '/' + r.d;
+        for (let k = 0; k < l.m; k++) {
+          const sd = Y.synth(high, r);
+          add(st, A(`نجرّب ${bdi('x = ' + rs)}: الباقي صفر، فهو جذر. نقسم قسمة تركيبية:`, `Try x = ${rs}: the remainder is 0, so it is a root. Synthetic division:`), sd.tex,
+            `<p class="dec"><bdi>${K(`\\left(${xMinus(r.tex())}\\right)`)}</bdi> ${A('عامل، وخارج القسمة', 'is a factor; quotient')}: <bdi>${K(Y.qpolyHigh(sd.quot))}</bdi></p>`);
+          high = sd.quot;
+        }
+      });
+      const rem = high.slice().reverse();
+      if (rem.length === 3) { add(st, A('يتبقى عامل تربيعي:', 'A quadratic factor remains:'), C.qpolyTex(rem)); const D = quadFormulaSteps(st, rem); if (D.sign() > 0) add(st, A('المميّز ليس مربعًا كاملًا، فلا يتحلّل على ℚ.', 'Δ is not a perfect square, so it is irreducible over ℚ.')); }
+      else if (rem.length > 3) {
+        if (rem.length === 5 && rem[1].isZero() && rem[3].isZero()) add(st, A(`كثيرة حدود بقوى زوجية فقط؛ نفرض ${bdi('u = x²')}:`, 'Only even powers: let u = x²:'), `${C.qpolyTex([rem[0], rem[2], rem[4]]).replace(/x/g, 'u')}`);
+        if (Fc.other.length > 1 || (Fc.other[0] && Fc.other[0].m > 1)) add(st, A('لا جذور نسبية أخرى، ويتحلّل الباقي إلى عوامل تربيعية (تحقّق بالضرب):', 'No more rational roots; the rest splits into quadratic factors (check by multiplying):'), Fc.other.map(o => `\\left(${C.ipolyTex(o.f)}\\right)` + (o.m > 1 ? `^{${o.m}}` : '')).join(''));
+        else add(st, A('لا توجد جذور نسبية أخرى، فالباقي لا يتحلّل على ℚ.', 'No further rational roots: the rest is irreducible over ℚ.'), C.qpolyTex(rem));
+      }
+    }
+    return st;
+  }
+  function factEq() {
+    const out = $('r_fact'); out.innerHTML = ''; out.className = '';
+    const s = txt('f_fact'); if (!s.trim()) return;
+    let P; try { P = C.evalP(C.parse(autoClose(s))); } catch (e) { S.steps = null; return errOut(out, e); }
+    if (P.length < 2) { S.steps = null; return errOut(out, A('أدخل كثيرة حدود من الدرجة الأولى فأكثر', 'Enter a polynomial of degree 1 or more')); }
+    if (P.length > 41) { S.steps = null; return errOut(out, A('الدرجة كبيرة جدًا', 'Degree too large')); }
+    const Fc = C.factorQ(P); const ft = C.factorTex(Fc);
+    let h = `<div class="box"><div class="row">${K(C.qpolyTex(P))}</div><div class="row">${K('=' + ft)}</div>`;
+    const rp = realParts(Fc); if (rp) h += `<div class="note">${A('وعلى مجموعة الأعداد الحقيقية:', 'Over the real numbers:')}</div><div class="row wr">${KW('=' + rp.p, rp.parts)}</div>`;
+    h += '</div>';
+    const irreducible = !Fc.lin.length && !Fc.xm && Fc.other.length === 1 && Fc.other[0].m === 1 && Fc.content.eq(C.Q1);
+    if (irreducible) h += `<div class="note">• ${A('لا تتحلّل على مجموعة الأعداد النسبية.', 'Irreducible over the rational numbers.')}</div>`;
+    out.innerHTML = h;
+    const st = factorSteps(P, Fc, false);
+    add(st, A('التحليل:', 'Factored form:'), `${C.qpolyTex(P)}=${ft}`);
+    if (rp) add(st, A('وعلى ℝ:', 'Over ℝ:'), `=${rp.p}${rp.parts.join('')}`);
+    S.steps = st; stepBtn();
+  }
+
+  // ---------- EQUATIONS ----------
+  function eqPoly() {
+    const out = $('r_eqn'); out.innerHTML = ''; out.className = '';
+    const s = txt('f_eqn'); if (!s.trim()) return;
+    let P; try { P = C.evalP(C.parse(autoClose(s))); } catch (e) { S.steps = null; return errOut(out, e); }
+    if (P.length < 2) { S.steps = null; return errOut(out, P[0].isZero() ? A('المعادلة متحققة لكل قيم x', 'True for every x') : A('المعادلة مستحيلة (لا يوجد حل)', 'No solution')); }
+    const Fc = C.factorQ(P); const R = [];
+    if (Fc.xm) R.push({ tex: '0', re: 0, im: 0, m: Fc.xm, ex: 1 });
+    Fc.lin.forEach(l => { const q = new Q(l.p, l.q); R.push({ tex: q.tex(), re: q.toNumber(), im: 0, m: l.m, ex: 1 }); });
+    Fc.other.forEach(o => {
+      if (o.f.length === 3) C.quadRoots(o.f[2], o.f[1], o.f[0]).forEach(r => R.push({ ...r, m: r.m * o.m, ex: 1 }));
+      else C.croots(o.f.map(Number)).forEach(z => R.push({ re: z[0], im: Math.abs(z[1]) < 1e-9 ? 0 : z[1], m: o.m, ex: 0 }));
+    });
+    R.sort((a, b) => (a.im !== 0) - (b.im !== 0) || a.re - b.re || b.im - a.im);
+    const rootTex = r => { if (r.ex) return S.sd && r.im === 0 ? C.fmtNum(r.re) : r.tex; if (r.im === 0) return '\\approx ' + C.fmtNum(r.re); return '\\approx ' + C.fmtNum(r.re) + (r.im < 0 ? '-' : '+') + C.fmtNum(Math.abs(r.im)) + 'i'; };
+    let h = `<div class="box"><div class="row">${K(C.qpolyTex(P) + '=0')}</div>`;
+    if (Fc.lin.length) h += `<div class="row sub">${K('\\Rightarrow\\ ' + C.factorTex(Fc) + '=0')}</div>`;
+    h += '</div><div class="box">';
+    const rows = [];
+    R.forEach((r, i) => {
+      const t = rootTex(r);
+      const dec = r.ex && r.im === 0 && !S.sd && !/^-?\d+$/.test(r.tex) ? `\\quad\\left(\\approx ${C.fmtNum(r.re)}\\right)` : '';
+      const line = `x_{${i + 1}}` + (t.startsWith('\\approx') ? '' : '=') + t; rows.push(line);
+      h += `<div class="row">${K(line + dec)}${r.m > 1 ? ` <span class="note">(${A('جذر مكرر', 'multiplicity')} ${r.m})</span>` : ''}${r.im !== 0 ? ` <span class="note">(${A('جذر مركّب', 'complex')})</span>` : ''}</div>`;
+    });
+    h += '</div>';
+    const nr = R.filter(r => r.im === 0).length;
+    h += `<div class="note">${A(`درجة المعادلة ${P.length - 1}، ${nr ? 'عدد جذورها الحقيقية المختلفة: ' + nr : 'لا جذور حقيقية لها'}.`, `Degree ${P.length - 1}; ${nr ? 'distinct real roots: ' + nr : 'no real roots'}.`)}</div>`;
+    out.innerHTML = h;
+    const st = factorSteps(P, Fc, true);
+    if (Fc.lin.length + Fc.other.length + (Fc.xm ? 1 : 0) > 1) add(st, A('نكتب المعادلة بصورة عوامل ونساوي كل عامل بالصفر:', 'Write it in factored form and set each factor to zero:'), C.factorTex(Fc) + '=0');
+    if (R.some(r => !r.ex)) add(st, A('العامل الذي لا يتحلّل على ℚ حُسبت جذوره عدديًا بدقة 10 أرقام.', 'The roots of the factor irreducible over ℚ were computed numerically to 10 digits.'));
+    add(st, A('الحلول:', 'Solutions:'), rows.join(',\\quad '));
+    S.steps = st; stepBtn();
+  }
+  function buildSys(n) {
+    const g = $('sysGrid'); const v = ['x', 'y', 'z'];
+    g.style.gridTemplateColumns = Array(n).fill('1fr auto').join(' ') + ' 1fr';
+    let h = '';
+    for (let i = 0; i < n; i++) for (let j = 0; j <= n; j++) { h += `<div class="fld" id="s_${i}_${j}"></div>`; if (j < n) h += `<span>${v[j]} ${j < n - 1 ? '+' : '='}</span>`; }
+    g.innerHTML = h; g.querySelectorAll('.fld').forEach(e => { fld(e.id); draw(e.id); });
+  }
+  function valQ(id) {
+    const s = txt(id).trim(); if (!s) return { q: C.Q0, v: 0 };
+    const n = C.parse(autoClose(s)); if (C.hasX(n)) throw new Error('SYN');
+    try { const q = C.evalQ(n, {}); return { q, v: q.toNumber() }; } catch (e) { if (e.message === 'DIV0') throw e; }
+    const v = C.evalF(n, { deg: S.deg }); if (!isFinite(v)) throw new Error('MATH'); return { q: null, v };
+  }
+  const FQ = { add: (a, b) => a.add(b), sub: (a, b) => a.sub(b), mul: (a, b) => a.mul(b), div: (a, b) => a.div(b), z: () => C.Q0, o: () => C.Q1, isz: a => a.isZero(), tex: a => qShow(a), neg: a => a.neg(), p: a => qp(a), lt0: a => a.sign() < 0 };
+  const FF = { add: (a, b) => a + b, sub: (a, b) => a - b, mul: (a, b) => a * b, div: (a, b) => a / b, z: () => 0, o: () => 1, isz: a => Math.abs(a) < 1e-12, tex: a => showNum(a, 1e-10).tex, neg: a => -a, p: a => a < 0 ? `\\left(${showNum(a, 1e-10).tex}\\right)` : showNum(a, 1e-10).tex, lt0: a => a < 0 };
+  function rref(M, Fd) {
+    const r = M.length, c = M[0].length; let row = 0; const piv = [];
+    for (let col = 0; col < c && row < r; col++) {
+      let p = -1; for (let i = row; i < r; i++) if (!Fd.isz(M[i][col])) { p = i; break; }
+      if (p < 0) continue; [M[row], M[p]] = [M[p], M[row]];
+      const iv = M[row][col]; M[row] = M[row].map(x => Fd.div(x, iv));
+      for (let i = 0; i < r; i++) if (i !== row && !Fd.isz(M[i][col])) { const k = M[i][col]; M[i] = M[i].map((x, j) => Fd.sub(x, Fd.mul(k, M[row][j]))); }
+      piv.push(col); row++;
+    }
+    return piv;
+  }
+  const vmat = (M, Fd) => '\\begin{vmatrix}' + M.map(r => r.map(x => Fd.tex(x)).join('&')).join('\\\\') + '\\end{vmatrix}';
+  const pmat = (M, Fd) => '\\begin{pmatrix}' + M.map(r => r.map(x => typeof x === 'string' ? x : Fd.tex(x)).join('&')).join('\\\\') + '\\end{pmatrix}';
+  function det(M, Fd) { const Am = M.map(r => r.slice()); const n = Am.length; let d = Fd.o();
+    for (let col = 0; col < n; col++) { let p = -1; for (let i = col; i < n; i++) if (!Fd.isz(Am[i][col])) { p = i; break; } if (p < 0) return Fd.z();
+      if (p !== col) { [Am[p], Am[col]] = [Am[col], Am[p]]; d = Fd.neg(d); } d = Fd.mul(d, Am[col][col]);
+      for (let i = col + 1; i < n; i++) { const k = Fd.div(Am[i][col], Am[col][col]); Am[i] = Am[i].map((x, j) => Fd.sub(x, Fd.mul(k, Am[col][j]))); } }
+    return d; }
+  function detExpand(M, Fd) {
+    const n = M.length, p = Fd.p;
+    if (n === 1) return { e: null, v: M[0][0] };
+    if (n === 2) return { e: `${p(M[0][0])}\\cdot${p(M[1][1])}-${p(M[0][1])}\\cdot${p(M[1][0])}`, v: Fd.sub(Fd.mul(M[0][0], M[1][1]), Fd.mul(M[0][1], M[1][0])) };
+    if (n === 3) {
+      const m = (i, j) => M.filter((_, r) => r !== i).map(r => r.filter((_, c) => c !== j));
+      const d2 = X => Fd.sub(Fd.mul(X[0][0], X[1][1]), Fd.mul(X[0][1], X[1][0]));
+      const sg = j => j === 0 ? '' : j === 1 ? '-' : '+';
+      const parts = [0, 1, 2].map(j => `${sg(j)}${p(M[0][j])}${vmat(m(0, j), Fd)}`).join('');
+      const nums = [0, 1, 2].map(j => `${sg(j)}${p(M[0][j])}${p(d2(m(0, j)))}`).join('');
+      const v = Fd.add(Fd.sub(Fd.mul(M[0][0], d2(m(0, 0))), Fd.mul(M[0][1], d2(m(0, 1)))), Fd.mul(M[0][2], d2(m(0, 2))));
+      return { e: parts + '=' + nums, v };
+    }
+    return { e: null, v: det(M, Fd) };
+  }
+  function inv(M, Fd) { const n = M.length; const Am = M.map((r, i) => [...r, ...Array.from({ length: n }, (_, j) => i === j ? Fd.o() : Fd.z())]); const piv = rref(Am, Fd); if (piv.length < n || piv[n - 1] !== n - 1) return null; return Am.map(r => r.slice(n)); }
+  const mmul = (X, Yy, Fd) => X.map(r => Yy[0].map((_, j) => r.reduce((s, x, k) => Fd.add(s, Fd.mul(x, Yy[k][j])), Fd.z())));
+  const tr = M => M[0].map((_, j) => M.map(r => r[j]));
+  function eqSys(n) {
+    const out = $('r_eqn'); out.innerHTML = ''; out.className = '';
+    let cells; try { cells = []; for (let i = 0; i < n; i++) { const r = []; for (let j = 0; j <= n; j++) r.push(valQ(`s_${i}_${j}`)); cells.push(r); } } catch (e) { S.steps = null; return errOut(out, e); }
+    const exact = cells.every(r => r.every(c => c.q)); const Fd = exact ? FQ : FF;
+    const M0 = cells.map(r => r.map(c => exact ? c.q : c.v)); const v = ['x', 'y', 'z'];
+    const st = St(A('خطوات حل النظام (قاعدة كرامر)', "System steps (Cramer's rule)"));
+    const term = (c, j) => { if (Fd.isz(c)) return ''; const t = Fd.tex(c); const body = t === '1' ? '' : t === '-1' ? '-' : t; return body + v[j]; };
+    add(st, A('النظام:', 'The system:'), '\\begin{cases}' + M0.map(r => { let s2 = ''; r.slice(0, n).forEach((c, j) => { const t = term(c, j); if (!t) return; s2 += (s2 && !t.startsWith('-') ? '+' : '') + t; }); return (s2 || '0') + '=' + Fd.tex(r[n]); }).join('\\\\') + '\\end{cases}');
+    const Am = M0.map(r => r.slice(0, n)); const D = detExpand(Am, Fd);
+    add(st, A('محدّدة المعاملات:', 'Coefficient determinant:'), `\\Delta=${vmat(Am, Fd)}` + (D.e ? `=${D.e}` : '') + `=${Fd.tex(D.v)}`);
+    if (Fd.isz(D.v)) {
+      const M = M0.map(r => r.slice()); rref(M, Fd);
+      const incons = M.some(r => r.slice(0, n).every(Fd.isz) && !Fd.isz(r[n]));
+      const msg = incons ? A('النظام ليس له حل (معادلاته متناقضة)', 'The system has no solution (inconsistent)') : A('للنظام عدد لا نهائي من الحلول', 'The system has infinitely many solutions');
+      add(st, A('المحدّدة صفر فلا يوجد حل وحيد، وبالحذف نجد:', 'Δ = 0, so there is no unique solution; elimination shows:'), '', `<p class="dec">${msg}</p>`);
+      S.steps = st; S.steps.keep = 1; return errOut(out, msg);
+    }
+    const sols = [];
+    for (let j = 0; j < n; j++) {
+      const Mj = Am.map((r, i) => r.map((c, k) => k === j ? M0[i][n] : c)); const Dj = detExpand(Mj, Fd);
+      add(st, A(`نستبدل عمود ${v[j]} بعمود الثوابت:`, `Replace the ${v[j]}-column with the constants:`), `\\Delta_{${v[j]}}=${vmat(Mj, Fd)}` + (Dj.e ? `=${Dj.e}` : '') + `=${Fd.tex(Dj.v)}`);
+      const val = Fd.div(Dj.v, D.v); sols.push(`${v[j]}=${Fd.tex(val)}`);
+      add(st, '', `${v[j]}=\\frac{\\Delta_{${v[j]}}}{\\Delta}=\\frac{${Fd.tex(Dj.v)}}{${Fd.tex(D.v)}}=${Fd.tex(val)}`);
+    }
+    out.innerHTML = '<div class="box">' + sols.map(s => `<div class="row">${K(s)}</div>`).join('') + '</div>';
+    add(st, A('الحل:', 'Solution:'), sols.join(',\\quad '));
+    S.steps = st; stepBtn();
+  }
+
+  // ---------- MATRIX ----------
+  function buildMat(which) {
+    const r = +$(which + 'R').value, c = +$(which + 'C').value, g = $('g' + which.toUpperCase());
+    g.style.gridTemplateColumns = `repeat(${c},1fr)`; let h = '';
+    for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) h += `<div class="fld" id="m${which}_${i}_${j}"></div>`;
+    g.innerHTML = h; g.querySelectorAll('.fld').forEach(e => { fld(e.id); draw(e.id); });
+  }
+  function readMat(which) { const r = +$(which + 'R').value, c = +$(which + 'C').value; const M = []; for (let i = 0; i < r; i++) { const row = []; for (let j = 0; j < c; j++) row.push(valQ(`m${which}_${i}_${j}`)); M.push(row); } return M; }
+  function mulSteps(st, X, Yy, Fd, nm) {
+    if (X.length * Yy[0].length > 16) return;
+    const E = X.map(r => Yy[0].map((_, j) => r.map((x, k) => `${Fd.p(x)}\\cdot${Fd.p(Yy[k][j])}`).join('+')));
+    add(st, A('كل عنصر = (صف من المصفوفة الأولى) × (عمود من الثانية):', 'Each entry = (row of the first) × (column of the second):'), `${nm}=${pmat(E, Fd)}`);
+  }
+  function matOp(o) {
+    const out = $('r_mat'); out.innerHTML = ''; out.className = ''; S.lastMat = o; S.steps = null;
+    let Am, B; try { Am = readMat('a'); B = readMat('b'); } catch (e) { return errOut(out, e); }
+    const exact = [...Am.flat(), ...B.flat()].every(c => c.q); const Fd = exact ? FQ : FF;
+    Am = Am.map(r => r.map(c => exact ? c.q : c.v)); B = B.map(r => r.map(c => exact ? c.q : c.v));
+    const sq = M => M.length === M[0].length;
+    const bad = m => { S.steps = null; return errOut(out, m); };
+    const st = St(A('خطوات عملية المصفوفات', 'Matrix steps'));
+    const usesA = !['detB', 'invB', 'trB'].includes(o), usesB = ['add', 'sub', 'mul', 'mulBA', 'invAB', 'detB', 'invB', 'trB'].includes(o);
+    add(st, A('المعطيات:', 'Given:'), [usesA ? `A=${pmat(Am, Fd)}` : '', usesB ? `B=${pmat(B, Fd)}` : ''].filter(Boolean).join(',\\quad '));
+    let lhs, res;
+    switch (o) {
+      case 'add': case 'sub':
+        if (Am.length !== B.length || Am[0].length !== B[0].length) return bad(A('يلزم أن تكون المصفوفتان من الرتبة نفسها', 'Both matrices must have the same size'));
+        add(st, A(o === 'add' ? 'نجمع العناصر المتناظرة:' : 'نطرح العناصر المتناظرة:', o === 'add' ? 'Add corresponding entries:' : 'Subtract corresponding entries:'), pmat(Am.map((r, i) => r.map((x, j) => `${Fd.p(x)}${o === 'add' ? '+' : '-'}${Fd.p(B[i][j])}`)), Fd));
+        res = Am.map((r, i) => r.map((x, j) => o === 'add' ? Fd.add(x, B[i][j]) : Fd.sub(x, B[i][j]))); lhs = o === 'add' ? 'A+B' : 'A-B'; break;
+      case 'mul': if (Am[0].length !== B.length) return bad(A('عدد أعمدة A يجب أن يساوي عدد صفوف B', 'Columns of A must equal rows of B')); mulSteps(st, Am, B, Fd, 'AB'); res = mmul(Am, B, Fd); lhs = 'AB'; break;
+      case 'mulBA': if (B[0].length !== Am.length) return bad(A('عدد أعمدة B يجب أن يساوي عدد صفوف A', 'Columns of B must equal rows of A')); mulSteps(st, B, Am, Fd, 'BA'); res = mmul(B, Am, Fd); lhs = 'BA'; break;
+      case 'sqA': if (!sq(Am)) return bad(A('A² للمصفوفة المربعة فقط', 'A² needs a square matrix')); mulSteps(st, Am, Am, Fd, 'A^2'); res = mmul(Am, Am, Fd); lhs = 'A^{2}'; break;
+      case 'detA': case 'detB': {
+        const M = o === 'detA' ? Am : B, nm = o === 'detA' ? 'A' : 'B';
+        if (!sq(M)) return bad(A('المحدّدة تُحسب للمصفوفة المربعة فقط', 'The determinant needs a square matrix'));
+        const D = detExpand(M, Fd);
+        if (M.length === 3) add(st, A('نفكّ المحدّدة على عناصر الصف الأول:', 'Expand along the first row:'), `\\det ${nm}=${D.e}`);
+        else if (M.length === 2) add(st, A('محدّدة 2×2 = حاصل ضرب القطر الرئيس − حاصل ضرب القطر الآخر:', '2×2 determinant = main diagonal product − other diagonal product:'), `\\det ${nm}=${D.e}`);
+        else if (M.length > 3) add(st, A('حُسبت بالحذف إلى صورة مثلثية (حاصل ضرب عناصر القطر).', 'Computed by row reduction to triangular form (product of the diagonal).'));
+        add(st, A('النتيجة:', 'Result:'), `\\det ${nm}=${Fd.tex(D.v)}`);
+        out.innerHTML = `<div class="box"><div class="row">${K(`\\det ${nm}=` + Fd.tex(D.v))}</div></div>`; S.steps = st; stepBtn(); return;
+      }
+      case 'invA': case 'invB': case 'invAB': {
+        const M = o === 'invB' ? B : Am, nm = o === 'invB' ? 'B' : 'A';
+        if (!sq(M)) return bad(A('المعكوس للمصفوفة المربعة فقط', 'The inverse needs a square matrix'));
+        const D = detExpand(M, Fd);
+        add(st, A('نحسب المحدّدة:', 'Determinant:'), `\\det ${nm}=` + (D.e ? D.e + '=' : '') + Fd.tex(D.v));
+        if (Fd.isz(D.v)) { add(st, A('المحدّدة صفر، فالمصفوفة منفردة ولا معكوس لها.', 'The determinant is 0: the matrix is singular and has no inverse.')); S.steps = st; S.steps.keep = 1; return errOut(out, A('المصفوفة منفردة (محدّدتها صفر) فلا معكوس لها', 'Singular matrix (determinant 0): no inverse')); }
+        const I = inv(M, Fd);
+        if (M.length === 2) add(st, A('للمصفوفة 2×2: نبدّل عنصري القطر الرئيس، ونغيّر إشارتي العنصرين الآخرين، ثم نضرب في مقلوب المحدّدة:', 'For 2×2: swap the main diagonal, negate the other two entries, multiply by 1/det:'), `${nm}^{-1}=\\frac{1}{${Fd.tex(D.v)}}${pmat([[M[1][1], Fd.neg(M[0][1])], [Fd.neg(M[1][0]), M[0][0]]], Fd)}`);
+        else if (M.length === 3) {
+          const cof = M.map((r, i) => r.map((_, j) => { const m = M.filter((_, a) => a !== i).map(rr => rr.filter((_, b) => b !== j)); const d = Fd.sub(Fd.mul(m[0][0], m[1][1]), Fd.mul(m[0][1], m[1][0])); return (i + j) % 2 ? Fd.neg(d) : d; }));
+          add(st, A('مصفوفة العوامل المرافقة:', 'Cofactor matrix:'), pmat(cof, Fd));
+          add(st, A('المصفوفة المصاحبة = مدوّر مصفوفة العوامل المرافقة، ثم نضرب في مقلوب المحدّدة:', 'Adjugate = transpose of the cofactor matrix; multiply by 1/det:'), `${nm}^{-1}=\\frac{1}{${Fd.tex(D.v)}}${pmat(tr(cof), Fd)}`);
+        } else if (M.length > 3) add(st, A('حُسب المعكوس بطريقة غاوس–جوردان.', 'Inverse computed by Gauss–Jordan elimination.'));
+        if (o === 'invAB') { if (M.length !== B.length) return bad(A('عدد صفوف B يجب أن يساوي رتبة A', 'Rows of B must equal the order of A')); add(st, A('المعكوس:', 'The inverse:'), `A^{-1}=${pmat(I, Fd)}`); mulSteps(st, I, B, Fd, 'A^{-1}B'); res = mmul(I, B, Fd); lhs = 'A^{-1}B'; }
+        else { res = I; lhs = nm + '^{-1}'; }
+        break;
+      }
+      case 'trA': case 'trB': { const M = o === 'trA' ? Am : B; add(st, A('صفوف المصفوفة تصبح أعمدة:', 'Rows become columns.')); res = tr(M); lhs = (o === 'trA' ? 'A' : 'B') + '^{T}'; break; }
+    }
+    add(st, A('النتيجة:', 'Result:'), lhs + '=' + pmat(res, Fd));
+    out.innerHTML = `<div class="box"><div class="row">${K(lhs + '=' + pmat(res, Fd))}</div></div>`;
+    S.steps = st; stepBtn();
+  }
+
+  // ---------- LIMIT ----------
+  function fnOf(id) { const s = txt(id); if (!s.trim()) throw new Error('EMPTY'); const n = C.parse(autoClose(s)); return { n, f: x => C.evalF(n, { x, deg: false }) }; }
+  function numOf(id) { const s = txt(id).trim(); if (!s) throw new Error('EMPTY'); const n = C.parse(autoClose(s)); const v = C.evalF(n, { deg: false }); if (Number.isNaN(v)) throw new Error('MATH'); return { n, v }; }
+  const strip = n => n.t === 'par' ? n.a : n;
+  function polyOf(n) { try { return C.evalP(n); } catch (e) { return null; } }
+  function pEvalQ(P, q) { let s = C.Q0; for (let i = P.length - 1; i >= 0; i--) s = s.mul(q).add(P[i]); return s; }
+  function pDivLin(P, a) { return Y.synth(P.slice().reverse(), a).quot.slice().reverse(); }
+  function tableStep(st, F_, a) {
+    const hs = isFinite(a) ? [0.1, 0.01, 0.001] : [10, 100, 1000, 10000];
+    const fmt = v => isFinite(v) ? String(Number(v.toPrecision(7))) : (Number.isNaN(v) ? '\\text{—}' : v > 0 ? '\\infty' : '-\\infty');
+    const cell = x => { let y; try { y = F_.f(x); } catch (e) { y = NaN; } return fmt(y); };
+    let tb;
+    if (isFinite(a)) {
+      const Lx = hs.map(h => a - h), Rx = hs.map(h => a + h).reverse();
+      tb = `\\begin{array}{c|ccc|c|ccc}x&${Lx.map(fmt).join('&')}&${fmt(a)}&${Rx.map(fmt).join('&')}\\\\\\hline f(x)&${Lx.map(cell).join('&')}&?&${Rx.map(cell).join('&')}\\end{array}`;
+    } else {
+      const X = a > 0 ? hs : hs.map(x => -x);
+      tb = `\\begin{array}{c|cccc}x&${X.map(fmt).join('&')}\\\\\\hline f(x)&${X.map(cell).join('&')}\\end{array}`;
+    }
+    add(st, A('جدول قيم الدالة بالاقتراب من العدد:', 'Table of values while approaching:'), tb);
+  }
+  // conjugate (المرافق) method for (√g ± c)/D or N/(√g ± c)
+  function sqParts(n) { // binomial A ± B where at least one is a square root; returns {A,B,op,A2,B2}
+    n = strip(n); if (n.t !== 'bin' || (n.op !== '+' && n.op !== '-')) return null;
+    const sq = t => { t = strip(t); if (t.t === 'fn' && t.n === '√') return polyOf(t.args[0]); if (t.t === 'pow' && t.e && (() => { try { return C.evalQ(t.e, {}).eq(new Q(1n, 2n)); } catch (e) { return false; } })()) return polyOf(t.b); return null; };
+    const sqr = t => { const P = polyOf(t); if (!P) return null; return C.evalP({ t: 'bin', op: '×', l: t, r: t }); };
+    const ra = sq(n.l), rb = sq(n.r); if (!ra && !rb) return null;
+    const A2 = ra || sqr(n.l), B2 = rb || sqr(n.r); if (!A2 || !B2) return null;
+    return { A: n.l, B: n.r, op: n.op, A2, B2 };
+  }
+  function conjSteps(st, top, aq, at, want) {
+    const num = sqParts(top.l), den = sqParts(top.r);
+    const which = num ? 'n' : den ? 'd' : null; if (!which) return false;
+    const pr = which === 'n' ? num : den; const other = which === 'n' ? top.r : top.l;
+    const Po = polyOf(other); if (!Po) return false;
+    let va, vb; try { va = C.evalF(top.l, { x: aq.toNumber(), deg: false }); vb = C.evalF(top.r, { x: aq.toNumber(), deg: false }); } catch (e) { return false; }
+    if (!(Math.abs(va) < 1e-12 && Math.abs(vb) < 1e-12)) return false;
+    const conj = { t: 'bin', op: pr.op === '+' ? '-' : '+', l: pr.A, r: pr.B };
+    const prod = pr.op === '-' || pr.op === '+' ? (() => { const r = pr.A2.slice(); const out = []; const L = Math.max(pr.A2.length, pr.B2.length); for (let i = 0; i < L; i++) out.push((pr.A2[i] || C.Q0).sub(pr.B2[i] || C.Q0)); return C.ptrim(out); })() : null;
+    const ct = C.tex(conj);
+    add(st, A('بالتعويض المباشر نحصل على الصيغة غير المعيّنة:', 'Direct substitution gives the indeterminate form:'), '\\frac{0}{0}');
+    add(st, A(`نضرب ${which === 'n' ? 'البسط والمقام' : 'البسط والمقام'} في مرافق ${which === 'n' ? 'البسط' : 'المقام'}:`, `Multiply numerator and denominator by the conjugate of the ${which === 'n' ? 'numerator' : 'denominator'}:`), `\\frac{${C.tex(top.l)}}{${C.tex(top.r)}}\\cdot\\frac{${ct}}{${ct}}`);
+    const pt = C.qpolyTex(prod), ot = C.qpolyTex(Po);
+    const T1 = which === 'n' ? `\\frac{${pt}}{\\left(${ot}\\right)\\left(${ct}\\right)}` : `\\frac{\\left(${ot}\\right)\\left(${ct}\\right)}{${pt}}`;
+    add(st, A(`نضرب مستخدمين ${bdi('(a − b)(a + b) = a² − b²')}:`, 'Multiply using (a − b)(a + b) = a² − b²:'), T1);
+    // cancel common (x - a) factors between prod and Po
+    let P1 = prod, O1 = Po, k = 0;
+    while (pEvalQ(P1, aq).isZero() && pEvalQ(O1, aq).isZero() && k < 10) { P1 = pDivLin(P1, aq); O1 = pDivLin(O1, aq); k++; }
+    if (!k) return false;
+    const isOne = P => P.length === 1 && P[0].eq(C.Q1);
+    const pt1 = C.qpolyTex(P1), ot1 = C.qpolyTex(O1);
+    const T2 = which === 'n' ? `\\frac{${pt1}}{${isOne(O1) ? '' : `\\left(${ot1}\\right)`}\\left(${ct}\\right)}` : `\\frac{${isOne(O1) ? '' : `\\left(${ot1}\\right)`}\\left(${ct}\\right)}{${pt1}}`;
+    add(st, A('نحلّل ونختصر العامل المشترك:', 'Factor and cancel the common factor:'), T2);
+    const cv = C.evalF(conj, { x: aq.toNumber(), deg: false }), p1 = pEvalQ(P1, aq).toNumber(), o1 = pEvalQ(O1, aq).toNumber();
+    const val = which === 'n' ? p1 / (o1 * cv) : (o1 * cv) / p1;
+    if (!isFinite(val) || Math.abs(val - want) > 1e-6 * Math.max(1, Math.abs(want))) return false;
+    const cvt = showNum(cv, 1e-10, { int: 1 }).tex;
+    const sub = which === 'n' ? `\\frac{${qShow(pEvalQ(P1, aq))}}{${isOne(O1) ? '' : qp(pEvalQ(O1, aq)) + '\\cdot'}${cvt}}` : `\\frac{${isOne(O1) ? '' : qp(pEvalQ(O1, aq)) + '\\cdot'}${cvt}}{${qShow(pEvalQ(P1, aq))}}`;
+    add(st, A('ثم نعوّض مباشرة:', 'Then substitute directly:'), `${sub}=${numTex(val, 1e-9)}`);
+    return true;
+  }
+  function limSteps(F_, A_, side, r, resTex) {
+    const st = St(A('خطوات حساب النهاية', 'Limit steps'));
+    const a = A_.v, at = C.tex(strip(A_.n));
+    const n = F_.n, top = strip(n); const P = polyOf(n);
+    const isRat = !P && top.t === 'bin' && (top.op === '/' || top.op === '÷') && polyOf(top.l) && polyOf(top.r);
+    let aq = null; try { aq = C.evalQ(A_.n, {}); } catch (e) { }
+    add(st, A('المطلوب:', 'Find:'), resTex.split('=')[0]);
+    if (P && isFinite(a)) { add(st, A('الدالة كثيرة حدود متصلة عند كل عدد، فنعوّض مباشرة:', 'A polynomial is continuous everywhere, so substitute directly:'), `f(${at})=${aq ? qShow(pEvalQ(P, aq)) : numTex(F_.f(a))}`); return st; }
+    if (isRat && aq) {
+      const Pn = polyOf(top.l), Pd = polyOf(top.r); const va = pEvalQ(Pn, aq), vb = pEvalQ(Pd, aq);
+      if (!vb.isZero()) { add(st, A('المقام لا يساوي صفرًا عند هذا العدد، فنعوّض مباشرة:', 'The denominator is not zero there, so substitute directly:'), `\\frac{${qShow(va)}}{${qShow(vb)}}=${qShow(va.div(vb))}`); return st; }
+      if (va.isZero()) {
+        add(st, A('بالتعويض المباشر نحصل على الصيغة غير المعيّنة:', 'Direct substitution gives the indeterminate form:'), '\\frac{0}{0}');
+        add(st, A('نحلّل البسط والمقام:', 'Factor the numerator and the denominator:'), `\\frac{${C.factorTex(C.factorQ(Pn))}}{${C.factorTex(C.factorQ(Pd))}}`);
+        let N1 = Pn, D1 = Pd, k = 0;
+        while (pEvalQ(N1, aq).isZero() && pEvalQ(D1, aq).isZero() && k < 20) { N1 = pDivLin(N1, aq); D1 = pDivLin(D1, aq); k++; }
+        const lin = aq.isZero() ? 'x' : `x${aq.sign() < 0 ? '+' : '-'}${(aq.sign() < 0 ? aq.neg() : aq).tex()}`;
+        const cf = `\\cancel{\\left(${lin}\\right)${k > 1 ? '^{' + k + '}' : ''}}`;
+        const isOne = P => P.length === 1 && P[0].eq(C.Q1);
+        const part = P => isOne(P) ? '' : `\\left(${C.qpolyTex(P)}\\right)`;
+        const simp = isOne(D1) ? C.qpolyTex(N1) : `\\frac{${C.qpolyTex(N1)}}{${C.qpolyTex(D1)}}`;
+        add(st, A(`نختصر العامل المشترك؛ لأن ${bdi('x ≠ ' + (aq.isInt() ? aq.n : aq.n + '/' + aq.d))} أثناء الاقتراب:`, `Cancel the common factor, since x ≠ ${aq.isInt() ? aq.n : aq.n + '/' + aq.d} while approaching:`), `\\frac{${cf}${part(N1) || '1'}}{${cf}${part(D1)}}=${simp}`);
+        const v1 = pEvalQ(N1, aq), v2 = pEvalQ(D1, aq);
+        if (!v2.isZero()) add(st, A('ثم نعوّض مباشرة:', 'Then substitute directly:'), (isOne(D1) ? `${C.qpolyTex(N1).replace(/x/g, '(' + qShow(aq) + ')')}` : `\\frac{${qShow(v1)}}{${qShow(v2)}}`) + `=${qShow(v1.div(v2))}`);
+        else { add(st, A('ما زال المقام صفرًا والبسط لا يساوي صفرًا، فالدالة غير محدودة؛ ندرس الإشارة من الجهتين.', 'The denominator is still 0 but the numerator is not: unbounded; study the sign on each side.')); tableStep(st, F_, a); }
+        return st;
+      }
+      add(st, A('بالتعويض المباشر: البسط لا يساوي صفرًا والمقام صفر (صيغة k/0)، فالدالة غير محدودة؛ ندرس الإشارة من الجهتين:', 'Direct substitution gives k/0: the function is unbounded; study the sign on each side:'), `\\frac{${qShow(va)}}{0}`);
+      tableStep(st, F_, a); return st;
+    }
+    if (isRat && !isFinite(a)) {
+      const Pn = C.ptrim(polyOf(top.l)), Pd = C.ptrim(polyOf(top.r)); const n1 = Pn.length - 1, m1 = Pd.length - 1; const an = Pn[n1], bm = Pd[m1];
+      add(st, A(`نقسم البسط والمقام على أعلى قوة في المقام (x^${m1})، ونقارن درجة البسط (${n1}) بدرجة المقام (${m1}):`, `Divide by the highest power in the denominator (x^${m1}) and compare degrees: numerator ${n1}, denominator ${m1}:`), `\\frac{${C.qpolyTex(Pn)}}{${C.qpolyTex(Pd)}}`);
+      if (n1 < m1) add(st, A('درجة البسط أصغر من درجة المقام، فالنهاية صفر.', 'Numerator degree < denominator degree, so the limit is 0.'), '=0');
+      else if (n1 === m1) add(st, A('الدرجتان متساويتان، فالنهاية = ناتج قسمة المعاملين الرئيسين:', 'Equal degrees: the limit is the ratio of the leading coefficients:'), `\\frac{${an.tex()}}{${bm.tex()}}=${qShow(an.div(bm))}`);
+      else add(st, A('درجة البسط أكبر من درجة المقام، فالنهاية ∞ أو −∞ حسب الإشارة.', 'Numerator degree > denominator degree: the limit is ±∞ by sign.'));
+      return st;
+    }
+    if (isFinite(a) && aq && top.t === 'bin' && (top.op === '/' || top.op === '÷') && r.res.kind === 'val') { const ok = conjSteps(st, top, aq, at, r.res.v); if (ok) return st; }
+    if (isFinite(a)) {
+      let fa; try { fa = F_.f(a); } catch (e) { fa = NaN; }
+      let zz = false; if (top.t === 'bin' && (top.op === '/' || top.op === '÷')) { try { zz = Math.abs(C.evalF(top.l, { x: a, deg: false })) < 1e-12 && Math.abs(C.evalF(top.r, { x: a, deg: false })) < 1e-12; } catch (e) { } }
+      if (zz) add(st, A('بالتعويض المباشر نحصل على الصيغة غير المعيّنة:', 'Direct substitution gives the indeterminate form:'), '\\frac{0}{0}');
+      else if (isFinite(fa) && r.res.kind === 'val' && Math.abs(fa - r.res.v) < 1e-6 * Math.max(1, Math.abs(fa))) { add(st, A('الدالة متصلة عند هذا العدد، فنعوّض مباشرة:', 'The function is continuous there, so substitute directly:'), `f(${at})=${numTex(fa)}`); return st; }
+      else add(st, A('الدالة غير معرّفة عند هذا العدد، فندرس سلوكها بالاقتراب منه.', 'The function is undefined there, so study its behaviour nearby.'));
+    } else add(st, A('ندرس سلوك الدالة عندما تكبر قيم x بلا حدود.', 'Study the behaviour as x grows without bound.'));
+    tableStep(st, F_, a);
+    if (r.res.kind === 'val' || r.res.kind === 'inf') st.items[st.items.length - 1].extra = `<p class="dec">${A('قيم الدالة تقترب من النهاية من الجهتين (حُسبت بدقة عالية باستكمال ريتشاردسون).', 'The values approach the limit (computed with Richardson extrapolation).')}</p>`;
+    return st;
+  }
+  function limEq() {
+    const out = $('r_lim'); out.innerHTML = ''; out.className = '';
+    let F_, A_; try { F_ = fnOf('f_lim'); A_ = numOf('f_lima'); } catch (e) { S.steps = null; return errOut(out, e.message === 'EMPTY' ? A('اكتب الدالة والعدد الذي يقترب منه x', 'Enter the function and the value x approaches') : e); }
+    const a = A_.v, side = isFinite(a) ? S.limv : 'both';
+    const r = N.limit(F_.f, a, side);
+    const at = C.tex(strip(A_.n)) + (isFinite(a) && side !== 'both' ? (side === 'right' ? '^{+}' : '^{-}') : '');
+    const Lt = `\\lim\\limits_{x\\to ${at}} ${C.tex(F_.n)}`;
+    const show = x => { if (x.kind === 'val') { const s = showNum(x.v, 1e-7, { maxDen: 1000, int: 1, approx: 1 }); return (s.approx ? '\\approx ' : '') + s.tex; } if (x.kind === 'inf') return x.sign > 0 ? '\\infty' : '-\\infty'; return null; };
+    const res = r.res; const v = show(res);
+    const dneTxt = res.kind === 'osc' ? A('النهاية غير موجودة (قيم الدالة تتذبذب).', 'The limit does not exist (oscillation).') : res.kind === 'undef' ? A('الدالة غير معرّفة بالقرب من هذه النقطة.', 'The function is undefined near this point.') : A('النهاية غير موجودة.', 'The limit does not exist.');
+    let h = '<div class="box">' + (v !== null ? `<div class="row">${K(Lt + '=' + v)}</div>` : `<div class="row">${K(Lt)}</div><div class="note bad">${dneTxt}</div>`) + '</div><div class="note">';
+    if (r.R && r.L && isFinite(a)) {
+      const sr = show(r.R), sl = show(r.L);
+      if (res.kind === 'dne') h += `• ${A('النهاية من اليمين', 'Right-hand limit')} ${sr ? `<span class="mk">${K(sr)}</span>` : A('غير موجودة', 'does not exist')}${A('، ومن اليسار ', ', left-hand limit ')}${sl ? `<span class="mk">${K(sl)}</span>` : A('غير موجودة', 'does not exist')}${A('، وهما غير متساويتين.', ': they differ.')}<br>`;
+      if (r.onlyRight) h += `• ${A('الدالة غير معرّفة يسار هذه النقطة، فالناتج هو النهاية من اليمين.', 'Undefined to the left: this is the right-hand limit.')}<br>`;
+      if (r.onlyLeft) h += `• ${A('الدالة غير معرّفة يمين هذه النقطة، فالناتج هو النهاية من اليسار.', 'Undefined to the right: this is the left-hand limit.')}<br>`;
+    }
+    out.innerHTML = h + '</div>';
+    try {
+      const st = limSteps(F_, A_, side, r, v !== null ? Lt + '=' + v : Lt);
+      if (res.kind === 'dne' && r.R && r.L) add(st, A('نقارن النهايتين من اليمين ومن اليسار:', 'Compare the right- and left-hand limits:'), `\\lim\\limits_{x\\to ${at}^{+}}=${show(r.R) || '?'},\\quad \\lim\\limits_{x\\to ${at}^{-}}=${show(r.L) || '?'}`);
+      if (v === null) add(st, dneTxt); else add(st, A('الناتج:', 'Answer:'), Lt + '=' + v);
+      S.steps = st;
+    } catch (e) { S.steps = null; }
+    stepBtn();
+  }
+
+  // ---------- CALCULUS ----------
+  function calEq() {
+    const out = $('r_cal'); out.innerHTML = ''; out.className = '';
+    const box = (rows, note) => `<div class="box">${rows.map(r => `<div class="row">${K(r)}</div>`).join('')}${note ? `<div class="note bad">${note}</div>` : ''}</div>`;
+    if (S.calv === 'int') {
+      let F_, A_, B_; try { F_ = fnOf('f_cal'); A_ = numOf('f_cala'); B_ = numOf('f_calb'); } catch (e) { S.steps = null; return errOut(out, e.message === 'EMPTY' ? A('اكتب الدالة وحدّي التكامل', 'Enter the function and both limits') : e); }
+      if (!isFinite(A_.v) || !isFinite(B_.v)) { S.steps = null; return errOut(out, A('التكامل هنا لحدود حقيقية منتهية', 'Use finite real limits')); }
+      const r = N.integrate(F_.f, A_.v, B_.v);
+      const at = C.tex(strip(A_.n)), bt = C.tex(strip(B_.n)); const ftop = strip(F_.n); const ftx = ftop.t === 'bin' && (ftop.op === '+' || ftop.op === '-') ? `\\left(${C.tex(ftop)}\\right)` : C.tex(F_.n); const lhs = `\\int_{${at}}^{${bt}} ${ftx}\\,dx`;
+      const st = St(A('خطوات التكامل', 'Integration steps')); add(st, A('المطلوب:', 'Find:'), lhs);
+      if (!isFinite(r.v) || r.err > 1e-6 * Math.max(1, Math.abs(r.v))) { const m = A('لا يمكن حسابه: الدالة غير معرّفة أو غير محدودة على هذه الفترة.', 'Cannot be computed: the function is undefined or unbounded on this interval.'); out.innerHTML = box([lhs], m); add(st, m); S.steps = st; stepBtn(); return; }
+      const T = Y.terms(F_.n), I = T && Y.integT(T);
+      let val = numTex(r.v, 1e-9), exactQ = null;
+      if (I) {
+        add(st, A('نوجد دالة أصلية بقواعد التكامل:', 'Find an antiderivative using the integration rules:'), '\\int x^{n}dx=\\frac{x^{n+1}}{n+1},\\ \\int\\sin x\\,dx=-\\cos x,\\ \\int\\cos x\\,dx=\\sin x,\\ \\int e^{x}dx=e^{x}');
+        add(st, '', `F(x)=${Y.termsTex(I)}`);
+        let qa = null, qb = null; try { qa = C.evalQ(A_.n, {}); qb = C.evalQ(B_.n, {}); } catch (e) { }
+        const Fb = qb && Y.evalTQ(I, qb), Fa = qa && Y.evalTQ(I, qa);
+        if (Fb && Fa) { exactQ = Fb.sub(Fa); val = qShow(exactQ); add(st, A('نعوّض بحدّي التكامل: F(b) − F(a)', 'Evaluate F(b) − F(a):'), `\\left[${Y.termsTex(I)}\\right]_{${at}}^{${bt}}=${qShow(Fb)}-${qp(Fa)}=${val}`); }
+        else add(st, A('نعوّض بحدّي التكامل: F(b) − F(a)', 'Evaluate F(b) − F(a):'), `\\left[${Y.termsTex(I)}\\right]_{${at}}^{${bt}}=${numTex(Y.evalTF(I, B_.v) - Y.evalTF(I, A_.v), 1e-9)}`);
+      } else add(st, A('حُسب التكامل عدديًا بطريقة غاوس–كرونرود التكيّفية بدقة تقارب 10⁻¹¹.', 'Computed numerically with adaptive Gauss–Kronrod quadrature (≈10⁻¹¹ accuracy).'));
+      add(st, A('الناتج:', 'Answer:'), lhs + '=' + val);
+      const s = exactQ ? null : showNum(r.v, 1e-9, { int: 1 });
+      out.innerHTML = box([lhs + '=' + val].concat(s && s.dec ? ['\\approx ' + s.dec] : exactQ && !exactQ.isInt() && !S.sd ? ['\\approx ' + C.fmtNum(exactQ.toNumber())] : []));
+      S.steps = st; stepBtn();
+    } else {
+      let F_, X_; try { F_ = fnOf('f_cal'); X_ = numOf('f_calx'); } catch (e) { S.steps = null; return errOut(out, e.message === 'EMPTY' ? A('اكتب الدالة والنقطة', 'Enter the function and the point') : e); }
+      const r = N.deriv(F_.f, X_.v); const xt = C.tex(strip(X_.n));
+      const lhs = `f'(${xt})`; const st = St(A('خطوات الاشتقاق', 'Derivative steps'));
+      add(st, A('الدالة:', 'The function:'), `f(x)=${C.tex(F_.n)}`);
+      if (r.kind === 'undef') { const m = A('الدالة غير معرّفة عند هذه النقطة.', 'The function is undefined at this point.'); out.innerHTML = box([lhs], m); add(st, m); S.steps = st; stepBtn(); return; }
+      if (r.kind === 'nd') {
+        const f = x => x.kind === 'val' ? showNum(x.v, 1e-7, { int: 1, maxDen: 1000 }).tex : x.kind === 'inf' ? (x.sign > 0 ? '\\infty' : '-\\infty') : null;
+        const a = f(r.r), b = f(r.l); const m = A('الدالة غير قابلة للاشتقاق عند هذه النقطة.', 'Not differentiable at this point.');
+        out.innerHTML = box([lhs], m) + `<div class="note">${A('المشتقة من اليمين', 'Right derivative')} ${a ? `<span class="mk">${K(a)}</span>` : A('غير موجودة', 'does not exist')}${A('، ومن اليسار ', ', left derivative ')}${b ? `<span class="mk">${K(b)}</span>` : A('غير موجودة', 'does not exist')}.</div>`;
+        add(st, A('نقارن المشتقة من اليمين بالمشتقة من اليسار:', 'Compare the right and left derivatives:'), `f'_{+}(${xt})=${a || '?'},\\quad f'_{-}(${xt})=${b || '?'}`); add(st, m); S.steps = st; stepBtn(); return;
+      }
+      const T = Y.terms(F_.n), D = T && Y.derivT(T);
+      let val = numTex(r.v, 1e-8);
+      if (D) {
+        add(st, A('نشتق حدًّا حدًّا بقواعد الاشتقاق:', 'Differentiate term by term:'), "\\left(x^{n}\\right)'=nx^{n-1},\\ (\\sin x)'=\\cos x,\\ (\\cos x)'=-\\sin x,\\ \\left(e^{x}\\right)'=e^{x},\\ (\\ln x)'=\\frac{1}{x}");
+        add(st, '', `f'(x)=${Y.termsTex(D)}`);
+        let qx = null; try { qx = C.evalQ(X_.n, {}); } catch (e) { }
+        const ex = qx && Y.evalTQ(D, qx); if (ex) val = qShow(ex);
+        add(st, A('نعوّض بقيمة x:', 'Substitute the value of x:'), `f'(${xt})=${val}`);
+      } else add(st, A('حُسبت المشتقة عدديًا بالفروق المركزية مع استكمال ريتشاردسون.', 'Computed numerically with central differences and Richardson extrapolation.'), `f'(${xt})=${val}`);
+      out.innerHTML = box([lhs + '=' + val]);
+      S.steps = st; stepBtn();
+    }
+  }
+
+  function equals0() {
+    switch (S.mode) {
+      case 'comp': return compEq(); case 'fact': return factEq();
+      case 'eqn': return S.eqv === 'poly' ? eqPoly() : eqSys(+S.eqv);
+      case 'mat': return S.lastMat ? matOp(S.lastMat) : null;
+      case 'lim': return limEq(); case 'cal': return calEq();
+    }
+  }
+  function equals() {
+    try { equals0(); } catch (e) { const r = $(RID[S.mode]); S.steps = null; if (r) errOut(r, e); }
+    requestAnimationFrame(() => { const r = document.querySelector('.pane.on [id^="r_"]'); const l = $('lcd'); if (r && r.innerHTML && S.mode !== 'comp') { const t = r.offsetTop - 70; if (t > l.scrollTop) l.scrollTo({ top: t, behavior: 'smooth' }); } });
+  }
+  function sdToggle() { S.sd = !S.sd; $('sdInd').textContent = S.sd ? 'Dec' : 'Math'; const r = $(RID[S.mode]); if (S.mode === 'comp') { if (S.last) { renderComp(); try { S.steps = compSteps(S.last.ast, $('r_comp').dataset.t); } catch (e) { } stepBtn(); } } else if (r && r.innerHTML) equals(); }
+  function drg() { S.deg = !S.deg; $('drg').textContent = S.deg ? 'D' : 'R'; if (S.mode === 'comp' && S.done) compEq(); }
+
+  // ---------- language ----------
+  function applyLang(rerun = true) {
+    document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-t]').forEach(e => e.textContent = L(e.dataset.t));
+    document.querySelectorAll('[data-tph]').forEach(e => e.dataset.ph = L(e.dataset.tph));
+    document.querySelectorAll('[data-lang]').forEach(e => e.hidden = e.dataset.lang !== S.lang);
+    $('mdName').textContent = L('n_' + S.mode); $('lng').textContent = S.lang === 'ar' ? 'EN' : 'عربي';
+    document.title = A('حاسبة فهيم العلمية', 'FAHIM Scientific Calculator');
+    try { localStorage.setItem('fcalc.lang', S.lang); } catch (e) { }
+    if (rerun) { const r = $(RID[S.mode]); if (r && r.innerHTML) { if (S.mode === 'comp') { if (/err/.test(r.className)) compEq(); else if (S.last) { try { S.steps = compSteps(S.last.ast, r.dataset.t); } catch (e) { } stepBtn(); } } else equals(); } else stepBtn(); }
+    if (!$('ov').hidden) openSteps();
+  }
+  $('lng').onclick = () => { S.lang = S.lang === 'ar' ? 'en' : 'ar'; applyLang(); };
+
+  // ---------- modes ----------
+  function setMode(m) {
+    S.mode = m; document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.dataset.p === m));
+    $('mdName').textContent = L('n_' + m);
+    $('drg').textContent = (m === 'lim' || m === 'cal') ? 'R' : (S.deg ? 'D' : 'R');
+    const Lf = paneFields(); if (Lf.length) focus(Lf[0]);
+    S.steps = null; const r = $(RID[m]);
+    if (r && r.innerHTML) { if (m === 'comp') { if (S.last && !/err/.test(r.className)) try { S.steps = compSteps(S.last.ast, r.dataset.t); } catch (e) { } } else equals0(); }
+    stepBtn();
+    try { localStorage.setItem('fcalc.mode', m); } catch (e) { }
+  }
+  document.querySelectorAll('#modes button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+  function segInit(id, key, cb) { const sg = $(id); sg.querySelectorAll('button').forEach(b => b.onclick = () => { sg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); S[key] = b.dataset.v; cb && cb(b.dataset.v); }); }
+  segInit('eqSeg', 'eqv', v => { $('eqPoly').hidden = v !== 'poly'; $('eqSys').hidden = v === 'poly'; if (v !== 'poly') buildSys(+v); $('r_eqn').innerHTML = ''; S.steps = null; stepBtn(); const Lf = paneFields(); if (Lf.length) focus(Lf[0]); });
+  segInit('limSeg', 'limv', () => { if ($('r_lim').innerHTML) limEq(); });
+  segInit('calSeg', 'calv', v => { $('calAB').hidden = v !== 'int'; $('calX').hidden = v === 'int'; $('r_cal').innerHTML = ''; S.steps = null; stepBtn(); const Lf = paneFields(); if (Lf.length) focus(Lf[0]); });
+  ['aR', 'aC', 'bR', 'bC'].forEach(id => { const s = $(id); s.innerHTML = [1, 2, 3, 4].map(n => `<option ${n === 2 ? 'selected' : ''}>${n}</option>`).join(''); s.onchange = () => { buildMat(id[0]); $('r_mat').innerHTML = ''; S.steps = null; stepBtn(); }; });
+  buildMat('a'); buildMat('b');
+  document.querySelectorAll('#mOps button').forEach(b => b.onclick = () => matOp(b.dataset.o));
+  document.querySelectorAll('.chips').forEach(ch => ch.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    const id = ch.dataset.for; setTxt(id, b.textContent);
+    if (b.dataset.a !== undefined) setTxt(id === 'f_lim' ? 'f_lima' : (S.calv === 'int' ? 'f_cala' : 'f_calx'), b.dataset.a);
+    if (b.dataset.b !== undefined && S.calv === 'int') setTxt('f_calb', b.dataset.b);
+    focus(id); equals();
+  }));
+  $('lcd').addEventListener('click', e => {
+    const f = e.target.closest('.fld'); if (!f) return;
+    const u = e.target.closest('.u'); focus(f.id); const st = fld(f.id);
+    if (u) { const r = u.getBoundingClientRect(); const i = +u.dataset.i; st.c = (e.clientX > r.left + r.width / 2) ? i + 1 : i; } else st.c = st.u.length;
+    draw(f.id);
+  });
+  $('ovX').onclick = closeSteps; $('ov').addEventListener('click', e => { if (e.target.id === 'ov') closeSteps(); });
+  $('fsBtn').onclick = openSteps;
+  $('ovL').onclick = () => { S.lang = S.lang === 'ar' ? 'en' : 'ar'; applyLang(); };
+
+  // ---------- keypad ----------
+  const FR = '<svg width="16" height="26" viewBox="0 0 16 26" style="vertical-align:middle"><rect x="3" y="1.5" width="10" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="1" y1="13" x2="15" y2="13" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="16.5" width="10" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  const KF = [
+    { l: 'SHIFT', c: 'pillg', a: 'shift' }, { l: 'x', c: 'pillt', i: 'x' },
+    { l: 'DRG', c: 't', a: 'drg' }, { l: 'S⇔D', c: 't', a: 'sd' },
+    { l: '(', i: '(' }, { l: ')', i: ')' }, { l: ',', s: '∞', i: ',', si: '∞' }, { l: '<i>n</i>C<i>r</i>', s: '<i>n</i>P<i>r</i>', i: 'C', si: 'P' },
+    { l: FR, s: '<sup>▫</sup>√▫', i: '/', si: '^(1/' }, { l: '√▫', s: '∛▫', i: '√(', si: '∛(' }, { l: '<i>x</i><sup>2</sup>', s: '<i>x</i><sup>3</sup>', i: '²', si: '³' },
+    { l: '<i>x</i><sup>▫</sup>', s: '<i>x</i><sup>−1</sup>', i: '^', si: '⁻¹' }, { l: 'log', s: '10<sup>▫</sup>', i: 'log(', si: '10^' }, { l: 'ln', s: '<i>e</i><sup>▫</sup>', i: 'ln(', si: 'e^' },
+    { l: '(−)', i: '-' }, { l: '<i>n</i>!', s: '<i>e</i>', i: '!', si: 'e' }, { l: '|▫|', s: '%', i: 'abs(', si: '/100' },
+    { l: 'sin', s: 'sin<sup>−1</sup>', i: 'sin(', si: 'sin⁻¹(' }, { l: 'cos', s: 'cos<sup>−1</sup>', i: 'cos(', si: 'cos⁻¹(' }, { l: 'tan', s: 'tan<sup>−1</sup>', i: 'tan(', si: 'tan⁻¹(' }
+  ];
+  const KN = [
+    { l: '7', i: '7' }, { l: '8', i: '8' }, { l: '9', i: '9' }, { l: 'DEL', c: 'del', a: 'del' }, { l: 'AC', c: 'del', a: 'ac' },
+    { l: '4', i: '4' }, { l: '5', i: '5' }, { l: '6', i: '6' }, { l: '×', c: 'op', i: '×' }, { l: '÷', c: 'op', i: '÷' },
+    { l: '1', i: '1' }, { l: '2', i: '2' }, { l: '3', i: '3' }, { l: '+', c: 'op', i: '+' }, { l: '−', c: 'op', i: '−' },
+    { l: '0', i: '0' }, { l: '.', i: '.' }, { l: '×10<sup><i>x</i></sup>', c: 'op', i: '×10^', s: 'π', si: 'π' }, { l: 'Ans', c: 'ans', i: 'Ans' }, { l: '=', c: 'eq', a: 'eq' }
+  ];
+  function mk(k) {
+    const cell = document.createElement('div'); cell.className = 'cell'; cell.innerHTML = `<div class="s">${k.s || ''}</div>`;
+    const b = document.createElement('button'); b.className = 'k ' + (k.c || ''); b.innerHTML = k.l; b.type = 'button'; b.onclick = () => press(k); k.el = b; cell.appendChild(b); return cell;
+  }
+  const fn = $('fn'); KF.forEach((k, i) => { fn.appendChild(mk(k)); if (i === 1) { const d = document.createElement('div'); d.className = 'dpad';
+    d.innerHTML = '<button class="k up" data-d="up" type="button">▲</button><button class="k lf" data-d="lf" type="button">◀</button><button class="k rt" data-d="rt" type="button">▶</button><button class="k dn" data-d="dn" type="button">▼</button>';
+    d.querySelectorAll('button').forEach(b => b.onclick = () => { buzz(); ({ up: () => vert(-1), dn: () => vert(1), lf: () => move(-1), rt: () => move(1) })[b.dataset.d](); });
+    fn.appendChild(d); } });
+  KN.forEach(k => $('num').appendChild(mk(k)));
+  function buzz() { try { navigator.vibrate && navigator.vibrate(6); } catch (e) { } }
+  function setShift(v) { S.shift = v; document.body.classList.toggle('shift', v); $('shInd').classList.toggle('on', v); }
+  function press(k) {
+    buzz();
+    if (k.a === 'shift') return setShift(!S.shift);
+    if (S.shift && k.si) { setShift(false); return ins(k.si); }
+    setShift(false);
+    switch (k.a) { case 'del': return del(); case 'ac': return ac(); case 'eq': return equals(); case 'sd': return sdToggle(); case 'drg': return drg(); }
+    if (k.i) ins(k.i);
+  }
+  document.addEventListener('keydown', e => {
+    if (!$('ov').hidden) { if (e.key === 'Escape') closeSteps(); return; }
+    if (e.target.tagName === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key; let s = null;
+    if (k === 'Enter' || k === '=') { e.preventDefault(); return equals(); }
+    if (k === 'Backspace') { e.preventDefault(); return del(); }
+    if (k === 'Escape') return ac();
+    if (k === 'ArrowLeft') { e.preventDefault(); return move(-1); }
+    if (k === 'ArrowRight') { e.preventDefault(); return move(1); }
+    if (k === 'ArrowUp') { e.preventDefault(); return vert(-1); }
+    if (k === 'ArrowDown') { e.preventDefault(); return vert(1); }
+    if (/^[0-9.()+^,!x]$/.test(k)) s = k;
+    else if (k === '-') s = '−'; else if (k === '*') s = '×'; else if (k === '/') s = '/';
+    else if (/^[a-zA-Z]$/.test(k)) s = k;
+    else if (k.length === 1 && '√∛π∞²³×÷−'.includes(k)) s = k;
+    if (s) { e.preventDefault(); ins(s); }
+  });
+  Object.keys(PV).forEach(id => { fld(id); draw(id); });
+  ['f_lima', 'f_cala', 'f_calb', 'f_calx'].forEach(id => { fld(id); draw(id); });
+  let m0 = 'comp'; try { m0 = localStorage.getItem('fcalc.mode') || 'comp'; } catch (e) { }
+  if (location.hash && TR['n_' + location.hash.slice(1)]) m0 = location.hash.slice(1);
+  applyLang(false); setMode(TR['n_' + m0] ? m0 : 'comp');
+
+  // ---------- embedded demo (site): press keys in front of the student ----------
+  const EMB = /[?&]embed=1/.test(location.search);
+  if (EMB) {
+    document.body.classList.add('emb'); $('xBtn').hidden = false;
+    $('xBtn').onclick = () => { try { parent.postMessage({ fcalc: 'close' }, location.origin); } catch (e) { } };
+    const fit = () => { const c = $('calc'); c.style.zoom = 1; const h = c.offsetHeight + 56; c.style.zoom = Math.max(0.6, Math.min(1, innerHeight / h)); };
+    addEventListener('resize', fit); fit(); setTimeout(fit, 300); document.fonts && document.fonts.ready.then(fit);
+  }
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let playId = 0;
+  function keyFor(lb) {
+    const all = [...KF, ...KN];
+    const byI = v => all.find(k => k.i === v), byS = v => all.find(k => k.si === v);
+    const M = { '−': ['i', '−'], '(−)': ['i', '-'], '^': ['i', '^'], 'π': ['s', 'π'], '√': ['i', '√('], '∛': ['s', '∛('], sin: ['i', 'sin('], cos: ['i', 'cos('], tan: ['i', 'tan('], 'sin⁻¹': ['s', 'sin⁻¹('], 'cos⁻¹': ['s', 'cos⁻¹('], 'tan⁻¹': ['s', 'tan⁻¹('], log: ['i', 'log('], ln: ['i', 'ln('] };
+    if (lb === '=') return { k: all.find(k => k.a === 'eq'), sh: false };
+    const m = M[lb]; if (m) return { k: m[0] === 'i' ? byI(m[1]) : byS(m[1]), sh: m[0] === 's' };
+    return { k: byI(lb), sh: false };
+  }
+  async function flash(k) { if (!k || !k.el) return; k.el.classList.add('pr'); await sleep(260); k.el.classList.remove('pr'); }
+  async function demoPlay(d) {
+    const id = ++playId; closeSteps(); if (S.mode !== 'comp') setMode('comp');
+    focus('f_comp'); ac(); const dm = $('demo'); dm.className = 'demo on'; dm.textContent = A('شاهد كيف نُدخل العملية في الآلة الحاسبة…', 'Watch how the calculation is keyed in…');
+    $('lcd').scrollTop = 0; await sleep(450);
+    for (const lb of d.keys || []) {
+      if (playId !== id) return;
+      const { k, sh } = keyFor(lb); if (!k) continue;
+      if (sh) { const s = KF[0]; s.el.classList.add('pr'); setShift(true); await sleep(300); s.el.classList.remove('pr'); }
+      const fl = flash(k); press(k); await fl; await sleep(80);
+    }
+    if (playId !== id) return;
+    const v = S.ans; const ok = typeof d.expect === 'number' && Math.abs(v - d.expect) <= Math.max(Math.abs(d.expect) * 0.004, d.tol || 0, 1e-9);
+    dm.className = 'demo on ' + (ok ? 'ok' : '');
+    dm.innerHTML = ok ? `✓ ${A('الناتج يطابق الحل', 'The result matches the solution')}: <bdi>${C.fmtNum(v)}</bdi>` : `${A('الناتج', 'Result')}: <bdi>${C.fmtNum(v)}</bdi>`;
+  }
+  window.addEventListener('message', e => { if (e.origin !== location.origin) return; const d = e.data; if (d && d.fcalc === 'play') demoPlay(d); if (d && d.fcalc === 'reset') { playId++; const dm = $('demo'); if (dm) dm.className = 'demo'; } });
+  document.addEventListener('pointerdown', e => { if (e.isTrusted && e.target.closest('.k')) { const dm = $('demo'); if (dm && /ok|on/.test(dm.className) && !e.target.closest('.eq')) { playId++; } } }, true);
+  if (EMB) try { parent.postMessage({ fcalc: 'ready' }, location.origin); } catch (e) { }
+  try {
+    const hot = window.claude && window.claude.hot;
+    if (hot) {
+      hot.snapshot(() => ({ f: Object.fromEntries(Object.entries(F).map(([k, v]) => [k, v.u])), m: S.mode }));
+      hot.ready(d => { if (!d || !d.f) return; if (d.m && d.m !== S.mode) setMode(d.m); for (const k in d.f) { if ($(k)) { fld(k).u = d.f[k]; fld(k).c = d.f[k].length; draw(k); } } });
+    }
+  } catch (e) { }
+})();
+
+</script>
+</body>
+</html>
