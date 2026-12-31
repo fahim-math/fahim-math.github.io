@@ -91,7 +91,7 @@ body{padding:14px 10px 28px;display:flex;justify-content:center}
 .sys .fld{min-height:32px;font-size:17px;padding:3px 6px;text-align:center}
 .sys span{font:500 18px 'KaTeX_Main',serif;color:#1f3158;text-align:center;white-space:nowrap}
 /* modes */
-.modes{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:14px 0 6px}
+.modes{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:14px 0 6px}
 .modes button{border:1.5px solid rgba(216,173,58,.45);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.12));color:var(--mt);border-radius:12px;padding:6px 0 5px;
   font:700 11.5px Tajawal;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2}
 .modes button i{font:700 15px 'KaTeX_Main',serif;font-style:normal;color:#f2cf6b;direction:ltr;unicode-bidi:isolate}
@@ -175,6 +175,28 @@ html[dir=rtl] .iqs>span{margin-left:auto;margin-right:0}
 .calc[data-th=night] .iqk button{background:rgba(0,224,198,.06);border-color:#2fe6cf;color:#c9fff4}
 .calc[data-th=night] .iqs>span{background:rgba(0,224,198,.12);color:#9be9dd}
 .calc[data-th=night] .lcd .nl{--ax:#7fd9cc}
+/* graph */
+.gfr{display:flex;align-items:center;gap:8px;direction:ltr;margin-bottom:6px}
+.gfr .gy{flex:none;font:italic 700 18px 'KaTeX_Main',serif;color:var(--c)}
+.gfr .fld{flex:1;min-width:0}
+.drawb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:4px 0 2px;border:0;border-radius:12px;padding:9px;font:800 17px Tajawal;color:#1a2540;background:linear-gradient(180deg,#f3cf5a,#cf9f27);box-shadow:0 3px 0 #8a6615;cursor:pointer}
+.drawb:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6615}
+.glg{display:flex;flex-wrap:wrap;gap:2px 14px;direction:ltr;margin-top:6px;font-size:17px}
+.glg .gl{display:inline-flex;align-items:center;gap:6px;color:var(--c)}
+.glg .gl::before{content:'';width:16px;height:4px;border-radius:2px;background:var(--c)}
+.gbox{position:relative;height:270px;border-radius:14px;background:#fbfdfc;border:1px solid rgba(36,54,94,.2);overflow:hidden;margin-top:8px;box-shadow:inset 0 1px 6px rgba(20,40,60,.08);--gbg:#fbfdfc;--gax:#22304f;--gtx:#3b4f74;--ggr:rgba(34,48,79,.14);--ggr2:rgba(34,48,79,.055);direction:ltr}
+.gbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.gbox.big{height:min(64vh,560px)}
+.gctl{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.gctl button{width:34px;height:34px;border-radius:10px;border:1px solid rgba(36,54,94,.25);background:rgba(255,255,255,.92);font:700 19px/1 'KaTeX_Main',serif;color:#1a2540;cursor:pointer;box-shadow:0 2px 5px rgba(20,40,60,.15);padding:0}
+.gtip{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:var(--c);color:#fff;border-radius:999px;padding:5px 14px;font:700 14px 'KaTeX_Main',serif;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.2);pointer-events:none}
+.gks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gk{display:inline-flex;align-items:center;gap:5px;font:700 12.5px Tajawal;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--c);border-radius:999px;padding:2px 10px;background:rgba(255,255,255,.65)}
+.gk i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.gk .katex{font-size:1.08em;direction:ltr;unicode-bidi:isolate}
+@media(max-width:600px){.gbox{height:240px}.modes{gap:3px}.modes button{font-size:9.5px!important;letter-spacing:-.2px}}
+.calc[data-th=night] .glg .gl{filter:brightness(1.6)}
+.calc[data-th=night] .gk{background:rgba(255,255,255,.92)}
 /* side guide (desktop) */
 .guide{display:none;max-width:420px;flex:1;background:#fff;border-radius:24px;padding:22px 24px;box-shadow:0 10px 30px rgba(17,26,48,.1);border:1px solid #e1e5ef}
 .guide h2{font:800 22px Tajawal;margin:0 0 6px;color:#1a2540;word-spacing:.1em}
@@ -384,6 +406,14 @@ body.emb .brand b{font-size:25px}
       <div id="r_ineq"></div>
       <div class="chips" data-for="f_ineq"><button class="chip">x^2-5x+6&lt;0</button><button class="chip">(x+1)/(x-3)≥0</button><button class="chip">-3&lt;2x+1≤5</button><button class="chip">abs(2x-1)&gt;5</button><button class="chip">x^3-4x≤0</button><button class="chip">(x-2)^2(x+1)&gt;0</button></div>
     </div>
+    <!-- GRAPH -->
+    <div class="pane" data-p="graph">
+      <div class="gfr"><span class="gy" style="--c:#1c62c8">f(x) =</span><div class="fld" id="f_graph" data-ph="مثال: x^2-4x+3"></div></div>
+      <div class="gfr"><span class="gy" style="--c:#d9412a">g(x) =</span><div class="fld sm" id="f_graph2" data-tph="ph_g2"></div></div>
+      <button type="button" class="drawb" id="drawB"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20h18M5 4v16" stroke="currentColor" stroke-width="1.8" fill="none" opacity=".55"/><path d="M6 17c3-1 4-9 7-9s4 5 8 3" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span data-t="draw">ارسم</span></button>
+      <div id="r_graph"></div>
+      <div class="chips" data-for="f_graph"><button class="chip">2x+1</button><button class="chip">x^2-4x+3</button><button class="chip">-x^2+2x+3</button><button class="chip">√(x+4)</button><button class="chip">√(x)-2</button><button class="chip">x^3-3x</button><button class="chip">1/(x-2)</button><button class="chip">abs(x-1)</button></div>
+    </div>
     <!-- CALCULUS -->
     <div class="pane" data-p="cal">
       <div class="lbl"><div class="seg" id="calSeg"><button class="on" data-v="int" data-t="cInt"></button><button data-v="der" data-t="cDer"></button></div></div>
@@ -405,6 +435,7 @@ body.emb .brand b{font-size:25px}
     <button data-m="mat"><i>[ ]</i><span data-t="m_mat"></span></button>
     <button data-m="lim"><i>lim</i><span data-t="m_lim"></span></button>
     <button data-m="cal"><i>∫</i><span data-t="m_cal"></span></button>
+    <button data-m="graph"><i><svg viewBox="0 0 24 18" width="22" height="16" style="vertical-align:-2px"><path d="M2 16h20M4 2v15" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".6"/><path d="M5 15C9 15 9 4 13 4s5 9 9 9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></i><span data-t="m_graph"></span></button>
   </div>
 
   <div class="keys" id="keys">
@@ -434,6 +465,7 @@ body.emb .brand b{font-size:25px}
     <dt>مصفوفات</dt><dd>اختر رتبة A و B ثم املأ العناصر واضغط العملية: الجمع، الضرب، المحدّدة، المعكوس، المدوّرة.</dd>
     <dt>نهايات</dt><dd>اكتب الدالة والعدد الذي يقترب منه <kbd>x</kbd> (أو <kbd>∞</kbd> عبر <kbd>SHIFT</kbd> ثم <kbd>,</kbd>)، واختر الجهتين أو جهة واحدة.</dd>
     <dt>تكامل</dt><dd>تكامل محدد بين حدّين، أو قيمة المشتقة عند نقطة. الحساب بالراديان.</dd>
+    <dt>رسم</dt><dd>اكتب الدالة (خطية، تربيعية، جذرية، كسرية، أو غيرها) ثم اضغط <kbd>ارسم</kbd>. يمكن إضافة دالة ثانية للمقارنة ونقاط التقاطع. اسحب الرسم وكبّره، والمس المنحنى لقراءة الإحداثيات.</dd>
     <dt>متباينات</dt><dd>اكتب المتباينة وأدخل إشارتها من أزرار <kbd>&lt;</kbd> <kbd>≤</kbd> <kbd>&gt;</kbd> <kbd>≥</kbd>: كثيرة حدود، أو كسرية، أو بقيمة مطلقة، أو مزدوجة. يظهر الحل على خط أعداد ملوّن مع جدول الإشارة.</dd>
     <dt>خطوات الحل</dt><dd>بعد كل ناتج اضغط زر <kbd>خطوات الحل</kbd> لعرضها بملء الشاشة خطوةً خطوة.</dd>
     <dt>من لوحة المفاتيح</dt><dd>يمكن الكتابة مباشرة: الأرقام و<kbd>+ - * / ^ ( )</kbd> و<kbd>x</kbd>، و<kbd>Enter</kbd> للناتج و<kbd>Backspace</kbd> للحذف و<kbd>Esc</kbd> للمسح.</dd>
@@ -448,6 +480,7 @@ body.emb .brand b{font-size:25px}
     <dt>Matrices</dt><dd>Choose the sizes of A and B, fill the entries and press an operation: sum, product, determinant, inverse, transpose.</dd>
     <dt>Limits</dt><dd>Enter the function and the value x approaches (or <kbd>∞</kbd> with <kbd>SHIFT</kbd> then <kbd>,</kbd>), on both sides or one side.</dd>
     <dt>Calculus</dt><dd>Definite integrals and derivatives at a point (radians).</dd>
+    <dt>Graph</dt><dd>Type a function (linear, quadratic, square root, rational and more) and press <kbd>Draw</kbd>. Add a second function to compare and find intersections. Drag, zoom, and tap to read coordinates.</dd>
     <dt>Inequalities</dt><dd>Type the inequality and enter its sign with the <kbd>&lt;</kbd> <kbd>≤</kbd> <kbd>&gt;</kbd> <kbd>≥</kbd> keys: polynomial, rational, absolute value or double. The solution appears on a colored number line with a sign table.</dd>
     <dt>Solution steps</dt><dd>After every result press <kbd>Solution steps</kbd> to open them full screen.</dd>
   </dl>
@@ -1369,7 +1402,7 @@ const Sym = (() => {
   try { S.lang = localStorage.getItem('fcalc.lang') || 'ar'; } catch (e) { }
   const A = (ar, en) => S.lang === 'ar' ? ar : en;
   const TR = {
-    m_comp: ['حساب', 'Compute'], m_fact: ['تحليل', 'Factor'], m_eqn: ['معادلات', 'Equations'], m_mat: ['مصفوفات', 'Matrices'], m_lim: ['نهايات', 'Limits'], m_cal: ['تكامل', 'Calculus'], m_ineq: ['متباينات', 'Inequal.'], n_ineq: ['المتباينات', 'Inequalities'], iqLbl: ['اكتب المتباينة، وأدخل إشارتها من الأزرار :', 'Type the inequality; enter its sign with the keys:'],
+    m_comp: ['حساب', 'Compute'], m_fact: ['تحليل', 'Factor'], m_eqn: ['معادلات', 'Equations'], m_mat: ['مصفوفات', 'Matrices'], m_lim: ['نهايات', 'Limits'], m_cal: ['تكامل', 'Calculus'], m_ineq: ['متباينات', 'Inequal.'], m_graph: ['رسم', 'Graph'], n_graph: ['رسم الدوال', 'Graphing'], draw: ['ارسم', 'Draw'], ph_g2: ['اختياري: دالة ثانية للمقارنة', 'Optional: a second function'], n_ineq: ['المتباينات', 'Inequalities'], iqLbl: ['اكتب المتباينة، وأدخل إشارتها من الأزرار :', 'Type the inequality; enter its sign with the keys:'],
     n_comp: ['حساب', 'Compute'], n_fact: ['تحليل كثيرات الحدود', 'Polynomial factoring'], n_eqn: ['المعادلات', 'Equations'], n_mat: ['المصفوفات', 'Matrices'], n_lim: ['النهايات', 'Limits'], n_cal: ['التكامل والمشتقة', 'Integral & derivative'],
     ph_comp: ['اكتب العملية ثم اضغط =', 'Type an expression, then press ='], factLbl: ['حلّل كثيرة الحدود :', 'Factor the polynomial:'],
     sPoly: ['كثيرة حدود', 'Polynomial'], s2: ['نظام 2×2', '2×2 system'], s3: ['نظام 3×3', '3×3 system'], eqLbl: ['جذور المعادلة f(x) = 0 حيث :', 'Roots of f(x) = 0, where:'],
@@ -1449,7 +1482,7 @@ const Sym = (() => {
     if (u === 'FR(') { const x = fracCtx(f, f.c); if (x && x.sep === x.start + 1 && x.end === x.sep + 1) { f.u.splice(x.start, 3); f.c = x.start; } else f.c--; return draw(CUR); }
     f.u.splice(f.c - 1, 1); f.c--; draw(CUR);
   }
-  const RID = { comp: 'r_comp', fact: 'r_fact', eqn: 'r_eqn', mat: 'r_mat', lim: 'r_lim', cal: 'r_cal', ineq: 'r_ineq' };
+  const RID = { comp: 'r_comp', fact: 'r_fact', eqn: 'r_eqn', mat: 'r_mat', lim: 'r_lim', cal: 'r_cal', ineq: 'r_ineq', graph: 'r_graph' };
   function clearRes() { const r = $(RID[S.mode]); if (r) { r.innerHTML = ''; if (S.mode === 'comp') r.className = 'res'; } S.steps = null; stepBtn(); }
   function ac() { const f = fld(CUR); f.u = []; f.c = 0; draw(CUR); clearRes(); S.done = false; }
   function move(d) { const f = fld(CUR); f.c = Math.max(0, Math.min(f.u.length, f.c + d)); draw(CUR); }
@@ -1489,6 +1522,7 @@ const Sym = (() => {
     const ov = $('ov'); const st = S.steps;
     $('ovT').textContent = st ? st.title : L('steps');
     $('ovB').innerHTML = !st ? `<p class="none">${L('stepsNone')}</p>` : '<ol>' + st.items.map((it, i) => `<li style="--d:${i * 70}ms"><b>${i + 1}</b><div>${it.t ? `<p>${it.t}</p>` : ''}${it.tex ? `<div class="mx">${K(it.tex, true)}</div>` : ''}${it.extra || ''}</div></li>`).join('') + '</ol>';
+    if (S.gspec) $('ovB').querySelectorAll('.gbox').forEach(b => gMount(b, S.gspec));
     const was = !ov.hidden;
     ov.hidden = false; document.body.classList.add('ovon'); $('ovB').scrollTop = 0;
     if (!was) { try { history.pushState({ fcov: 1 }, ''); } catch (e) { } }
@@ -2317,17 +2351,228 @@ const Sym = (() => {
     S.steps = st; stepBtn();
   }
 
+  // ---------- GRAPH ----------
+  const GCOL = ['#1c62c8', '#d9412a'];
+  const plain = t => String(t).replace(/\\approx\s*/g, '≈').replace(/\\sqrt\{([^{}]*)\}/g, '√$1').replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, (m, a, b) => (/[+\-]/.test(a.slice(1)) ? `(${a})` : a) + '/' + (/[+\-]/.test(b) ? `(${b})` : b)).replace(/\\left|\\right|\\,|\\!|\\ /g, '').replace(/\\cdot/g, '·').replace(/\\pi/g, 'π').replace(/[{}]/g, '').replace(/-/g, '−');
+  const hasFn = (n, nm) => { let f = false; (function w(m) { if (!m || typeof m !== 'object' || f) return; if (m.t === 'fn' && m.n === nm) { f = true; return; } ['a', 'l', 'r', 'b', 'e'].forEach(k => w(m[k])); (m.args || []).forEach(w); })(n); return f; };
+  const fnArgs = (n, nm) => { const o = []; (function w(m) { if (!m || typeof m !== 'object') return; if (m.t === 'fn' && m.n === nm) o.push(m.args[0]); ['a', 'l', 'r', 'b', 'e'].forEach(k => w(m[k])); (m.args || []).forEach(w); })(n); return o; };
+  const shortNum = v => { v = Math.abs(v) < 1e-12 ? 0 : v; const s = showNum(v, 1e-9, { int: 1, maxDen: 60 }); return /^-?\d*\.\d{4,}$/.test(s.tex) ? C.fmtNum(+v.toPrecision(4)) : s.tex; };
+  const yTex = (f, x) => { const v = f(x); return isFinite(v) ? shortNum(v) : null; };
+  function numRoots(f, a, b, N = 4000) { // sign changes + touching zeros
+    const out = []; let px = a, pv = f(a);
+    for (let i = 1; i <= N; i++) {
+      const x = a + (b - a) * i / N, v = f(x);
+      if (isFinite(pv) && isFinite(v)) {
+        if (pv === 0) out.push(px);
+        else if (pv * v < 0) { let lo = px, hi = x, fl = pv; for (let k = 0; k < 80; k++) { const m = (lo + hi) / 2, fm = f(m); if (!isFinite(fm)) break; if (fl * fm <= 0) hi = m; else { lo = m; fl = fm; } } const r = (lo + hi) / 2; if (Math.abs(f(r)) < 1e-6 * Math.max(1, Math.abs(pv), Math.abs(v)) ) out.push(r); }
+      }
+      px = x; pv = v;
+    }
+    const u = []; out.forEach(r => { if (!u.some(q => Math.abs(q - r) < 1e-7)) u.push(r); }); return u;
+  }
+  const rootLbl = r => shortNum(r);
+  function gAnalyze(n, ci) {
+    const f = x => { try { const v = C.evalF(n, { x, deg: false }); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; } };
+    const A_ = { n, f, ci, col: GCOL[ci], pts: [], vas: [], ha: null, dom: '\\mathbb{R}', kind: 'other', info: [] };
+    const P = polyOf(n);
+    const addPt = (x, ytex, kind, xtex) => { const y = f(x); if (!isFinite(y)) return; const ex = A_.pts.find(p => Math.abs(p.x - x) < 1e-9 * Math.max(1, Math.abs(x))); if (ex) { if (!ex.kinds.includes(kind)) ex.kinds.push(kind); return; } A_.pts.push({ x, y, kind, kinds: [kind], lab: `(${xtex || rootLbl(x)}, ${ytex || yTex(f, x)})` }); };
+    if (P) {
+      const Pt = C.ptrim(P), d = Pt.length - 1; A_.P = Pt; A_.deg = d;
+      A_.kind = d <= 0 ? 'const' : d === 1 ? 'lin' : d === 2 ? 'quad' : d === 3 ? 'cub' : 'poly';
+      if (d >= 1) realRoots(Pt).forEach(r => addPt(r.v, '0', 'x', r.ap ? C.fmtNum(+r.v.toPrecision(4)) : r.tex));
+      addPt(0, qShow(Pt[0]), 'y', '0');
+      if (d === 2) { const h = Pt[1].neg().div(Pt[2].mul(new Q(2n))), k = pEvalQ(Pt, h); A_.vx = { h, k }; addPt(h.toNumber(), qShow(k), 'v', qShow(h)); }
+      if (d >= 3) { const dP = Pt.slice(1).map((c, i) => c.mul(new Q(BigInt(i + 1)))); realRoots(dP).forEach(r => { const fl = f(r.v - 1e-4), fr = f(r.v + 1e-4), y = f(r.v); const kind = fl > y && fr > y ? 'min' : fl < y && fr < y ? 'max' : null; if (kind) { let yt = null; if (!r.ap) { try { yt = qShow(pEvalQ(Pt, C.evalQ(C.parse(plainNum(r.tex)), {}))); } catch (e) { } } addPt(r.v, yt, kind, r.ap ? C.fmtNum(+r.v.toPrecision(4)) : r.tex); } }); }
+      return A_;
+    }
+    let rat = null; try { if (!hasFn(n, 'abs')) rat = normRat(...ratOf(n)); } catch (e) { rat = null; }
+    if (rat && rat[1].length > 1) {
+      const [Pn, Qd] = rat; A_.kind = 'rat'; A_.P = Pn; A_.Qd = Qd;
+      const poles = realRoots(Qd); A_.vas = poles.map(p => ({ x: p.v, tex: p.ap ? C.fmtNum(+p.v.toPrecision(4)) : p.tex }));
+      A_.dom = poles.length ? `\\mathbb{R}-\\left\\{${A_.vas.map(v => v.tex).join(',\\,')}\\right\\}` : '\\mathbb{R}';
+      realRoots(Pn).filter(r => !poles.some(p => near(p.v, r.v))).forEach(r => addPt(r.v, '0', 'x', r.ap ? C.fmtNum(+r.v.toPrecision(4)) : r.tex));
+      addPt(0, null, 'y', '0');
+      const dn = C.ptrim(Pn).length - 1, dd = Qd.length - 1;
+      if (dn < dd) A_.ha = { y: 0, tex: '0' }; else if (dn === dd) { const q = C.ptrim(Pn)[dn].div(Qd[dd]); A_.ha = { y: q.toNumber(), tex: qShow(q) }; }
+      return A_;
+    }
+    const sq = fnArgs(n, '√');
+    const expo = (function w(m) { if (!m || typeof m !== 'object') return false; if (m.t === 'pow' && C.hasX(m.e)) return true; return ['a', 'l', 'r', 'b', 'e'].some(k => w(m[k])) || (m.args || []).some(w); })(n);
+    const lg = fnArgs(n, 'ln').concat(fnArgs(n, 'log'));
+    A_.kind = sq.length ? 'sqrt' : lg.length ? 'log' : expo ? 'exp' : ['sin', 'cos', 'tan'].some(t => hasFn(n, t)) ? 'trig' : hasFn(n, 'abs') ? 'abs' : 'other';
+    if (lg.length && !sq.length) { try { const R = solve(lg.map(a => buildCond(a, { t: 'num', v: '0' }, '>'))); A_.dom = R.tex.replace(/\\textcolor\{#[0-9a-f]{6}\}/g, ''); R.pts.forEach(p => { if (!R.reg.every(Boolean)) A_.vas.push({ x: p.v, tex: lbl(p) }); }); } catch (e) { } }
+    if (sq.length) {
+      try { const R = solve(sq.map(a => buildCond(a, { t: 'num', v: '0' }, '≥'))); A_.dom = R.tex.replace(/\\textcolor\{#[0-9a-f]{6}\}/g, ''); A_.domR = R;
+        R.pts.forEach((p, k) => { if (R.pst[k] && isFinite(f(p.v)) && (!R.reg[k] || !R.reg[k + 1])) addPt(p.v, null, 'e', lbl(p)); });
+      } catch (e) { }
+    }
+    const per = ['trig', 'other', 'exp', 'log'].includes(A_.kind); let lo = per ? -10 : -40, hi = per ? 10 : 40; numRoots(f, lo, hi).slice(0, 14).forEach(r => addPt(r, '0', 'x'));
+    addPt(0, null, 'y', '0');
+    if (A_.kind === 'abs') { fnArgs(n, 'abs').forEach(a => { const p = polyOf(a); if (p && C.ptrim(p).length === 2) realRoots(p).forEach(r => addPt(r.v, null, 'c', r.tex)); }); }
+    return A_;
+  }
+  const plainNum = t => String(t).replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)').replace(/^-\(/, '-(');
+  function niceStep(span, target) { const raw = span / target, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
+  function gWindow(G, W, H) {
+    const xs = [0]; G.forEach(a => { a.pts.forEach(p => xs.push(p.x)); a.vas.forEach(v => xs.push(v.x)); });
+    let x0 = Math.min(...xs), x1 = Math.max(...xs); let span = Math.max(x1 - x0, 4); const c = (x0 + x1) / 2;
+    if (G.some(a => ['other', 'abs', 'trig', 'exp', 'log'].includes(a.kind)) && span < 8) span = 8;
+    if (G.some(a => a.kind === 'sqrt')) { const e = G.flatMap(a => a.pts.filter(p => p.kind === 'e').map(p => p.x)); if (e.length) { x0 = Math.min(x0, ...e) - span * 0.35; x1 = Math.max(x1, ...e) + span * 1.1; } else { x0 = c - span * 0.8; x1 = c + span * 0.8; } }
+    else { x0 = c - span * 0.8; x1 = c + span * 0.8; }
+    if (x0 > 0) x0 = -Math.min(1, span * 0.2); if (x1 < 0) x1 = Math.min(1, span * 0.2);
+    const ys = [0]; const nKey = G.reduce((s, a) => s + a.pts.length + (a.ix || []).length, 0); G.forEach(a => { a.pts.forEach(p => ys.push(p.y)); (a.ix || []).forEach(p => ys.push(p.y)); if (a.ha) ys.push(a.ha.y); if (nKey >= 3 * G.length && !['rat', 'trig', 'other', 'exp', 'log'].includes(a.kind)) return; const vals = []; for (let i = 0; i <= 400; i++) { const v = a.f(x0 + (x1 - x0) * i / 400); if (isFinite(v)) vals.push(v); } vals.sort((u, v) => u - v); if (vals.length) { const q = k => vals[Math.min(vals.length - 1, Math.max(0, Math.round(k * (vals.length - 1))))]; const isR = a.kind === 'rat'; ys.push(q(isR ? 0.12 : 0.02), q(isR ? 0.88 : 0.98)); } });
+    let y0 = Math.min(...ys), y1 = Math.max(...ys); let ys_ = Math.max(y1 - y0, 4); const yc = (y0 + y1) / 2; y0 = yc - ys_ * 0.62; y1 = yc + ys_ * 0.62;
+    // equal units when proportions allow
+    const ux = W / (x1 - x0), uy = H / (y1 - y0), r = ux / uy;
+    if (r > 0.35 && r < 2.8) { const u = Math.min(ux, uy); const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; x0 = cx - W / u / 2; x1 = cx + W / u / 2; y0 = cy - H / u / 2; y1 = cy + H / u / 2; }
+    return { x0, x1, y0, y1 };
+  }
+  function gColors(el) { const cs = getComputedStyle(el); const g = k => cs.getPropertyValue(k).trim(); return { ax: g('--gax') || '#22304f', grid: g('--ggr') || 'rgba(34,48,79,.12)', grid2: g('--ggr2') || 'rgba(34,48,79,.05)', txt: g('--gtx') || '#3b4f74', bg: g('--gbg') || '#fff', night: g('--gnight') === '1' }; }
+  function gMount(box, G) {
+    const cv = box.querySelector('canvas'), ctx = cv.getContext('2d'), tip = box.querySelector('.gtip');
+    const st = { G, v: null, home: null, tr: null };
+    const size = () => { const r = cv.getBoundingClientRect(); return { W: Math.max(50, r.width), H: Math.max(50, r.height) }; };
+    function draw() {
+      const r0 = cv.getBoundingClientRect(); if (r0.width < 60 || r0.height < 60) return;
+      const { W, H } = size(), dpr = window.devicePixelRatio || 1;
+      if (st.v && st.W && (st.W !== W || st.H !== H)) { const v = st.v, ux = (v.x1 - v.x0) / st.W, uy = (v.y1 - v.y0) / st.H, cx = (v.x0 + v.x1) / 2, cy = (v.y0 + v.y1) / 2; st.v = { x0: cx - W * ux / 2, x1: cx + W * ux / 2, y0: cy - H * uy / 2, y1: cy + H * uy / 2 }; }
+      st.W = W; st.H = H;
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      if (!st.v) { st.v = gWindow(G, W, H); st.home = { ...st.v }; }
+      const v = st.v, C_ = gColors(box), X = x => (x - v.x0) / (v.x1 - v.x0) * W, Y = y => H - (y - v.y0) / (v.y1 - v.y0) * H;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      const sx = niceStep(v.x1 - v.x0, W / 60), sy = niceStep(v.y1 - v.y0, H / 50);
+      ctx.lineWidth = 1;
+      for (const [s, isX] of [[sx, 1], [sy, 0]]) { const a = isX ? v.x0 : v.y0, b = isX ? v.x1 : v.y1; for (let k = Math.ceil(a / (s / 2)); k * s / 2 <= b; k++) { const t = k * s / 2; ctx.strokeStyle = k % 2 ? C_.grid2 : C_.grid; ctx.beginPath(); if (isX) { ctx.moveTo(X(t) + .5, 0); ctx.lineTo(X(t) + .5, H); } else { ctx.moveTo(0, Y(t) + .5); ctx.lineTo(W, Y(t) + .5); } ctx.stroke(); } }
+      const ox = Math.min(Math.max(X(0), 0), W), oy = Math.min(Math.max(Y(0), 0), H);
+      ctx.strokeStyle = C_.ax; ctx.fillStyle = C_.ax; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W - 2, oy); ctx.moveTo(ox, H); ctx.lineTo(ox, 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(W, oy); ctx.lineTo(W - 10, oy - 5); ctx.lineTo(W - 10, oy + 5); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox - 5, 10); ctx.lineTo(ox + 5, 10); ctx.fill();
+      ctx.font = 'italic 600 15px "KaTeX_Main", serif'; ctx.fillText('x', W - 14, oy - 9 < 12 ? oy + 20 : oy - 9); ctx.fillText('y', ox + 9 > W - 12 ? ox - 18 : ox + 9, 14);
+      ctx.font = '600 11.5px "KaTeX_Main", serif'; ctx.fillStyle = C_.txt; const fmt = t => { const r = Math.abs(t) < 1e-10 ? 0 : +t.toPrecision(6); return String(r).replace('-', '−'); };
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      for (let k = Math.ceil(v.x0 / sx); k * sx <= v.x1; k++) { const t = k * sx; if (Math.abs(t) < 1e-12) continue; const px = X(t); if (px < 10 || px > W - 20) continue; ctx.strokeStyle = C_.ax; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(px, oy - 3); ctx.lineTo(px, oy + 3); ctx.stroke(); ctx.fillText(fmt(t), px, oy + 5 > H - 16 ? oy - 18 : oy + 5); }
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      for (let k = Math.ceil(v.y0 / sy); k * sy <= v.y1; k++) { const t = k * sy; if (Math.abs(t) < 1e-12) continue; const py = Y(t); if (py < 18 || py > H - 8) continue; ctx.strokeStyle = C_.ax; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(ox - 3, py); ctx.lineTo(ox + 3, py); ctx.stroke(); const lx = ox - 6 < 24 ? ox + 30 : ox - 6; ctx.fillText(fmt(t), lx, py); }
+      ctx.textAlign = 'right'; ctx.textBaseline = 'top'; if (X(0) > 0 && X(0) < W && Y(0) > 0 && Y(0) < H) ctx.fillText('0', ox - 5, oy + 4);
+      // asymptotes
+      ctx.setLineDash([6, 5]); ctx.lineWidth = 1.5;
+      G.forEach(a => { ctx.strokeStyle = 'rgba(200,40,50,.7)'; a.vas.forEach(va => { ctx.beginPath(); ctx.moveTo(X(va.x), 0); ctx.lineTo(X(va.x), H); ctx.stroke(); }); if (a.ha) { ctx.beginPath(); ctx.moveTo(0, Y(a.ha.y)); ctx.lineTo(W, Y(a.ha.y)); ctx.stroke(); } });
+      ctx.setLineDash([]);
+      // curves
+      G.forEach(a => {
+        ctx.strokeStyle = a.col; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.shadowColor = a.col + '55'; ctx.shadowBlur = 6;
+        const N = Math.ceil(W * 2); let pen = false, py = null; ctx.beginPath();
+        for (let i = 0; i <= N; i++) {
+          const x = v.x0 + (v.x1 - v.x0) * i / N, y = a.f(x);
+          if (!isFinite(y)) { pen = false; py = null; continue; }
+          const yy = Y(y), cl = Math.max(-4 * H, Math.min(5 * H, yy));
+          if (pen && py !== null && Math.abs(yy - py) > 2.5 * H && a.vas.some(va => Math.abs(va.x - x) < (v.x1 - v.x0) / N * 2)) pen = false;
+          if (!pen) { ctx.moveTo(X(x), cl); pen = true; } else ctx.lineTo(X(x), cl); py = yy;
+        }
+        ctx.stroke(); ctx.shadowBlur = 0;
+      });
+      // key points
+      ctx.font = '700 12px "KaTeX_Main", serif'; ctx.textBaseline = 'middle';
+      const boxes = [];
+      const vis = []; G.forEach(a => a.pts.concat(a.ix || []).forEach(p => { const px = X(p.x), py = Y(p.y); if (px < -5 || px > W + 5 || py < -5 || py > H + 5) return; vis.push([a, p, px, py]); boxes.push([px - 7, py - 7, 14, 14]); }));
+      vis.forEach(([a, p, px, py]) => { ctx.beginPath(); ctx.arc(px, py, 5.5, 0, 7); ctx.fillStyle = p.kind === 'e' || p.kind === 'i' ? (p.kind === 'i' ? '#7a3fd0' : a.col) : C_.bg; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = p.kind === 'i' ? '#7a3fd0' : a.col; ctx.stroke(); });
+      vis.forEach(([a, p, px, py]) => {
+        const t = plain(p.lab); const tw = ctx.measureText(t).width + 10;
+        const hit = (x, y) => x < 44 && y < 160 || x < 2 || y < 2 || x + tw > W - 2 || y + 18 > H - 2 || boxes.some(b => x < b[0] + b[2] && x + tw > b[0] && y < b[1] + 18 && y + 18 > b[1]);
+        const cand = [[px + 9, py - 22], [px - 9 - tw, py - 22], [px + 9, py + 5], [px - 9 - tw, py + 5], [px - tw / 2, py - 28], [px - tw / 2, py + 10]];
+        let [bx, by] = cand.find(c => !hit(c[0], c[1])) || cand[0];
+        boxes.push([bx, by, tw]);
+        ctx.fillStyle = C_.bg; ctx.globalAlpha = .88; rr(ctx, bx, by - 1, tw, 18, 9); ctx.fill(); ctx.globalAlpha = 1;
+        ctx.fillStyle = p.kind === 'i' ? '#7a3fd0' : a.col; ctx.textAlign = 'left'; ctx.fillText(t, bx + 5, by + 8);
+      });
+      // trace
+      if (st.tr) { const a = G[st.tr.ci], y = a.f(st.tr.x); if (isFinite(y)) { const px = X(st.tr.x), py = Y(y); ctx.strokeStyle = a.col; ctx.globalAlpha = .45; ctx.setLineDash([3, 4]); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(px, oy); ctx.lineTo(px, py); ctx.lineTo(ox, py); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(px, py, 7, 0, 7); ctx.fillStyle = a.col; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C_.bg; ctx.stroke();
+        tip.hidden = false; tip.style.setProperty('--c', a.col); tip.textContent = `x = ${fmt(+st.tr.x.toFixed(3))}   ،   y = ${fmt(+y.toFixed(3))}`; } else tip.hidden = true; } else tip.hidden = true;
+    }
+    function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+    const zoom = (k, cx, cy) => { const v = st.v; const { W, H } = size(); const mx = v.x0 + (cx ?? W / 2) / W * (v.x1 - v.x0), my = v.y1 - (cy ?? H / 2) / H * (v.y1 - v.y0); st.v = { x0: mx - (mx - v.x0) * k, x1: mx + (v.x1 - mx) * k, y0: my - (my - v.y0) * k, y1: my + (v.y1 - my) * k }; draw(); };
+    box.querySelectorAll('.gctl button').forEach(b => b.onclick = e => { e.stopPropagation(); const z = b.dataset.z; if (z === 'in') zoom(1 / 1.5); else if (z === 'out') zoom(1.5); else if (z === 'home') { st.v = { ...st.home }; st.tr = null; draw(); } else if (z === 'fs') openSteps(); });
+    const P = new Map(); let moved = false, pinch = null;
+    cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); P.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false; if (P.size === 2) { const [a, b] = [...P.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), v: { ...st.v } }; } });
+    cv.addEventListener('pointermove', e => {
+      if (!P.has(e.pointerId)) return; const pr = P.get(e.pointerId); const dx = e.clientX - pr.x, dy = e.clientY - pr.y;
+      if (P.size === 1) { if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; if (!moved) return; const { W, H } = size(), v = st.v; const kx = (v.x1 - v.x0) / W, ky = (v.y1 - v.y0) / H; st.v = { x0: v.x0 - dx * kx, x1: v.x1 - dx * kx, y0: v.y0 + dy * ky, y1: v.y1 + dy * ky }; P.set(e.pointerId, { x: e.clientX, y: e.clientY }); draw(); }
+      else if (P.size === 2 && pinch) { P.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = true; const [a, b] = [...P.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); const r = cv.getBoundingClientRect(); st.v = { ...pinch.v }; zoom(pinch.d / Math.max(d, 1), (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); }
+    });
+    const up = e => { if (!P.has(e.pointerId)) return; P.delete(e.pointerId); if (P.size < 2) pinch = null;
+      if (!moved && P.size === 0) { const r = cv.getBoundingClientRect(), v = st.v; const x = v.x0 + (e.clientX - r.left) / r.width * (v.x1 - v.x0), yc = v.y1 - (e.clientY - r.top) / r.height * (v.y1 - v.y0); let best = 0, bd = Infinity; G.forEach((a, i) => { const y = a.f(x); if (isFinite(y) && Math.abs(y - yc) < bd) { bd = Math.abs(y - yc); best = i; } }); st.tr = { x, ci: best }; draw(); } };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+    if (window.ResizeObserver) new ResizeObserver(() => draw()).observe(cv);
+    requestAnimationFrame(draw); window.__thRedraw = window.__thRedraw || new Set(); window.__thRedraw.add(draw);
+    return st;
+  }
+  const gBox = big => `<div class="gbox${big ? ' big' : ''}"><canvas></canvas><div class="gctl"><button type="button" data-z="in" aria-label="+">+</button><button type="button" data-z="out" aria-label="−">−</button><button type="button" data-z="home" aria-label="reset">⟲</button>${big ? '' : '<button type="button" data-z="fs" aria-label="full">⛶</button>'}</div><div class="gtip" hidden></div></div>`;
+  const KIND = { const: ['دالة ثابتة', 'Constant function'], lin: ['دالة خطية (من الدرجة الأولى)', 'Linear function'], quad: ['دالة تربيعية (من الدرجة الثانية)', 'Quadratic function'], cub: ['دالة تكعيبية (من الدرجة الثالثة)', 'Cubic function'], log: ['دالة لوغاريتمية', 'Logarithmic function'], exp: ['دالة أسية', 'Exponential function'], trig: ['دالة مثلثية (بالراديان)', 'Trigonometric function (radians)'], poly: ['دالة كثيرة حدود', 'Polynomial function'], rat: ['دالة كسرية (نسبية)', 'Rational function'], sqrt: ['دالة جذرية', 'Square-root function'], abs: ['دالة القيمة المطلقة', 'Absolute value function'], other: ['دالة', 'Function'] };
+  const PTN = { x: ['مقطع سيني', 'x-intercept'], y: ['مقطع صادي', 'y-intercept'], v: ['الرأس', 'Vertex'], max: ['قيمة عظمى محلية', 'Local max'], min: ['قيمة صغرى محلية', 'Local min'], e: ['نقطة البداية', 'Starting point'], c: ['نقطة التحوّل', 'Corner'], i: ['نقطة تقاطع', 'Intersection'] };
+  function graphEq() {
+    const out = $('r_graph'); out.innerHTML = ''; out.className = '';
+    const fail = m => { S.steps = null; S.gspec = null; errOut(out, m); };
+    const ids = ['f_graph', 'f_graph2'], G = [];
+    for (let i = 0; i < 2; i++) {
+      let s = txt(ids[i]).trim().replace(/^(y|f\(x\)|g\(x\))\s*=/, ''); if (!s) { if (i === 0) return fail(A('اكتب الدالة f(x) أولًا', 'Enter f(x) first')); continue; }
+      let n; try { n = C.parse(autoClose(s)); } catch (e) { return fail(e); }
+      G.push(gAnalyze(n, i));
+    }
+    if (!G.some(a => { for (let k = -50; k <= 50; k += 0.37) if (isFinite(a.f(k))) return true; return false; })) return fail(A('الدالة غير معرّفة على الأعداد الحقيقية في هذا المدى', 'The function is not defined for real x in this range'));
+    if (G.length === 2) { // intersections
+      const a = G[0], b = G[1]; let xs = [];
+      if (a.P && b.P) { const D = pAdd(a.P, pNeg(b.P)); if (!pZero(D)) xs = realRoots(D).map(r => ({ v: r.v, tex: r.ap ? C.fmtNum(+r.v.toPrecision(4)) : r.tex })); }
+      else xs = numRoots(x => a.f(x) - b.f(x), -40, 40).map(v => ({ v, tex: rootLbl(v) }));
+      a.ix = xs.filter(r => isFinite(a.f(r.v))).map(r => ({ x: r.v, y: a.f(r.v), kind: 'i', lab: `(${r.tex}, ${yTex(a.f, r.v)})` }));
+    }
+    S.gspec = G;
+    const keys = G.flatMap(a => a.pts.concat(a.ix || []).map(p => `<span class="gk" style="--c:${p.kind === 'i' ? '#7a3fd0' : a.col}"><i></i>${(p.kinds || [p.kind]).map(k => A(PTN[k][0], PTN[k][1])).join(A(' و', ' & '))} ${K(p.lab)}</span>`)).join('');
+    const leg = G.map(a => `<span class="gl" style="--c:${a.col}">${K((a.ci ? 'g' : 'f') + '(x)=' + C.tex(a.n))}</span>`).join('');
+    out.innerHTML = `<div class="glg">${leg}</div>${gBox(false)}${keys ? `<div class="gks">${keys}</div>` : ''}`;
+    { const bx = out.querySelector('.gbox'), l = $('lcd'); if (innerWidth <= 600) bx.style.height = Math.max(180, Math.min(300, l.clientHeight - 52)) + 'px'; gMount(bx, G); }
+    // steps
+    const st = St(A('خطوات رسم الدالة', 'Graphing steps'));
+    G.forEach(a => {
+      const nm = a.ci ? 'g' : 'f'; const ft = `${nm}(x)=${C.tex(a.n)}`;
+      add(st, A(`الدالة ${bdi(nm + '(x)')}: ${KIND[a.kind][0]}`, `${nm}(x): ${KIND[a.kind][1]}`), ft);
+      if (a.kind === 'lin') { const m = a.P[1], b = a.P[0]; add(st, A('ميلها والمقطع الصادي:', 'Slope and y-intercept:'), `m=${qShow(m)},\\qquad b=${qShow(b)}`); add(st, m.sign() > 0 ? A('الميل موجب، فالمستقيم متزايد (صاعد من اليسار إلى اليمين).', 'Positive slope: the line rises.') : A('الميل سالب، فالمستقيم متناقص (هابط من اليسار إلى اليمين).', 'Negative slope: the line falls.')); }
+      if (a.kind === 'quad') { const [c, b, a2] = a.P; add(st, A(`معامل ${bdi('x²')} يساوي ${bdi(a2.isInt() ? String(a2.n) : a2.n + '/' + a2.d)}، ${a2.sign() > 0 ? 'فالمنحنى مفتوح إلى الأعلى وله قيمة صغرى' : 'فالمنحنى مفتوح إلى الأسفل وله قيمة عظمى'}.`, `The x² coefficient is ${a2.isInt() ? a2.n : a2.n + '/' + a2.d}: the parabola opens ${a2.sign() > 0 ? 'up (minimum)' : 'down (maximum)'}.`));
+        add(st, A(`إحداثيا الرأس: ${bdi('h = −b ÷ 2a')}، ثم ${bdi('k = f(h)')}:`, 'Vertex: h = −b/(2a), then k = f(h):'), `h=\\frac{-\\left(${qShow(b)}\\right)}{2\\cdot ${qp(a2)}}=${qShow(a.vx.h)},\\qquad k=f\\left(${qShow(a.vx.h)}\\right)=${qShow(a.vx.k)}`);
+        add(st, A('محور التماثل:', 'Axis of symmetry:'), `x=${qShow(a.vx.h)}`); }
+      if (a.kind === 'rat' || a.kind === 'sqrt' || a.kind === 'log') add(st, A('مجال الدالة:', 'Domain:'), `D=${a.dom}`);
+      if (a.kind === 'rat') { if (a.vas.length) add(st, A('خطوط التقارب الرأسية (أصفار المقام):', 'Vertical asymptotes (zeros of the denominator):'), a.vas.map(v => `x=${v.tex}`).join(',\\quad ')); if (a.ha) add(st, A('خط التقارب الأفقي:', 'Horizontal asymptote:'), `y=${a.ha.tex}`); }
+      const pt = k => a.pts.filter(p => p.kinds.includes(k));
+      if (pt('e').length) add(st, A('نقطة بداية المنحنى (عندها ما تحت الجذر = 0):', 'Starting point (radicand = 0):'), pt('e').map(p => p.lab).join(',\\ '));
+      const yi = pt('y'); if (yi.length) add(st, A(`المقطع الصادي: نعوّض ${bdi('x = 0')}:`, 'y-intercept: substitute x = 0:'), `${nm}(0)=${yi[0].lab.split(', ')[1].replace(/\)$/, '')}\\ \\Rightarrow\\ ${yi[0].lab}`);
+      const xi = pt('x'); add(st, A(`المقاطع السينية: نحل المعادلة ${bdi(nm + '(x) = 0')}:`, `x-intercepts: solve ${nm}(x) = 0:`), xi.length ? xi.map(p => p.lab).join(',\\ ') : `\\text{${A('لا توجد', 'none')}}`);
+      if (pt('max').length || pt('min').length) add(st, A('القيم القصوى المحلية (أصفار المشتقة):', 'Local extrema (zeros of the derivative):'), [...pt('max').map(p => `\\max: ${p.lab}`), ...pt('min').map(p => `\\min: ${p.lab}`)].join(',\\quad '));
+      // table of values
+      let X = []; const cx = a.vx ? Math.round(a.vx.h.toNumber()) : 0;
+      if (a.kind === 'sqrt' && pt('e').length) { const e = pt('e')[0].x; const right = isFinite(a.f(e + 1)); X = [0, 1, 4, 9].map(k => e + (right ? k : -k)); if (!right) X.reverse(); }
+      else for (let k = cx - 2; k <= cx + 2; k++) X.push(k);
+      X = X.filter(x => isFinite(a.f(x)));
+      if (a.kind === 'rat') { X = []; for (let k = cx - 3; k <= cx + 3 && X.length < 6; k++) if (isFinite(a.f(k))) X.push(k); }
+      if (X.length >= 2) add(st, A('جدول قيم لبعض النقاط:', 'A table of values:'), `\\begin{array}{c|${'c'.repeat(X.length)}}x&${X.map(x => rootLbl(x)).join('&')}\\\\\\hline ${nm}(x)&${X.map(x => yTex(a.f, x)).join('&')}\\end{array}`);
+    });
+    if (G[0].ix) add(st, A(`نقاط تقاطع المنحنيين: نحل ${bdi('f(x) = g(x)')}:`, 'Intersections: solve f(x) = g(x):'), G[0].ix.length ? G[0].ix.map(p => p.lab).join(',\\ ') : `\\text{${A('لا توجد', 'none')}}`);
+    add(st, A('نعيّن النقاط ونصل بينها بمنحنى أملس (اسحب الرسم لتحريكه، وكبّر بإصبعين، والمس المنحنى لقراءة إحداثيات أي نقطة):', 'Plot the points and join them with a smooth curve (drag to move, pinch to zoom, tap to read coordinates):'), '', gBox(true));
+    S.steps = st; stepBtn();
+  }
+
   function equals0() {
     switch (S.mode) {
       case 'comp': return compEq(); case 'fact': return factEq();
       case 'eqn': return S.eqv === 'poly' ? eqPoly() : eqSys(+S.eqv);
       case 'mat': return S.lastMat ? matOp(S.lastMat) : null;
-      case 'lim': return limEq(); case 'cal': return calEq(); case 'ineq': return ineqEq();
+      case 'lim': return limEq(); case 'cal': return calEq(); case 'ineq': return ineqEq(); case 'graph': return graphEq();
     }
   }
   function equals() {
     try { equals0(); } catch (e) { const r = $(RID[S.mode]); S.steps = null; if (r) errOut(r, e); }
-    requestAnimationFrame(() => { const r = document.querySelector('.pane.on [id^="r_"]'); const l = $('lcd'); if (r && r.innerHTML) { let t = r.offsetTop - (S.mode === 'comp' ? 40 : 70); if (S.mode === 'ineq') t = Math.max(Math.min(t, r.offsetTop + r.offsetHeight - l.clientHeight + 8), r.offsetTop - 150); if (t > l.scrollTop) l.scrollTo({ top: t, behavior: 'smooth' }); } });
+    requestAnimationFrame(() => { const r = document.querySelector('.pane.on [id^="r_"]'); const l = $('lcd'); if (r && r.innerHTML) { let t = r.offsetTop - (S.mode === 'comp' ? 40 : 70); if (S.mode === 'graph') { const bx = r.querySelector('.gbox'); t = bx ? bx.offsetTop - 44 : r.offsetTop; } if (S.mode === 'ineq') t = Math.max(Math.min(t, r.offsetTop + r.offsetHeight - l.clientHeight + 8), r.offsetTop - 150); if (t > l.scrollTop) l.scrollTo({ top: t, behavior: 'smooth' }); } });
   }
   function sdToggle() { S.sd = !S.sd; $('sdInd').textContent = S.sd ? 'Dec' : 'Math'; const r = $(RID[S.mode]); if (S.mode === 'comp') { if (S.last) { renderComp(); try { S.steps = compSteps(S.last.ast, $('r_comp').dataset.t); } catch (e) { } stepBtn(); } } else if (r && r.innerHTML) equals(); }
   function drg() { S.deg = !S.deg; $('drg').textContent = S.deg ? 'D' : 'R'; if (S.mode === 'comp' && S.done) compEq(); }
@@ -2352,7 +2597,7 @@ const Sym = (() => {
     S.mode = m; document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
     document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.dataset.p === m));
     $('mdName').textContent = L('n_' + m);
-    $('drg').textContent = (m === 'lim' || m === 'cal') ? 'R' : (S.deg ? 'D' : 'R');
+    $('drg').textContent = (m === 'lim' || m === 'cal' || m === 'graph') ? 'R' : (S.deg ? 'D' : 'R');
     const Lf = paneFields(); if (Lf.length) focus(Lf[0]);
     S.steps = null; const r = $(RID[m]);
     if (r && r.innerHTML) { if (m === 'comp') { if (S.last && !/err/.test(r.className)) try { S.steps = compSteps(S.last.ast, r.dataset.t); } catch (e) { } } else equals0(); }
@@ -2366,6 +2611,7 @@ const Sym = (() => {
   segInit('calSeg', 'calv', v => { $('calAB').hidden = v !== 'int'; $('calX').hidden = v === 'int'; $('r_cal').innerHTML = ''; S.steps = null; stepBtn(); const Lf = paneFields(); if (Lf.length) focus(Lf[0]); });
   ['aR', 'aC', 'bR', 'bC'].forEach(id => { const s = $(id); s.innerHTML = [1, 2, 3, 4].map(n => `<option ${n === 2 ? 'selected' : ''}>${n}</option>`).join(''); s.onchange = () => { buildMat(id[0]); $('r_mat').innerHTML = ''; S.steps = null; stepBtn(); }; });
   buildMat('a'); buildMat('b');
+  $('drawB').onclick = () => equals();
   document.querySelectorAll('#iqKeys button').forEach(b => b.onclick = () => { if (CUR !== 'f_ineq') focus('f_ineq'); ins(b.dataset.s); });
   document.querySelectorAll('#mOps button').forEach(b => b.onclick = () => matOp(b.dataset.o));
   document.querySelectorAll('.chips').forEach(ch => ch.querySelectorAll('.chip').forEach(b => b.onclick = () => {
@@ -2450,7 +2696,7 @@ const Sym = (() => {
   {
     const TH = [['navy', 'linear-gradient(135deg,#d8ad3a 0 30%,#2a3858 30%)'], ['silver', 'linear-gradient(135deg,#9aa3b3 0 30%,#e4e8ee 30%)'], ['night', 'linear-gradient(135deg,#00e0c6 0 30%,#15171c 30%)'], ['rose', 'linear-gradient(135deg,#f3a996 0 30%,#4a2550 30%)'], ['emerald', 'linear-gradient(135deg,#d8ad3a 0 30%,#144236 30%)']];
     let cur = 'navy'; try { cur = localStorage.getItem('fcalc.theme') || 'navy'; } catch (e) { }
-    const set = t => { cur = t; $('calc').dataset.th = t; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = { navy: '#1a2540', silver: '#c3c9d4', night: '#08090c', rose: '#2c1533', emerald: '#0a2820' }[t]; try { localStorage.setItem('fcalc.theme', t); } catch (e) { } paint(); };
+    const set = t => { setTimeout(() => (window.__thRedraw || []).forEach(f => f()), 30); cur = t; $('calc').dataset.th = t; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = { navy: '#1a2540', silver: '#c3c9d4', night: '#08090c', rose: '#2c1533', emerald: '#0a2820' }[t]; try { localStorage.setItem('fcalc.theme', t); } catch (e) { } paint(); };
     const pk = $('thm');
     const paint = () => { pk.innerHTML = TH.map(([k, g]) => `<button type="button" data-th="${k}" class="${k === cur ? 'on' : ''}"><i style="background:${g}"></i>${L('th_' + k)}</button>`).join(''); pk.querySelectorAll('button').forEach(b => b.onclick = () => { set(b.dataset.th); pk.hidden = true; }); };
     $('thB').onclick = e => { e.stopPropagation(); paint(); pk.hidden = !pk.hidden; };
