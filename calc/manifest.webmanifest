@@ -1,0 +1,20 @@
+{
+  "id": "/calc/",
+  "name": "حاسبة فهيم العلمية",
+  "short_name": "حاسبة فهيم",
+  "description": "حاسبة علمية للطالب: كسور دقيقة، تحليل، معادلات، مصفوفات، نهايات وتكامل مع خطوات الحل – أ. فهيم اليوسفي",
+  "start_url": "/calc/?source=app",
+  "scope": "/calc/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a2540",
+  "theme_color": "#1a2540",
+  "dir": "rtl",
+  "lang": "ar",
+  "categories": ["education", "utilities"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

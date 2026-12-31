@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة فهيم العلمية</title>
 <meta name="claude:search" content="A bilingual Arabic/English scientific calculator styled like a gold-rimmed navy handheld with a wide LCD screen. Students compute exact fractions, factor polynomials, solve equations and linear systems, run matrix operations, and evaluate limits, definite integrals and derivatives. Every result opens full-screen solution steps such as synthetic division, Cramer's rule and the conjugate method.">
+<link rel="manifest" href="/calc/manifest.webmanifest">
+<meta name="theme-color" content="#1a2540">
+<link rel="apple-touch-icon" href="/calc/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حاسبة فهيم">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/calc/icons/icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/700.css">
@@ -13,7 +21,7 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
 :root{color-scheme:light;
-  --pg:#e9ecf4;--b1:#2a3858;--b2:#1a2540;--gold:#d8ad3a;--gold2:#f3d27a;--teal:#22b8a7;
+  --pg:#e9ecf4;--b0:#33436a;--b1:#2a3858;--b2:#1a2540;--rim:linear-gradient(145deg,#f6dc8c,#c99a26 30%,#8c6512 55%,#e7c25e 80%,#b8891f);--f1:#2ad0bd;--f2:#14917f;--fg:rgba(34,184,167,.25);--mt:#e9d7a0;--a1:#f0cc5c;--a2:#c99a26;--at:#1a2540;--kt:#fff;--nt:#17223c;--gold:#d8ad3a;--gold2:#f3d27a;--teal:#22b8a7;
   --lcd:#e5eee8;--lcd2:#d9e5de;--ink:#16223b;--k1:#5a6684;--k2:#465270;--ks:#262f48;
   --n1:#f6f2e8;--n2:#e5ddcb;--ns:#b3a98f;--red:#e0464b;
 }
@@ -22,9 +30,9 @@ html,body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#f7f8fc,v
 body{padding:14px 10px 28px;display:flex;justify-content:center}
 .wrap{width:100%;max-width:1180px;display:flex;gap:34px;justify-content:center;align-items:flex-start}
 .calc{position:relative;width:100%;max-width:560px;border-radius:46px;padding:7px;
-  background:linear-gradient(145deg,#f6dc8c,#c99a26 30%,#8c6512 55%,#e7c25e 80%,#b8891f);
+  background:var(--rim);
   box-shadow:0 28px 60px rgba(17,26,48,.35),0 6px 14px rgba(17,26,48,.25)}
-.shell{border-radius:40px;padding:18px 16px 0;background:radial-gradient(120% 70% at 50% 0%,#33436a 0%,var(--b1) 38%,var(--b2) 100%);
+.shell{border-radius:40px;padding:18px 16px 0;background:radial-gradient(120% 70% at 50% 0%,var(--b0) 0%,var(--b1) 38%,var(--b2) 100%);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -8px 24px rgba(0,0,0,.35);overflow:hidden}
 .brand{display:flex;justify-content:center;margin:2px 0 14px}
 .brand .pill{border:2px solid rgba(216,173,58,.75);border-radius:999px;padding:2px 22px 6px;display:flex;align-items:center;gap:10px;
@@ -34,7 +42,7 @@ body{padding:14px 10px 28px;display:flex;justify-content:center}
 .brand b{white-space:nowrap;font:700 29px/1.3 'Aref Ruqaa',serif;background:linear-gradient(180deg,#ffe7a0,#d9a93a 55%,#b2821c);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:0;word-spacing:.18em}
 .brand small{white-space:nowrap;font:700 11px Tajawal;color:#9fb0d4;border-inline-start:1px solid rgba(216,173,58,.45);padding-inline-start:10px;line-height:1.3}
 /* LCD */
-.frame{border-radius:20px;padding:5px;background:linear-gradient(180deg,#2ad0bd,#14917f);box-shadow:0 0 0 2px #0f1a30,0 0 18px rgba(34,184,167,.25)}
+.frame{border-radius:20px;padding:5px;background:linear-gradient(180deg,var(--f1),var(--f2));box-shadow:0 0 0 2px #0f1a30,0 0 18px var(--fg)}
 .lcd{background:linear-gradient(180deg,var(--lcd),var(--lcd2));border-radius:15px;min-height:290px;max-height:min(560px,64vh);overflow:auto;position:relative;
   box-shadow:inset 0 3px 10px rgba(0,0,0,.18);scrollbar-width:thin}
 .stat{position:sticky;top:0;z-index:3;display:flex;gap:12px;align-items:center;justify-content:flex-end;direction:ltr;padding:5px 14px 4px;
@@ -84,17 +92,17 @@ body{padding:14px 10px 28px;display:flex;justify-content:center}
 .sys span{font:500 18px 'KaTeX_Main',serif;color:#1f3158;text-align:center;white-space:nowrap}
 /* modes */
 .modes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0 6px}
-.modes button{border:1.5px solid rgba(216,173,58,.45);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.12));color:#e9d7a0;border-radius:12px;padding:6px 0 5px;
+.modes button{border:1.5px solid rgba(216,173,58,.45);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.12));color:var(--mt);border-radius:12px;padding:6px 0 5px;
   font:700 11.5px Tajawal;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2}
 .modes button i{font:700 15px 'KaTeX_Main',serif;font-style:normal;color:#f2cf6b;direction:ltr;unicode-bidi:isolate}
-.modes button.on{background:linear-gradient(180deg,#f0cc5c,#c99a26);color:#1a2540;border-color:#f5d98a;box-shadow:0 0 12px rgba(240,204,92,.35)}
+.modes button.on{background:linear-gradient(180deg,var(--a1),var(--a2));color:var(--at);border-color:#f5d98a;box-shadow:0 0 12px rgba(240,204,92,.35)}
 .modes button.on i{color:#1a2540}
 /* keys */
 .keys{direction:ltr;margin-top:8px}
 .fn{display:grid;grid-template-columns:repeat(6,1fr);column-gap:8px;row-gap:4px}
 .cell{display:flex;flex-direction:column;align-items:stretch}
 .cell .s{height:18px;font:700 11.5px 'KaTeX_Main',Georgia,serif;color:var(--gold);text-align:center;white-space:nowrap;overflow:visible;transition:.15s}
-.k{position:relative;border:0;border-radius:13px;height:44px;cursor:pointer;color:#fff;font:500 20px 'KaTeX_Main',Georgia,serif;touch-action:manipulation;user-select:none;
+.k{position:relative;border:0;border-radius:13px;height:44px;cursor:pointer;color:var(--kt);font:500 20px 'KaTeX_Main',Georgia,serif;touch-action:manipulation;user-select:none;
   background:linear-gradient(180deg,var(--k1),var(--k2));box-shadow:0 4px 0 var(--ks),0 7px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .06s,box-shadow .06s}
 .k:active,.k.pr{transform:translateY(3px);box-shadow:0 1px 0 var(--ks),0 2px 4px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
 .k sup{font-size:.62em}.k small{font-size:.62em}
@@ -107,7 +115,7 @@ body.shift .cell .s{color:#ffe08a;text-shadow:0 0 8px rgba(255,224,138,.6)}
 .dpad .k{position:absolute;width:31%;height:40%;border-radius:12px;font-size:15px;color:#f2cf6b}
 .dpad .up{left:34.5%;top:0}.dpad .dn{left:34.5%;bottom:0}.dpad .lf{left:0;top:30%}.dpad .rt{right:0;top:30%}
 .num{display:grid;grid-template-columns:repeat(5,1fr);column-gap:9px;row-gap:4px;margin-top:10px;padding-bottom:12px}
-.num .k{height:52px;font-size:27px;color:#17223c;background:linear-gradient(180deg,var(--n1),var(--n2));box-shadow:0 4px 0 var(--ns),0 7px 10px rgba(0,0,0,.35),inset 0 1px 0 #fff}
+.num .k{height:52px;font-size:27px;color:var(--nt);background:linear-gradient(180deg,var(--n1),var(--n2));box-shadow:0 4px 0 var(--ns),0 7px 10px rgba(0,0,0,.35),inset 0 1px 0 #fff}
 .num .k:active,.num .k.pr{box-shadow:0 1px 0 var(--ns),0 2px 4px rgba(0,0,0,.3)}
 .num .k.op{font-size:28px}
 .num .k.del{background:linear-gradient(180deg,#56627f,#465270);color:#fff;font:800 19px Tajawal;box-shadow:0 0 0 2.5px var(--red),0 4px 0 var(--ks),0 7px 10px rgba(0,0,0,.35)}
@@ -125,13 +133,13 @@ body.shift .cell .s{color:#ffe08a;text-shadow:0 0 8px rgba(255,224,138,.6)}
 .guide kbd{font:700 12px 'KaTeX_Main',serif;background:#eef1f7;border:1px solid #d6dbe7;border-radius:6px;padding:0 6px;direction:ltr;display:inline-block}
 @media(min-width:1100px){.guide{display:block}.calc{max-width:720px}.shell{padding:22px 22px 0}.k{height:52px;font-size:23px}.k.t{font-size:17px}.k.pillg{font-size:16px}.num .k{height:62px;font-size:31px}.num .k.del{font-size:21px}.cell .s{font-size:13px;height:20px}.modes button{font-size:13.5px;padding:8px 0 7px}.modes button i{font-size:17px}.brand b{font-size:38px}.brand .lt{font-size:32px}.brand small{font-size:12.5px}.lcd{min-height:380px}.stat{font-size:15px}.stat .md,.stat .fs{font-size:13.5px}.dpad{min-height:112px}.foot{font-size:13px}}
 @media(min-width:700px){.lcd{min-height:330px}.res{font-size:32px}.fld{font-size:23px}.pv{font-size:21px}.box .row{font-size:21px}}
-@media(max-width:440px){.stat .fs span{display:none}}
+@media(max-width:440px){.stat .fs span{display:none}.brand .pill{padding:2px 12px 5px;gap:7px}.brand b{font-size:24px}.brand small{font-size:10px}.tb .lng{min-width:34px;padding:4px 7px;font-size:11px}.top{gap:6px;margin-inline:0}}
 @media(max-width:380px){.shell{padding:14px 11px 0}.k{height:41px;font-size:18px}.num .k{height:48px;font-size:24px}.modes button{font-size:10.5px}.brand b{font-size:26px}.fn{column-gap:6px}.num{column-gap:7px}}
 .katex{font-size:1em}
 .res .katex{font-size:1.02em}
 
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 4px 14px}
-.top .brand{margin:0;flex:1;justify-content:center}
+.top .brand{margin:0;flex:1;min-width:0;justify-content:center}
 .lng{border:1.5px solid rgba(216,173,58,.6);background:rgba(0,0,0,.15);color:#f2cf6b;border-radius:999px;font:800 12px Tajawal;padding:5px 11px;cursor:pointer;min-width:52px}
 .lng:active{background:rgba(216,173,58,.25)}
 .stat .fs{border:0;background:transparent;color:#24365e;cursor:pointer;padding:0 2px;display:flex;align-items:center;gap:4px;font:800 11.5px Tajawal;opacity:.45}
@@ -164,12 +172,57 @@ body.shift .cell .s{color:#ffe08a;text-shadow:0 0 8px rgba(255,224,138,.6)}
 #ovB .none{font:600 17px Tajawal;color:#3b4f74;text-align:center;margin-top:40px}
 body.ovon{overflow:hidden}
 @media(max-width:600px){#ovB{padding:12px 10px 40px}#ovB li{padding:12px 10px;gap:10px}#ovB .mx{font-size:15.5px}#ovB p{font-size:15px}#ov header{padding:12px}#ov header h3{font-size:16px}#ov header small{display:none}#ovB li>b{width:28px;height:28px;font-size:14px}}
+
+/* ---- themes ---- */
+.calc[data-th=silver]{--b0:#f4f6fa;--b1:#dfe3ea;--b2:#c3c9d4;--rim:linear-gradient(145deg,#ffffff,#b9c0cc 35%,#8b93a3 60%,#eef1f5);--f1:#3a4766;--f2:#1f2940;--fg:rgba(31,41,64,.25);--mt:#2b3757;--a1:#2b3757;--a2:#17203a;--at:#fff;--k1:#3d4a68;--k2:#2c3753;--ks:#151c2e;--gold:#a7740c;--n1:#ffffff;--n2:#eceef3;--ns:#a9afbd}
+.calc[data-th=silver] .modes button{border-color:rgba(43,55,87,.35)}.calc[data-th=silver] .modes button i{color:#a7740c}.calc[data-th=silver] .modes button.on i{color:#f3cf5a}
+.calc[data-th=silver] .brand .pill{border-color:rgba(43,55,87,.5)}.calc[data-th=silver] .brand small{color:#3d4a68}.calc[data-th=silver] .lng{color:#2b3757;border-color:rgba(43,55,87,.5);background:rgba(255,255,255,.4)}
+.calc[data-th=silver] .brand b,.calc[data-th=silver] .brand .lt{background:linear-gradient(180deg,#3d4a68,#141c30);-webkit-background-clip:text;background-clip:text}
+.calc[data-th=silver] .foot{background:linear-gradient(180deg,#3d4a68,#1f2940);color:#f3e2a8}
+.calc[data-th=night]{--b0:#24272e;--b1:#15171c;--b2:#08090c;--rim:linear-gradient(145deg,#3b3f48,#121418 40%,#2b2f37 70%,#0b0c0f);--f1:#00e0c6;--f2:#007f73;--fg:rgba(0,224,198,.35);--lcd:#0c1a1a;--lcd2:#081313;--ink:#c9fff4;--mt:#9be9dd;--a1:#00e0c6;--a2:#00a493;--at:#041311;--k1:#2a2e37;--k2:#1c1f26;--ks:#050608;--gold:#2fe6cf;--n1:#373c47;--n2:#2a2e37;--ns:#0b0c10;--nt:#eafffb}
+.calc[data-th=night] .modes button{border-color:rgba(0,224,198,.35)}.calc[data-th=night] .modes button i{color:#2fe6cf}.calc[data-th=night] .modes button.on i{color:#041311}
+.calc[data-th=night] .brand .pill{border-color:rgba(0,224,198,.5)}.calc[data-th=night] .lng{color:#2fe6cf;border-color:rgba(0,224,198,.5)}
+.calc[data-th=night] .brand b,.calc[data-th=night] .brand .lt{background:linear-gradient(180deg,#bffff5,#2fe6cf);-webkit-background-clip:text;background-clip:text}
+.calc[data-th=night] .foot{background:linear-gradient(180deg,#00e0c6,#00a493);color:#041311}
+.calc[data-th=night] .num .k.eq{background:linear-gradient(180deg,#2fe6cf,#00a493);color:#041311;box-shadow:0 4px 0 #005a50,0 7px 10px rgba(0,0,0,.4)}
+.calc[data-th=night] .k.pillg{background:linear-gradient(180deg,#2fe6cf,#00a493);box-shadow:0 4px 0 #005a50,0 7px 10px rgba(0,0,0,.35)}
+.calc[data-th=night] .stat{background:linear-gradient(180deg,#0f2120,#0a1717);border-color:#11413c;color:#7ff3e2}.calc[data-th=night] .stat .md,.calc[data-th=night] .stat .fs{color:#7ff3e2}
+.calc[data-th=night] .lcd,.calc[data-th=night] .pv,.calc[data-th=night] .res,.calc[data-th=night] .lbl,.calc[data-th=night] .note,.calc[data-th=night] .box .row,.calc[data-th=night] .mt .m .h,.calc[data-th=night] .sys span{color:#c9fff4!important}
+.calc[data-th=night] .fld{background:rgba(0,224,198,.06);border-color:rgba(0,224,198,.25);color:#eafffb}.calc[data-th=night] .fld.foc{background:rgba(0,224,198,.1);border-color:#00e0c6}.calc[data-th=night] .fld .car{background:#2fe6cf}
+.calc[data-th=night] .box{background:rgba(0,224,198,.06);border-color:rgba(0,224,198,.2)}.calc[data-th=night] .seg{border-color:#2fe6cf}.calc[data-th=night] .seg button{color:#2fe6cf}.calc[data-th=night] .seg button.on{background:#2fe6cf;color:#041311}
+.calc[data-th=night] .chip{color:#9be9dd;border-color:#2c8f84}.calc[data-th=night] .ops button{color:#c9fff4;border-color:#2fe6cf;background:rgba(0,224,198,.06)}.calc[data-th=night] .mt select{color:#c9fff4;border-color:#2fe6cf;background:#0c1a1a}
+.calc[data-th=night] .res.err,.calc[data-th=night] .note.bad{color:#ff8d8d!important}.calc[data-th=night] .demo{background:rgba(0,224,198,.1);color:#9be9dd}
+.calc[data-th=rose]{--b0:#6b3a68;--b1:#4a2550;--b2:#2c1533;--rim:linear-gradient(145deg,#ffd9cf,#d79a8c 30%,#9b5d52 55%,#f3c2b5 80%,#b97566);--f1:#ff9fb7;--f2:#c4567a;--fg:rgba(255,159,183,.3);--lcd:#fbeef2;--lcd2:#f1dde4;--mt:#ffd3de;--a1:#ffb3c4;--a2:#d9708f;--at:#2c1533;--k1:#6e4070;--k2:#56305a;--ks:#2a1330;--gold:#ffb7a6;--n1:#fff6f3;--n2:#f3e2de;--ns:#b98f88;--nt:#3a1a40}
+.calc[data-th=rose] .modes button{border-color:rgba(255,179,196,.45)}.calc[data-th=rose] .modes button i{color:#ffc2b4}.calc[data-th=rose] .modes button.on i{color:#2c1533}
+.calc[data-th=rose] .brand .pill,.calc[data-th=rose] .lng{border-color:rgba(255,183,166,.7)}.calc[data-th=rose] .lng{color:#ffc2b4}
+.calc[data-th=rose] .brand b,.calc[data-th=rose] .brand .lt{background:linear-gradient(180deg,#ffe8e1,#f3a996 55%,#c67b68);-webkit-background-clip:text;background-clip:text}
+.calc[data-th=rose] .foot,.calc[data-th=rose] .num .k.eq,.calc[data-th=rose] .k.pillg{background:linear-gradient(180deg,#ffc6b8,#e08b78);color:#2c1533}
+.calc[data-th=rose] .stat{background:linear-gradient(180deg,#fbeef2,#f3e0e6);border-color:#e3c2cc}
+.calc[data-th=emerald]{--b0:#1f5a4a;--b1:#144236;--b2:#0a2820;--rim:linear-gradient(145deg,#f6dc8c,#c99a26 30%,#8c6512 55%,#e7c25e 80%,#b8891f);--f1:#e2c35a;--f2:#a98420;--fg:rgba(226,195,90,.3);--lcd:#eef3e6;--lcd2:#e0e8d5;--k1:#2c6b59;--k2:#1f5446;--ks:#0c2a22;--n1:#f7f4e8;--n2:#e8e0c8}
+.calc[data-th=emerald] .stat{background:linear-gradient(180deg,#eef3e6,#e2e9d8);border-color:#c5d0b6}
+/* theme picker */
+.calc .lng.inst{color:#1a2540!important;background:linear-gradient(180deg,#f3cf5a,#cf9f27)!important;border-color:#f5d98a!important}
+#thm{position:absolute;z-index:20;top:72px;inset-inline-end:16px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(330px,calc(100% - 32px))}
+#thm button{border:2px solid transparent;background:none;border-radius:14px;padding:6px 2px 4px;cursor:pointer;font:700 11px Tajawal;color:#2b3757;display:flex;flex-direction:column;align-items:center;gap:4px}
+#thm button.on{border-color:#d8ad3a;background:#fbf5e3}
+#thm i{width:36px;height:36px;border-radius:12px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
 [hidden]{display:none!important}
+.lng.inst{display:flex;align-items:center;justify-content:center;gap:4px;background:linear-gradient(180deg,#f3cf5a,#cf9f27);color:#1a2540;border-color:#f5d98a;box-shadow:0 2px 0 #8a6615;animation:ip 2.4s ease 2}
+@keyframes ip{50%{box-shadow:0 0 0 5px rgba(243,207,90,.35),0 2px 0 #8a6615}}
+#idlg{position:fixed;inset:0;z-index:60;background:rgba(10,16,32,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+#idlg .ib{width:min(420px,100%);background:#fff;border-radius:24px;padding:24px 22px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);border-top:5px solid #d8ad3a}
+#idlg img{border-radius:20px;box-shadow:0 8px 20px rgba(26,37,64,.35)}
+#idlg h3{font:800 20px Tajawal;color:#1a2540;margin:12px 0 6px;word-spacing:.1em}
+#idlg p{font:500 14.5px/1.8 Tajawal;color:#3a4766;margin:0 0 12px}
+#idlg .ig{border:0;border-radius:999px;padding:12px 26px;font:800 16px Tajawal;color:#1a2540;background:linear-gradient(180deg,#f3cf5a,#cf9f27);box-shadow:0 3px 0 #8a6615;cursor:pointer;margin-bottom:10px}
+#idlg ol{text-align:start;font:600 14.5px/1.9 Tajawal;color:#22304f;margin:4px 0 12px;padding-inline-start:22px}
+#idlg ol b{color:#9a7414}
+#idlg .ic{border:1.5px solid #c9d1e3;background:#fff;border-radius:999px;padding:8px 20px;font:700 14px Tajawal;color:#3a4766;cursor:pointer}
 .demo{display:none;direction:rtl;text-align:center;margin:8px 0 2px;padding:7px 10px;border-radius:10px;background:rgba(36,54,94,.08);font:800 14px Tajawal;color:#2e4570}
 .demo.on{display:block}.demo.ok{background:rgba(31,156,140,.14);color:#0f6e62}
 body.emb{padding:4px 2px 10px;background:transparent}
 body.emb .guide{display:none!important}
-.tb{display:flex;flex-direction:column;gap:6px}.xb{min-width:52px}
+.tb{display:grid;grid-template-columns:auto auto;gap:6px}.tb .lng{min-width:44px;padding:5px 9px}.tb .inst,.tb .xb{grid-column:1/-1}.xb{min-width:52px}
 body.emb{display:flex;justify-content:center;align-items:flex-start}
 html:has(body.emb){background:transparent}
 body.emb .calc{max-width:560px}
@@ -185,13 +238,13 @@ body.emb .brand b{font-size:25px}
 </head>
 <body>
 <div class="wrap">
-<div class="calc" id="calc">
+<div class="calc" id="calc"><div id="thm" hidden></div>
  <div class="shell">
   <div class="top">
     <div class="brand"><div class="pill">
       <span data-lang="ar"><b>حاسبة فهيم</b></span><span data-lang="en" hidden><span class="lt">FAHIM</span></span>
       <small><span data-t="sub">الحاسبة العلمية</span><br><span class="mdl">FY-27 PRO</span></small></div></div>
-    <div class="tb"><button class="lng" id="lng" type="button">EN</button><button class="lng xb" id="xBtn" type="button" hidden>✕</button></div>
+    <div class="tb"><button class="lng" id="lng" type="button">EN</button><button class="lng" id="thB" type="button" aria-label="Theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 21 9.9C21 6.1 17 3 12 3Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="11" r="1.4" fill="currentColor"/><circle cx="10" cy="7" r="1.4" fill="currentColor"/><circle cx="14.5" cy="7" r="1.4" fill="currentColor"/></svg></button><button class="lng inst" id="inst" type="button" hidden><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="install">تحميل</span></button><button class="lng xb" id="xBtn" type="button" hidden>✕</button></div>
   </div>
   <div class="frame"><div class="lcd" id="lcd">
     <div class="stat"><span class="md" id="mdName">حساب</span><button class="fs" id="fsBtn" type="button" title="Full screen"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-t="steps">خطوات الحل</span></button><span class="sh" id="shInd">S</span><span id="drg">D</span><span id="sdInd">Math</span></div>
@@ -278,6 +331,14 @@ body.emb .brand b{font-size:25px}
  </div>
 </div>
 
+<div id="idlg" hidden><div class="ib" role="dialog" aria-modal="true" aria-labelledby="idT">
+  <img src="/calc/icons/icon-192.png" alt="" width="84" height="84">
+  <h3 id="idT" data-t="instT">حمّل حاسبة فهيم على جوالك</h3>
+  <p data-t="instD">تعمل كتطبيق مستقل بأيقونة على الشاشة الرئيسية، وتفتح بملء الشاشة، وتعمل دون إنترنت بعد أول فتح.</p>
+  <button class="ig" id="instGo" type="button" hidden data-t="instNow">تثبيت الآن</button>
+  <ol id="instSteps"></ol>
+  <button class="ic" id="instX" type="button" data-t="close">إغلاق</button>
+</div></div>
 <div id="ov" hidden><div class="sh"><header><h3 id="ovT"></h3><small data-t="sub"></small><button id="ovL" type="button">EN / ع</button><button id="ovX" type="button" data-t="close"></button></header><div id="ovB"></div></div></div>
 <aside class="guide"><div data-lang="ar">
   <h2>دليل حاسبة فهيم</h2>
@@ -1229,6 +1290,7 @@ const Sym = (() => {
     fLbl: ['الدالة f(x) :', 'Function f(x):'], when: ['عندما x →', 'as x →'], both: ['الجهتين', 'Both sides'], right: ['يمين +', 'Right +'], left: ['يسار −', 'Left −'],
     cInt: ['تكامل محدد', 'Definite integral'], cDer: ['مشتقة عند نقطة', 'Derivative at a point'], from: ['من', 'from'], to: ['إلى', 'to'], at: ['عند x =', 'at x ='],
     steps: ['خطوات الحل', 'Solution steps'], full: ['ملء الشاشة', 'Full screen'], close: ['إغلاق', 'Close'], sub: ['الحاسبة العلمية', 'Scientific Calculator'], by: ['تصميم أ. فهيم اليوسفي', 'Designed by Mr. Fahim Al-Yousifi'],
+    install: ['تحميل', 'Install'], th_navy: ['كحلي', 'Navy'], th_silver: ['فضي', 'Silver'], th_night: ['ليلي', 'Night'], th_rose: ['وردي', 'Rose'], th_emerald: ['زمردي', 'Emerald'], instT: ['حمّل حاسبة فهيم على جوالك', 'Install the FAHIM calculator'], instD: ['تعمل كتطبيق مستقل بأيقونة على الشاشة الرئيسية، وتفتح بملء الشاشة، وتعمل دون إنترنت بعد أول فتح.', 'It works as a standalone app with a home-screen icon, opens full screen, and works offline after the first launch.'], instNow: ['تثبيت الآن', 'Install now'],
     stepsNone: ['لا توجد خطوات بعد: احسب أولًا ثم افتح الخطوات.', 'No steps yet: calculate first, then open the steps.'], ph_lima: ['2 أو ∞', '2 or ∞'], xvar: ['المتغير x', 'variable x']
   };
   const L = k => (TR[k] || [k, k])[S.lang === 'ar' ? 0 : 1];
@@ -1900,6 +1962,7 @@ const Sym = (() => {
     try { localStorage.setItem('fcalc.lang', S.lang); } catch (e) { }
     if (rerun) { const r = $(RID[S.mode]); if (r && r.innerHTML) { if (S.mode === 'comp') { if (/err/.test(r.className)) compEq(); else if (S.last) { try { S.steps = compSteps(S.last.ast, r.dataset.t); } catch (e) { } stepBtn(); } } else equals(); } else stepBtn(); }
     if (!$('ov').hidden) openSteps();
+    if (window.__thPaint) window.__thPaint();
   }
   $('lng').onclick = () => { S.lang = S.lang === 'ar' ? 'en' : 'ar'; applyLang(); };
 
@@ -1999,6 +2062,51 @@ const Sym = (() => {
   if (location.hash && TR['n_' + location.hash.slice(1)]) m0 = location.hash.slice(1);
   applyLang(false); setMode(TR['n_' + m0] ? m0 : 'comp');
 
+
+
+  // ---------- themes ----------
+  {
+    const TH = [['navy', 'linear-gradient(135deg,#d8ad3a 0 30%,#2a3858 30%)'], ['silver', 'linear-gradient(135deg,#9aa3b3 0 30%,#e4e8ee 30%)'], ['night', 'linear-gradient(135deg,#00e0c6 0 30%,#15171c 30%)'], ['rose', 'linear-gradient(135deg,#f3a996 0 30%,#4a2550 30%)'], ['emerald', 'linear-gradient(135deg,#d8ad3a 0 30%,#144236 30%)']];
+    let cur = 'navy'; try { cur = localStorage.getItem('fcalc.theme') || 'navy'; } catch (e) { }
+    const set = t => { cur = t; $('calc').dataset.th = t; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = { navy: '#1a2540', silver: '#c3c9d4', night: '#08090c', rose: '#2c1533', emerald: '#0a2820' }[t]; try { localStorage.setItem('fcalc.theme', t); } catch (e) { } paint(); };
+    const pk = $('thm');
+    const paint = () => { pk.innerHTML = TH.map(([k, g]) => `<button type="button" data-th="${k}" class="${k === cur ? 'on' : ''}"><i style="background:${g}"></i>${L('th_' + k)}</button>`).join(''); pk.querySelectorAll('button').forEach(b => b.onclick = () => { set(b.dataset.th); pk.hidden = true; }); };
+    $('thB').onclick = e => { e.stopPropagation(); paint(); pk.hidden = !pk.hidden; };
+    document.addEventListener('click', e => { if (!pk.hidden && !e.target.closest('#thm,#thB')) pk.hidden = true; });
+    set(TH.some(x => x[0] === cur) ? cur : 'navy');
+    window.__thPaint = paint;
+  }
+  // ---------- install as an app (PWA) ----------
+  {
+    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    const embedded = window.top !== window.self;
+    const ua = navigator.userAgent, iOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const inApp = /FBAN|FBAV|Instagram|Snapchat|Line\//i.test(ua);
+    let deferred = null;
+    const btn = $('inst'), dlg = $('idlg');
+    if (!standalone && location.protocol.startsWith('http')) btn.hidden = false;
+    if (!embedded && 'serviceWorker' in navigator && location.protocol.startsWith('http')) { try { navigator.serviceWorker.register('/calc/sw.js', { scope: '/calc/' }); } catch (e) { } }
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (!dlg.hidden) $('instGo').hidden = false; });
+    addEventListener('appinstalled', () => { btn.hidden = true; dlg.hidden = true; deferred = null; });
+    function steps() {
+      const ol = $('instSteps'); let li = [];
+      if (inApp) li = [A('افتح الرابط في متصفح <b>Safari</b> أو <b>Chrome</b> (من قائمة ⋯ اختر «فتح في المتصفح»).', 'Open the link in <b>Safari</b> or <b>Chrome</b> (⋯ menu → “Open in browser”).')];
+      else if (iOS) li = [A('اضغط زر <b>المشاركة</b> <span dir="ltr">⬆︎</span> أسفل الشاشة في Safari.', 'Tap the <b>Share</b> button <span dir="ltr">⬆︎</span> in Safari.'), A('اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.', 'Choose <b>“Add to Home Screen”</b>.'), A('اضغط <b>«إضافة»</b>، فتظهر أيقونة «حاسبة فهيم» على شاشتك.', 'Tap <b>“Add”</b>: the “حاسبة فهيم” icon appears on your home screen.')];
+      else if (!deferred) li = [A('افتح قائمة المتصفح <b>⋮</b> أعلى الشاشة.', 'Open the browser menu <b>⋮</b>.'), A('اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.', 'Choose <b>“Install app”</b> or <b>“Add to Home screen”</b>.')];
+      ol.innerHTML = li.map(x => `<li>${x}</li>`).join(''); ol.hidden = !li.length;
+      $('instGo').hidden = !deferred;
+    }
+    function openDlg() { steps(); dlg.hidden = false; }
+    btn.onclick = () => {
+      if (embedded) { const w = window.open('/calc/?install=1', '_blank'); if (!w) location.href = '/calc/?install=1'; return; }
+      if (deferred) { deferred.prompt(); deferred.userChoice.finally(() => { deferred = null; }); return; }
+      openDlg();
+    };
+    $('instGo').onclick = () => { if (deferred) { deferred.prompt(); deferred.userChoice.finally(() => { deferred = null; dlg.hidden = true; }); } };
+    $('instX').onclick = () => { dlg.hidden = true; };
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.hidden = true; });
+    if (/[?&]install=1/.test(location.search) && !standalone) setTimeout(openDlg, 400);
+  }
   // ---------- embedded demo (site): press keys in front of the student ----------
   const EMB = /[?&]embed=[12]/.test(location.search);
   if (EMB) {
