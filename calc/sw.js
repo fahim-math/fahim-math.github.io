@@ -1,5 +1,5 @@
 /* حاسبة فهيم – يعمل التطبيق دون إنترنت بعد أول فتح */
-const V = 'fcalc-v1';
+const V = 'fcalc-v2';
 const CORE = ['/calc/', '/calc/manifest.webmanifest', '/calc/icons/icon-192.png', '/calc/icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('fcalc-') && n !== V).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
@@ -13,6 +13,7 @@ self.addEventListener('fetch', e => {
   }
   if (u.hostname === 'cdn.jsdelivr.net') {
     // fonts & KaTeX: cache first
-    e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })));
+    // a cached opaque copy can't satisfy a CORS/SRI request, so only reuse matching responses
+    e.respondWith(caches.match(r).then(m => (m && (m.type !== 'opaque' || r.mode === 'no-cors')) ? m : fetch(r).then(res => { if (res.ok || res.type === 'opaque') { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; })));
   }
 });
