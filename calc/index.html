@@ -48,6 +48,10 @@ body{padding:14px 10px 28px;display:flex;justify-content:center}
 .fld.foc{border-color:#2a8f83;background:rgba(255,255,255,.55);box-shadow:0 0 0 3px rgba(34,184,167,.18)}
 .fld.sm{font-size:18px;min-height:34px;padding:4px 8px}
 .fld .u{display:inline}
+.fld .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;font-size:.86em;line-height:1.2}
+.fld .fr>.nu{border-bottom:1.7px solid currentColor;padding:0 4px 2px;min-width:1em;text-align:center;white-space:nowrap}
+.fld .fr>.de{padding:2px 4px 0;min-width:1em;text-align:center;white-space:nowrap}
+.fld .ph{display:inline-block;width:.6em;height:.8em;border:1.4px dashed #6e86ad;border-radius:2px;vertical-align:middle}
 .fld .car{display:inline-block;width:2px;height:1.15em;background:#16223b;vertical-align:-.18em;margin:0 -1px;animation:bl 1s steps(1) infinite}
 .fld:not(.foc) .car{display:none}
 .fld:empty::before,.fld.emp::after{content:attr(data-ph);color:#8a9bb5;font:500 15px Tajawal;direction:rtl;position:absolute;right:10px;top:9px}
@@ -161,6 +165,8 @@ body.shift .cell .s{color:#ffe08a;text-shadow:0 0 8px rgba(255,224,138,.6)}
 body.ovon{overflow:hidden}
 @media(max-width:600px){#ovB{padding:12px 10px 40px}#ovB li{padding:12px 10px;gap:10px}#ovB .mx{font-size:15.5px}#ovB p{font-size:15px}#ov header{padding:12px}#ov header h3{font-size:16px}#ov header small{display:none}#ovB li>b{width:28px;height:28px;font-size:14px}}
 [hidden]{display:none!important}
+.k .xk{font:italic 800 26px 'KaTeX_Main',Georgia,serif;line-height:1}
+.cell .s [data-t=xvar]{font:800 11.5px Tajawal;color:#5fe0cf}
 .demo{display:none;direction:rtl;text-align:center;margin:8px 0 2px;padding:7px 10px;border-radius:10px;background:rgba(36,54,94,.08);font:800 14px Tajawal;color:#2e4570}
 .demo.on{display:block}.demo.ok{background:rgba(31,156,140,.14);color:#0f6e62}
 body.emb{padding:4px 2px 10px;background:transparent}
@@ -381,6 +387,7 @@ const Core = (() => {
       if (c === '⁻' && s[i + 1] === '¹') { T.push({ k: 'post', v: 'inv' }); i += 2; continue; }
       if (c === '²' || c === '³') { T.push({ k: 'post', v: c }); i++; continue; }
       if (c === '!') { T.push({ k: 'post', v: '!' }); i++; continue; }
+      if ('⟨⟊⟩'.includes(c)) { T.push({ k: 'op', v: c }); i++; continue; }
       if ('+-−×*÷/^(),CP'.includes(c)) {
         const m = { '−': '-', '*': '×' };
         T.push({ k: 'op', v: m[c] || c }); i++; continue;
@@ -395,7 +402,7 @@ const Core = (() => {
     const T = tokenize(s); let p = 0;
     const peek = () => T[p], next = () => T[p++];
     const isOp = (v) => peek() && peek().k === 'op' && peek().v === v;
-    const startsPrimary = t => t && (t.k === 'num' || t.k === 'x' || t.k === 'pi' || t.k === 'e' || t.k === 'ans' || t.k === 'fn' || t.k === 'inf' || (t.k === 'op' && t.v === '('));
+    const startsPrimary = t => t && (t.k === 'num' || t.k === 'x' || t.k === 'pi' || t.k === 'e' || t.k === 'ans' || t.k === 'fn' || t.k === 'inf' || (t.k === 'op' && (t.v === '(' || t.v === '⟨')));
     function expr() {
       let l = term();
       while (peek() && peek().k === 'op' && (peek().v === '+' || peek().v === '-')) {
@@ -442,6 +449,11 @@ const Core = (() => {
       if (t.k === 'e') return { t: 'e' };
       if (t.k === 'ans') return { t: 'ans' };
       if (t.k === 'inf') return { t: 'inf' };
+      if (t.k === 'op' && t.v === '⟨') {
+        const l = expr(); if (!isOp('⟊')) throw new Error('SYN'); next();
+        const r = expr(); if (isOp('⟩')) next(); else if (peek()) throw new Error('SYN');
+        return { t: 'bin', op: '/', l, r, fr: 1 };
+      }
       if (t.k === 'op' && t.v === '(') {
         const a = expr();
         if (peek() && peek().k === 'op' && peek().v === ')') next(); else if (peek()) throw new Error('SYN');
@@ -1219,7 +1231,7 @@ const Sym = (() => {
     fLbl: ['الدالة f(x) :', 'Function f(x):'], when: ['عندما x →', 'as x →'], both: ['الجهتين', 'Both sides'], right: ['يمين +', 'Right +'], left: ['يسار −', 'Left −'],
     cInt: ['تكامل محدد', 'Definite integral'], cDer: ['مشتقة عند نقطة', 'Derivative at a point'], from: ['من', 'from'], to: ['إلى', 'to'], at: ['عند x =', 'at x ='],
     steps: ['خطوات الحل', 'Solution steps'], full: ['ملء الشاشة', 'Full screen'], close: ['إغلاق', 'Close'], sub: ['الحاسبة العلمية', 'Scientific Calculator'], by: ['تصميم أ. فهيم اليوسفي', 'Designed by Mr. Fahim Al-Yousifi'],
-    stepsNone: ['لا توجد خطوات بعد: احسب أولًا ثم افتح الخطوات.', 'No steps yet: calculate first, then open the steps.'], ph_lima: ['2 أو ∞', '2 or ∞']
+    stepsNone: ['لا توجد خطوات بعد: احسب أولًا ثم افتح الخطوات.', 'No steps yet: calculate first, then open the steps.'], ph_lima: ['2 أو ∞', '2 or ∞'], xvar: ['المتغير x', 'variable x']
   };
   const L = k => (TR[k] || [k, k])[S.lang === 'ar' ? 0 : 1];
   const ERR = {
@@ -1230,20 +1242,42 @@ const Sym = (() => {
   const emsg = e => { const m = ERR[e && e.message]; return m ? m[S.lang === 'ar' ? 0 : 1] : A('خطأ رياضي', 'Math error'); };
 
   // ---------- fields ----------
-  const MULTI = ['sin⁻¹(', 'cos⁻¹(', 'tan⁻¹(', 'sin(', 'cos(', 'tan(', 'log(', 'ln(', 'abs(', '√(', '∛(', 'Ans', '⁻¹'];
+  const MULTI = ['FR(', 'FR|', 'FR)', 'sin⁻¹(', 'cos⁻¹(', 'tan⁻¹(', 'sin(', 'cos(', 'tan(', 'log(', 'ln(', 'abs(', '√(', '∛(', 'Ans', '⁻¹'];
   function units(str) { const u = []; let i = 0; while (i < str.length) { const m = MULTI.find(t => str.startsWith(t, i)); if (m) { u.push(m); i += m.length; } else { u.push(str[i]); i++; } } return u; }
   const F = {}; let CUR = 'f_comp';
   const PV = { f_comp: 'pv_comp', f_fact: 'pv_fact', f_eqn: 'pv_eqn', f_lim: 'pv_lim', f_cal: 'pv_cal' };
   function fld(id) { if (!F[id]) F[id] = { u: [], c: 0 }; return F[id]; }
-  const txt = id => fld(id).u.join('');
+  const raw = id => fld(id).u.join('');
+  const txt = id => fld(id).u.map(u => u === 'FR(' ? '⟨' : u === 'FR|' ? '⟊' : u === 'FR)' ? '⟩' : u).join('');
   function setTxt(id, s) { const f = fld(id); f.u = units(s); f.c = f.u.length; draw(id); }
   function draw(id) {
     const el = $(id); if (!el) return; const f = fld(id);
     const disp = u => u === 'abs(' ? 'Abs(' : u === '-' ? '−' : u === '*' ? '×' : u;
-    let h = ''; f.u.forEach((u, i) => { if (i === f.c) h += '<span class="car"></span>'; h += `<span class="u${u === '^' ? ' c' : ''}" data-i="${i}">${esc(disp(u))}</span>`; });
-    if (f.c >= f.u.length) h += '<span class="car"></span>';
+    const car = '<span class="car"></span>';
+    const stack = []; let h = '';
+    const box = (kind, i) => { // find end index of this box
+      let d = 0; for (let j = i + 1; j < f.u.length; j++) { const u = f.u[j]; if (u === 'FR(') d++; else if (u === 'FR)') { if (d === 0) return j; d--; } else if (u === 'FR|' && d === 0 && kind === 'nu') return j; }
+      return f.u.length;
+    };
+    const empty = (i, e) => e === i + 1;
+    f.u.forEach((u, i) => {
+      if (i === f.c) h += car;
+      if (u === 'FR(') { const e = box('nu', i); h += `<span class="fr"><span class="nu" data-s="${i + 1}" data-e="${e}">` + (empty(i, e) ? '<span class="ph"></span>' : ''); return; }
+      if (u === 'FR|') { const e = box('de', i); h += `</span><span class="de" data-s="${i + 1}" data-e="${e}">` + (empty(i, e) ? '<span class="ph"></span>' : ''); return; }
+      if (u === 'FR)') { h += '</span></span>'; return; }
+      h += `<span class="u${u === '^' ? ' c' : ''}" data-i="${i}">${esc(disp(u))}</span>`;
+    });
+    if (f.c >= f.u.length) h += car;
     el.innerHTML = h; el.classList.toggle('emp', !f.u.length);
     if (PV[id]) preview(id);
+  }
+  function fracCtx(f, c) { // innermost fraction around cursor: {start, sep, end, inNu}
+    const st = [];
+    for (let j = 0; j < c; j++) { const u = f.u[j]; if (u === 'FR(') st.push({ start: j, sep: -1 }); else if (u === 'FR|' && st.length) st[st.length - 1].sep = j; else if (u === 'FR)') st.pop(); }
+    if (!st.length) return null; const t = st[st.length - 1];
+    let d = 0, sep = t.sep, end = -1;
+    for (let j = t.start + 1; j < f.u.length; j++) { const u = f.u[j]; if (u === 'FR(') d++; else if (u === 'FR)') { if (d === 0) { end = j; break; } d--; } else if (u === 'FR|' && d === 0) sep = j; }
+    return { start: t.start, sep, end, inNu: t.sep < 0 };
   }
   function autoClose(s) { let d = 0; for (const ch of s) { if (ch === '(') d++; else if (ch === ')') d--; } return s + ')'.repeat(Math.max(0, d)); }
   function preview(id) {
@@ -1258,15 +1292,22 @@ const Sym = (() => {
       if (/^[+−×÷/^²³!⁻CP]/.test(str)) { f.u = ['Ans']; f.c = 1; } else { f.u = []; f.c = 0; }
       S.done = false; clearRes();
     }
-    const f = fld(CUR), u = units(str); f.u.splice(f.c, 0, ...u); f.c += u.length; draw(CUR);
+    const f = fld(CUR), u = units(str); f.u.splice(f.c, 0, ...u); f.c += (str === 'FR(FR|FR)') ? 1 : u.length; draw(CUR);
   }
-  function del() { const f = fld(CUR); S.done = false; if (f.c > 0) { f.u.splice(f.c - 1, 1); f.c--; } draw(CUR); }
+  function del() {
+    const f = fld(CUR); S.done = false; if (f.c <= 0) return draw(CUR);
+    const u = f.u[f.c - 1];
+    if (u === 'FR)' || u === 'FR|') { f.c--; return draw(CUR); }
+    if (u === 'FR(') { const x = fracCtx(f, f.c); if (x && x.sep === x.start + 1 && x.end === x.sep + 1) { f.u.splice(x.start, 3); f.c = x.start; } else f.c--; return draw(CUR); }
+    f.u.splice(f.c - 1, 1); f.c--; draw(CUR);
+  }
   const RID = { comp: 'r_comp', fact: 'r_fact', eqn: 'r_eqn', mat: 'r_mat', lim: 'r_lim', cal: 'r_cal' };
   function clearRes() { const r = $(RID[S.mode]); if (r) { r.innerHTML = ''; if (S.mode === 'comp') r.className = 'res'; } S.steps = null; stepBtn(); }
   function ac() { const f = fld(CUR); f.u = []; f.c = 0; draw(CUR); clearRes(); S.done = false; }
   function move(d) { const f = fld(CUR); f.c = Math.max(0, Math.min(f.u.length, f.c + d)); draw(CUR); }
   function paneFields() { return [...document.querySelectorAll(`.pane[data-p="${S.mode}"] .fld`)].filter(e => e.offsetParent !== null).map(e => e.id); }
   function vert(d) {
+    { const f = fld(CUR); const x = fracCtx(f, f.c); if (x) { if (d > 0 && x.inNu) { f.c = x.sep + 1; return draw(CUR); } if (d < 0 && !x.inNu) { f.c = x.start + 1; return draw(CUR); } } }
     if (S.mode === 'comp') { if (!S.hist.length) return; S.hi = Math.max(0, Math.min(S.hist.length - 1, (S.hi < 0 ? S.hist.length : S.hi) + (d < 0 ? -1 : 1))); setTxt('f_comp', S.hist[S.hi]); S.done = false; return; }
     const Lf = paneFields(); const i = Lf.indexOf(CUR); const j = Math.max(0, Math.min(Lf.length - 1, i + d)); if (Lf[j]) focus(Lf[j]);
   }
@@ -1372,7 +1413,7 @@ const Sym = (() => {
     try { v = q ? q.toNumber() : C.evalF(n, { deg: S.deg, ans: S.ans }); } catch (e) { S.steps = null; return errOut(out, e); }
     if (!q && (Number.isNaN(v) || !isFinite(v))) { S.steps = null; return errOut(out, { message: 'MATH' }); }
     S.last = { q, v, nonrat: C.hasNonRat(n), ast: n };
-    if (S.hist[S.hist.length - 1] !== s) S.hist.push(s); S.hi = -1;
+    const rw = raw('f_comp'); if (S.hist[S.hist.length - 1] !== rw) S.hist.push(rw); S.hi = -1;
     S.done = true; renderComp();
     try { S.steps = compSteps(n, out.dataset.t); } catch (e) { S.steps = null; }
     S.ans = v; S.ansQ = q; stepBtn();
@@ -1892,8 +1933,9 @@ const Sym = (() => {
   }));
   $('lcd').addEventListener('click', e => {
     const f = e.target.closest('.fld'); if (!f) return;
-    const u = e.target.closest('.u'); focus(f.id); const st = fld(f.id);
-    if (u) { const r = u.getBoundingClientRect(); const i = +u.dataset.i; st.c = (e.clientX > r.left + r.width / 2) ? i + 1 : i; } else st.c = st.u.length;
+    const u = e.target.closest('.u'); focus(f.id); const st = fld(f.id); const bx = !u && e.target.closest('.nu,.de');
+    if (bx) st.c = +bx.dataset.e;
+    else if (u) { const r = u.getBoundingClientRect(); const i = +u.dataset.i; st.c = (e.clientX > r.left + r.width / 2) ? i + 1 : i; } else st.c = st.u.length;
     draw(f.id);
   });
   $('ovX').onclick = closeSteps; $('ov').addEventListener('click', e => { if (e.target.id === 'ov') closeSteps(); });
@@ -1903,10 +1945,10 @@ const Sym = (() => {
   // ---------- keypad ----------
   const FR = '<svg width="16" height="26" viewBox="0 0 16 26" style="vertical-align:middle"><rect x="3" y="1.5" width="10" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="1" y1="13" x2="15" y2="13" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="16.5" width="10" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   const KF = [
-    { l: 'SHIFT', c: 'pillg', a: 'shift' }, { l: 'x', c: 'pillt', i: 'x' },
+    { l: 'SHIFT', c: 'pillg', a: 'shift' }, { l: '<span class="xk">x</span>', s: '<span data-t="xvar"></span>', c: 'pillt', i: 'x' },
     { l: 'DRG', c: 't', a: 'drg' }, { l: 'S⇔D', c: 't', a: 'sd' },
     { l: '(', i: '(' }, { l: ')', i: ')' }, { l: ',', s: '∞', i: ',', si: '∞' }, { l: '<i>n</i>C<i>r</i>', s: '<i>n</i>P<i>r</i>', i: 'C', si: 'P' },
-    { l: FR, s: '<sup>▫</sup>√▫', i: '/', si: '^(1/' }, { l: '√▫', s: '∛▫', i: '√(', si: '∛(' }, { l: '<i>x</i><sup>2</sup>', s: '<i>x</i><sup>3</sup>', i: '²', si: '³' },
+    { l: FR, s: '<sup>▫</sup>√▫', i: 'FR(FR|FR)', si: '^(1/' }, { l: '√▫', s: '∛▫', i: '√(', si: '∛(' }, { l: '<i>x</i><sup>2</sup>', s: '<i>x</i><sup>3</sup>', i: '²', si: '³' },
     { l: '<i>x</i><sup>▫</sup>', s: '<i>x</i><sup>−1</sup>', i: '^', si: '⁻¹' }, { l: 'log', s: '10<sup>▫</sup>', i: 'log(', si: '10^' }, { l: 'ln', s: '<i>e</i><sup>▫</sup>', i: 'ln(', si: 'e^' },
     { l: '(−)', i: '-' }, { l: '<i>n</i>!', s: '<i>e</i>', i: '!', si: 'e' }, { l: '|▫|', s: '%', i: 'abs(', si: '/100' },
     { l: 'sin', s: 'sin<sup>−1</sup>', i: 'sin(', si: 'sin⁻¹(' }, { l: 'cos', s: 'cos<sup>−1</sup>', i: 'cos(', si: 'cos⁻¹(' }, { l: 'tan', s: 'tan<sup>−1</sup>', i: 'tan(', si: 'tan⁻¹(' }
