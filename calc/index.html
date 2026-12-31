@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/800.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/aref-ruqaa@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/el-messiri@5/700.css">
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
 :root{color-scheme:light;
@@ -39,7 +39,7 @@ body{padding:14px 10px 28px;display:flex;justify-content:center}
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.06)}
 .brand .lt{font:700 26px/1.25 'KaTeX_Main',Georgia,serif;letter-spacing:.16em;background:linear-gradient(180deg,#ffe7a0,#d9a93a 55%,#b2821c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand .mdl{font:700 10.5px Tajawal;color:#1a2540;background:linear-gradient(180deg,#f2cd58,#c39321);border-radius:6px;padding:1px 6px;letter-spacing:.06em;direction:ltr}
-.brand b{white-space:nowrap;font:700 29px/1.3 'Aref Ruqaa',serif;background:linear-gradient(180deg,#ffe7a0,#d9a93a 55%,#b2821c);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:0;word-spacing:.18em}
+.brand b{white-space:nowrap;font:700 25px/1.3 'El Messiri',serif;background:linear-gradient(180deg,#ffe7a0,#d9a93a 55%,#b2821c);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:0;word-spacing:.18em}
 .brand small{white-space:nowrap;font:700 11px Tajawal;color:#9fb0d4;border-inline-start:1px solid rgba(216,173,58,.45);padding-inline-start:10px;line-height:1.3}
 /* LCD */
 .frame{border-radius:20px;padding:5px;background:linear-gradient(180deg,var(--f1),var(--f2));box-shadow:0 0 0 2px #0f1a30,0 0 18px var(--fg)}
@@ -91,7 +91,7 @@ body{padding:14px 10px 28px;display:flex;justify-content:center}
 .sys .fld{min-height:32px;font-size:17px;padding:3px 6px;text-align:center}
 .sys span{font:500 18px 'KaTeX_Main',serif;color:#1f3158;text-align:center;white-space:nowrap}
 /* modes */
-.modes{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:14px 0 6px}
+.modes{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:14px 0 6px}
 .modes button{border:1.5px solid rgba(216,173,58,.45);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.12));color:var(--mt);border-radius:12px;padding:6px 0 5px;
   font:700 11.5px Tajawal;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2}
 .modes button i{font:700 15px 'KaTeX_Main',serif;font-style:normal;color:#f2cf6b;direction:ltr;unicode-bidi:isolate}
@@ -282,6 +282,22 @@ html[dir=rtl] .iqs>span{margin-left:auto;margin-right:0}
 #solBack{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px;font:800 16px Tajawal;color:#1a2540;background:linear-gradient(180deg,#f3cf5a,#cf9f27);box-shadow:0 3px 0 #8a6615;cursor:pointer}
 @media(max-width:600px){#solBody{padding:10px 10px 16px}.sv{height:300px;min-height:0}#solTabs button{font-size:12.5px;padding:9px 4px}.si{padding:12px}#solF .mx{font-size:15px}}
 body.emb #sol .sh{max-width:none}
+@media(max-width:440px){.tb .inst span{display:none}.tb .lng.inst{min-width:34px}.brand b{font-size:21px!important;word-spacing:.08em}.brand .pill{padding:2px 10px 5px!important;gap:6px!important}}
+@media(max-width:380px){.brand b{font-size:18.5px!important}.brand small{font-size:9px!important}.brand .pill{padding:2px 8px 4px!important;gap:5px!important}.tb .lng{padding:4px 6px!important;font-size:11px!important}}
+/* complex & angles */
+.zc{background:rgba(255,255,255,.5);border:1px solid rgba(36,54,94,.15);border-radius:12px;padding:4px 10px;margin-top:8px}
+.zr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(36,54,94,.18);flex-wrap:wrap}
+.zr:last-child{border-bottom:0}
+.zr>b{font:800 13px Tajawal;color:#3b4f74;flex:none}
+.zr .mx{direction:ltr;font-size:19px;overflow-x:auto;overflow-y:hidden;max-width:100%}
+.zr>div:not(.mx){font:700 14px Tajawal;color:#22304f}
+.argb,.angb{position:relative;height:260px;border-radius:14px;background:#fbfdfc;border:1px solid rgba(36,54,94,.2);margin-top:8px;overflow:hidden;direction:ltr}
+.argb canvas,.angb canvas{position:absolute;inset:0;width:100%;height:100%}
+.argb.big,.angb.big{height:min(58vh,480px)}
+.dmsr{direction:ltr;justify-content:flex-start}.dmsr .fld{width:80px;flex:none}.dmsr b{font:700 22px 'KaTeX_Main',serif;color:#22304f}
+#aSeg button{padding:4px 8px}
+.calc[data-th=night] .zc{background:rgba(0,224,198,.06);border-color:rgba(0,224,198,.2)}.calc[data-th=night] .zr>b,.calc[data-th=night] .zr>div:not(.mx),.calc[data-th=night] .dmsr b{color:#9be9dd}
+@media(max-width:600px){.zr .mx{font-size:16px}.argb,.angb{height:220px}.modes{gap:4px!important}.modes button{font-size:10.5px!important;padding:3px 0 2px!important}.modes button i{font-size:12.5px!important}}
 /* side guide (desktop) */
 .guide{display:none;max-width:420px;flex:1;background:#fff;border-radius:24px;padding:22px 24px;box-shadow:0 10px 30px rgba(17,26,48,.1);border:1px solid #e1e5ef}
 .guide h2{font:800 22px Tajawal;margin:0 0 6px;color:#1a2540;word-spacing:.1em}
@@ -290,7 +306,7 @@ body.emb #sol .sh{max-width:none}
 .guide kbd{font:700 12px 'KaTeX_Main',serif;background:#eef1f7;border:1px solid #d6dbe7;border-radius:6px;padding:0 6px;direction:ltr;display:inline-block}
 @media(min-width:1100px){.guide{display:block}.calc{max-width:720px}.shell{padding:22px 22px 0}.k{height:52px;font-size:23px}.k.t{font-size:17px}.k.pillg{font-size:16px}.num .k{height:62px;font-size:31px}.num .k.del{font-size:21px}.cell .s{font-size:13px;height:20px}.modes button{font-size:13.5px;padding:8px 0 7px}.modes button i{font-size:17px}.brand b{font-size:38px}.brand .lt{font-size:32px}.brand small{font-size:12.5px}.lcd{min-height:380px}.stat{font-size:15px}.stat .md,.stat .fs{font-size:13.5px}.dpad{min-height:112px}.foot{font-size:13px}}
 @media(min-width:700px){.lcd{min-height:330px}.res{font-size:32px}.fld{font-size:23px}.pv{font-size:21px}.box .row{font-size:21px}}
-@media(max-width:440px){.stat .fs span{display:none}.brand .pill{padding:2px 12px 5px;gap:7px}.brand b{font-size:24px}.brand small{font-size:10px}.tb .lng{min-width:34px;padding:4px 7px;font-size:11px}.top{gap:6px;margin-inline:0}}
+@media(max-width:440px){.stat .fs span{display:none}.brand .pill{padding:2px 12px 5px;gap:7px}.brand b{font-size:20px}.brand small{font-size:10px}.tb .lng{min-width:34px;padding:4px 7px;font-size:11px}.top{gap:6px;margin-inline:0}}
 @media(max-width:380px){.shell{padding:14px 11px 0}.k{height:41px;font-size:18px}.num .k{height:48px;font-size:24px}.modes button{font-size:10.5px}.brand b{font-size:26px}.fn{column-gap:6px}.num{column-gap:7px}}
 .katex{font-size:1em}
 .res .katex{font-size:1.02em}
@@ -380,7 +396,8 @@ body.ovon{overflow:hidden}
   .foot{display:none}
   .brand .pill{padding:1px 14px 4px}
 }
-@media (max-width:600px) and (max-height:700px){.k{height:34px;font-size:17px}.num .k{height:39px;font-size:22px}.cell .s{height:12px;font-size:9.5px}.frame{min-height:96px}.top{margin-bottom:4px}.brand b{font-size:21px}.modes button{font-size:10px}.modes button i{font-size:13px}.dpad{min-height:74px}}
+@media (max-width:600px) and (max-height:800px){.k{height:36px}.num .k{height:43px}.modes{margin:8px 0 4px!important}.modes button{padding:2px 0 1px!important}.dpad{min-height:80px}.frame{min-height:100px}}
+@media (max-width:600px) and (max-height:700px){.modes button i{display:none}.modes button{padding:5px 0 4px!important}.k{height:34px;font-size:17px}.num .k{height:39px;font-size:22px}.cell .s{height:12px;font-size:9.5px}.frame{min-height:96px}.top{margin-bottom:4px}.brand b{font-size:21px}.modes button{font-size:10px}.modes button i{font-size:13px}.dpad{min-height:74px}}
 /* theme picker */
 .calc .lng.inst{color:#1a2540!important;background:linear-gradient(180deg,#f3cf5a,#cf9f27)!important;border-color:#f5d98a!important}
 #thm{position:absolute;z-index:20;top:72px;inset-inline-end:16px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(330px,calc(100% - 32px))}
@@ -499,6 +516,25 @@ body.emb .brand b{font-size:25px}
       <div id="r_graph"></div>
       <div class="chips" data-for="f_graph"><button class="chip">2x+1</button><button class="chip">x^2-4x+3</button><button class="chip">-x^2+2x+3</button><button class="chip">√(x+4)</button><button class="chip">√(x)-2</button><button class="chip">x^3-3x</button><button class="chip">1/(x-2)</button><button class="chip">abs(x-1)</button></div>
     </div>
+    <!-- COMPLEX -->
+    <div class="pane" data-p="cplx">
+      <div class="lbl"><div class="seg" id="cSeg"><button class="on" data-v="op" data-t="cOp"></button><button data-v="pol" data-t="cPol"></button><button data-v="root" data-t="cRoot"></button></div></div>
+      <div id="c_op"><div class="lbl" data-t="czL"></div><div class="fld" id="f_cz" data-ph="مثال: (3+2i)(1-4i)"></div><div class="pv" id="pv_cz"></div>
+        <div class="chips" data-for="f_cz"><button class="chip">(3+2i)(1-4i)</button><button class="chip">(2+3i)/(1-i)</button><button class="chip">i^27</button><button class="chip">1+√(3)i</button><button class="chip">-2-2i</button><button class="chip">√(-16)</button><button class="chip">(1+i)^8</button></div></div>
+      <div id="c_pol" hidden><div class="lbl"><span data-t="crL"></span><div class="fld sm" id="f_cr" style="flex:1;min-width:70px"></div><span data-t="ctL"></span><div class="fld sm" id="f_ct" style="flex:1;min-width:80px"></div><div class="seg" id="cdSeg"><button class="on" data-v="rad" data-t="rad"></button><button data-v="deg" data-t="degW"></button></div></div>
+        <div class="chips" data-for="f_cr"><button class="chip" data-a="π/3">2</button><button class="chip" data-a="3π/4">4</button><button class="chip" data-a="-π/6">6</button></div></div>
+      <div id="c_root" hidden><div class="lbl"><span>z =</span><div class="fld sm" id="f_cw" style="flex:2;min-width:110px"></div><span data-t="cnL"></span><div class="fld sm" id="f_cn" style="flex:1;min-width:50px"></div></div>
+        <div class="chips" data-for="f_cw"><button class="chip" data-a="3">8i</button><button class="chip" data-a="4">-16</button><button class="chip" data-a="5">1+i</button><button class="chip" data-a="2">-3+4i</button></div></div>
+      <div id="r_cplx"></div>
+    </div>
+    <!-- ANGLES -->
+    <div class="pane" data-p="ang">
+      <div class="lbl"><div class="seg" id="aSeg"><button class="on" data-v="deg" data-t="uDeg"></button><button data-v="dms" data-t="uDms"></button><button data-v="rad" data-t="uRad"></button><button data-v="grad" data-t="uGrad"></button><button data-v="turn" data-t="uTurn"></button></div></div>
+      <div id="a_one"><div class="lbl" data-t="angL"></div><div class="fld" id="f_av" data-ph="مثال: 135 أو 2π/3"></div>
+        <div class="chips" data-for="f_av"><button class="chip" data-u="deg">135</button><button class="chip" data-u="deg">22.5</button><button class="chip" data-u="rad">2π/3</button><button class="chip" data-u="deg">-210</button><button class="chip" data-u="deg">47.36</button><button class="chip" data-u="rad">1.2</button></div></div>
+      <div id="a_dms" hidden><div class="lbl dmsr"><div class="fld sm" id="f_ad"></div><b>°</b><div class="fld sm" id="f_am"></div><b>′</b><div class="fld sm" id="f_as"></div><b>″</b></div></div>
+      <div id="r_ang"></div>
+    </div>
     <!-- CALCULUS -->
     <div class="pane" data-p="cal">
       <div class="lbl"><div class="seg" id="calSeg"><button class="on" data-v="int" data-t="cInt"></button><button data-v="der" data-t="cDer"></button></div></div>
@@ -517,10 +553,12 @@ body.emb .brand b{font-size:25px}
     <button data-m="fact"><i>( )( )</i><span data-t="m_fact"></span></button>
     <button data-m="eqn"><i>x=?</i><span data-t="m_eqn"></span></button>
     <button data-m="ineq"><i>x&gt;?</i><span data-t="m_ineq"></span></button>
+    <button data-m="cplx"><i>a+bi</i><span data-t="m_cplx"></span></button>
     <button data-m="mat"><i>[ ]</i><span data-t="m_mat"></span></button>
     <button data-m="lim"><i>lim</i><span data-t="m_lim"></span></button>
     <button data-m="cal"><i>∫</i><span data-t="m_cal"></span></button>
     <button data-m="graph"><i><svg viewBox="0 0 24 18" width="22" height="16" style="vertical-align:-2px"><path d="M2 16h20M4 2v15" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".6"/><path d="M5 15C9 15 9 4 13 4s5 9 9 9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></i><span data-t="m_graph"></span></button>
+    <button data-m="ang"><i>θ°</i><span data-t="m_ang"></span></button>
   </div>
 
   <div class="keys" id="keys">
@@ -558,6 +596,8 @@ body.emb .brand b{font-size:25px}
     <dt>مصفوفات</dt><dd>اختر رتبة A و B ثم املأ العناصر واضغط العملية: الجمع، الضرب، المحدّدة، المعكوس، المدوّرة.</dd>
     <dt>نهايات</dt><dd>اكتب الدالة والعدد الذي يقترب منه <kbd>x</kbd> (أو <kbd>∞</kbd> عبر <kbd>SHIFT</kbd> ثم <kbd>,</kbd>)، واختر الجهتين أو جهة واحدة.</dd>
     <dt>تكامل</dt><dd>تكامل محدد بين حدّين، أو قيمة المشتقة عند نقطة. الحساب بالراديان.</dd>
+    <dt>مركبة</dt><dd>الأعداد المركبة: العمليات بالمفتاح <kbd>i</kbd> (مفتاح x في هذا الوضع)، والمرافق والمقياس والسعة، والصورة المثلثية والأسية، والتحويل من الصورة المثلثية، والقوى والجذور النونية بنظرية ديموافر، مع التمثيل في مستوى أرجاند.</dd>
+    <dt>زوايا</dt><dd>تحويل قياس الزاوية بين الدرجات والقياس الستيني (° ′ ″) والراديان والغراد والدورات، مع موقع الزاوية في الوضع القياسي.</dd>
     <dt>مجسمات</dt><dd>زر <kbd>مجسمات</kbd> أعلى الحاسبة: مجسمات ثلاثية الأبعاد تدوّرها بإصبعك مع قوانين المساحة والحجم، وتمارين الهندسة الفضائية للحادي عشر علمي مع حلولها.</dd>
     <dt>رسم</dt><dd>اكتب الدالة (خطية، تربيعية، جذرية، كسرية، أو غيرها) ثم اضغط <kbd>ارسم</kbd>. يمكن إضافة دالة ثانية للمقارنة ونقاط التقاطع. اسحب الرسم وكبّره، والمس المنحنى لقراءة الإحداثيات.</dd>
     <dt>متباينات</dt><dd>اكتب المتباينة وأدخل إشارتها من أزرار <kbd>&lt;</kbd> <kbd>≤</kbd> <kbd>&gt;</kbd> <kbd>≥</kbd>: كثيرة حدود، أو كسرية، أو بقيمة مطلقة، أو مزدوجة. يظهر الحل على خط أعداد ملوّن مع جدول الإشارة.</dd>
@@ -574,6 +614,8 @@ body.emb .brand b{font-size:25px}
     <dt>Matrices</dt><dd>Choose the sizes of A and B, fill the entries and press an operation: sum, product, determinant, inverse, transpose.</dd>
     <dt>Limits</dt><dd>Enter the function and the value x approaches (or <kbd>∞</kbd> with <kbd>SHIFT</kbd> then <kbd>,</kbd>), on both sides or one side.</dd>
     <dt>Calculus</dt><dd>Definite integrals and derivatives at a point (radians).</dd>
+    <dt>Complex</dt><dd>Complex numbers with the <kbd>i</kbd> key: operations, conjugate, modulus, argument, trig and exponential forms, powers and nth roots (De Moivre), Argand plane.</dd>
+    <dt>Angles</dt><dd>Convert between degrees, DMS, radians, grads and turns.</dd>
     <dt>Solids</dt><dd>The <kbd>Solids</kbd> button: rotatable 3D solids with area and volume formulas, plus grade-11 space-geometry exercises with solutions.</dd>
     <dt>Graph</dt><dd>Type a function (linear, quadratic, square root, rational and more) and press <kbd>Draw</kbd>. Add a second function to compare and find intersections. Drag, zoom, and tap to read coordinates.</dd>
     <dt>Inequalities</dt><dd>Type the inequality and enter its sign with the <kbd>&lt;</kbd> <kbd>≤</kbd> <kbd>&gt;</kbd> <kbd>≥</kbd> keys: polynomial, rational, absolute value or double. The solution appears on a colored number line with a sign table.</dd>
@@ -1497,7 +1539,7 @@ const Sym = (() => {
   try { S.lang = localStorage.getItem('fcalc.lang') || 'ar'; } catch (e) { }
   const A = (ar, en) => S.lang === 'ar' ? ar : en;
   const TR = {
-    m_comp: ['حساب', 'Compute'], m_fact: ['تحليل', 'Factor'], m_eqn: ['معادلات', 'Equations'], m_mat: ['مصفوفات', 'Matrices'], m_lim: ['نهايات', 'Limits'], m_cal: ['تكامل', 'Calculus'], m_ineq: ['متباينات', 'Inequal.'], m_graph: ['رسم', 'Graph'], solids: ['مجسمات', 'Solids'], n_graph: ['رسم الدوال', 'Graphing'], draw: ['ارسم', 'Draw'], ph_g2: ['اختياري: دالة ثانية للمقارنة', 'Optional: a second function'], n_ineq: ['المتباينات', 'Inequalities'], iqLbl: ['اكتب المتباينة، وأدخل إشارتها من الأزرار :', 'Type the inequality; enter its sign with the keys:'],
+    m_comp: ['حساب', 'Compute'], m_fact: ['تحليل', 'Factor'], m_eqn: ['معادلات', 'Equations'], m_mat: ['مصفوفات', 'Matrices'], m_lim: ['نهايات', 'Limits'], m_cal: ['تكامل', 'Calculus'], m_ineq: ['متباينات', 'Inequal.'], m_graph: ['رسم', 'Graph'], m_cplx: ['مركبة', 'Complex'], n_cplx: ['الأعداد المركبة', 'Complex numbers'], m_ang: ['زوايا', 'Angles'], n_ang: ['تحويل قياس الزوايا', 'Angle conversion'], cOp: ['عمليات وتحويل', 'Operations'], cPol: ['من المثلثية', 'From polar'], cRoot: ['قوى وجذور', 'Powers & roots'], czL: ['العدد المركب z (اضغط i من المفتاح x) :', 'Complex number z (key x types i):'], crL: ['المقياس r', 'Modulus r'], ctL: ['السعة θ', 'Argument θ'], cnL: ['n =', 'n ='], uDeg: ['درجات', 'Degrees'], uDms: ['ستيني', 'DMS'], uRad: ['راديان', 'Radians'], uGrad: ['غراد', 'Grads'], uTurn: ['دورات', 'Turns'], angL: ['قياس الزاوية :', 'Angle measure:'], rad: ['راديان', 'rad'], degW: ['درجات', 'deg'], solids: ['مجسمات', 'Solids'], n_graph: ['رسم الدوال', 'Graphing'], draw: ['ارسم', 'Draw'], ph_g2: ['اختياري: دالة ثانية للمقارنة', 'Optional: a second function'], n_ineq: ['المتباينات', 'Inequalities'], iqLbl: ['اكتب المتباينة، وأدخل إشارتها من الأزرار :', 'Type the inequality; enter its sign with the keys:'],
     n_comp: ['حساب', 'Compute'], n_fact: ['تحليل كثيرات الحدود', 'Polynomial factoring'], n_eqn: ['المعادلات', 'Equations'], n_mat: ['المصفوفات', 'Matrices'], n_lim: ['النهايات', 'Limits'], n_cal: ['التكامل والمشتقة', 'Integral & derivative'],
     ph_comp: ['اكتب العملية ثم اضغط =', 'Type an expression, then press ='], factLbl: ['حلّل كثيرة الحدود :', 'Factor the polynomial:'],
     sPoly: ['كثيرة حدود', 'Polynomial'], s2: ['نظام 2×2', '2×2 system'], s3: ['نظام 3×3', '3×3 system'], eqLbl: ['جذور المعادلة f(x) = 0 حيث :', 'Roots of f(x) = 0, where:'],
@@ -1520,7 +1562,7 @@ const Sym = (() => {
   const MULTI = ['FR(', 'FR|', 'FR)', 'sin⁻¹(', 'cos⁻¹(', 'tan⁻¹(', 'sin(', 'cos(', 'tan(', 'log(', 'ln(', 'abs(', '√(', '∛(', 'Ans', '⁻¹'];
   function units(str) { const u = []; let i = 0; while (i < str.length) { const m = MULTI.find(t => str.startsWith(t, i)); if (m) { u.push(m); i += m.length; } else { u.push(str[i]); i++; } } return u; }
   const F = {}; let CUR = 'f_comp';
-  const PV = { f_comp: 'pv_comp', f_fact: 'pv_fact', f_eqn: 'pv_eqn', f_lim: 'pv_lim', f_cal: 'pv_cal', f_ineq: 'pv_ineq' };
+  const PV = { f_comp: 'pv_comp', f_fact: 'pv_fact', f_eqn: 'pv_eqn', f_lim: 'pv_lim', f_cal: 'pv_cal', f_ineq: 'pv_ineq', f_cz: 'pv_cz' };
   function fld(id) { if (!F[id]) F[id] = { u: [], c: 0 }; return F[id]; }
   const raw = id => fld(id).u.join('');
   const txt = id => fld(id).u.map(u => u === 'FR(' ? '⟨' : u === 'FR|' ? '⟊' : u === 'FR)' ? '⟩' : u).join('');
@@ -1558,6 +1600,7 @@ const Sym = (() => {
   function preview(id) {
     const el = $(PV[id]); const s = txt(id);
     if (!s) { el.innerHTML = ''; return; }
+    if (id === 'f_cz') { try { el.innerHTML = K('z=' + zTexOfNode(zOf('f_cz'))); } catch (e) { } return; }
     if (id === 'f_ineq') { try { const ps = s.replace(/<=/g, '≤').replace(/>=/g, '≥').split(/([<>≤≥])/); el.innerHTML = K(ps.map((p, i) => i % 2 ? ({ '<': '<', '≤': '\\le', '>': '>', '≥': '\\ge' })[p] : p.trim() ? C.tex(C.parse(autoClose(p))) : '\\square').join('')); } catch (e) { } return; }
     try { const n = C.parse(autoClose(s)); let t = C.tex(n); if (id === 'f_eqn') t += '=0'; else if (id === 'f_lim' || id === 'f_cal') t = 'f(x)=' + t; el.innerHTML = K(t); } catch (e) { }
   }
@@ -1577,7 +1620,7 @@ const Sym = (() => {
     if (u === 'FR(') { const x = fracCtx(f, f.c); if (x && x.sep === x.start + 1 && x.end === x.sep + 1) { f.u.splice(x.start, 3); f.c = x.start; } else f.c--; return draw(CUR); }
     f.u.splice(f.c - 1, 1); f.c--; draw(CUR);
   }
-  const RID = { comp: 'r_comp', fact: 'r_fact', eqn: 'r_eqn', mat: 'r_mat', lim: 'r_lim', cal: 'r_cal', ineq: 'r_ineq', graph: 'r_graph' };
+  const RID = { comp: 'r_comp', fact: 'r_fact', eqn: 'r_eqn', mat: 'r_mat', lim: 'r_lim', cal: 'r_cal', ineq: 'r_ineq', graph: 'r_graph', cplx: 'r_cplx', ang: 'r_ang' };
   function clearRes() { const r = $(RID[S.mode]); if (r) { r.innerHTML = ''; if (S.mode === 'comp') r.className = 'res'; } S.steps = null; stepBtn(); }
   function ac() { const f = fld(CUR); f.u = []; f.c = 0; draw(CUR); clearRes(); S.done = false; }
   function move(d) { const f = fld(CUR); f.c = Math.max(0, Math.min(f.u.length, f.c + d)); draw(CUR); }
@@ -1618,6 +1661,8 @@ const Sym = (() => {
     $('ovT').textContent = st ? st.title : L('steps');
     $('ovB').innerHTML = !st ? `<p class="none">${L('stepsNone')}</p>` : '<ol>' + st.items.map((it, i) => `<li style="--d:${i * 70}ms"><b>${i + 1}</b><div>${it.t ? `<p>${it.t}</p>` : ''}${it.tex ? `<div class="mx">${K(it.tex, true)}</div>` : ''}${it.extra || ''}</div></li>`).join('') + '</ol>';
     if (S.gspec) $('ovB').querySelectorAll('.gbox').forEach(b => gMount(b, S.gspec));
+    if (S.zspec) $('ovB').querySelectorAll('.argb').forEach(b => argMount(b, S.zspec));
+    if (S.aspec !== undefined) $('ovB').querySelectorAll('.angb').forEach(b => angMount(b, S.aspec));
     const was = !ov.hidden;
     ov.hidden = false; document.body.classList.add('ovon'); $('ovB').scrollTop = 0;
     if (!was) { try { history.pushState({ fcov: 1 }, ''); } catch (e) { } }
@@ -2657,12 +2702,222 @@ const Sym = (() => {
     S.steps = st; stepBtn();
   }
 
+  // ---------- COMPLEX NUMBERS ----------
+  const ZI = [0, 1];
+  const zadd = (a, b) => [a[0] + b[0], a[1] + b[1]], zsub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+  const zmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+  const zdiv = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; if (d < 1e-300) throw new Error('DIV0'); return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+  const zabs = a => Math.hypot(a[0], a[1]);
+  const zarg = a => Math.atan2(a[1], a[0]);
+  const zclean = a => a.map(v => Math.abs(v) < 1e-12 * Math.max(1, zabs(a)) ? 0 : v);
+  const zpowI = (a, n) => { let r = [1, 0], b = a, k = Math.abs(n); while (k) { if (k & 1) r = zmul(r, b); b = zmul(b, b); k >>= 1; } return n < 0 ? zdiv([1, 0], r) : r; };
+  const isReal = a => Math.abs(a[1]) < 1e-12 * Math.max(1, Math.abs(a[0]));
+  const nT = v => { const t = showNum(Math.abs(v) < 1e-12 ? 0 : v, 1e-9, { int: 1, maxDen: 1000 }).tex; return /^-?\d*\.\d{5,}$/.test(t) ? C.fmtNum(+v.toPrecision(6)) : t; };
+  function ratOfNum(v) { for (let q = 1; q <= 2000; q++) { const p = Math.round(v * q); if (Math.abs(v - p / q) < 1e-9 * Math.max(1, Math.abs(v))) return [p, q]; } return null; }
+  function modTex(z) { const a = ratOfNum(z[0]), b = ratOfNum(z[1]); if (!a || !b) return nT(zabs(z)); const L = a[1] * b[1] / gcdN(a[1], b[1]); const pa = a[0] * (L / a[1]), pb = b[0] * (L / b[1]); let N = pa * pa + pb * pb, D = L; let k = 1; for (let f = 2; f * f <= N; f++) while (N % (f * f) === 0) { N /= f * f; k *= f; } const g = gcdN(k, D); k /= g; D /= g; const rad = N === 1 ? String(k) : (k === 1 ? '' : k) + `\\sqrt{${N}}`; return D === 1 ? rad : `\\frac{${rad}}{${D}}`; }
+  const gcdN = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+  function zTex(z) {
+    z = zclean(z); const [a, b] = z; const at = nT(a); let bt = nT(Math.abs(b));
+    const wrap = t => /[+\-]/.test(t.replace(/^-/, '')) ? `\\left(${t}\\right)` : t;
+    const im = bt === '1' ? 'i' : /\\sqrt/.test(bt) && !/\\frac/.test(bt) ? `${wrap(bt)}\\,i` : wrap(bt) + 'i';
+    if (b === 0) return at; if (a === 0) return (b < 0 ? '-' : '') + im;
+    return `${at}${b < 0 ? '-' : '+'}${im}`;
+  }
+  const zP = z => { const t = zTex(z); return /[+\-]/.test(t.replace(/^-/, '')) || t.startsWith('-') ? `\\left(${t}\\right)` : t; };
+  function angTex(th) { if (Math.abs(th) < 1e-12) return '0'; const k = th / Math.PI; const r = C.recognize(k, 1e-9, { int: 1, maxDen: 48 }); if (r !== null && r !== undefined && /^-?(\d+|\\frac\{\d+\}\{\d+\})$/.test(r)) { const neg = r.startsWith('-'), s = neg ? r.slice(1) : r; const m = s.match(/^\\frac\{(\d+)\}\{(\d+)\}$/); const body = m ? `\\frac{${m[1] === '1' ? '' : m[1]}\\pi}{${m[2]}}` : (s === '1' ? '\\pi' : s + '\\pi'); return (neg ? '-' : '') + body; } return C.fmtNum(+th.toPrecision(5)); }
+  const degTex = th => { const d = th * 180 / Math.PI; const r = Math.round(d * 1e6) / 1e6; return (Number.isInteger(r) ? r : +d.toFixed(4)) + '^{\\circ}'; };
+  function zOf(id) { const u = fld(id).u; if (!u.length) throw new Error('EMPTY'); const s = u.map(x => x === 'i' ? 'x' : x === 'FR(' ? '⟨' : x === 'FR|' ? '⟊' : x === 'FR)' ? '⟩' : x).join(''); return C.parse(autoClose(s)); }
+  const zTexOfNode = n => C.tex(n).replace(/(^|[^\\a-zA-Z])x/g, '$1i');
+  function evalZ(n, st) {
+    switch (n.t) {
+      case 'num': return [Q.parse(n.v).toNumber(), 0];
+      case 'q': return [n.q.toNumber(), 0];
+      case 'x': return ZI.slice();
+      case 'pi': return [Math.PI, 0]; case 'e': return [Math.E, 0];
+      case 'ans': return [S.ans, 0];
+      case 'par': return evalZ(n.a, st);
+      case 'neg': { const a = evalZ(n.a, st); return [-a[0], -a[1]]; }
+      case 'bin': {
+        const a = evalZ(n.l, st), b = evalZ(n.r, st); let r;
+        if (n.op === '+' || n.op === '-') { r = n.op === '+' ? zadd(a, b) : zsub(a, b); const triv = (isReal(a) && Math.abs(b[0]) < 1e-12) || (isReal(b) && Math.abs(a[0]) < 1e-12); if (st && !triv && !(isReal(a) && isReal(b))) add(st, n.op === '+' ? A('نجمع الأجزاء الحقيقية معًا والأجزاء التخيلية معًا:', 'Add real parts and imaginary parts:') : A('نطرح الأجزاء الحقيقية والأجزاء التخيلية:', 'Subtract real parts and imaginary parts:'), `${zP(a)}${n.op}${zP(b)}=${zTex(r)}`); return r; }
+        if (n.op === '×' || n.op === 'imp') { r = zmul(a, b); if (st && !isReal(a) && !isReal(b)) add(st, A(`نضرب بالتوزيع ونعوّض ${bdi('i² = −1')}:`, 'Multiply out and use i² = −1:'), `${zP(a)}${zP(b)}=${nT(a[0] * b[0])}${a[0] * b[1] >= 0 ? '+' : ''}${nT(a[0] * b[1])}i${a[1] * b[0] >= 0 ? '+' : ''}${nT(a[1] * b[0])}i${a[1] * b[1] >= 0 ? '+' : ''}${nT(a[1] * b[1])}i^{2}=${zTex(r)}`); else if (st && (!isReal(a) || !isReal(b)) && !(n.l.t === 'num' && n.r.t === 'x')) add(st, A('نضرب العدد الحقيقي في الجزأين:', 'Multiply both parts by the real number:'), `${zP(a)}\\cdot${zP(b)}=${zTex(r)}`); return r; }
+        if (n.op === '/' || n.op === '÷') { r = zdiv(a, b); if (st && !isReal(b)) { const cb = [b[0], -b[1]]; add(st, A(`نضرب البسط والمقام في مرافق المقام ${bdi('(' + plainZ(cb) + ')')}:`, 'Multiply numerator and denominator by the conjugate of the denominator:'), `\\frac{${zTex(a)}}{${zTex(b)}}\\cdot\\frac{${zTex(cb)}}{${zTex(cb)}}=\\frac{${zTex(zmul(a, cb))}}{${nT(b[0] * b[0] + b[1] * b[1])}}=${zTex(r)}`); } else if (st && !isReal(a)) add(st, A('نقسم الجزأين على العدد الحقيقي:', 'Divide both parts by the real number:'), `\\frac{${zTex(a)}}{${zTex(b)}}=${zTex(r)}`); return r; }
+        throw new Error('SYN');
+      }
+      case 'pow': {
+        const a = evalZ(n.b, st), e = evalZ(n.e, null);
+        if (!isReal(e)) throw new Error('MATH');
+        const k = e[0];
+        if (Number.isInteger(Math.round(k)) && Math.abs(k - Math.round(k)) < 1e-12) {
+          const m = Math.round(k); const r = zpowI(a, m);
+          if (st && strip(n.b).t === 'x') { const md = ((m % 4) + 4) % 4; add(st, A(`قوى ${bdi('i')} تتكرر كل أربع قوى: نقسم الأس ${bdi(String(m))} على 4 فيكون الباقي ${bdi(String(md))}:`, `Powers of i repeat every 4: ${m} mod 4 = ${md}:`), `i^{${m}}=i^{${md}}=${zTex(r)}`); }
+          else if (st && !isReal(a) && m === -1) { const cb = [a[0], -a[1]], d = a[0] * a[0] + a[1] * a[1]; add(st, A(`المعكوس الضربي: ${bdi('z⁻¹ = z̄ ÷ |z|²')}:`, 'Reciprocal: z⁻¹ = z̄ / |z|²:'), `${zP(a)}^{-1}=\\frac{1}{${zTex(a)}}=\\frac{${zTex(cb)}}{${nT(d)}}=${zTex(r)}`); }
+          else if (st && !isReal(a) && Math.abs(m) === 2) add(st, A(`نفك المربع ${bdi('(a + bi)² = a² + 2abi − b²')}:`, 'Expand the square (a + bi)² = a² + 2abi − b²:'), `${zP(a)}^{2}=${zTex(r)}`);
+          else if (st && !isReal(a) && Math.abs(m) > 2) { const rr = zabs(a), th = zarg(a); add(st, A('نستخدم نظرية ديموافر: نرفع المقياس للقوة ونضرب السعة في الأس:', "Use De Moivre's theorem:"), `${zP(a)}^{${m}}=\\left(${nT(rr)}\\right)^{${m}}\\left(\\cos ${m}\\cdot${angPar(th)}+i\\sin ${m}\\cdot${angPar(th)}\\right)=${zTex(r)}`); }
+          return r;
+        }
+        if (isReal(a) && a[0] >= 0) return [Math.pow(a[0], k), 0];
+        const rr = Math.pow(zabs(a), k), th = zarg(a) * k; return [rr * Math.cos(th), rr * Math.sin(th)];
+      }
+      case 'fn': {
+        const a = evalZ(n.args[0], st);
+        if (n.n === '√') { if (isReal(a) && a[0] < 0) { const r = [0, Math.sqrt(-a[0])]; if (st) add(st, A(`الجذر التربيعي لعدد سالب: ${bdi('√(−a) = i√a')}:`, 'Square root of a negative number: √(−a) = i√a:'), `\\sqrt{${nT(a[0])}}=\\sqrt{${nT(-a[0])}}\\,i=${zTex(r)}`); return r; } if (isReal(a)) return [Math.sqrt(a[0]), 0]; const r = Math.sqrt(zabs(a)), t = zarg(a) / 2; return [r * Math.cos(t), r * Math.sin(t)]; }
+        if (n.n === 'abs') { const r = zabs(a); if (st && !isReal(a)) add(st, A(`المقياس ${bdi('|a + bi| = √(a² + b²)')}:`, 'Modulus |a + bi| = √(a² + b²):'), `\\left|${zTex(a)}\\right|=\\sqrt{${nT(a[0])}^2+${nT(a[1])}^2}=${nT(r)}`); return [r, 0]; }
+        if (!isReal(a)) throw new Error('MATH');
+        const f = { sin: Math.sin, cos: Math.cos, tan: Math.tan, ln: Math.log, log: Math.log10, '∛': Math.cbrt, exp: Math.exp, 'sin⁻¹': Math.asin, 'cos⁻¹': Math.acos, 'tan⁻¹': Math.atan }[n.n];
+        if (!f) throw new Error('SYN'); const v = f(a[0]); if (!isFinite(v)) throw new Error('MATH'); return [v, 0];
+      }
+      case 'post': throw new Error('SYN');
+    }
+    throw new Error('SYN');
+  }
+  const angPar = th => { const t = angTex(th); return /^-/.test(t) || /[+]/.test(t) ? `\\left(${t}\\right)` : t; };
+  const plainZ = z => { const [a, b] = zclean(z); const f = v => C.fmtNum(+v.toPrecision(6)); if (!b) return f(a); const bs = Math.abs(b) === 1 ? 'i' : f(Math.abs(b)) + 'i'; if (!a) return (b < 0 ? '−' : '') + bs; return `${f(a)} ${b < 0 ? '−' : '+'} ${bs}`; };
+  function polarInfo(z, st) {
+    const [a, b] = zclean(z), r = zabs(z);
+    if (r < 1e-14) return { r: 0, tex: '0' };
+    const th = Math.atan2(b, a), th2 = th < 0 ? th + 2 * Math.PI : th;
+    if (st) {
+      add(st, A(`المقياس: ${bdi('r = |z| = √(x² + y²)')}`, 'Modulus: r = |z| = √(x² + y²)'), `r=\\sqrt{${nT(a).startsWith('-') ? `\\left(${nT(a)}\\right)` : nT(a)}^{2}+${nT(b).startsWith('-') ? `\\left(${nT(b)}\\right)` : nT(b)}^{2}}=${modTex([a, b])}`);
+      const q = a > 0 && b > 0 ? A('الأول', 'I') : a < 0 && b > 0 ? A('الثاني', 'II') : a < 0 && b < 0 ? A('الثالث', 'III') : a > 0 && b < 0 ? A('الرابع', 'IV') : null;
+      if (a !== 0 && b !== 0) { const ref = Math.atan(Math.abs(b / a)); add(st, A(`السعة: ${bdi('tan α = |y ÷ x|')} فتكون الزاوية المرجعية ${bdi('α')}، والعدد يقع في الربع ${q}:`, `Argument: tan α = |y/x|, reference angle α; quadrant ${q}:`), `\\tan\\alpha=\\left|\\frac{${nT(b)}}{${nT(a)}}\\right|=${nT(Math.abs(b / a))}\\ \\Rightarrow\\ \\alpha=${angTex(ref)}`); }
+      else add(st, A('العدد يقع على أحد المحورين، فسعته مباشرة:', 'The number lies on an axis:'), `\\theta=${angTex(th)}`);
+      add(st, A(`السعة الأساسية ${bdi('−π < θ ≤ π')}، وفي الفترة ${bdi('0 ≤ θ < 2π')}:`, 'Principal argument (−π < θ ≤ π), and in [0, 2π):'), `\\theta=${angTex(th)}=${degTex(th)}\\qquad\\theta=${angTex(th2)}=${degTex(th2)}`);
+    }
+    return { r, th, th2 };
+  }
+  function trigTex(r, th, z) { return `${Math.abs(r - 1) < 1e-12 ? '' : (z ? modTex(z) : nT(r))}\\left(\\cos${angPar(th)}+i\\sin${angPar(th)}\\right)`; }
+  function expTex(r, th, z) { return `${Math.abs(r - 1) < 1e-12 ? '' : (z ? modTex(z) : nT(r))}\\,e^{${angTex(th)}\\,i}`; }
+  function zCards(z, extra) {
+    const [a, b] = zclean(z), r = zabs(z), th = Math.atan2(b, a);
+    const rows = [['الصورة الجبرية', 'Algebraic form', `z=${zTex(z)}`], ['الجزء الحقيقي والتخيلي', 'Real & imaginary parts', `\\operatorname{Re}(z)=${nT(a)},\\quad \\operatorname{Im}(z)=${nT(b)}`], ['المرافق', 'Conjugate', `\\bar{z}=${zTex([a, -b])}`], ['المقياس', 'Modulus', `|z|=${modTex(z)}`]];
+    if (r > 1e-14) rows.push(['السعة الأساسية', 'Principal argument', `\\theta=${angTex(th)}=${degTex(th)}`], ['الصورة المثلثية', 'Trigonometric form', `z=${trigTex(r, th, z)}`], ['الصورة الأسية', 'Exponential form', `z=${expTex(r, th, z)}`], ['الإحداثيات القطبية', 'Polar coordinates', `(r,\\theta)=\\left(${modTex(z)},\\ ${angTex(th < 0 ? th + 2 * Math.PI : th)}\\right)`]);
+    if (r > 1e-14 && !(a === 0 && b === 0)) rows.push(['المعكوس الضربي', 'Reciprocal', `z^{-1}=${zTex(zdiv([1, 0], z))}`]);
+    return `<div class="zc">${(extra || []).concat(rows).map(([ar, en, t]) => `<div class="zr"><b>${A(ar, en)}</b><div class="mx">${K(t)}</div></div>`).join('')}</div>`;
+  }
+  // Argand diagram
+  function argMount(box, spec) {
+    const cv = box.querySelector('canvas'); const draw = () => {
+      const R0 = cv.getBoundingClientRect(); if (R0.width < 40) return; const dpr = devicePixelRatio || 1, W = R0.width, H = R0.height;
+      if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+      let M = 1; spec.pts.forEach(p => { M = Math.max(M, Math.abs(p.z[0]), Math.abs(p.z[1])); }); if (spec.circle) M = Math.max(M, spec.circle);
+      const step = niceStep(M * 2.4, 6); M = Math.ceil(M * 1.25 / step) * step;
+      const u = Math.min(W, H) / 2 / M * 0.92, cx = W / 2, cy = H / 2, X = x => cx + x * u, Y = y => cy - y * u;
+      c.lineWidth = 1; for (let k = -Math.ceil(M / step); k <= Math.ceil(M / step); k++) { const t = k * step; c.strokeStyle = 'rgba(34,48,79,.09)'; c.beginPath(); c.moveTo(X(t), 0); c.lineTo(X(t), H); c.moveTo(0, Y(t)); c.lineTo(W, Y(t)); c.stroke(); }
+      c.strokeStyle = '#22304f'; c.fillStyle = '#22304f'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(4, cy); c.lineTo(W - 4, cy); c.moveTo(cx, H - 4); c.lineTo(cx, 4); c.stroke();
+      c.beginPath(); c.moveTo(W - 2, cy); c.lineTo(W - 11, cy - 5); c.lineTo(W - 11, cy + 5); c.fill(); c.beginPath(); c.moveTo(cx, 2); c.lineTo(cx - 5, 11); c.lineTo(cx + 5, 11); c.fill();
+      c.font = 'italic 700 13px "KaTeX_Main",serif'; c.fillText(A('حقيقي', 'Re'), W - 40, cy - 8); c.fillText(A('تخيلي', 'Im'), cx + 8, 14);
+      c.font = '600 11px "KaTeX_Main",serif'; c.fillStyle = '#3b4f74'; c.textAlign = 'center';
+      for (let k = -Math.floor(M / step); k <= Math.floor(M / step); k++) { if (!k) continue; const t = +(k * step).toPrecision(6); c.fillText(String(t).replace('-', '−'), X(t), cy + 14); c.textAlign = 'right'; c.fillText((String(t) + 'i').replace('-', '−'), cx - 5, Y(t) + 4); c.textAlign = 'center'; }
+      if (spec.circle) { c.setLineDash([5, 5]); c.strokeStyle = 'rgba(122,63,208,.6)'; c.lineWidth = 1.4; c.beginPath(); c.arc(cx, cy, spec.circle * u, 0, 7); c.stroke(); c.setLineDash([]); }
+      if (spec.poly && spec.pts.length > 2) { c.strokeStyle = 'rgba(122,63,208,.85)'; c.fillStyle = 'rgba(122,63,208,.08)'; c.lineWidth = 1.6; c.beginPath(); spec.pts.forEach((p, i) => i ? c.lineTo(X(p.z[0]), Y(p.z[1])) : c.moveTo(X(p.z[0]), Y(p.z[1]))); c.closePath(); c.fill(); c.stroke(); }
+      spec.pts.forEach(p => {
+        const px = X(p.z[0]), py = Y(p.z[1]);
+        if (p.proj) { c.setLineDash([4, 4]); c.strokeStyle = 'rgba(34,48,79,.45)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(px, py); c.lineTo(px, cy); c.moveTo(px, py); c.lineTo(cx, py); c.stroke(); c.setLineDash([]); }
+        if (p.vec) { c.strokeStyle = p.col; c.lineWidth = 2.6; c.setLineDash(p.dash ? [6, 5] : []); c.beginPath(); c.moveTo(cx, cy); c.lineTo(px, py); c.stroke(); c.setLineDash([]); const an = Math.atan2(py - cy, px - cx); c.fillStyle = p.col; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 10 * Math.cos(an - .35), py - 10 * Math.sin(an - .35)); c.lineTo(px - 10 * Math.cos(an + .35), py - 10 * Math.sin(an + .35)); c.fill(); }
+        if (p.arc && zabs(p.z) > 1e-12) { const th = Math.atan2(p.z[1], p.z[0]); const rr = Math.min(34, zabs(p.z) * u * 0.45); c.strokeStyle = '#d48a12'; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, rr, 0, -th, th > 0); c.stroke(); c.fillStyle = '#b06f05'; c.font = 'italic 700 14px "KaTeX_Main",serif'; c.fillText('θ', cx + (rr + 10) * Math.cos(-th / 2), cy + (rr + 10) * Math.sin(-th / 2) + 4); if (p.vec) { c.fillStyle = p.col; c.fillText('r', (cx + px) / 2 - 8 * Math.sin(th), (cy + py) / 2 - 8 * Math.cos(th)); } }
+        c.fillStyle = p.col; c.beginPath(); c.arc(px, py, 5, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke();
+        if (p.lab) { c.font = '700 13px "KaTeX_Main",serif'; const t = p.lab; const w = c.measureText(t).width + 10; let lx = px + 8, ly = py - 12; if (lx + w > W) lx = px - 8 - w; if (ly < 4) ly = py + 8; c.fillStyle = 'rgba(255,255,255,.88)'; c.fillRect(lx, ly - 9, w, 18); c.fillStyle = p.col; c.textAlign = 'left'; c.fillText(t, lx + 5, ly + 4); c.textAlign = 'center'; }
+      });
+    }; if (window.ResizeObserver) new ResizeObserver(draw).observe(cv); requestAnimationFrame(draw);
+  }
+  const argBox = big => `<div class="argb${big ? ' big' : ''}"><canvas></canvas></div>`;
+  function cplxEq() {
+    const out = $('r_cplx'); out.innerHTML = ''; out.className = '';
+    const fail = m => { S.steps = null; S.zspec = null; errOut(out, m); };
+    const v = S.cv || 'op';
+    try {
+      if (v === 'op') {
+        const n = zOf('f_cz'); const st = St(A('خطوات العدد المركب', 'Complex number steps'));
+        add(st, A('المطلوب:', 'Given:'), `z=${zTexOfNode(n)}`);
+        const z = zclean(evalZ(n, st)); if (!isFinite(z[0]) || !isFinite(z[1])) throw new Error('MATH');
+        S.ans = z[0];
+        add(st, A('الصورة الجبرية:', 'Algebraic form:'), `z=${zTex(z)}`);
+        add(st, A(`المرافق: نغيّر إشارة الجزء التخيلي:`, 'Conjugate: change the sign of the imaginary part:'), `\\bar{z}=${zTex([z[0], -z[1]])}`);
+        const P = polarInfo(z, st);
+        if (P.r > 0) add(st, A('الصورة المثلثية والصورة الأسية:', 'Trigonometric and exponential forms:'), `z=${trigTex(P.r, P.th, z)}=${expTex(P.r, P.th, z)}`);
+        S.zspec = { pts: [{ z, col: '#1c62c8', vec: 1, arc: 1, proj: 1, lab: 'z = ' + plainZ(z) }, ...(isReal(z) ? [] : [{ z: [z[0], -z[1]], col: '#d9412a', vec: 1, dash: 1, lab: 'z̄ = ' + plainZ([z[0], -z[1]]) }])] };
+        add(st, A('التمثيل في المستوى المركب (مستوى أرجاند):', 'On the complex (Argand) plane:'), '', argBox(1));
+        out.innerHTML = zCards(z) + argBox(0); argMount(out.querySelector('.argb'), S.zspec);
+        S.steps = st; stepBtn(); return;
+      }
+      if (v === 'pol') {
+        const rn = zOf('f_cr'), tn = zOf('f_ct'); const rr = evalZ(rn, null), tt = evalZ(tn, null);
+        if (!isReal(rr) || !isReal(tt)) throw new Error('MATH'); let r = rr[0], th = tt[0]; if (S.cdeg) th = th * Math.PI / 180;
+        if (r < 0) throw new Error('MATH');
+        const z = zclean([r * Math.cos(th), r * Math.sin(th)]);
+        const st = St(A('التحويل إلى الصورة الجبرية', 'To algebraic form'));
+        add(st, A('المعطى بالصورة المثلثية:', 'Given in trigonometric form:'), `z=${trigTex(r, th)}`);
+        add(st, A(`نعوّض قيمتي ${bdi('cos θ')} و ${bdi('sin θ')}:`, 'Substitute cos θ and sin θ:'), `\\cos${angPar(th)}=${nT(Math.cos(th))},\\qquad \\sin${angPar(th)}=${nT(Math.sin(th))}`);
+        add(st, A(`نوزّع ${bdi('r')}:`, 'Distribute r:'), `z=${nT(r)}\\left(${nT(Math.cos(th))}\\right)+${nT(r)}\\left(${nT(Math.sin(th))}\\right)i=${zTex(z)}`);
+        S.zspec = { pts: [{ z, col: '#1c62c8', vec: 1, arc: 1, proj: 1, lab: 'z = ' + plainZ(z) }] };
+        add(st, A('التمثيل في المستوى المركب:', 'On the complex plane:'), '', argBox(1));
+        out.innerHTML = zCards(z) + argBox(0); argMount(out.querySelector('.argb'), S.zspec);
+        S.steps = st; stepBtn(); return;
+      }
+      if (v === 'root') {
+        const n = zOf('f_cw'), nn = evalZ(zOf('f_cn'), null); const z = zclean(evalZ(n, null));
+        if (!isReal(nn) || !Number.isInteger(Math.round(nn[0])) || Math.round(nn[0]) < 2 || Math.round(nn[0]) > 12) return fail(A('اكتب n عددًا صحيحًا من 2 إلى 12', 'Enter n as an integer from 2 to 12'));
+        const N = Math.round(nn[0]), r = zabs(z), th = Math.atan2(z[1], z[0]);
+        if (r < 1e-14) return fail(A('العدد صفر: جذره صفر وقواه صفر', 'z = 0'));
+        const st = St(A('القوى والجذور (ديموافر)', 'Powers and roots (De Moivre)'));
+        add(st, A('نكتب العدد بالصورة المثلثية:', 'Write z in trigonometric form:'), `z=${zTex(z)}=${trigTex(r, th, z)}`);
+        const zn = zclean(zpowI(z, N));
+        add(st, A(`القوة النونية بنظرية ديموافر: ${bdi('zⁿ = rⁿ(cos nθ + i sin nθ)')}:`, "nth power by De Moivre: zⁿ = rⁿ(cos nθ + i sin nθ):"), `z^{${N}}=${nT(Math.pow(r, N))}\\left(\\cos ${N}\\cdot${angPar(th)}+i\\sin ${N}\\cdot${angPar(th)}\\right)=${zTex(zn)}`);
+        const rr = Math.pow(r, 1 / N), roots = [];
+        for (let k = 0; k < N; k++) { const a = (th + 2 * Math.PI * k) / N; roots.push({ k, a, z: zclean([rr * Math.cos(a), rr * Math.sin(a)]) }); }
+        add(st, A(`الجذور النونية: ${bdi('z_k = ⁿ√r (cos((θ + 2kπ) ÷ n) + i sin((θ + 2kπ) ÷ n))')} حيث ${bdi('k = 0, 1, …, n − 1')}:`, 'nth roots: z_k = ⁿ√r (cos((θ+2kπ)/n) + i sin((θ+2kπ)/n)), k = 0 … n−1:'), roots.map(o => `z_{${o.k}}=${trigTex(rr, o.a)}=${zTex(o.z)}`).join('\\\\'));
+        add(st, A(`الجذور تقع على دائرة نصف قطرها ${bdi('ⁿ√r')} وتكوّن مضلعًا منتظمًا:`, 'The roots lie on a circle of radius ⁿ√r and form a regular polygon:'), '', argBox(1));
+        S.zspec = { circle: rr, poly: 1, pts: roots.map(o => ({ z: o.z, col: '#7a3fd0', lab: 'z' + '₀₁₂₃₄₅₆₇₈₉'[o.k] + (o.k > 9 ? '' : '') })) };
+        out.innerHTML = `<div class="zc"><div class="zr"><b>${A('العدد', 'Number')}</b><div class="mx">${K(`z=${zTex(z)}=${trigTex(r, th, z)}`)}</div></div><div class="zr"><b>${A('القوة', 'Power')} ${N}</b><div class="mx">${K(`z^{${N}}=${zTex(zn)}`)}</div></div><div class="zr"><b>${A('الجذور النونية', 'nth roots')} (n = ${N})</b><div class="mx">${K(roots.map(o => `z_{${o.k}}=${zTex(o.z)}`).join(',\\quad '))}</div></div></div>${argBox(0)}`;
+        argMount(out.querySelector('.argb'), S.zspec); S.steps = st; stepBtn(); return;
+      }
+    } catch (e) { return fail(e.message === 'EMPTY' ? A('اكتب العدد المركب أولًا', 'Enter the complex number first') : e); }
+  }
+  // ---------- ANGLE CONVERSION ----------
+  function dmsOf(deg) { const sg = deg < 0 ? -1 : 1; let a = Math.abs(deg); let d = Math.floor(a + 1e-12); let mf = (a - d) * 60; let m = Math.floor(mf + 1e-9); let s = (mf - m) * 60; s = Math.round(s * 100) / 100; if (s >= 60) { s -= 60; m++; } if (m >= 60) { m -= 60; d++; } return { sg, d, m, s }; }
+  const dmsTex = o => `${o.sg < 0 ? '-' : ''}${o.d}^{\\circ}\\,${o.m}'\\,${String(o.s).replace(/\.0+$/, '')}''`;
+  function radTex(deg) { const t = angTex(deg * Math.PI / 180); return /\\pi/.test(t) ? t : null; }
+  function angEq() {
+    const out = $('r_ang'); out.innerHTML = ''; out.className = '';
+    const fail = m => { S.steps = null; errOut(out, m); };
+    const u = S.au || 'deg'; let deg;
+    const val = id => { const s = txt(id).trim(); if (!s) return null; const n = C.parse(autoClose(s)); if (C.hasX(n)) throw new Error('SYN'); const v = C.evalF(n, { deg: false }); if (!isFinite(v)) throw new Error('MATH'); return v; };
+    const st = St(A('خطوات تحويل قياس الزاوية', 'Angle conversion steps'));
+    try {
+      if (u === 'dms') { const d = val('f_ad') || 0, m = val('f_am') || 0, s = val('f_as') || 0; if (txt('f_ad').trim() === '' && txt('f_am').trim() === '' && txt('f_as').trim() === '') return; const sg = d < 0 ? -1 : 1; deg = sg * (Math.abs(d) + m / 60 + s / 3600); add(st, A('نحوّل القياس الستيني إلى درجات عشرية: الدقيقة = 1/60 درجة، والثانية = 1/3600 درجة:', 'Sexagesimal to decimal degrees: 1′ = 1/60°, 1″ = 1/3600°:'), `${d}^{\\circ}+\\frac{${m}}{60}+\\frac{${s}}{3600}=${C.fmtNum(+deg.toPrecision(10))}^{\\circ}`); }
+      else { const v = val('f_av'); if (v === null) return; if (u === 'deg') deg = v; else if (u === 'rad') { deg = v * 180 / Math.PI; add(st, A(`من الراديان إلى الدرجات: نضرب في ${bdi('180 ÷ π')}:`, 'Radians to degrees: multiply by 180/π:'), `${angTex(v)}\\times\\frac{180^{\\circ}}{\\pi}=${C.fmtNum(+deg.toPrecision(10))}^{\\circ}`); } else if (u === 'grad') { deg = v * 0.9; add(st, A('من الغراد إلى الدرجات: نضرب في 9/10 (الدورة = 400 غراد = 360°):', 'Grads to degrees: × 9/10:'), `${C.fmtNum(v)}\\times\\frac{9}{10}=${C.fmtNum(+deg.toPrecision(10))}^{\\circ}`); } else if (u === 'turn') { deg = v * 360; add(st, A('من الدورات إلى الدرجات: نضرب في 360:', 'Turns to degrees: × 360:'), `${C.fmtNum(v)}\\times 360=${C.fmtNum(+deg.toPrecision(10))}^{\\circ}`); } }
+    } catch (e) { return fail(e); }
+    const D = dmsOf(deg), rt = radTex(deg), rad = deg * Math.PI / 180;
+    if (u !== 'rad') add(st, A(`من الدرجات إلى الراديان: نضرب في ${bdi('π ÷ 180')}:`, 'Degrees to radians: multiply by π/180:'), `${C.fmtNum(+deg.toPrecision(10))}^{\\circ}\\times\\frac{\\pi}{180^{\\circ}}=${rt ? rt + '\\approx ' : ''}${C.fmtNum(+rad.toPrecision(8))}`);
+    if (u !== 'dms') add(st, A('إلى القياس الستيني: الجزء العشري من الدرجة × 60 = دقائق، والجزء العشري من الدقائق × 60 = ثوانٍ:', 'To DMS: fractional degrees × 60 = minutes, fractional minutes × 60 = seconds:'), dmsTex(D));
+    const p = ((deg % 360) + 360) % 360, quad = p === 0 || p === 90 || p === 180 || p === 270 ? A('على أحد المحورين (زاوية ربعية)', 'on an axis (quadrantal)') : A(['في الربع الأول', 'في الربع الثاني', 'في الربع الثالث', 'في الربع الرابع'][Math.floor(p / 90)], ['quadrant I', 'quadrant II', 'quadrant III', 'quadrant IV'][Math.floor(p / 90)]);
+    const rows = [['بالدرجات', 'Degrees', `${C.fmtNum(+deg.toPrecision(10))}^{\\circ}`], ['بالقياس الستيني', 'Sexagesimal (DMS)', dmsTex(D)], ['بالراديان (القياس الدائري)', 'Radians', `${rt ? rt + '\\approx ' : ''}${C.fmtNum(+rad.toPrecision(8))}`], ['بالغراد', 'Grads', `${C.fmtNum(+(deg / 0.9).toPrecision(10))}^{g}`], ['بالدورات', 'Turns', C.fmtNum(+(deg / 360).toPrecision(8))]];
+    if (Math.abs(deg) >= 360 || deg < 0) rows.push(['القياس الأساسي [0°, 360°)', 'Principal measure', `${C.fmtNum(+p.toPrecision(10))}^{\\circ}`]);
+    add(st, A(`موقع الزاوية في الوضع القياسي: ${quad}.`, `Standard position: ${quad}.`), '', `<div class="angb big"><canvas></canvas></div>`);
+    S.aspec = deg;
+    out.innerHTML = `<div class="zc">${rows.map(([ar, en, t]) => `<div class="zr"><b>${A(ar, en)}</b><div class="mx">${K(t)}</div></div>`).join('')}<div class="zr"><b>${A('الموقع', 'Position')}</b><div>${quad}</div></div></div><div class="angb"><canvas></canvas></div>`;
+    angMount(out.querySelector('.angb'), deg); S.steps = st; stepBtn();
+  }
+  function angMount(box, deg) {
+    const cv = box.querySelector('canvas'); const draw = () => { const R0 = cv.getBoundingClientRect(); if (R0.width < 40) return; const dpr = devicePixelRatio || 1, W = R0.width, H = R0.height; if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); } const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+      const R = Math.min(W, H) * 0.38, cx = W / 2, cy = H / 2; c.strokeStyle = '#22304f'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(8, cy); c.lineTo(W - 8, cy); c.moveTo(cx, H - 8); c.lineTo(cx, 8); c.stroke();
+      c.strokeStyle = 'rgba(34,48,79,.3)'; c.setLineDash([4, 4]); c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke(); c.setLineDash([]);
+      const th = deg * Math.PI / 180; const turns = Math.min(3, Math.floor(Math.abs(deg) / 360));
+      c.strokeStyle = '#d48a12'; c.lineWidth = 2.2; c.beginPath(); const steps = 200; for (let i = 0; i <= steps; i++) { const t = th * i / steps; const rr = R * 0.32 + (R * 0.12) * (Math.abs(t) / (2 * Math.PI)) / Math.max(1, turns + 1); const x = cx + rr * Math.cos(t), y = cy - rr * Math.sin(t); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
+      const ex = cx + R * Math.cos(th), ey = cy - R * Math.sin(th); c.strokeStyle = '#1c62c8'; c.lineWidth = 3; c.beginPath(); c.moveTo(cx, cy); c.lineTo(ex, ey); c.stroke(); c.strokeStyle = '#22304f'; c.lineWidth = 3; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + R, cy); c.stroke();
+      c.fillStyle = '#1c62c8'; c.beginPath(); c.arc(ex, ey, 5, 0, 7); c.fill(); c.font = '700 13px Tajawal'; c.fillStyle = '#3b4f74'; c.textAlign = 'center'; c.fillText(A('الضلع الابتدائي', 'initial side'), cx + R * 0.62, cy + 16);
+      c.fillStyle = '#b06f05'; c.font = 'italic 700 14px "KaTeX_Main",serif'; const ma = th / 2; const lr = R * 0.32 + 18; c.fillText(C.fmtNum(+deg.toPrecision(6)) + '°', cx + lr * Math.cos(ma) + 6, cy - lr * Math.sin(ma)); };
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(cv); requestAnimationFrame(draw);
+  }
+
   function equals0() {
     switch (S.mode) {
       case 'comp': return compEq(); case 'fact': return factEq();
       case 'eqn': return S.eqv === 'poly' ? eqPoly() : eqSys(+S.eqv);
       case 'mat': return S.lastMat ? matOp(S.lastMat) : null;
-      case 'lim': return limEq(); case 'cal': return calEq(); case 'ineq': return ineqEq(); case 'graph': return graphEq();
+      case 'lim': return limEq(); case 'cal': return calEq(); case 'ineq': return ineqEq(); case 'graph': return graphEq(); case 'cplx': return cplxEq(); case 'ang': return angEq();
     }
   }
   function equals() {
@@ -2692,7 +2947,8 @@ const Sym = (() => {
     S.mode = m; document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
     document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.dataset.p === m));
     $('mdName').textContent = L('n_' + m);
-    $('drg').textContent = (m === 'lim' || m === 'cal' || m === 'graph') ? 'R' : (S.deg ? 'D' : 'R');
+    { const xk = KF[1]; if (xk && xk.el) { xk.i = m === 'cplx' ? 'i' : 'x'; xk.el.innerHTML = m === 'cplx' ? '<i style="font-family:KaTeX_Main,serif">i</i>' : 'x'; } }
+    $('drg').textContent = (m === 'lim' || m === 'cal' || m === 'graph' || m === 'cplx') ? 'R' : (S.deg ? 'D' : 'R');
     const Lf = paneFields(); if (Lf.length) focus(Lf[0]);
     S.steps = null; const r = $(RID[m]);
     if (r && r.innerHTML) { if (m === 'comp') { if (S.last && !/err/.test(r.className)) try { S.steps = compSteps(S.last.ast, r.dataset.t); } catch (e) { } } else equals0(); }
@@ -2707,11 +2963,14 @@ const Sym = (() => {
   ['aR', 'aC', 'bR', 'bC'].forEach(id => { const s = $(id); s.innerHTML = [1, 2, 3, 4].map(n => `<option ${n === 2 ? 'selected' : ''}>${n}</option>`).join(''); s.onchange = () => { buildMat(id[0]); $('r_mat').innerHTML = ''; S.steps = null; stepBtn(); }; });
   buildMat('a'); buildMat('b');
   $('drawB').onclick = () => equals();
+  segInit('cSeg', 'cv', v => { ['op', 'pol', 'root'].forEach(k => { $('c_' + k).hidden = k !== v; }); $('r_cplx').innerHTML = ''; S.steps = null; stepBtn(); const Lf = paneFields(); if (Lf.length) focus(Lf[0]); });
+  segInit('cdSeg', 'cdg', v => { S.cdeg = v === 'deg'; if ($('r_cplx').innerHTML) equals(); });
+  segInit('aSeg', 'au', v => { $('a_one').hidden = v === 'dms'; $('a_dms').hidden = v !== 'dms'; $('r_ang').innerHTML = ''; S.steps = null; stepBtn(); const Lf = paneFields(); if (Lf.length) focus(Lf[0]); });
   document.querySelectorAll('#iqKeys button').forEach(b => b.onclick = () => { if (CUR !== 'f_ineq') focus('f_ineq'); ins(b.dataset.s); });
   document.querySelectorAll('#mOps button').forEach(b => b.onclick = () => matOp(b.dataset.o));
   document.querySelectorAll('.chips').forEach(ch => ch.querySelectorAll('.chip').forEach(b => b.onclick = () => {
-    const id = ch.dataset.for; setTxt(id, b.textContent);
-    if (b.dataset.a !== undefined) setTxt(id === 'f_lim' ? 'f_lima' : (S.calv === 'int' ? 'f_cala' : 'f_calx'), b.dataset.a);
+    const id = ch.dataset.for; if (b.dataset.u) { const sb = document.querySelector(`#aSeg [data-v=${b.dataset.u}]`); if (sb && !sb.classList.contains('on')) sb.click(); } setTxt(id, b.textContent);
+    if (b.dataset.a !== undefined) setTxt(id === 'f_lim' ? 'f_lima' : id === 'f_cw' ? 'f_cn' : id === 'f_cr' ? 'f_ct' : (S.calv === 'int' ? 'f_cala' : 'f_calx'), b.dataset.a);
     if (b.dataset.b !== undefined && S.calv === 'int') setTxt('f_calb', b.dataset.b);
     focus(id); equals();
   }));
@@ -2773,7 +3032,7 @@ const Sym = (() => {
     if (k === 'ArrowRight') { e.preventDefault(); return move(1); }
     if (k === 'ArrowUp') { e.preventDefault(); return vert(-1); }
     if (k === 'ArrowDown') { e.preventDefault(); return vert(1); }
-    if (/^[0-9.()+^,!x<>]$/.test(k)) s = k;
+    if (/^[0-9.()+^,!x<>]$/.test(k)) s = (k === 'x' && S.mode === 'cplx') ? 'i' : k;
     else if (k === '-') s = '−'; else if (k === '*') s = '×'; else if (k === '/') s = '/';
     else if (/^[a-zA-Z]$/.test(k)) s = k;
     else if (k.length === 1 && '√∛π∞²³×÷−'.includes(k)) s = k;
