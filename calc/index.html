@@ -153,19 +153,25 @@ html[dir=rtl] .iqs>span{margin-left:auto;margin-right:0}
 .nl .lb.lo{top:76px}
 .nl .sg{position:absolute;top:8px;transform:translateX(-50%);font:800 19px/1 'KaTeX_Main',serif;color:var(--c);opacity:.5}
 .nl .sg.on{opacity:1}
-.sgt{overflow-x:auto;margin:6px 0 2px;direction:ltr}
+.sgt{overflow-x:auto;margin:6px 0 2px;direction:ltr;padding:0 14px 0 2px}
 .sgt table{border-collapse:collapse;margin:0 auto;font-size:17px}
-.sgt th,.sgt td{padding:6px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid #dfe5ee}
-.sgt th{border-right:2px solid #22304f;font:800 14px Tajawal;color:#22304f;text-align:left;padding-right:12px}
-.sgt tr:first-child td,.sgt tr:first-child th{border-bottom:2px solid #22304f}
-.sgt td.pv{border-left:1.5px dashed #9aa8bf;border-right:1.5px dashed #9aa8bf;padding:6px 4px}
-.sgt tr:first-child td.pv{border-left:0;border-right:0}
-.sgt td.inf{color:#3b4f74}
+.sgt th{border-right:2px solid #22304f;font:800 14px Tajawal;color:#22304f;text-align:left;padding:8px 12px 8px 4px;white-space:nowrap;border-bottom:1px solid #dfe5ee}
+.sgt td.g{position:relative;min-width:66px;height:44px;padding:0 6px;text-align:center;white-space:nowrap;border-bottom:1px solid #dfe5ee;border-right:1.5px dashed #8d9bb4}
+.sgt td.g.last{border-right:0}
+.sgt tr.hd td.g{border-right:0;border-bottom:2px solid #22304f;height:40px}
+.sgt tr.hd th{border-bottom:2px solid #22304f}
+.sgt .mk2{position:absolute;right:0;top:50%;transform:translate(50%,-50%);background:#fff;padding:1px 3px;line-height:1.1;z-index:1;border-radius:6px}
+.sgt tr.hd .mk2{background:transparent}
+.sgt .mk2.z{color:var(--c,#22304f);font-weight:800}
+.sgt tr.fx td[data-ok] .mk2,.sgt tr.fx .mk2[style]{background:#fff}
+.sgt .mk2[style]{color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
+.sgt .ninf{position:absolute;left:2px;top:50%;transform:translateY(-50%);color:#3b4f74}
+.sgt .pinf{position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:#3b4f74}
 .sgt b{font:800 19px 'KaTeX_Main',serif}.sgt b.p{color:#11724f}.sgt b.m{color:#b3262c}
-.sgt .nd{font:700 11.5px Tajawal;color:#b3262c}
-@media(max-width:600px){.sgt table{font-size:15px}.sgt th,.sgt td{padding:5px 5px}.sgt td.pv{padding:5px 3px}.sgt th{padding-right:8px}.sgt b{font-size:17px}}
+.sgt .nd{display:block;font:700 10.5px/1.15 Tajawal;color:#b3262c;text-align:center}
 .sgt tr.fx td[data-ok]{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);font-weight:800}
 .sgt tr.fx td[data-ok] b{color:var(--c)}
+@media(max-width:600px){.sgt table{font-size:15px}.sgt td.g{min-width:54px;height:42px;padding:0 4px}.sgt th{padding:6px 6px 6px 0}.sgt b{font-size:17px}}
 .calc[data-th=night] .iqk button{background:rgba(0,224,198,.06);border-color:#2fe6cf;color:#c9fff4}
 .calc[data-th=night] .iqs>span{background:rgba(0,224,198,.12);color:#9be9dd}
 .calc[data-th=night] .lcd .nl{--ax:#7fd9cc}
@@ -395,10 +401,10 @@ body.emb .brand b{font-size:25px}
     <button class="on" data-m="comp"><i>1+2</i><span data-t="m_comp"></span></button>
     <button data-m="fact"><i>( )( )</i><span data-t="m_fact"></span></button>
     <button data-m="eqn"><i>x=?</i><span data-t="m_eqn"></span></button>
+    <button data-m="ineq"><i>x&gt;?</i><span data-t="m_ineq"></span></button>
     <button data-m="mat"><i>[ ]</i><span data-t="m_mat"></span></button>
     <button data-m="lim"><i>lim</i><span data-t="m_lim"></span></button>
     <button data-m="cal"><i>∫</i><span data-t="m_cal"></span></button>
-    <button data-m="ineq"><i>x&gt;?</i><span data-t="m_ineq"></span></button>
   </div>
 
   <div class="keys" id="keys">
@@ -2171,18 +2177,21 @@ const Sym = (() => {
   }
   function signTableHTML(R, rows, solRow) {
     const n = R.pts.length;
-    let h = '<div class="sgt"><table dir="ltr"><tr><th>' + K('x') + '</th><td class="inf">' + K('-\\infty') + '</td>';
-    R.pts.forEach(p => { h += `<td class="g"></td><td class="pv">${K(lbl(p))}</td>`; }); h += `<td class="g"></td><td class="inf">${K('\\infty')}</td></tr>`;
-    const cell = s => s === 0 ? K('0') : s === 'u' ? `<span class="nd">${A('غير معرّفة', 'undef.')}</span>` : s > 0 ? '<b class="p">+</b>' : '<b class="m">−</b>';
-    rows.forEach((r, ri) => {
-      const last = r.main; h += `<tr${last ? ' class="fx"' : ''}><th>${K(r.tex)}</th><td></td>`;
+    const mark = (k, inner, cls, col) => `<span class="mk2${cls ? ' ' + cls : ''}"${col ? ` style="--c:${col}"` : ''}>${inner}</span>`;
+    const sgn = s => s > 0 ? '<b class="p">+</b>' : s < 0 ? '<b class="m">−</b>' : '';
+    let h = '<div class="sgt"><table dir="ltr"><tr class="hd"><th>' + K('x') + '</th>';
+    for (let k = 0; k <= n; k++) h += `<td class="g">${k === 0 ? `<span class="ninf">${K('-\\infty')}</span>` : ''}${k < n ? mark(k, K(lbl(R.pts[k])), 'v') : `<span class="pinf">${K('\\infty')}</span>`}</td>`;
+    h += '</tr>';
+    const onLine = (v, col) => v === 0 ? mark(0, K('0'), 'z', col) : v === 'u' ? mark(0, `<span class="nd">${A('غير<br>معرّفة', 'undef.')}</span>`, 'u') : '';
+    rows.forEach(r => {
+      h += `<tr${r.main ? ' class="fx"' : ''}><th>${K(r.tex)}</th>`;
       for (let k = 0; k <= n; k++) {
-        const c = last ? R.elCol[2 * k] : null; h += `<td class="g"${c ? ` style="--c:${c}"` : ''}${c ? ' data-ok' : ''}>${cell(r.reg[k])}</td>`;
-        if (k < n) { const c2 = last ? R.elCol[2 * k + 1] : null; h += `<td class="pv"${c2 ? ` style="--c:${c2}" data-ok` : ''}>${cell(r.pt[k])}</td>`; }
+        const c = r.main ? R.elCol[2 * k] : null, cp = r.main ? R.elCol[2 * k + 1] : null;
+        h += `<td class="g${k === n ? ' last' : ''}"${c ? ` style="--c:${c}" data-ok` : ''}>${sgn(r.reg[k])}${k < n ? onLine(r.pt[k], cp) : ''}</td>`;
       }
-      h += '<td></td></tr>';
+      h += '</tr>';
     });
-    if (solRow) { h += `<tr class="fx"><th>${A('الحل', 'Sol.')}</th><td></td>`; for (let k = 0; k <= n; k++) { const c = R.elCol[2 * k]; h += `<td class="g"${c ? ` style="--c:${c}" data-ok` : ''}>${c ? '✓' : ''}</td>`; if (k < n) { const c2 = R.elCol[2 * k + 1]; h += `<td class="pv"${c2 ? ` style="--c:${c2}" data-ok` : ''}>${c2 ? '✓' : ''}</td>`; } } h += '<td></td></tr>'; }
+    if (solRow) { h += `<tr class="fx"><th>${A('الحل', 'Sol.')}</th>`; for (let k = 0; k <= n; k++) { const c = R.elCol[2 * k], cp = R.elCol[2 * k + 1]; h += `<td class="g${k === n ? ' last' : ''}"${c ? ` style="--c:${c}" data-ok` : ''}>${c ? '✓' : ''}${k < n && cp ? mark(0, '●', 'z', cp) : ''}</td>`; } h += '</tr>'; }
     return h + '</table></div>';
   }
   const sgnAt = (f, x) => { const v = f(x); return !isFinite(v) ? 'u' : Math.abs(v) < 1e-9 * Math.max(1, Math.abs(x)) ? 0 : v > 0 ? 1 : -1; };
