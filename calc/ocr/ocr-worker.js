@@ -6,7 +6,7 @@ const REV = 2;
 ort.env.wasm.numThreads = 1;
 ort.env.wasm.simd = true;
 ort.env.wasm.wasmPaths = BASE;
-let ENC = null, DEC = null, VOC = null, loading = null;
+let ENC = null, CKV = null, STEP = null, VOC = null, loading = null;
 
 async function fetchProg(url, onp) {
   const r = await fetch(url, { cache: 'force-cache' });
@@ -21,17 +21,18 @@ async function fetchProg(url, onp) {
 function load() {
   if (loading) return loading;
   loading = (async () => {
-    const files = [['enc.q8.onnx', 13349613], ['dec.q8.onnx', 9545954]];
+    const files = [['enc.q8.onnx', 13349613, '1'], ['ctxkv.q8.onnx', 1068199, '2'], ['step.q8.onnx', 8230291, '2']];
     const T = files.reduce((a, f) => a + f[1], 0); let done = 0;
     const bufs = [];
-    for (const [f, sz] of files) {
-      const b = await fetchProg(BASE + f + '?v=' + VER, (g) => postMessage({ type: 'progress', loaded: done + Math.min(g, sz), total: T }));
+    for (const [f, sz, fv] of files) {
+      const b = await fetchProg(BASE + f + '?v=' + fv, (g) => postMessage({ type: 'progress', loaded: done + Math.min(g, sz), total: T }));
       done += sz; bufs.push(b);
     }
     VOC = await (await fetch(BASE + 'vocab.json?v=' + VER, { cache: 'force-cache' })).json();
     const opt = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' };
     ENC = await ort.InferenceSession.create(bufs[0], opt);
-    DEC = await ort.InferenceSession.create(bufs[1], opt);
+    CKV = await ort.InferenceSession.create(bufs[1], opt);
+    STEP = await ort.InferenceSession.create(bufs[2], opt);
     postMessage({ type: 'ready' });
   })();
   loading.catch(() => { loading = null; });
@@ -266,16 +267,18 @@ function clean3(g0, w0, h0) {
 }
 
 /* ---------- decoding with the grammar filter ---------- */
-async function decode(x, maxlen) {
+async function decode(x, maxlen) { // step-by-step decoding with cached keys/values
   const ctx = (await ENC.run({ img: x })).ctx;
-  const out = [1]; let s = '', lp = 0;
-  for (let step = 0; step < maxlen; step++) {
-    const tok = new ort.Tensor('int64', BigInt64Array.from(out.map(BigInt)), [1, out.length]);
-    const lg = (await DEC.run({ tok, ctx })).logits.data;
+  const kv = await CKV.run({ ctx });
+  let pk = new ort.Tensor('float32', new Float32Array(0), [4, 1, 8, 0, 64]), pv = new ort.Tensor('float32', new Float32Array(0), [4, 1, 8, 0, 64]);
+  let s = '', lp = 0, tok = 1, n = 0;
+  for (let pos = 0; pos < maxlen; pos++) {
+    const o = await STEP.run({ tok: new ort.Tensor('int64', BigInt64Array.from([BigInt(tok)]), [1, 1]), pos: new ort.Tensor('int64', BigInt64Array.from([BigInt(pos)]), [1]), pk, pv, ck: kv.ck, cv: kv.cv });
+    pk = o.nk; pv = o.nv; const lg = o.logits.data;
     let mx = -Infinity; for (let i = 0; i < lg.length; i++) if (lg[i] > mx) mx = lg[i];
     let z = 0; for (let i = 0; i < lg.length; i++) z += Math.exp(lg[i] - mx);
     const lz = Math.log(z) + mx;
-    const idx = Array.from(lg.keys()).sort((a, b) => lg[b] - lg[a]).slice(0, 40);
+    const idx = top40(lg);
     let pick = -1;
     for (const t of idx) {
       if (t === 2) { if (ok(s) && bal(s)) { pick = t; break; } continue; }
@@ -283,11 +286,21 @@ async function decode(x, maxlen) {
       if (ok(s + VOC[t])) { pick = t; break; }
     }
     if (pick < 0) return { s: s.trim(), sc: -9 };
-    lp += lg[pick] - lz; out.push(pick);
-    if (pick === 2) return { s: s.trim(), sc: lp / Math.max(1, out.length - 1) };
-    s += VOC[pick];
+    lp += lg[pick] - lz; n++;
+    if (pick === 2) return { s: s.trim(), sc: lp / n };
+    s += VOC[pick]; tok = pick;
   }
   return { s: s.trim(), sc: -9 };
+}
+function top40(lg) { // indices of the 40 largest logits
+  const idx = []; const val = [];
+  for (let i = 0; i < lg.length; i++) {
+    const v = lg[i]; if (idx.length === 40 && v <= val[39]) continue;
+    let j = idx.length < 40 ? idx.length : 39; if (idx.length < 40) { idx.push(i); val.push(v); }
+    while (j > 0 && val[j - 1] < v) { idx[j] = idx[j - 1]; val[j] = val[j - 1]; j--; }
+    idx[j] = i; val[j] = v;
+  }
+  return idx;
 }
 const nz = s => s.replace(/\s+/g, '').replace(/\\(textstyle|displaystyle|left|right|,|;|!|quad|qquad)/g, '').replace(/\\ /g, '').replace(/[{}]/g, '');
 async function read(g, w, h) {
