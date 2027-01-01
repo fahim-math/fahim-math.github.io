@@ -227,8 +227,13 @@ function clean3(g0, w0, h0) {
   const t = Math.min(otsu(n), 230);
   let m = new Uint8Array(n.length); for (let i = 0; i < n.length; i++) m[i] = n[i] < t ? 1 : 0;
   // pieces cut by the crop edge
+  let cutMed = 0;
+  const cut = c => { // a piece cut by the crop edge (kept when it is a mostly-visible full-height glyph at the left/right edge)
+    const tv = c.y0 <= 1 || c.y1 >= h - 2, lr = c.x0 <= 1 || c.x1 >= w - 2; if (!tv && !lr) return false; if ((c.x1 - c.x0) >= 0.5 * w) return false;
+    const ch = c.y1 - c.y0 + 1, cw = c.x1 - c.x0 + 1; if (!tv && cutMed && ch >= 0.6 * cutMed && ch <= 1.8 * cutMed && cw >= 0.45 * ch) return false; return true; };
   { const L = labelC(m, w, h); const drop = new Set();
-    for (const c of L.comps) { const touch = c.x0 <= 1 || c.y0 <= 1 || c.x1 >= w - 2 || c.y1 >= h - 2; if (touch && (c.x1 - c.x0) < 0.5 * w) drop.add(c.i); }
+    { const hs0 = L.comps.filter(c => !(c.x0 <= 1 || c.y0 <= 1 || c.x1 >= w - 2 || c.y1 >= h - 2) && c.a >= 12).map(c => c.y1 - c.y0 + 1).sort((p, q) => p - q); cutMed = hs0.length ? hs0[hs0.length >> 1] : 0; }
+    for (const c of L.comps) if (cut(c)) drop.add(c.i);
     if (drop.size) for (let i = 0; i < n.length; i++) if (drop.has(L.lab[i])) { n[i] = 255; m[i] = 0; } }
   // deskew by the variance of the row profile
   { const sc = Math.min(1, 300 / Math.max(w, h)), sw = Math.max(1, Math.round(w * sc)), sh = Math.max(1, Math.round(h * sc));
@@ -244,7 +249,7 @@ function clean3(g0, w0, h0) {
   const upper = areas.filter(a => a >= p50), medA = upper[upper.length >> 1];
   const big = comps.filter(c => c.a >= Math.max(6, 0.02 * medA));
   const hs = big.map(c => c.y1 - c.y0 + 1).sort((a, b) => a - b), med = hs.length ? hs[hs.length >> 1] : 1;
-  let keep = big.filter(c => !((c.x0 <= 1 || c.y0 <= 1 || c.x1 >= w - 2 || c.y1 >= h - 2) && (c.x1 - c.x0) < 0.5 * w));
+  let keep = big.filter(c => !cut(c));
   if (!keep.length) keep = big; if (!keep.length) return null;
   const prof = new Float32Array(h); for (const c of keep) { const v = c.a / (c.y1 - c.y0 + 1); for (let y = c.y0; y <= c.y1; y++) prof[y] += v; }
   const gap = Math.max(2, 0.45 * med), bands = []; let st = -1, last = -1;
@@ -257,6 +262,15 @@ function clean3(g0, w0, h0) {
   sel.sort((p, q) => p.x0 - q.x0); const groups = [[sel[0]]]; let right = sel[0].x1;
   for (const c of sel.slice(1)) { if (c.x0 - right > 1.3 * (B[1] - B[0] + 1)) groups.push([c]); else groups[groups.length - 1].push(c); right = Math.max(right, c.x1); }
   if (groups.length > 1) { const gs = G => G.reduce((a, c) => a + c.a, 0) * Math.exp(-Math.pow(((Math.min(...G.map(c => c.x0)) + Math.max(...G.map(c => c.x1))) / 2 - w / 2) / (0.6 * w), 2)); sel = groups.sort((p, q) => gs(q) - gs(p))[0]; }
+  { // edge glyphs kept above must sit next to the expression; then drop trailing dots (a colon or full stop from the text)
+    const small = c => (c.y1 - c.y0 + 1) < 0.32 * med && (c.x1 - c.x0 + 1) < 0.45 * med;
+    const edge = c => c.x0 <= 1 || c.x1 >= w - 2;
+    const core = sel.filter(c => !edge(c) && !small(c));
+    if (core.length) sel = sel.filter(c => { if (!edge(c)) return true; const gp = Math.min(...core.map(o => Math.max(o.x0 - c.x1, c.x0 - o.x1))); return gp <= (c.x0 <= 1 ? 1.0 : 0.6) * med; });
+    sel.sort((p, q) => p.x0 - q.x0);
+    let lb = -1; for (let i = sel.length - 1; i >= 0; i--) if (!small(sel[i])) { lb = i; break; }
+    if (lb >= 1 && lb < sel.length - 1) { const tail = sel.slice(lb + 1), bx = Math.max(...sel.slice(0, lb + 1).map(c => c.x1)); if (Math.min(...tail.map(c => c.x0)) - bx >= 0.25 * med) sel = sel.slice(0, lb + 1); }
+  }
   const ids = new Set(sel.map(c => c.i));
   const y0 = Math.min(...sel.map(c => c.y0)), y1 = Math.max(...sel.map(c => c.y1)), x0 = Math.min(...sel.map(c => c.x0)), x1 = Math.max(...sel.map(c => c.x1));
   const cw = x1 - x0 + 1, ch = y1 - y0 + 1, out = new Float32Array(cw * ch); const ink = [];
