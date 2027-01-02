@@ -542,8 +542,8 @@ Object.keys(NB).forEach(id=>{const g=G.find(x=>x.id===id);if(!g)return;const rv=
 G.forEach(g=>{VK[g.id+'-calc']={g,s:{k:'calc',t:'حاسبة فهيم العلمية'},a:['calc','حاسبة فهيم العلمية','calc/?embed=2']};});
 /* exam-night bar: same three buttons in every grade */
 const nightOn=id=>!!NB[id]; /* shown for every grade, no date until one is given */
-/* terms: 11 Science is split into semester 1 (all current content) and semester 2 (same sections, no files yet) */
-const TERMS={s11:['الفصل الدراسي الأول','الفصل الدراسي الثاني']};
+/* terms: every grade is split into semester 1 (all current content) and semester 2 (11 Science has content; the others show the same sections until their files arrive) */
+const TERMS={g10:['الفصل الدراسي الأول','الفصل الدراسي الثاني'],s11:['الفصل الدراسي الأول','الفصل الدراسي الثاني'],l11:['الفصل الدراسي الأول','الفصل الدراسي الثاني'],s12:['الفصل الدراسي الأول','الفصل الدراسي الثاني'],l12:['الفصل الدراسي الأول','الفصل الدراسي الثاني']};
 const backOf=(g,v)=>TERMS[g.id]?g.id+(v&&v.t2?'-t2':'-t1'):g.id;
 /* semester-2 content (each item opens in the viewer; deep link #<key>) */
 const T2={s11:[{k:'eps',key:'s11-t2e7',t:"حلقة الوحدة السابعة: الأعداد المركبة",u:'s11/t2/eps/index.html#u7',ac:'#F2CF73',m:15,n:"الأعداد المركبة",L:[["i","الأعداد المركبة"],["polar","الإحداثيات القطبية والصورة المثلثية"],["roots","حل المعادلات"]]},
