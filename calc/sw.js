@@ -1,5 +1,5 @@
 /* حاسبة فهيم – يعمل التطبيق دون إنترنت بعد أول فتح */
-const V = 'fcalc-613e46f09c';
+const V = 'fcalc-b5f96a981d';
 const VEND = 'fcalc-vendor-55bd1be8c8';
 const OCR = 'fcalc-ocr-v1';
 const CORE = ['/calc/', '/calc/manifest.webmanifest', '/calc/icons/icon-192.png', '/calc/icons/icon-512.png'];
